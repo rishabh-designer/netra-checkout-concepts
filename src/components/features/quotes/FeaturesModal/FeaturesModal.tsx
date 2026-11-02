@@ -68,8 +68,9 @@ function Marker({ tone }: { tone: FeatureTab["tone"] }) {
  * card (tag, logo, insurer, its coverages as ticked chips, and the D&O mark
  * over the product name); on the right, the tab row (the active tab takes a
  * tinted fill and purple underline), a scrolling list of titled
- * explanations, and a raised footer mirroring the card's Sum Insured and
- * price / Get Quote button.
+ * explanations (or, for a quote whose details can't be shown, a note), and
+ * a raised footer mirroring the card's Sum Insured and price / Get Quote
+ * button.
  * Usage: <FeaturesModal open={o} onClose={c} content={c} quote={q} tone="immediate" labels={…} />
  */
 export function FeaturesModal({ open, onClose, content, quote, tone, labels, onSelect, pager }: FeaturesModalProps) {
@@ -295,6 +296,20 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
                     </li>
                   ))}
                 </ul>
+              ) : quote.detailsUnavailable ? (
+                // Details it can't show yet (889:22695): a sunken panel, the
+                // question badge over a line saying so, on every tab.
+                <motion.div
+                  key={view}
+                  className={styles.unavailable}
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2, ease: EASE_OUT }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={content.unavailable.iconSrc} alt="" aria-hidden width={32} height={32} />
+                  <p className={styles.unavailableNote}>{content.unavailable.note}</p>
+                </motion.div>
               ) : (
                 <motion.ul
                   key={view}

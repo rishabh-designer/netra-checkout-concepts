@@ -102,7 +102,8 @@ const MATCHED_ROWS: QuoteCardData[] = [
   { insurer: "HDFC ERGO General Insurance", logoSrc: HDFC, sumInsured: "₹5 Cr", immediate: true, price: "₹10,000", comparable: true, territory: "worldwide" },
   { insurer: "Royal Sundaram General Insurance", logoSrc: ROYAL, sumInsured: "₹5 Cr", price: "₹12,000", comparable: true, territory: "india" },
   { insurer: "Bajaj General Insurance", logoSrc: BAJAJ, sumInsured: "₹5 Cr", comparable: false },
-  { insurer: "SBI General Insurance", logoSrc: SBI, sumInsured: "₹5 Cr", comparable: false },
+  // Its policy details aren't available to show (Figma 889:22695).
+  { insurer: "SBI General Insurance", logoSrc: SBI, sumInsured: "₹5 Cr", comparable: false, detailsUnavailable: true },
   { insurer: "ICICI Lombard General Insurance", logoSrc: ICICI, sumInsured: "₹5 Cr", comparable: false },
 ];
 /* Each insurer carries its own policy; priced quotes show its top coverages
@@ -234,6 +235,10 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
   keyCoverageTip: "One of the coverages your risk score says your business needs",
   keyExclusionTip: "Carved out only as narrowly as your business needs",
   defaultTab: "overview",
+  unavailable: {
+    iconSrc: "/media/badge-question-mark.svg",
+    note: "We are currently not able to display this information. Please try after some time.",
+  },
   tabs: [
     {
       key: "overview",

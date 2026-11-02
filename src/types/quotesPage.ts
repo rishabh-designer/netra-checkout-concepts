@@ -146,6 +146,9 @@ export interface QuoteCardData {
   ctaLabel?: string;
   /** true → "Add to Compare" checkbox; false/undefined → "Comparison Unavailable". */
   comparable?: boolean;
+  /** The insurer's policy details can't be shown yet: every View Features
+   *  tab shows `FeaturesDrawerContent.unavailable` instead of its list. */
+  detailsUnavailable?: boolean;
   /** true → a locked "ghost" card whose only action is "Reveal Quote" (fuzzy match). */
   ghost?: boolean;
   /** "Top Coverages" chips; omitted on unpriced Get Quote cards. */
@@ -275,6 +278,9 @@ export interface FeaturesDrawerContent {
   /** Tab key opened first — the card's "Top Coverages" leads into coverages. */
   defaultTab: string;
   tabs: FeatureTab[];
+  /** A quote whose details can't be shown (`detailsUnavailable`), in place
+   *  of each tab's list (Figma 889:22695). */
+  unavailable: { iconSrc: string; note: string };
 }
 
 /** "all", or one insurer's name (the feed builds the list from its quotes). */
