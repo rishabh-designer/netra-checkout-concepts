@@ -76,6 +76,33 @@ export interface CompanySearchContent {
   }[];
 }
 
+/** The modal Get My Quote opens (Figma 894:20648, 894:20939): the phone
+ *  number again, then the company. An existing customer picks one of theirs
+ *  and confirms its registered entity (895:21298); a new one enters its legal
+ *  name. Then the onboarding. */
+export interface StartModalContent {
+  backLabel: string;
+  closeLabel: string;
+  phoneLabel: string;
+  phoneTooltip: string;
+  continueLabel: string;
+  /** A new customer (Cases A to C): the legal name, from the MCA search. */
+  newCustomer: { title: string; companyLabel: string; companyPlaceholder: string; companyTooltip: string };
+  /** An existing customer (Case D): one of their companies, then its entity. */
+  returning: {
+    title: string;
+    companyLabel: string;
+    companyPlaceholder: string;
+    companyTooltip: string;
+    confirm: {
+      title: string;
+      intro: string;
+      /** Before each entity's number ("CIN: …"). */
+      idLabel: string;
+    };
+  };
+}
+
 export interface KnowMoreContent {
   title: string;
   intro: string;
@@ -90,13 +117,28 @@ export interface LeadFormContent {
   /** The "Know More" popup explaining BimaNetra (placeholder until marketing
    *  supplies final copy). */
   knowMore: KnowMoreContent;
+  /** The hero field: the customer's phone number, which tells an existing
+   *  customer (Case D) from a new one (A to C). */
   inputPlaceholder: string;
-  /** Type-ahead under the company name: pick the entity before continuing. */
-  companySearch: CompanySearchContent;
-  /** Body copy for the company-name field's info-icon tooltip. */
+  /** Fixed affix before the number ("+91"). */
+  inputPrefix: string;
+  /** Body copy for the phone field's info-icon tooltip. */
   inputTooltip: string;
-  /** Demo shortcut: clicking the input's info icon cycles through these
-   *  company names (one per case); clearing the field resets the cycle. */
+  /** Help-row error under the phone field when Get My Quote is pressed
+   *  without a full number. */
+  phoneError: string;
+  /** Demo shortcut: clicking the phone field's info icon cycles through
+   *  these numbers, one per case; clearing the field resets the cycle. A new
+   *  customer's number names its demo company (one of `demoNames`), which
+   *  the start modal's company info icon fills first. */
+  demoPhones?: { phone: string; company?: string }[];
+  /** The modal Get My Quote opens, before the onboarding. */
+  start: StartModalContent;
+  /** Type-ahead under a new customer's company name (in the start modal):
+   *  pick the entity before continuing. */
+  companySearch: CompanySearchContent;
+  /** Demo shortcut: clicking the company field's info icon (start modal)
+   *  cycles through these names (one per case, A to C). */
   demoNames?: string[];
   ctaLabel: string;
   ctaMeta: string;
@@ -263,6 +305,25 @@ export interface IntelligenceEngine {
   tasks: EngineTask[];
 }
 
+/** Case D: a customer BimaKavach already has, found by their phone number.
+ *  They run on Case A's research and quotes, with their own details. */
+export interface ReturningCustomer {
+  /** Their number, digits only. */
+  phone: string;
+  /** Their contact details, by onboarding field key (fullName, phone, email). */
+  profile: Record<string, string>;
+  companies: ReturningCompany[];
+}
+
+export interface ReturningCompany {
+  /** As the customer knows it, in Select your Company. */
+  name: string;
+  /** The registered entities by that name, to confirm theirs by its CIN. */
+  entities: { legalName: string; cin: string }[];
+  /** What BimaKavach knows of it, by onboarding field key. */
+  values: Record<string, string>;
+}
+
 /** Routes a typed company name to a flow case. */
 export interface QuoteCaseMatch {
   caseId: "A" | "B" | "C";
@@ -277,6 +338,8 @@ export interface QuoteCaseMatch {
 export interface QuoteModalContent {
   /** Typed-name → case routing; unmatched names resolve to Case C. */
   caseMatches: QuoteCaseMatch[];
+  /** The existing customer (Case D), found by their phone number. */
+  returningCustomer: ReturningCustomer;
   /** Ordered form steps; `stepIndex` walks these. */
   steps: QuoteStep[];
   /** The left-panel task-runner (index-aligned to `steps`). */
@@ -298,8 +361,6 @@ export interface QuoteModalContent {
    *  with no form. Earlier than the current step = done/green. */
   stepperLabels: string[];
   ctaLabel: string;
-  /** Help-row error under the company name when the form is sent empty. */
-  emptyNameError: string;
   /** Shown when the terminal "Go to Quotes" CTA is pressed (Quotes page pending). */
   completeToast: { title: string; description: string };
 }

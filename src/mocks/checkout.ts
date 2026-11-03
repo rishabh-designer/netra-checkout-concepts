@@ -113,7 +113,7 @@ export const mockCheckoutContent: CheckoutContent = {
       // The broker mandate, a tick that gates Save & Continue (in the cases
       // listed). Given here, there's no Mandate Letter to sign after paying.
       mandate: {
-        cases: ["A", "B", "C"],
+        cases: ["A", "B", "C", "D"],
         consentText:
           "I hereby authorise BimaKavach to be my Insurance Broker for this Policy, giving them exclusive access to procure quotes, issue policies, raise endorsements, file claims and renew policies on my behalf.",
         viewLabel: "View Mandate Letter",
@@ -147,6 +147,8 @@ export const mockCheckoutContent: CheckoutContent = {
         B: companyFields("verified", "700029", "Kolkata, West Bengal", "1st Floor, 4B Panditia Road, Ballygunge, Kolkata, West Bengal 700029", "fuzzy"),
         // C: nothing found, entered by hand.
         C: companyFields("empty", "", "", ""),
+        // D: an existing customer's (CS Enterprise), on file and verified.
+        D: companyFields("verified", "452001", "Indore, Madhya Pradesh", "2nd Floor, 14 Ratlam Kothi, Indore, Madhya Pradesh 452001"),
       },
     },
     kyc: {
@@ -165,10 +167,14 @@ export const mockCheckoutContent: CheckoutContent = {
         B: kycFields({ value: "19AATFS4271L1ZQ", status: "verified" }, { value: "AATFS4271L", status: "success" }),
         // C: the PAN the user typed in Business; no GSTIN yet.
         C: kycFields({ value: "", status: "empty" }, { seedFrom: "cin", status: "userFilled" }),
+        // D: on file from their earlier policy.
+        D: kycFields({ value: "23AAKFC6214M1ZK", status: "verified" }, { value: "AAKFC6214M", status: "verified" }),
       },
       // A: both documents came back from the MCA with the registry match.
       fetched: {
         A: { gstinFile: "PepeJeans-GST-Certificate.pdf", panFile: "PepeJeans-PAN-Card.pdf" },
+        // D: already on file with BimaKavach.
+        D: { gstinFile: "CSEnterprise-GST-Certificate.pdf", panFile: "CSEnterprise-PAN-Card.pdf" },
       },
       // What reading either document returns, per case.
       ocr: {
@@ -192,6 +198,13 @@ export const mockCheckoutContent: CheckoutContent = {
           pincode: "400013",
           place: "Mumbai, Maharashtra",
           address: "Unit 4, Kamala Mills Compound, Lower Parel, Mumbai, Maharashtra 400013",
+        },
+        D: {
+          gstin: "23AAKFC6214M1ZK",
+          pan: "AAKFC6214M",
+          pincode: "452001",
+          place: "Indore, Madhya Pradesh",
+          address: "2nd Floor, 14 Ratlam Kothi, Indore, Madhya Pradesh 452001",
         },
       },
       ocrNotes: { gstinFile: "Read from your GST certificate", panFile: "Read from your PAN card" },
@@ -355,6 +368,6 @@ export const mockCheckoutContent: CheckoutContent = {
     pan: "PAN numbers look like ABCDE1234F",
   },
   // Studio Two Rupees (Case C) demo entries, used when checkout opens without a flow.
-  fallbackValues: { fullName: "Ashlen Singh", phone: "9007296854", email: "cdo@studio2rs.in", cin: "AAABC1234A", coverage: "₹5 Cr" },
+  fallbackValues: { fullName: "Ashlen Singh", phone: "9830315312", email: "cdo@studio2rs.in", cin: "AAABC1234A", coverage: "₹5 Cr" },
   fallbackCompanyName: "Studio Two Rupees LLP",
 };

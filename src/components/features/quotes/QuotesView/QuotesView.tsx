@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { QuotesPageContent } from "@/types/quotesPage";
 import { withRiskFit } from "@/lib/risk-fit";
 import type { QuoteModalContent } from "@/types/productPage";
-import { useQuoteFlow } from "@/lib/quote-flow";
+import { dataCase, useQuoteFlow } from "@/lib/quote-flow";
 import { useDemoNotice } from "@/lib/demo-notice";
 import { QuoteModal } from "@/components/features/quote-modal/QuoteModal";
 import { QuotesHeader } from "../QuotesHeader";
@@ -70,7 +70,10 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
   const detail = (key: string) =>
     values?.[key]?.trim() || content.detailsPanel.rows.find((r) => r.key === key)?.value;
   const sumInsured = detail("coverage");
-  const caseId = result?.caseId;
+  // The flow's own case (D, an existing customer, keeps its pages), and the
+  // one whose quotes it shows (D's are Case A's).
+  const flowCase = result?.caseId;
+  const caseId = flowCase && dataCase(flowCase);
   // The welcome popup's medal: 320 on wide screens, 160 on phones.
   const phone = useAtMost("mobile");
   const feed = useMemo(
@@ -352,7 +355,7 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
         onComplete={(next) => {
           setResult({
             companyName: result?.companyName ?? "",
-            caseId: caseId ?? "C",
+            caseId: flowCase ?? "C",
             values: next,
             reportInterest: next["reportInterest"] ?? "",
           });

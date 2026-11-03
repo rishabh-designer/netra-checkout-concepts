@@ -10,7 +10,8 @@ export function generateStaticParams() {
 
 /**
  * Every page after the landing carries its case in the URL
- * (/directors-and-officers-insurance/case-b/quotes), so any page of any case
+ * (/directors-and-officers-insurance/case-b/quotes, …/case-d/… for an
+ * existing customer), so any page of any case
  * can be opened straight from a link. <CaseSync> swaps in that case's demo
  * company when the saved flow is for another case (or there is none).
  */
@@ -19,6 +20,10 @@ export default async function CaseLayout({ children, params }: { children: React
   const caseId = caseFromSlug(slug);
   if (!caseId) notFound();
   const product = await getProductPageContent();
-  const demoName = product.quoteModal.caseMatches.find((m) => m.caseId === caseId)?.canonicalName ?? "";
+  // D (an existing customer) has no name to match: their first company.
+  const demoName =
+    caseId === "D"
+      ? (product.quoteModal.returningCustomer.companies[0]?.name ?? "")
+      : (product.quoteModal.caseMatches.find((m) => m.caseId === caseId)?.canonicalName ?? "");
   return <CaseSync caseId={caseId} demoName={demoName}>{children}</CaseSync>;
 }

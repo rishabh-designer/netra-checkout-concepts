@@ -1,0 +1,106 @@
+/* The start modal (Figma 894:20648): white, r32, a soft lilac lift. Not
+   clipped, so the company type-ahead can open over the footer. */
+.panel.panel[data-bare] {
+  border-radius: var(--radius-32);
+  box-shadow: var(--shadow-modal-lilac);
+  overflow: visible;
+}
+
+/* 24 round (the card's 12 and the column's 12), the head, the step and the
+   footer 12 apart. */
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+/* ‹ and the title, 12 apart. */
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-weight: 400;
+  /* Instrument Serif keeps its own spacing, not Anek's. */
+  letter-spacing: 0;
+  font-size: var(--font-size-heading-xl);
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+
+/* The fields stack flush (each keeps its 28 help row under it); Confirm
+   Company's line and list sit 12 apart. */
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.intro {
+  margin-bottom: var(--spacing-12);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.4;
+  color: var(--color-label-primary);
+}
+
+/* The footer, as the onboarding's: divider, bead, divider, then Continue. */
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.sep {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.sepLine {
+  flex: 1;
+  height: var(--border-hairline);
+  background: color-mix(in srgb, var(--color-brand-secondary) 20%, var(--color-card));
+}
+
+.sepMark {
+  --ikkat-color: var(--color-brand-primary);
+}
+
+/* Figma's larger button: 20/36, an 18 label, and the arrow to match. */
+.cta {
+  padding: var(--spacing-20) calc(var(--spacing-32) + var(--spacing-4));
+  font-size: var(--font-size-300);
+}
+
+.cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Phones: the title at 32, so Confirm Company fits beside ‹ and ×. */
+@media (max-width: 999px) {
+  .title {
+    font-size: var(--font-size-heading-lg);
+  }
+}
+
+@media (max-width: 700px) {
+  .modal {
+    padding: var(--spacing-16);
+  }
+}

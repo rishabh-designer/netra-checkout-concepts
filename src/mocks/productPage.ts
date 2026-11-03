@@ -209,7 +209,7 @@ const PROFILE_CASE: QuoteCase = {
    title fills the contact details for the demo. */
 const PROFILE_CASE_A: QuoteCase = {
   ...PROFILE_CASE,
-  demoFill: { fullName: "Amit Sharma", phone: "9007296854", email: "finance@pepejeans.in" },
+  demoFill: { fullName: "Amit Sharma", phone: "9008600661", email: "finance@pepejeans.in" },
 };
 
 /* Case B (fuzzy — "Sabyasachi Calcutta") Profile: clicking the "Profile" title
@@ -223,7 +223,7 @@ const PROFILE_CASE_B: QuoteCase = {
    fills the contact details for the demo. */
 const PROFILE_CASE_C: QuoteCase = {
   ...PROFILE_CASE,
-  demoFill: { fullName: "Ashlen Singh", phone: "9007296854", email: "cdo@studio2rs.in" },
+  demoFill: { fullName: "Ashlen Singh", phone: "9830315312", email: "cdo@studio2rs.in" },
 };
 
 /** Fixture for the Directors & Officers Insurance product page (Figma node 179:65816). */
@@ -273,7 +273,45 @@ export const mockProductPageContent: ProductPageContent = {
       ],
       closeLabel: "Close",
     },
-    inputPlaceholder: "Start with your company's legal name",
+    // The hero asks for the phone number: it tells an existing customer
+    // (Case D) from a new one (A to C).
+    inputPlaceholder: "Enter Phone Number",
+    inputPrefix: "+91",
+    inputTooltip: "Already with BimaKavach? We'll find your companies. New here? We'll start your quote.",
+    phoneError: "Enter your 10-digit phone number to get your quote",
+    // Hidden demo shortcut: each click on the phone field's info icon cycles
+    // a number per case, A → B → C → D. A new customer's (A to C) carries
+    // its company: the start modal's company info icon fills that one first.
+    demoPhones: [
+      { phone: "9008600661", company: "Pepe Jeans Innerfashion Private Limited" },
+      { phone: "9007296854", company: "Sabyasachi Calcutta LLP" },
+      { phone: "9830315312", company: "Studio Two Rupees LLP" },
+      { phone: "6261447476" },
+    ],
+    start: {
+      backLabel: "Back",
+      closeLabel: "Close",
+      phoneLabel: "Your Phone Number",
+      phoneTooltip: "The number we'll use for your quotes and your policy.",
+      continueLabel: "Continue",
+      newCustomer: {
+        title: "Continue",
+        companyLabel: "Enter your Legal Company Name",
+        companyPlaceholder: "Your company's legal name",
+        companyTooltip: "To verify you're running a registered business, we need the legal entity name registered against your PAN.",
+      },
+      returning: {
+        title: "Welcome Back",
+        companyLabel: "Select your Company",
+        companyPlaceholder: "Select your company",
+        companyTooltip: "The companies on your BimaKavach account.",
+        confirm: {
+          title: "Confirm Company",
+          intro: "We’ve fetched the details to verify your company. Choose the one that’s yours. You can use its CIN to tell which one it is.",
+          idLabel: "CIN",
+        },
+      },
+    },
     // The prototype's MCA registry: only these companies are registered
     // (Studio Two Rupees is new, so it has no record). Every legal name is a
     // case alias (quoteModal.caseMatches), so any pick routes.
@@ -289,9 +327,8 @@ export const mockProductPageContent: ProductPageContent = {
         { name: "Sabyasachi Calcutta", registered: "SABYASACHI CALCUTTA LLP", legalName: "Sabyasachi Calcutta LLP" },
       ],
     },
-    inputTooltip:
-      "To verify you're running a registered business, we need the legal entity name registered against your PAN.",
-    // Hidden demo shortcut: each click on the input's info icon cycles A → B → C.
+    // Hidden demo shortcut: each click on the start modal's company field
+    // info icon cycles A → B → C.
     demoNames: ["Pepe Jeans Innerfashion Private Limited", "Sabyasachi Calcutta LLP", "Studio Two Rupees LLP"],
     ctaLabel: "Get My Quote",
     ctaMeta: "in 2 Minutes",
@@ -347,6 +384,36 @@ export const mockProductPageContent: ProductPageContent = {
       // the demo company's legal name.
       { caseId: "C", aliases: ["studio two rupees llp", "studio two rupees"], canonicalName: "Studio Two Rupees LLP" },
     ],
+    // Case D: an existing customer, found by their phone number. Their
+    // companies' details are on file, so the onboarding fills in as Case A
+    // does (the Yes/No declarations are still theirs to answer). The CINs,
+    // PANs and Chandra Jewelers' details are placeholders.
+    returningCustomer: {
+      phone: "6261447476",
+      profile: { fullName: "Chandra Subhash", phone: "6261447476", email: "chandra@csenterprise.com" },
+      companies: [
+        {
+          name: "CS Enterprise",
+          entities: [
+            { legalName: "CS Enterprise LTD", cin: "L74999MP2009PLC022417" },
+            { legalName: "CS Enterprise PVT LTD", cin: "U74999MP2015PTC034512" },
+            { legalName: "CS Enterprise PVT", cin: "U72900MP2018PTC046203" },
+            { legalName: "CS Enterprise LLP", cin: "U74140MP2019PTC048861" },
+            { legalName: "CS Enterprise Partners & Partners", cin: "U74900MP2021PTC055390" },
+          ],
+          values: { type: "Partnership Firm", business: "Professional Services", turnover: "Up to ₹1 Cr", cin: "AAKFC6214M", coverage: "₹10 Cr" },
+        },
+        {
+          name: "Chandra Jewelers",
+          entities: [
+            { legalName: "Chandra Jewelers LTD", cin: "L36911MP2012PLC028734" },
+            { legalName: "Chandra Jewelers PVT LTD", cin: "U36911MP2016PTC040118" },
+            { legalName: "Chandra Jewelers LLP", cin: "U36912MP2020PTC052476" },
+          ],
+          values: { type: "Partnership Firm", business: "Retail & Wholesale", turnover: "Up to ₹1 Cr", cin: "AAKFC8831J", coverage: "₹10 Cr" },
+        },
+      ],
+    },
     stepperLabels: ["Profile", "Business", "Risk"],
     ctaLabel: "Get Instant Quotes",
     // Steps before the last only move the flow on.
@@ -400,7 +467,6 @@ export const mockProductPageContent: ProductPageContent = {
         },
       ],
     },
-    emptyNameError: "Enter your company's legal name to get your quote",
     completeToast: {
       title: "Preparing your quotes",
       description: "We're putting together your personalised D&O quotes from our insurers.",

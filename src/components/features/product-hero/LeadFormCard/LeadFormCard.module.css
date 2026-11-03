@@ -81,12 +81,37 @@
   white-space: nowrap;
 }
 
-/* Company name + its type-ahead list (anchored under the field). */
+/* The phone number field. */
 .nameField {
   position: relative;
 }
 
-/* Below web: the company name (and its placeholder) at 16 instead of the
+/* Its states from the new DSL (Peetal DSL 4749:769 to 4749:896), where they
+   differ from the shared field (doubled class: outranks its own rules).
+   Hover: the brand stroke, the placeholder a shade darker. */
+.nameField.nameField [data-status="empty"]:hover {
+  border-bottom-color: var(--color-brand-primary);
+}
+
+.nameField.nameField [data-status="empty"]:hover input::placeholder {
+  color: var(--color-label-placeholder);
+}
+
+/* Typing and Error: the number in dark ink. */
+.nameField.nameField [data-status="empty"]:focus-within,
+.nameField.nameField [data-status="error"] {
+  --field-ink: var(--color-label-primary);
+}
+
+/* Prefilled (the demo number): white, the resting grey stroke, dark ink,
+   the purple check. */
+.nameField.nameField [data-status="userFilled"] {
+  border-bottom-color: var(--color-input-stroke);
+  background: var(--color-card);
+  --field-ink: var(--color-label-primary);
+}
+
+/* Below web: the phone number (and its placeholder) at 16 instead of the
    hero field's 18, so the prompt fits a phone; the promo banner tightens
    (8/12, r12) and stacks: the New badge with Know More top-right beside it,
    then the label across the full width under both. */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { useQuoteFlow, type QuoteCaseId } from "@/lib/quote-flow";
+import { useQuoteFlow, type FlowCaseId } from "@/lib/quote-flow";
 import { formatPhone } from "@/lib/utils";
 import { placeForPincode, statusFor, validateField } from "@/lib/checkout";
 import type { CheckoutContent, CheckoutField, CheckoutFormPart } from "@/types/checkout";
@@ -15,7 +15,7 @@ export const MANDATE_KEY = "mandateGiven";
 export const OTHER_PERSON_KEY = "otherPerson";
 
 export interface CheckoutState {
-  caseId: QuoteCaseId;
+  caseId: FlowCaseId;
   quote: QuoteCardData;
   /** The fields for a section (Billing, or the case's Company / KYC list), or
    *  the Verification step (KYC, then Company). */
@@ -62,7 +62,7 @@ const ocrKey = (field: string) => `ocr:${field}`;
  */
 export function useCheckout(content: CheckoutContent, fallbackQuote: QuoteCardData): CheckoutState {
   const { result, selectedQuote, checkout, setCheckout } = useQuoteFlow();
-  const caseId: QuoteCaseId = result?.caseId ?? "C";
+  const caseId: FlowCaseId = result?.caseId ?? "C";
   const flow = result?.values ?? content.fallbackValues;
   const companyName = result?.companyName || content.fallbackCompanyName;
   const otherPerson = checkout[OTHER_PERSON_KEY] === "1";

@@ -1,4 +1,4 @@
-import type { QuoteCaseId } from "@/lib/quote-flow";
+import type { FlowCaseId } from "@/lib/quote-flow";
 import type { AmountWords } from "@/lib/utils";
 
 export type CheckoutStepId = "billing" | "verification" | "review";
@@ -150,17 +150,19 @@ export interface CheckoutContent {
     /** KYC + Company on one step: its title, banner and first section title;
      *  `mandate` adds the broker-mandate tick by the CTA (the cases listed). */
     verification: CheckoutStepChrome & { mandate?: CheckoutMandateContent };
-    /** Company Registration Details (Verification's second section). */
-    company: CheckoutStepChrome & { cases: Record<QuoteCaseId, CheckoutField[]> };
+    /** Company Registration Details (Verification's second section), per
+     *  flow case: an existing customer (D) has its own, already on file. */
+    company: CheckoutStepChrome & { cases: Record<FlowCaseId, CheckoutField[]> };
     kyc: CheckoutStepChrome & {
       uploads: CheckoutUpload[];
-      cases: Record<QuoteCaseId, CheckoutField[]>;
-      /** Documents already fetched from the MCA, by upload key (Case A). */
-      fetched?: Partial<Record<QuoteCaseId, Record<string, string>>>;
+      cases: Record<FlowCaseId, CheckoutField[]>;
+      /** Documents already on hand, by upload key: fetched from the MCA
+       *  (Case A) or on file for an existing customer (D). */
+      fetched?: Partial<Record<FlowCaseId, Record<string, string>>>;
       /** What "OCR" reads off either document (the GST certificate or the
        *  PAN card), by field key, per case: it fills the KYC numbers and the
        *  company details. */
-      ocr: Record<QuoteCaseId, Record<string, string>>;
+      ocr: Record<FlowCaseId, Record<string, string>>;
       /** The help line under a field the OCR filled, by upload key ("Read
        *  from your GST certificate"). */
       ocrNotes: Record<string, string>;
@@ -279,7 +281,7 @@ export interface CheckoutSuccessContent {
 /** Verification's broker mandate: a consent tick (blue, info) that gates
  *  Save & Continue in the listed cases. */
 export interface CheckoutMandateContent {
-  cases: QuoteCaseId[];
+  cases: FlowCaseId[];
   consentText: string;
   /** The link after the tick's text: opens `letter`. */
   viewLabel: string;

@@ -1,0 +1,84 @@
+/* Confirm Company's list (Figma 895:21298): a white card, a neutral 1px
+   edge and a soft lift, 8 in on the left; its thin lilac scrollbar sits in
+   8 of room on the right. */
+.card {
+  padding-left: var(--spacing-8);
+  border: 1px solid var(--color-border-neutral);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  box-shadow: var(--shadow-low-raised);
+  overflow: hidden;
+}
+
+/* Five rows (68 each) show; more scroll. */
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  padding-right: var(--spacing-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-primary-subtle-bold) var(--color-brand-primary-subtle);
+}
+
+/* A row: the name over its CIN (12 apart), the tick top-right. Resting
+   rows read grey; the one under the pointer or picked, dark, its CIN in
+   muted purple. */
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-8);
+  border: 0;
+  border-radius: var(--radius-8);
+  background: var(--color-card);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  min-width: 0;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+}
+
+.name {
+  color: var(--color-label-secondary);
+  transition: color 0.15s var(--ease-standard);
+}
+
+.cin {
+  color: var(--color-label-placeholder);
+  transition: color 0.15s var(--ease-standard);
+}
+
+.row:hover .name,
+.row[aria-checked="true"] .name {
+  color: var(--color-label-primary);
+}
+
+.row:hover .cin,
+.row[aria-checked="true"] .cin {
+  color: var(--color-brand-primary-muted);
+}
+
+.tick {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.tick svg {
+  width: 16px;
+  height: 16px;
+}

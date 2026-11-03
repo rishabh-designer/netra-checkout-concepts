@@ -3,13 +3,22 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import type { QuoteCardData } from "@/types/quotesPage";
 
-/** The A/B/C outcome resolved from the typed company name. */
+/** The A/B/C outcome resolved from the typed company name: each has its own
+ *  research, quotes and Gold Quote. */
 export type QuoteCaseId = "A" | "B" | "C";
+
+/** A flow's case as its pages and the saved flow carry it: A to C (new
+ *  customers), or D, an existing customer found by their phone number, who
+ *  runs on Case A's research and quotes with their own details. */
+export type FlowCaseId = QuoteCaseId | "D";
+
+/** The case whose research, quotes and Gold Quote a flow runs on. */
+export const dataCase = (id: FlowCaseId): QuoteCaseId => (id === "D" ? "A" : id);
 
 /** The result of one completed lead flow, carried onto the Quotes page. */
 export interface QuoteFlowResult {
   companyName: string;
-  caseId: QuoteCaseId;
+  caseId: FlowCaseId;
   /** The collected field map from the modal (name, type, business, …, reportInterest). */
   values: Record<string, string>;
   /** The Risk-Report Yes/No answer ("Yes" | "No" | ""). */

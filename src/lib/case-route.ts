@@ -1,16 +1,16 @@
-import type { QuoteCaseId } from "@/lib/quote-flow";
+import type { FlowCaseId } from "@/lib/quote-flow";
 
 /** The product's root; every page after the landing sits under a case. */
 export const PRODUCT_BASE = "/directors-and-officers-insurance";
-export const CASE_IDS: QuoteCaseId[] = ["A", "B", "C"];
+export const CASE_IDS: FlowCaseId[] = ["A", "B", "C", "D"];
 
 /** "B" → "case-b" (the URL segment). */
-export const caseSlug = (id: QuoteCaseId) => `case-${id.toLowerCase()}`;
+export const caseSlug = (id: FlowCaseId) => `case-${id.toLowerCase()}`;
 
 /** "case-b" → "B"; anything else → undefined. */
-export function caseFromSlug(slug: string | undefined): QuoteCaseId | undefined {
-  const m = /^case-([abc])$/.exec(slug ?? "");
-  return m ? (m[1].toUpperCase() as QuoteCaseId) : undefined;
+export function caseFromSlug(slug: string | undefined): FlowCaseId | undefined {
+  const m = /^case-([abcd])$/.exec(slug ?? "");
+  return m ? (m[1].toUpperCase() as FlowCaseId) : undefined;
 }
 
 /**
@@ -18,7 +18,7 @@ export function caseFromSlug(slug: string | undefined): QuoteCaseId | undefined 
  * → "/directors-and-officers-insurance/case-b/quotes" (quotes and checkout
  * pages only; the landing and outside links pass through).
  */
-export function withCase(href: string, id: QuoteCaseId | undefined): string {
+export function withCase(href: string, id: FlowCaseId | undefined): string {
   if (!id) return href;
   return href.replace(/^\/directors-and-officers-insurance\/(quotes|checkout)(?=\/|$|\?)/, `${PRODUCT_BASE}/${caseSlug(id)}/$1`);
 }

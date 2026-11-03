@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCaseHref } from "@/lib/use-case-href";
 import { priceFeed } from "@/lib/pricing";
 import { useDemoNotice } from "@/lib/demo-notice";
-import { GOLD_DETAILS_KEY, useQuoteFlow } from "@/lib/quote-flow";
+import { GOLD_DETAILS_KEY, dataCase, useQuoteFlow } from "@/lib/quote-flow";
 import { resetCheckoutClock } from "@/components/features/checkout/useCheckoutClock";
 import { BreadcrumbTrail } from "@/components/ui/BreadcrumbTrail";
 import { IkkatDivider } from "@/components/ui/IkkatDivider";
@@ -78,7 +78,8 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
   const router = useRouter();
   const href = useCaseHref();
   const notify = useDemoNotice();
-  const caseId = result?.caseId;
+  // The quotes this flow runs on (an existing customer's are Case A's).
+  const caseId = result && dataCase(result.caseId);
   const sumInsured = result?.values?.["coverage"] || undefined;
   // Priced for this business, as on the Quotes page.
   const feed = priceFeed(baseFeed, { sumInsured, turnover: result?.values?.["turnover"] });
