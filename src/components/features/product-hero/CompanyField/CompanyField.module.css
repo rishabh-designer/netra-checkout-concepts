@@ -1,6 +1,10 @@
-/* The type-ahead anchors here, so it opens right under the input; the help
-   row's 28 is kept as space below instead (the list would drop under it). */
+/* The type-ahead anchors here, so it opens right under the input. In the
+   start modal the help row's 28 is kept as space below instead (the list
+   would drop under it). */
 .field {
   position: relative;
+}
+
+.field[data-reserve] {
   margin-bottom: var(--spacing-28);
 }

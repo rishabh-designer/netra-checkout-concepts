@@ -288,6 +288,12 @@ export const mockProductPageContent: ProductPageContent = {
       { phone: "9830315312", company: "Studio Two Rupees LLP" },
       { phone: "6261447476" },
     ],
+    // The original flow (the logo switches to it): the legal name first.
+    companyFlow: {
+      placeholder: "Start with your company's legal name",
+      tooltip: "To verify you're running a registered business, we need the legal entity name registered against your PAN.",
+      emptyError: "Enter your company's legal name to get your quote",
+    },
     start: {
       backLabel: "Back",
       closeLabel: "Close",

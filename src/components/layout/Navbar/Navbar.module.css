@@ -25,6 +25,16 @@
   height: 20px;
 }
 
+/* The logotype as a (prototype) switch: no chrome of its own. */
+.logoButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .nav {
   display: flex;
   align-items: center;

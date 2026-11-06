@@ -6,6 +6,8 @@ export interface NavbarProps {
   content: NavContent;
   /** Login click — the prototype uses it to toggle the Focus landing concept. */
   onLogin?: () => void;
+  /** Logotype click — the prototype uses it to switch the onboarding flow. */
+  onLogoClick?: () => void;
 }
 
 /**
@@ -13,17 +15,20 @@ export interface NavbarProps {
  * hover label, ikkat separators, and the Login button.
  * Usage: <Navbar content={nav} />
  */
-export function Navbar({ content, onLogin }: NavbarProps) {
+export function Navbar({ content, onLogin, onLogoClick }: NavbarProps) {
+  // eslint-disable-next-line @next/next/no-img-element
+  const logo = <img src={content.logoSrc} alt={content.logoAlt} className={styles.logo} />;
   return (
     <header className={styles.bar}>
       <div className={styles.inner}>
         <div className={styles.left}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={content.logoSrc}
-            alt={content.logoAlt}
-            className={styles.logo}
-          />
+          {onLogoClick ? (
+            <button type="button" className={styles.logoButton} onClick={onLogoClick}>
+              {logo}
+            </button>
+          ) : (
+            logo
+          )}
           <nav className={styles.nav} aria-label="Primary">
             {content.items.map((item, i) => (
               <span key={item.label} className={styles.navEntry}>

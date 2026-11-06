@@ -8,12 +8,14 @@ import type { LeadFormContent, QuoteCaseMatch, QuoteModalContent } from "@/types
 import type { QuotesPreview } from "@/types/quotesPage";
 import { QuotesBackdrop } from "@/components/features/quotes/QuotesBackdrop";
 import { dataCase, useQuoteFlow, type FlowCaseId } from "@/lib/quote-flow";
+import { useOnboardingFlow } from "@/lib/onboarding-flow";
 import { cn, formatPhone } from "@/lib/utils";
 import { IndicatorBadge } from "@/components/ui/IndicatorBadge";
 import { InteractiveInput } from "@/components/ui/InteractiveInput";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SideDrawer } from "@/components/ui/SideDrawer";
 import { StartModal, type StartChoice } from "../StartModal";
+import { CompanyField } from "../CompanyField";
 import {
   QuoteModal,
   preloadQuoteModal,
@@ -52,7 +54,8 @@ function resolveCase(name: string, matches: QuoteCaseMatch[]): { caseId: QuoteCa
  * phone-number input, animated CTA, and the logo wall. Get My Quote opens
  * the start modal: an existing customer's number goes on as Case D, and a
  * new customer's company name routes the onboarding to Case A / B / C. A
- * short number shows an error instead.
+ * short number shows an error instead. The original flow (the navbar's logo
+ * switches to it) asks for the company name here and goes straight in.
  * Usage: <LeadFormCard content={leadForm} quoteModal={quoteModal} />
  */
 /** What NetraBot does over each What Is BimaNetra? point: searches (looking
@@ -63,9 +66,17 @@ const POINT_BOT: ({ state: string } | { react: string })[] = [{ state: "searchin
 export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlot, bottomSlot }: LeadFormCardProps) {
   const router = useRouter();
   const { setResult } = useQuoteFlow();
+  // Which onboarding runs (the navbar's logo switches it): phone first, or
+  // the original, company name first.
+  const flow = useOnboardingFlow();
   // The hero asks for the phone number (digits only): it tells an existing
   // customer (Case D) from a new one in the start modal, which opens first.
   const [phone, setPhone] = useState("");
+  // The company-first flow: the legal name, with the MCA type-ahead; sent
+  // empty, it shows the error until typed in.
+  const [companyName, setCompanyName] = useState("");
+  const [accepted, setAccepted] = useState(false);
+  const [nameError, setNameError] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   // Get Instant Quotes pressed: the Quotes skeleton holds the screen until
@@ -117,6 +128,20 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
   const phoneOk = phone.length === 10;
   const handleSubmit = () => {
     emitHeroPulse("submit");
+    // Company first: the name routes to Case A, B or C, straight into the
+    // onboarding.
+    if (flow === "company") {
+      if (!companyName.trim()) {
+        setNameError(true);
+        return;
+      }
+      const { caseId: next, displayName } = resolveCase(companyName, quoteModal.caseMatches);
+      setCaseId(next);
+      setResolvedName(displayName);
+      setPrefill({});
+      setModalOpen(true);
+      return;
+    }
     if (!phoneOk) {
       setPhoneError(true);
       return;
@@ -143,7 +168,9 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
   };
 
   // Enter with nothing focused (after a click on the page) opens the quote
-  // too, once a number is in; inside a field or control, that control decides.
+  // too, once a number (or name) is in; inside a field or control, that
+  // control decides.
+  const entered = flow === "company" ? companyName.trim() : phone;
   const submitRef = useRef(handleSubmit);
   useEffect(() => {
     submitRef.current = handleSubmit;
@@ -152,13 +179,13 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
     if (modalOpen || startOpen || knowMoreOpen) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== "Enter" || e.defaultPrevented || e.repeat || e.isComposing) return;
-      if (e.target !== document.body || !phone) return;
+      if (e.target !== document.body || !entered) return;
       e.preventDefault();
       submitRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [modalOpen, startOpen, knowMoreOpen, phone]);
+  }, [modalOpen, startOpen, knowMoreOpen, entered]);
 
   // Terminal "Go to Quotes" — stash the completed flow (name, case, entered
   // values, Yes/No answer) in the shared store and navigate to the Quotes page.
@@ -191,43 +218,63 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
         </div>
       </div>
       <div className={styles.bottom}>
-        <div className={styles.nameField} ref={phoneFieldRef}>
-          <InteractiveInput
-            size="lg"
-            // Active: "+91" and the caret, no placeholder.
-            placeholder={phoneFocused ? undefined : content.inputPlaceholder}
-            prefix={phoneFocused || phone ? content.inputPrefix : undefined}
-            name="phone"
-            inputMode="tel"
-            value={formatPhone(phone)}
-            onFocus={() => {
-              setPhoneFocused(true);
-              preloadQuoteModal();
-            }}
-            // Left short: Error.
-            onBlur={() => {
-              setPhoneFocused(false);
-              if (phone && !phoneOk) setPhoneError(true);
-            }}
-            onChange={(v) => {
-              setPhone(formatPhone(v).replace(/\s/g, ""));
-              setPhoneError(false);
-              setPrefilled(false);
-              emitHeroPulse("typing");
-            }}
-            status={phoneError ? "error" : prefilled && phoneOk ? "userFilled" : phoneOk ? "success" : "empty"}
-            helpText={phoneError ? content.phoneError : undefined}
-            helpTone="error"
-            showHelp={phoneError}
-            clearable
-            onClear={() => {
-              setDemoIndex(-1);
-              setPrefilled(false);
-            }}
-            infoTooltip={content.inputTooltip}
-            onInfoClick={cycleDemoPhone}
-            onSubmit={handleSubmit}
-          />
+        <div className={styles.nameField} data-flow={flow} ref={phoneFieldRef}>
+          {flow === "company" ? (
+            // The original flow: the legal name, with the MCA type-ahead.
+            <CompanyField
+              placeholder={content.companyFlow.placeholder}
+              tooltip={content.companyFlow.tooltip}
+              content={content.companySearch}
+              value={companyName}
+              accepted={accepted}
+              onChange={(v, a) => {
+                setCompanyName(v);
+                setAccepted(a);
+                setNameError(false);
+              }}
+              onSubmit={handleSubmit}
+              demoNames={content.demoNames}
+              error={nameError ? content.companyFlow.emptyError : undefined}
+              onFocus={preloadQuoteModal}
+            />
+          ) : (
+            <InteractiveInput
+              size="lg"
+              // Active: "+91" and the caret, no placeholder.
+              placeholder={phoneFocused ? undefined : content.inputPlaceholder}
+              prefix={phoneFocused || phone ? content.inputPrefix : undefined}
+              name="phone"
+              inputMode="tel"
+              value={formatPhone(phone)}
+              onFocus={() => {
+                setPhoneFocused(true);
+                preloadQuoteModal();
+              }}
+              // Left short: Error.
+              onBlur={() => {
+                setPhoneFocused(false);
+                if (phone && !phoneOk) setPhoneError(true);
+              }}
+              onChange={(v) => {
+                setPhone(formatPhone(v).replace(/\s/g, ""));
+                setPhoneError(false);
+                setPrefilled(false);
+                emitHeroPulse("typing");
+              }}
+              status={phoneError ? "error" : prefilled && phoneOk ? "userFilled" : phoneOk ? "success" : "empty"}
+              helpText={phoneError ? content.phoneError : undefined}
+              helpTone="error"
+              showHelp={phoneError}
+              clearable
+              onClear={() => {
+                setDemoIndex(-1);
+                setPrefilled(false);
+              }}
+              infoTooltip={content.inputTooltip}
+              onInfoClick={cycleDemoPhone}
+              onSubmit={handleSubmit}
+            />
+          )}
         </div>
         <div className={styles.actions}>
           <CtaButton

@@ -134,6 +134,10 @@ export interface LeadFormContent {
   demoPhones?: { phone: string; company?: string }[];
   /** The modal Get My Quote opens, before the onboarding. */
   start: StartModalContent;
+  /** The original, company-first onboarding (the logo switches to it): the
+   *  hero asks for the legal name, with the MCA type-ahead, and Get My Quote
+   *  goes straight into the onboarding. */
+  companyFlow: { placeholder: string; tooltip: string; emptyError: string };
   /** Type-ahead under a new customer's company name (in the start modal):
    *  pick the entity before continuing. */
   companySearch: CompanySearchContent;

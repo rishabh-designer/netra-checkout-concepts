@@ -157,6 +157,7 @@ export function StartModal({ open, onClose, content, customer, phone, onPhoneCha
                     }}
                     onSubmit={next}
                     demoNames={demoNames}
+                    reserveHelp
                   />
                 )}
               </>

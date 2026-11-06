@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { ProductPageContent } from "@/types/productPage";
 import type { QuotesPreview } from "@/types/quotesPage";
 import { Navbar } from "@/components/layout/Navbar";
+import { toggleOnboardingFlow } from "@/lib/onboarding-flow";
 import { FocusHero } from "../FocusHero";
 import styles from "./LandingShell.module.css";
 
@@ -24,7 +25,9 @@ export interface LandingShellProps {
 /**
  * LandingShell — prototype switch between the "Focus" landing hero
  * and the classic hero (default, with the artwork). Clicking Login toggles the two (crossfade);
- * Focus also shows the "Talk to an Expert" button. Usage (in the page):
+ * Focus also shows the "Talk to an Expert" button. Clicking the logo switches
+ * the onboarding: phone number first, or the original company name first.
+ * Usage (in the page):
  * <LandingShell content={c} classic={<main…/>} flourish={<HeroFlourish/>} ticker={…} foregroundClassName={…} />
  */
 export function LandingShell({ content, classic, flourish, ticker, foregroundClassName, quotesPreview }: LandingShellProps) {
@@ -39,6 +42,7 @@ export function LandingShell({ content, classic, flourish, ticker, foregroundCla
           <Navbar
             content={content.nav}
             onLogin={() => setVariant(focus ? "classic" : "focus")}
+            onLogoClick={toggleOnboardingFlow}
           />
         </div>
         <AnimatePresence mode="wait" initial={false}>

@@ -8,7 +8,8 @@ import { CompanySuggest, defaultCompanyOption, findCompanyOptions, type CompanyO
 import styles from "./CompanyField.module.css";
 
 export interface CompanyFieldProps {
-  label: string;
+  /** The label row over the field (the start modal); none in the hero. */
+  label?: string;
   placeholder: string;
   tooltip: string;
   content: CompanySearchContent;
@@ -20,19 +21,25 @@ export interface CompanyFieldProps {
   onSubmit: () => void;
   /** Demo shortcut: the info icon cycles these names (one per case). */
   demoNames?: string[];
+  /** An error in the help row (the hero, sent empty). */
+  error?: string;
+  /** Keep the help row's 28 under the field (the start modal's stack). */
+  reserveHelp?: boolean;
+  onFocus?: () => void;
 }
 
 /** A typed name is ready from 4 letters, or once taken as a new company. */
 export const companyReady = (value: string, accepted: boolean) => accepted || value.trim().length >= 4;
 
 /**
- * CompanyField — a new customer's legal company name (the start modal),
- * with the MCA type-ahead under it, so they pick their registered entity
- * instead of us guessing. "Enter New Company?" takes the typed name as it
- * is. Enter picks the highlighted row, or goes on once the list is shut.
- * Usage: <CompanyField label={l} placeholder={p} tooltip={t} content={search} value={v} accepted={a} onChange={set} onSubmit={go} />
+ * CompanyField — a new customer's legal company name (the start modal, or
+ * the hero in the company-first flow), with the MCA type-ahead under it, so
+ * they pick their registered entity instead of us guessing. "Enter New
+ * Company?" takes the typed name as it is. Enter picks the highlighted row,
+ * or goes on once the list is shut.
+ * Usage: <CompanyField label={l} placeholder={p} tooltip={t} content={search} value={v} accepted={a} onChange={set} onSubmit={go} reserveHelp />
  */
-export function CompanyField({ label, placeholder, tooltip, content, value, accepted, onChange, onSubmit, demoNames }: CompanyFieldProps) {
+export function CompanyField({ label, placeholder, tooltip, content, value, accepted, onChange, onSubmit, demoNames, error, reserveHelp = false, onFocus }: CompanyFieldProps) {
   const listId = useId();
   const [open, setOpen] = useState(false);
   // The list's mode (a typed new company once went to an MCA search request;
@@ -82,11 +89,11 @@ export function CompanyField({ label, placeholder, tooltip, content, value, acce
   };
 
   return (
-    <div className={styles.field} ref={fieldRef}>
+    <div className={styles.field} data-reserve={reserveHelp || undefined} ref={fieldRef}>
       <InteractiveInput
         size="lg"
         label={label}
-        mandatory
+        mandatory={!!label}
         placeholder={placeholder}
         name="legal-company-name"
         value={value}
@@ -97,7 +104,10 @@ export function CompanyField({ label, placeholder, tooltip, content, value, acce
           if (!v.trim()) setMode("search");
           emitHeroPulse("typing");
         }}
-        status={companyReady(value, accepted) ? "success" : "empty"}
+        status={error ? "error" : companyReady(value, accepted) ? "success" : "empty"}
+        helpText={error}
+        helpTone="error"
+        showHelp={!!error}
         clearable
         onClear={() => {
           setDemoIndex(-1);
@@ -107,6 +117,7 @@ export function CompanyField({ label, placeholder, tooltip, content, value, acce
         onInfoClick={cycleDemo}
         onSubmit={onSubmit}
         onKeyDown={onKey}
+        onFocus={onFocus}
         onBlur={() => setOpen(false)}
         combobox={{ listId, expanded: listShown, activeId: `${listId}-${active}` }}
       />
