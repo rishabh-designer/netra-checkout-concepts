@@ -2,9 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Which onboarding the landing runs: "phone" (the number first, then the
- *  start modal: new customers A to C, or an existing one, D) or "company"
- *  (the original: the legal name first, straight into the onboarding). */
+/** Which onboarding the landing runs: "company" (the default, the
+ *  original: the legal name first, straight into the onboarding) or "phone"
+ *  (the number first, then the start modal: new customers A to C, or an
+ *  existing one, D). */
 export type OnboardingFlow = "phone" | "company";
 
 const STORAGE_KEY = "bimanetra.onboardingFlow";
@@ -14,9 +15,9 @@ let flow: OnboardingFlow | null = null;
 function read(): OnboardingFlow {
   if (flow) return flow;
   try {
-    flow = window.sessionStorage.getItem(STORAGE_KEY) === "company" ? "company" : "phone";
+    flow = window.sessionStorage.getItem(STORAGE_KEY) === "phone" ? "phone" : "company";
   } catch {
-    flow = "phone";
+    flow = "company";
   }
   return flow;
 }
@@ -34,7 +35,7 @@ function subscribe(fn: () => void) {
  * Usage: const flow = useOnboardingFlow();  toggleOnboardingFlow();
  */
 export function useOnboardingFlow(): OnboardingFlow {
-  return useSyncExternalStore(subscribe, read, () => "phone");
+  return useSyncExternalStore(subscribe, read, () => "company");
 }
 
 export function toggleOnboardingFlow() {

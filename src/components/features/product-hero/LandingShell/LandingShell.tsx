@@ -26,7 +26,7 @@ export interface LandingShellProps {
  * LandingShell — prototype switch between the "Focus" landing hero
  * and the classic hero (default, with the artwork). Clicking Login toggles the two (crossfade);
  * Focus also shows the "Talk to an Expert" button. Clicking the logo switches
- * the onboarding: phone number first, or the original company name first.
+ * the onboarding: company name first (the default), or phone number first.
  * Usage (in the page):
  * <LandingShell content={c} classic={<main…/>} flourish={<HeroFlourish/>} ticker={…} foregroundClassName={…} />
  */

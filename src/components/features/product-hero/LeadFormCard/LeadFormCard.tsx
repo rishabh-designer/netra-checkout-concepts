@@ -51,11 +51,11 @@ function resolveCase(name: string, matches: QuoteCaseMatch[]): { caseId: QuoteCa
 
 /**
  * LeadFormCard — pricing headline, the "New | Personalise my quote" banner,
- * phone-number input, animated CTA, and the logo wall. Get My Quote opens
- * the start modal: an existing customer's number goes on as Case D, and a
- * new customer's company name routes the onboarding to Case A / B / C. A
- * short number shows an error instead. The original flow (the navbar's logo
- * switches to it) asks for the company name here and goes straight in.
+ * the lead field, animated CTA, and the logo wall. By default the field
+ * takes the company name, which routes the onboarding to Case A / B / C
+ * (sent empty, it shows an error). The phone-first flow (the navbar's logo
+ * switches to it) takes the number and opens the start modal: an existing
+ * customer's goes on as Case D, a new customer's company name to A / B / C.
  * Usage: <LeadFormCard content={leadForm} quoteModal={quoteModal} />
  */
 /** What NetraBot does over each What Is BimaNetra? point: searches (looking
@@ -66,8 +66,8 @@ const POINT_BOT: ({ state: string } | { react: string })[] = [{ state: "searchin
 export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlot, bottomSlot }: LeadFormCardProps) {
   const router = useRouter();
   const { setResult } = useQuoteFlow();
-  // Which onboarding runs (the navbar's logo switches it): phone first, or
-  // the original, company name first.
+  // Which onboarding runs (the navbar's logo switches it): the company name
+  // first (the default), or the phone first.
   const flow = useOnboardingFlow();
   // The hero asks for the phone number (digits only): it tells an existing
   // customer (Case D) from a new one in the start modal, which opens first.
