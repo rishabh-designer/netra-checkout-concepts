@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { QuotesChatContent } from "@/types/quotesPage";
-import { answerQuotesQuestion, type QuotesChatContext } from "@/lib/quotes-chat";
+import { answerQuotesQuestion, type ChatAction, type QuotesChatContext } from "@/lib/quotes-chat";
 
 export interface ChatMessage {
   id: number;
   from: "bot" | "you";
   text: string;
+  /** A button under the reply (Show Quote). */
+  action?: ChatAction;
 }
 
 /** The conversation, held by the page so it outlives the drawer it shows in. */
@@ -59,7 +61,8 @@ export function useQuotesChat(content: QuotesChatContent, context: QuotesChatCon
     timer.current = window.setTimeout(() => {
       const { content: c, context: ctx } = latest.current;
       const reply = answerQuotesQuestion(question, ctx, c.replies);
-      setMessages((m) => [...m, { id: m.length, from: "bot", text: reply }]);
+      const { text, action } = typeof reply === "string" ? { text: reply, action: undefined } : reply;
+      setMessages((m) => [...m, { id: m.length, from: "bot", text, action }]);
       setThinking(false);
       busy.current = false;
     }, THINK_MS);

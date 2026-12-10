@@ -20,7 +20,7 @@
 .kycColumn {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: var(--spacing-16);
   min-width: 0;
 }
 

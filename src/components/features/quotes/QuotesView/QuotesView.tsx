@@ -53,6 +53,8 @@ const VERIFY_FROM = 89;
 /* The sidebar's "You're Upgraded!" follows the Gold Quote's shimmer by this
    beat (its light then lands ~0.45s after the card's). */
 const PANEL_AFTER_MS = 250;
+/** The chat drawer's slide-out, before Show Quote opens the details. */
+const SHOW_GOLD_AFTER_MS = 250;
 
 export function QuotesView(props: QuotesViewProps) {
   // Wait for the saved flow (restored before the first paint on a reload), so
@@ -157,6 +159,16 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
     chat.ask(question);
     setChatOpen(true);
   };
+  // The chat's Show Quote: the drawer slides away, then the feed opens the
+  // Personalised Quote's details (a count, so asking twice opens it twice).
+  const [showGold, setShowGold] = useState(0);
+  const showGoldTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(showGoldTimer.current), []);
+  const onChatAction = () => {
+    setChatOpen(false);
+    window.clearTimeout(showGoldTimer.current);
+    showGoldTimer.current = window.setTimeout(() => setShowGold((n) => n + 1), SHOW_GOLD_AFTER_MS);
+  };
 
   // The Score tab's lists: the Gold Quote's own coverages and exclusions.
   const goldPolicy = lured ? ((caseId && feed.goldQuoteByCase?.[caseId]) ?? feed.goldQuote)?.policy : undefined;
@@ -210,7 +222,7 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
   return (
     <div className={styles.page}>
       {/* Header CTA (Figma 770:30236): Mail Quotes, the arrow after the label.
-          Ask BimaNetra opens from the feed's Ask Netra box. */}
+          Ask NetraBot opens from the feed's Ask Netra box. */}
       <QuotesHeader
         content={content.header}
         label={content.header.compareCtaLabel}
@@ -267,6 +279,7 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
               />
               <QuotesFeed
                 unlocked={unlocked}
+                showGold={showGold}
                 content={feed}
                 caseId={caseId}
                 sumInsured={sumInsured}
@@ -300,7 +313,7 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
         sheetOnMobile
         className={styles.chatDrawer}
       >
-        <QuotesChat content={content.chat} context={chatContext} session={chat} variant="drawer" open={chatOpen} />
+        <QuotesChat content={content.chat} context={chatContext} session={chat} variant="drawer" open={chatOpen} onAction={onChatAction} />
       </SideDrawer>
 
       {/* Case C's welcome: NetraBot, and a chat that plays itself. */}

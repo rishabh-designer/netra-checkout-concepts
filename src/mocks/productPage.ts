@@ -278,7 +278,7 @@ export const mockProductPageContent: ProductPageContent = {
     inputPlaceholder: "Enter Phone Number",
     inputPrefix: "+91",
     inputTooltip: "Already with BimaKavach? We'll find your companies. New here? We'll start your quote.",
-    phoneError: "Enter your 10-digit phone number to get your quote",
+    phoneError: "Enter your 10-digit phone number",
     // Hidden demo shortcut: each click on the phone field's info icon cycles
     // a number per case, A → B → C → D. A new customer's (A to C) carries
     // its company: the start modal's company info icon fills that one first.
@@ -303,18 +303,18 @@ export const mockProductPageContent: ProductPageContent = {
       continueLabel: "Continue",
       newCustomer: {
         title: "Continue",
-        companyLabel: "Enter your Legal Company Name",
+        companyLabel: "Enter Your Legal Company Name",
         companyPlaceholder: "Your company's legal name",
         companyTooltip: "To verify you're running a registered business, we need the legal entity name registered against your PAN.",
       },
       returning: {
         title: "Welcome Back",
-        companyLabel: "Select your Company",
+        companyLabel: "Select Your Company",
         companyPlaceholder: "Select your company",
         companyTooltip: "The companies on your BimaKavach account.",
         confirm: {
           title: "Confirm Company",
-          intro: "We’ve fetched the details to verify your company. Choose the one that’s yours. You can use its CIN to tell which one it is.",
+          intro: "We've fetched the details to verify your company. Choose the one that's yours. You can use its CIN to tell which one it is.",
           idLabel: "CIN",
         },
       },
@@ -337,7 +337,7 @@ export const mockProductPageContent: ProductPageContent = {
     // Hidden demo shortcut: each click on the start modal's company field
     // info icon cycles A → B → C.
     demoNames: ["Pepe Jeans Innerfashion Private Limited", "Sabyasachi Calcutta LLP", "Studio Two Rupees LLP"],
-    ctaLabel: "Get My Quote",
+    ctaLabel: "Get Quotes",
     ctaMeta: "in 2 Minutes",
     providersHeading: "Policy Provided by",
     providerShowcase: [
@@ -439,7 +439,7 @@ export const mockProductPageContent: ProductPageContent = {
     // Live meter denominator: Company 1 + Profile 3 + Business 3 + Insurance 3.
     // CIN is non-mandatory (excluded).
     validationMessages: {
-      phone: "Enter a 10-digit mobile number",
+      phone: "Enter your 10-digit phone number",
       email: "Enter a valid email address",
       pan: "PAN numbers look like ABCDE1234F",
     },
@@ -538,8 +538,8 @@ export const mockProductPageContent: ProductPageContent = {
           // (never prefilled); coverage set, green.
           A: {
             personalize: {
-              pendingLabel: "Your quote is being personalised",
-              doneLabel: "Your quote is personalised!",
+              pendingLabel: "Your sum insured is being personalised",
+              doneLabel: "Your sum insured is personalised!",
               skipLabel: "Skip",
             },
             fields: [
@@ -555,14 +555,14 @@ export const mockProductPageContent: ProductPageContent = {
           // filled state with a black suggestion line.
           B: {
             personalize: {
-              pendingLabel: "Your quote is being personalised",
-              doneLabel: "Your quote is personalised!",
+              pendingLabel: "Your sum insured is being personalised",
+              doneLabel: "Your sum insured is personalised!",
               skipLabel: "Skip",
             },
             fields: [
               { key: "existingPolicy", label: "Does your business have an existing Directors & Officers policy?", mandatory: true, control: "toggle", declared: true, value: "", options: ["Yes", "No"], status: "empty" },
               { key: "claims5y", label: "Any claims or incidents in the last 5 years?", mandatory: true, control: "toggle", declared: true, value: "", options: ["Yes", "No"], status: "empty" },
-              { key: "coverage", label: SUM_INSURED_LABEL, infoTooltip: SUM_INSURED_TOOLTIP, mandatory: true, control: "select", value: "₹10 Cr", options: COVERAGE_OPTIONS, optionGroups: COVERAGE_GROUPS, status: "success", helpText: "Typical cover for a business like yours", helpTone: "basic" },
+              { key: "coverage", label: SUM_INSURED_LABEL, infoTooltip: SUM_INSURED_TOOLTIP, mandatory: true, control: "select", value: "₹10 Cr", options: COVERAGE_OPTIONS, optionGroups: COVERAGE_GROUPS, status: "success", helpText: "Typical for businesses your size", helpTone: "basic" },
             ],
             search: RISK_NEWS_B,
           },
@@ -610,7 +610,7 @@ export const mockProductPageContent: ProductPageContent = {
       "Covers legal & defence costs",
       "Covers settlements & damages",
       "Covers regulatory investigations",
-      "Protects directors’ personal assets",
+      "Protects directors' personal assets",
       "Covers employee lawsuits",
       "Covers shareholder claims",
     ],

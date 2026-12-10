@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { QuotesChatContent } from "@/types/quotesPage";
-import type { QuotesChatContext } from "@/lib/quotes-chat";
+import type { ChatAction, QuotesChatContext } from "@/lib/quotes-chat";
 import type { QuotesChatSession } from "./useQuotesChat";
 import { AITextLoading } from "@/components/ui/AITextLoading";
 import styles from "./QuotesChat.module.css";
@@ -23,6 +23,8 @@ export interface QuotesChatProps {
   variant?: "drawer";
   /** The ×, for a chat with its own head (not in a drawer). */
   onClose?: () => void;
+  /** A reply's button was pressed (Show Quote opens the Personalised Quote). */
+  onAction?: (action: ChatAction) => void;
 }
 
 /**
@@ -37,6 +39,40 @@ export function ChatAvatar({ live = false, state = "waiting" }: { live?: boolean
 }
 
 /**
+ * Bubble — one message. A reply with "• " lines (a list of key features,
+ * coverages, quotes) shows them as bullets between its sentences.
+ * Usage: <Bubble text={"Your 5 key exclusions are:\n• Fraud\n• Tax"} />
+ */
+function Bubble({ text }: { text: string }) {
+  if (!text.includes("\n")) return <p className={styles.bubble}>{text}</p>;
+  // Runs of "• " lines become one list; other lines stay sentences.
+  const blocks: (string | string[])[] = [];
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    const prev = blocks[blocks.length - 1];
+    if (line.startsWith("• ")) {
+      if (Array.isArray(prev)) prev.push(line.slice(2));
+      else blocks.push([line.slice(2)]);
+    } else blocks.push(line);
+  }
+  return (
+    <div className={styles.bubble}>
+      {blocks.map((b, i) =>
+        Array.isArray(b) ? (
+          <ul key={i} className={styles.points}>
+            {b.map((item, j) => (
+              <li key={j}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>{b}</p>
+        ),
+      )}
+    </div>
+  );
+}
+
+/**
  * QuotesChat — Ask BimaNetra on the Quotes page, shown in the chat drawer.
  * The conversation (`session`) greets with the quote count; starter questions
  * show until the first one is asked, and answers come from the page itself
@@ -45,7 +81,7 @@ export function ChatAvatar({ live = false, state = "waiting" }: { live?: boolean
  * Neutral by design: it compares, it never picks an insurer.
  * Usage: <QuotesChat content={content.chat} context={ctx} session={chat} variant="drawer" />
  */
-export function QuotesChat({ content, context, session, open = true, variant, onClose }: QuotesChatProps) {
+export function QuotesChat({ content, context, session, open = true, variant, onClose, onAction }: QuotesChatProps) {
   const reduced = useReducedMotion();
   const { messages, thinking } = session;
   const [draft, setDraft] = useState("");
@@ -108,9 +144,22 @@ export function QuotesChat({ content, context, session, open = true, variant, on
             transition={{ duration: 0.35, ease: EASE }}
           >
             {m.from === "bot" && !drawer && <ChatAvatar live={m.id === liveId} state={botState} />}
-            <p className={styles.bubble}>{m.text}</p>
+            <Bubble text={m.text} />
           </motion.div>
         ))}
+        {/* The latest reply's button (Show Quote), as an answer chip under it. */}
+        {last?.action === "showGold" && !thinking && onAction && (
+          <motion.div
+            key={`action-${last.id}`}
+            className={`${styles.suggestions} ${styles.actions}`}
+            initial={reduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: 0.15 } }}
+          >
+            <button type="button" className={styles.suggestion} onClick={() => onAction(last.action!)}>
+              {content.showGoldLabel}
+            </button>
+          </motion.div>
+        )}
         {thinking && (
           <div className={styles.message} data-from="bot">
             {!drawer && <ChatAvatar live state="thinking" />}

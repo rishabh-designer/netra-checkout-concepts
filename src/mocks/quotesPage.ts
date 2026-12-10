@@ -13,7 +13,7 @@ const SBI = "/Insurance.Comp/SBI.webp";
 
 /* The Gold Quote (A and B): unveiled from the Reveal slot that leads the stack. */
 const GOLD_QUOTE: QuoteCardData = {
-  insurer: "Your Personalised Gold Quote",
+  insurer: "Your Personalised Quote",
   logoSrc: GENERALI,
   sumInsured: "₹5 Cr",
   gold: true,
@@ -49,17 +49,18 @@ const REQUEST_CHAT: RequestChatContent = {
 const CASE_B_GOLD_GATE: GoldGateContent = {
   modal: {
     title: "Almost There",
-    body: "Your Gold Quote opens up for Immediate Purchase once your customised Risk Report is ready. Until then, schedule a quick call and our experts will put it together with you, or share a few more details online.",
-    visualSrc: "/media/gold-inquiry/risk-report.png",
-    visualAlt: "BimaNetra Risk Report preview",
-    callLabel: "Schedule a Call",
-    onlineLabel: "Proceed Online",
+    body: "Your Personalised Quote gets its price and insurer once your Customised Risk Report is ready. Schedule a quick call with our experts, or share your details to get started.",
+    visualSrc: "/media/gold-inquiry/risk-report-untitled.png",
+    visualTitle: "Customised Risk Report",
+    visualAlt: "Customised Risk Report preview",
+    callLabel: "Request a Call",
+    onlineLabel: "Enter Details",
     closeLabel: "Close",
   },
   drawer: {
-    title: "Additional Details",
-    intro: "A few quick questions and your Gold Quote is ready to buy.",
-    ctaLabel: "Unlock Quote",
+    title: "Request a Quote",
+    intro: "A few quick questions to get your Personalised Quote started.",
+    ctaLabel: "Request Quote",
     closeLabel: "Close",
     fields: [
       { key: "directorsCount", label: "Number of Directors & Officers", mandatory: true, control: "text", value: "6", status: "verified", inputMode: "numeric", maxLength: 3 },
@@ -76,9 +77,9 @@ const CASE_B_GOLD_GATE: GoldGateContent = {
       title: "Upload Financial Statement",
     },
     uploadCopy: mockCheckoutContent.upload,
-    chat: { ...REQUEST_CHAT, done: "Thanks, that's everything. Tap Unlock Quote to see your Gold Quote." },
+    chat: { ...REQUEST_CHAT, done: "Thanks, that's everything. Tap Request Quote and our experts will call you to finalise your Personalised Quote." },
   },
-  inquiryHref: "/directors-and-officers-insurance/quotes/gold-inquiry",
+  inquiryHref: "/directors-and-officers-insurance/quotes/personalised-quote-inquiry",
 };
 
 /* An offline insurer prices by hand, so its Get Quote asks the same
@@ -157,7 +158,7 @@ const COMPARE_VIEW: CompareViewContent = {
       tone: "info",
       rows: [
         { key: "premium", title: "Price", body: "The yearly price, GST included.", source: "premium" },
-        { key: "sumInsured", title: "Sum Insured", body: "The most the policy pays across all claims in a year, legal costs included.", source: "sumInsured" },
+        { key: "sumInsured", title: "Sum Insured", body: "\"Sum insured\" represents the absolute financial ceiling that an insurance company will pay out in the event of a valid claim.", source: "sumInsured" },
         { key: "territory", title: "Territory", body: "Where decisions and claims are covered.", source: "territory" },
         { key: "top", title: "Top Coverages", body: "The coverages this quote leads with.", source: "top" },
         { key: "purchase", title: "How You Buy", body: "Whether the policy is issued online or after a check." },
@@ -232,12 +233,12 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
   personalizedTip: "Added by BimaNetra for your business",
   keyCoverageLabel: "Key Coverage",
   keyExclusionLabel: "Key Exclusion",
-  keyCoverageTip: "One of the coverages your risk score says your business needs",
+  keyCoverageTip: "One of the coverages your Customised Risk Report says your business needs",
   keyExclusionTip: "Carved out only as narrowly as your business needs",
   defaultTab: "overview",
   unavailable: {
     iconSrc: "/media/badge-question-mark.svg",
-    note: "We are currently not able to display this information. Please try after some time.",
+    note: "We can't show these details right now. Please try again later.",
   },
   tabs: [
     {
@@ -308,15 +309,15 @@ export const mockQuotesPageContent: QuotesPageContent = {
   header: {
     logoSrc: "/figma/logotype.svg",
     logoAlt: "BimaKavach",
-    ctaLabel: "Ask BimaNetra",
+    ctaLabel: "Ask NetraBot",
     compareCtaLabel: "Mail Quotes",
   },
   chat: {
     closeLabel: "Close Chat",
-    title: "Ask BimaNetra",
+    title: "Ask NetraBot",
     subtitle: "Ask anything about these quotes",
     placeholder: "Ask about prices, coverages, insurers…",
-    askLabel: "Ask BimaNetra",
+    askLabel: "Ask NetraBot",
     askPrompts: [
       "What coverage do you recommend for my company?",
       "What else should I consider to be better protected?",
@@ -325,7 +326,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     ],
     askSuggestionsScored: ["What are my key coverages?", "What are my key exclusions?", "Where should I give my attention?"],
     sendLabel: "Send",
-    thinkingLabel: "BimaNetra is reading your quotes",
+    thinkingLabel: "NetraBot is reading your quotes",
     greeting:
       "Hi! I've read all {count} quotes for {company}. Ask me about prices, what each policy covers, or how two insurers differ.",
     suggestions: [
@@ -335,14 +336,14 @@ export const mockQuotesPageContent: QuotesPageContent = {
       "What does HDFC ERGO not cover?",
     ],
     suggestionsScored: [
-      "What is the Gold Quote?",
       "What are my key coverages?",
       "What are my key exclusions?",
       "Does HDFC ERGO have all my key exclusions?",
       "Which of my key coverages does Royal Sundaram have?",
     ],
+    showGoldLabel: "Show Quote",
     replies: {
-      count: "You have {count} quotes: {list}.",
+      count: "You have {count} quotes:{list}",
       cheapest: "The lowest price is {price} from {insurer}, for {sum} of cover.",
       cheapestTied: "{insurer} share the lowest price, {price} each, for {sum} of cover.",
       price: "{insurer} is {price} a year for {sum} of cover.",
@@ -355,25 +356,25 @@ export const mockQuotesPageContent: QuotesPageContent = {
       offline: "{list} quote offline, so select Request Quote and our team will fetch their price.",
       worldwide: "{list} cover claims brought anywhere in the world.",
       india: "{list} cover claims brought in India only.",
-      coverages: "{insurer}'s top coverages are {list}. Open its coverages to see everything it covers.",
-      exclusions: "{insurer} doesn't cover {list}.",
+      coverages: "{insurer}'s top coverages are:{list}\nOpen its coverages to see everything it covers.",
+      exclusions: "{insurer} doesn't cover:{list}",
       compare: "{a} is {priceA} and {b} is {priceB}. {a} leads with {topA}; {b} leads with {topB}. Tick Add To Compare on both to see them side by side.",
-      goldLocked: "Your Gold Quote is ready. Select Reveal Quote to see it.",
-      goldRevealed: "Your Gold Quote is from {insurer} at {price}, with {list}, built by BimaNetra from your verified details.",
+      goldLocked: "Your Personalised Quote is ready.",
+      goldRevealed: "Your Personalised Quote is from {insurer} at {price}, with {list}, built by BimaNetra from your verified details.",
       goldWhat:
-        "Your Gold Quote is the one BimaNetra builds from your verified details, so it meets all {total} of your key features. {status}",
+        "Your Personalised Quote is the one BimaNetra builds from your verified details, so it meets all {total} of your key features. {status}",
       goldWhatPriced: "It's from {insurer} at {price}, and you can buy it right now.",
       goldWhatPending: "It gets its insurer and price once our report on your business is ready.",
-      keyCoverages: "Your {count} key coverages are {list}. Each quote shows how many of your key lines it meets.",
+      keyCoverages: "Your {count} key coverages are:{list}\nEach quote shows how many of your key features it meets.",
       keyExclusions:
-        "Your {count} key exclusions are {list}. A quote matches one when it carves it out no wider than your business needs.",
+        "Your {count} key exclusions are:{list}\nA quote matches one when it carves it out no wider than your business needs.",
       keyCoveragesAll: "Yes, {insurer} has all {count} of your key coverages.",
-      keyCoveragesSome: "{insurer} has {met} of your {count} key coverages: {matched}. It doesn't have {missing}.",
+      keyCoveragesSome: "{insurer} has {met} of your {count} key coverages:{matched}\nIt doesn't have:{missing}",
       keyCoveragesNone: "{insurer} doesn't have any of your {count} key coverages.",
       keyExclusionsAll: "Yes, {insurer} matches all {count} of your key exclusions.",
-      keyExclusionsSome: "{insurer} matches {met} of your {count} key exclusions: {matched}. It doesn't match {missing}.",
+      keyExclusionsSome: "{insurer} matches {met} of your {count} key exclusions:{matched}\nIt doesn't match:{missing}",
       keyExclusionsNone: "{insurer} doesn't match any of your {count} key exclusions.",
-      match: "Coverage Match is the share of your {total} key features a quote meets, to the nearest 5%: {list}.",
+      match: "Coverage Match is the share of your {total} key features a quote meets, to the nearest 5%:{list}",
       attention:
         "Start with your key exclusions: they differ most between these quotes. Then see how many of your {total} key features each one meets; its Coverage Match is on the card.",
       matchOne: "{insurer} has a Coverage Match of {pct}%: it meets {met} of your {total} key features.",
@@ -381,7 +382,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
       keyNone:
         "We couldn't verify your business, so there are no key coverages or exclusions to match quotes against yet. Our experts can help you find the right cover.",
       sumInsured: "Every quote here is for {sum} of cover. You can change it with Edit Details.",
-      details: "These quotes are for {company}: {list}. Use Edit Details to change any of these.",
+      details: "These quotes are for {company}:{list}\nUse Edit Details to change any of these.",
       noRecommend:
         "I can't pick an insurer for you, but I can show how they differ. Try asking which is the lowest price, which you can buy now, or to compare two of them.",
       whatIsDo:
@@ -412,13 +413,13 @@ export const mockQuotesPageContent: QuotesPageContent = {
     ],
     upgrade: {
       title: "Ready to Upgrade?",
-      body: "We're verifying {company} now and are preparing a Gold Quote for you. We'll let you know when it's ready.",
+      body: "We're verifying {company} now and are preparing your Personalised Quote. We'll let you know when it's ready.",
       percent: 29,
       timeLeft: "Arriving Soon",
       ctaLabel: "Notify Me",
       notifyToast: {
         title: "We'll let you know",
-        description: "You'll get an email and SMS as soon as your Gold Quote is ready.",
+        description: "You'll get an email and SMS as soon as your Personalised Quote is ready.",
       },
       simulateLabel: "Simulate verification",
       timeSteps: ["Arriving Soon", "Arriving Soon", "Almost There"],
@@ -428,19 +429,19 @@ export const mockQuotesPageContent: QuotesPageContent = {
       body: "We couldn't find public records to verify {company}, so these are standard quotes. Our experts can help you find the right cover.",
       ctaLabel: "Speak to an Expert",
       ctaHref: "tel:+919007296854",
-      webCtaLabel: "Schedule a Call",
-      titleCtaLabel: "Schedule a Call",
+      webCtaLabel: "Book a Call",
+      titleCtaLabel: "Book a Call",
     },
     upgraded: {
-      title: "You’re Upgraded!",
-      body: "We’ve verified {company} and priced a Gold Quote just for you.",
-      titleByCase: { B: "We’re Upgrading You!" },
+      title: "You're Upgraded!",
+      body: "We've verified {company} and priced your Personalised Quote.",
+      titleByCase: { B: "We're Upgrading You!" },
       titleCtaByCase: {
-        A: { label: "View Report", notice: "viewReport" },
+        A: { label: "View Risk Report", notice: "viewReport" },
         B: { label: "Notify Me", notice: "notifyReport" },
       },
       bodyByCase: {
-        B: "We’ve verified parts of {company} and drafted a Gold Quote. It gets its price and insurer once our report is ready.",
+        B: "We've verified parts of {company} and drafted your Personalised Quote. It gets its price and insurer once your Customised Risk Report is ready.",
       },
       resetLabel: "Reset the upgrade demo",
     },
@@ -448,7 +449,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     companyFallback: "your business",
     legalNameLabel: "Legal Company Name",
     legalNameVerified: "Confirmed with the MCA's company records",
-    tabs: { score: "Score", profile: "Profile" },
+    tabs: { score: "Risk Report", profile: "Profile" },
     botIntro: {
       title: "Introducing NetraBot",
       body: "NetraBot reads the details of your business, compares the quotes you've been offered and answers your questions about them.",
@@ -470,7 +471,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
       closeLabel: "Close",
     },
     score: {
-      label: "Business Health",
+      label: "Report Score",
       // The score shows as a word: 70 and up Excellent, 60 Great, 50 Good,
       // below 50 Fair.
       bands: [
@@ -482,11 +483,11 @@ export const mockQuotesPageContent: QuotesPageContent = {
       info: "How healthy your business looks to insurers, from what we verified: Excellent, Great, Good or Fair.",
       mutedInfo: "We couldn't check your business's health without public records about it.",
       listTitle: "{count} Key Features",
-      listGroups: { covered: "Coverages", excluded: "Deductions" },
+      listGroups: { covered: "Coverages", excluded: "Exclusions" },
       byCase: { A: "82.4", B: "80*", C: "N/A" },
       // B's score is provisional (only parts verified): its asterisk explained.
       infoByCase: {
-        B: "*Provisional. How healthy your business looks to insurers, from what we've verified so far. It's final once our report is ready.",
+        B: "*Provisional. How healthy your business looks to insurers, from what we've verified so far. It's final once your Customised Risk Report is ready.",
       },
       listLength: 6,
     },

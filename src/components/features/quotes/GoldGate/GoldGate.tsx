@@ -24,8 +24,8 @@ export interface GoldGateModalProps {
 /**
  * GoldGateModal — the unpriced Gold Quote's gate (Case B, Figma 647:36737): a
  * bare centred popup with the Risk Report art up top, why the Gold Quote isn't
- * on sale yet, and a grey footer with "Proceed Online" (Additional Details)
- * and "Schedule A Call" (hands over to the experts). × sits in the corner.
+ * on sale yet, and a grey footer with "Enter Details" (Additional Details)
+ * and "Request a Call" (hands over to the experts). × sits in the corner.
  * Usage: <GoldGateModal open={o} content={gate.modal} onClose={c} onCall={call} onOnline={next} />
  */
 export function GoldGateModal({ open, content, onClose, onCall, onOnline }: GoldGateModalProps) {
@@ -34,7 +34,13 @@ export function GoldGateModal({ open, content, onClose, onCall, onOnline }: Gold
       <div className={styles.modal}>
         <CloseButton label={content.closeLabel} className={styles.close} onClick={onClose} />
         <div className={styles.art}>
-          <img className={styles.visual} src={content.visualSrc} alt={content.visualAlt} />
+          <div className={styles.frame}>
+            <img className={styles.visual} src={content.visualSrc} alt={content.visualAlt} />
+            {/* The report's title, live over the art, so it reads as the body names it. */}
+            <span className={styles.visualTitle} aria-hidden>
+              {content.visualTitle}
+            </span>
+          </div>
         </div>
         <p className={styles.body}>{content.body}</p>
         <div className={styles.actions}>

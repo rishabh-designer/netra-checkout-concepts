@@ -181,6 +181,25 @@
   white-space: pre-wrap;
 }
 
+/* A reply with a list: its sentences and bullets, a little apart. */
+.bubble p {
+  margin: 0;
+}
+
+.points {
+  margin: var(--spacing-2) 0;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.points:first-child {
+  margin-top: 0;
+}
+
+.points:last-child {
+  margin-bottom: 0;
+}
+
 .message[data-from="bot"] .bubble {
   border-bottom-left-radius: var(--radius-6);
   /* BimaNetra speaking: its muted orange, the copy in brand purple (4100CF). */
@@ -231,6 +250,12 @@
 .suggestion:focus-visible {
   border-color: var(--color-border-neutral);
   background: var(--color-card-recessed);
+}
+
+/* A reply's buttons sit side by side under it (RequestChat's answers). */
+.actions {
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
 /* Composer: the input and an orange send button, on a hairline. */

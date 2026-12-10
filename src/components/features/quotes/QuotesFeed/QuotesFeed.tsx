@@ -38,6 +38,9 @@ export interface QuotesFeedProps {
   helpHidden?: boolean;
   /** Under the title: the Ask Netra box (Figma 866:23105). */
   assist?: ReactNode;
+  /** Counts up when the chat's Show Quote is pressed: opens the
+   *  Personalised Quote's details. */
+  showGold?: number;
 }
 
 /* The grid picks its column count from the feed's width: one up, until two
@@ -97,7 +100,7 @@ function arrange(list: QuoteCardData[], filter: QuoteFilter[], sort: QuoteSort, 
  * Purchase Only" rearrange the rest; the Gold card stays pinned first.
  * Usage: <QuotesFeed content={feed} caseId="B" sumInsured="₹10 Cr" />
  */
-export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onComparingChange, helpHidden = false, assist }: QuotesFeedProps) {
+export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onComparingChange, helpHidden = false, assist, showGold = 0 }: QuotesFeedProps) {
   const feedRef = useRef<HTMLDivElement>(null);
   const [cols, setCols] = useState(1);
   useLayoutEffect(() => {
@@ -211,6 +214,16 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
   const [countBefore, countAfter = ""] = content.availableLabel.split("{count}");
   // The Gold card leads, pinned; the rest follow it.
   const goldCard: QuoteCardData = { ...gold, ...(sumInsured ? { sumInsured } : {}) };
+  // The chat's Show Quote: open the Personalised Quote's details, as its
+  // card's View Key Features does (only where it's in the feed).
+  const [goldShownFor, setGoldShownFor] = useState(showGold);
+  if (showGold !== goldShownFor) {
+    setGoldShownFor(showGold);
+    if (showGold && ghostFirst) {
+      setFeaturesQuote(goldCard);
+      setFeaturesOpen(true);
+    }
+  }
   const rest = ghostFirst ? quotes.slice(1) : quotes;
   const pickedQuotes = picked
     .map((key) => (key === "gold" ? (ghostFirst ? goldCard : undefined) : quotes.find((q) => !q.gold && q.insurer === key)))

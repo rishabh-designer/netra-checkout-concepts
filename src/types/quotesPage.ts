@@ -399,6 +399,8 @@ export interface GoldGateContent {
     title: string;
     body: string;
     visualSrc: string;
+    /** The report's title, set over the art (its own is blanked). */
+    visualTitle: string;
     visualAlt: string;
     callLabel: string;
     onlineLabel: string;
@@ -447,6 +449,12 @@ export interface QuotesChatContent {
   /** A scored business (A, B): starter questions about the Gold Quote and
    *  the key lines, in place of `suggestions`. */
   suggestionsScored?: string[];
+  /** The button under the "ready" reply: opens the Personalised Quote. */
+  showGoldLabel: string;
+  /** `{list}`, `{matched}` and `{missing}` in count, coverages, exclusions,
+   *  the key lines, match and details are bulleted: each point on its own
+   *  line, so the template puts a colon before the slot and starts the
+   *  sentence after it on a new line ("\n"). */
   replies: {
     count: string;
     cheapest: string;

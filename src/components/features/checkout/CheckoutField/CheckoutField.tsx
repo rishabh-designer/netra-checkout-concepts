@@ -38,6 +38,10 @@ export function CheckoutField({ field, value, status, error, onChange, variant =
     field.validate === "phone" ? formatPhone(v) : field.amountWords ? formatINR(v) : field.upper ? v.toUpperCase() : v;
   // Amounts read back in words as they're typed.
   const words = field.amountWords && value ? inrInWords(value, field.amountWords) : "";
+  // A locked field filled by reading a document (Case C's GST and PAN) shows
+  // as fetched: purple with the green tick, still not editable.
+  const read = !!field.locked && !!value && status === "success";
+  const locked = !!field.locked && !read;
   return (
     <InteractiveInput
       size="lg"
@@ -56,8 +60,11 @@ export function CheckoutField({ field, value, status, error, onChange, variant =
       value={value}
       onChange={(v) => onChange(format(v))}
       clearable={!field.locked}
-      locked={field.locked}
-      status={field.locked ? "empty" : shown ? "error" : error ? "empty" : status}
+      locked={locked}
+      readOnly={read}
+      // Locked fields stay neutral, except while a document is being read
+      // into them (Case C's GST and PAN).
+      status={read ? "success" : locked ? (status === "loading" ? "loading" : "empty") : shown ? "error" : error ? "empty" : status}
       helpText={shown ?? (words || note || undefined)}
       helpTone={shown ? "error" : "neutral"}
       showHelp={reserveHelp || !!shown || !!field.amountWords}

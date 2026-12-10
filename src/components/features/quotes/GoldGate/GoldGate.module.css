@@ -22,11 +22,32 @@
   padding: var(--spacing-20) var(--spacing-16) 0;
 }
 
+/* The art and its title: the title is placed in the art's own width. */
+.frame {
+  position: relative;
+  container-type: inline-size;
+}
+
 /* The report art, 484 × 300 (exported as drawn). */
 .visual {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* The report's title, where the art's own sat (its x 188 and cap top 79 of
+   969 wide), scaled with the art. */
+.visualTitle {
+  position: absolute;
+  left: 19.4cqw;
+  top: 7.2cqw;
+  font-size: 3.1cqw;
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .body {

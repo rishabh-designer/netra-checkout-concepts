@@ -35,13 +35,16 @@ function companyFields(
 
 /* KYC number fields (Figma 484:26922), index-aligned with the uploads above
    them: GST under the GST certificate, PAN under the PAN card. */
+// `readOnly`: both numbers are locked and filled only by reading an uploaded
+// document (no typing).
 function kycFields(
   gst: { value: string; status: CheckoutField["status"] },
   pan: { value?: string; seedFrom?: string; status: CheckoutField["status"] },
+  readOnly = false,
 ): CheckoutField[] {
   return [
-    { key: "gstin", label: "Company GST Number", mandatory: true, control: "text", value: gst.value, status: gst.status, placeholder: "Enter GST Number", maxLength: 15, validate: "gstin", upper: true },
-    { key: "pan", label: "Company PAN", reviewLabel: "Company PAN", mandatory: true, control: "text", value: pan.value, seedFrom: pan.seedFrom, status: pan.status, placeholder: "Enter PAN Number", maxLength: 10, validate: "pan", upper: true },
+    { key: "gstin", label: "Company GST Number", mandatory: true, control: "text", value: gst.value, status: gst.status, placeholder: "Enter GST Number", maxLength: 15, validate: "gstin", upper: true, locked: readOnly || undefined },
+    { key: "pan", label: "Company PAN", reviewLabel: "Company PAN", mandatory: true, control: "text", value: pan.value, seedFrom: pan.seedFrom, status: pan.status, placeholder: "Enter PAN Number", maxLength: 10, validate: "pan", upper: true, locked: readOnly || undefined },
   ];
 }
 
@@ -165,8 +168,9 @@ export const mockCheckoutContent: CheckoutContent = {
         // B: the PAN was MCA-confirmed in Business; the GSTIN is prefilled and,
         // like everything after the quotes page, reads confirmed (not fuzzy).
         B: kycFields({ value: "19AATFS4271L1ZQ", status: "verified" }, { value: "AATFS4271L", status: "success" }),
-        // C: the PAN the user typed in Business; no GSTIN yet.
-        C: kycFields({ value: "", status: "empty" }, { seedFrom: "cin", status: "userFilled" }),
+        // C: nothing on file. Both numbers are locked and empty until a GST
+        // certificate or PAN card is uploaded and read.
+        C: kycFields({ value: "", status: "empty" }, { value: "", status: "empty" }, true),
         // D: on file from their earlier policy.
         D: kycFields({ value: "23AAKFC6214M1ZK", status: "verified" }, { value: "AAKFC6214M", status: "verified" }),
       },
@@ -239,7 +243,7 @@ export const mockCheckoutContent: CheckoutContent = {
     disabledTitle: "Unable to upload",
     disabledBody: "Please refresh or try again later.",
     fetchedTitle: "Fetched successfully",
-    fetchedBody: "{file} has been fetched from MCA.",
+    fetchedBody: "{file} has been fetched.",
     fetchedAction: "Upload New",
     maxBytes: 2 * 1024 * 1024,
   },
@@ -259,7 +263,7 @@ export const mockCheckoutContent: CheckoutContent = {
     tips: { immediate: TAG_TIPS.immediate, insurer: "{insurer} issues this policy and settles its claims" },
   },
   success: {
-    headline: "{name}, Your Policy Booking is Confirmed!",
+    headline: "{name}, Your Policy is Confirmed!",
     upNext: {
       lead: "You're covered from today.",
       body: "Your policy will reach your email and {dashboard} by around {issueDate}. Until then, your {riskHeld} is your proof of cover.",
@@ -324,7 +328,7 @@ export const mockCheckoutContent: CheckoutContent = {
     },
     loadingLabel: "Confirming your payment",
     riskHeld: {
-      title: "Download your Risk Held Letter",
+      title: "Your Risk Held Letter",
       lead: "You're covered from today.",
       body: "Your insurer is issuing your policy. Until it arrives, this letter is your proof of cover. Share it with anyone who asks, such as your board, a lender or an investor.",
       closeLabel: "Close",
@@ -332,7 +336,7 @@ export const mockCheckoutContent: CheckoutContent = {
         title: "Risk Held Letter",
         forLabel: "Directors & Officers Insurance Policy for {company}",
         backEyebrow: "Directors & Officers Insurance",
-        backTitle: "Risk Assessment Report",
+        backTitle: "Customised Risk Report",
       },
       imageAlt: "A preview of your Risk Held Letter",
       downloadLabel: "View",
@@ -361,7 +365,7 @@ export const mockCheckoutContent: CheckoutContent = {
   drawer: { saveLabel: "Save Changes", closeLabel: "Close" },
   companyEmailMessage: "Use a company email ending in @{domain}",
   validationMessages: {
-    phone: "Enter a 10-digit mobile number",
+    phone: "Enter your 10-digit phone number",
     email: "Enter a valid email address",
     pincode: "Pincodes have 6 digits",
     gstin: "GST numbers look like 29ABCDE1234F1Z5",
