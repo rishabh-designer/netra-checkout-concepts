@@ -150,6 +150,12 @@
   margin-bottom: var(--spacing-20);
 }
 
+/* The lead flow's email sits right above it, its help row filled with text:
+   20 more so the rule doesn't crowd that line. */
+[data-field="email"] + .fieldsDivider {
+  margin-top: var(--spacing-20);
+}
+
 /* ---- personalize badge (Insurance case A): New chip + status line + Skip ---- */
 .personalize {
   display: flex;

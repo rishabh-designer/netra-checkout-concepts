@@ -94,6 +94,9 @@ export interface StartModalContent {
     companyLabel: string;
     companyPlaceholder: string;
     companyTooltip: string;
+    /** The last option under their companies: switches the field to a new
+     *  company's legal name (with the MCA search). */
+    addLabel: string;
     confirm: {
       title: string;
       intro: string;
@@ -131,7 +134,10 @@ export interface LeadFormContent {
    *  these numbers, one per case; clearing the field resets the cycle. A new
    *  customer's number names its demo company (one of `demoNames`), which
    *  the start modal's company info icon fills first. */
-  demoPhones?: { phone: string; company?: string }[];
+  demoPhones?: { phone: string; company?: string; name?: string }[];
+  /** The default onboarding (the lead flow): the hero asks for the full name
+   *  and the phone number, then the company popup opens. */
+  leadFlow: { namePlaceholder: string; nameTooltip: string; nameError: string; phonePlaceholder: string };
   /** The modal Get My Quote opens, before the onboarding. */
   start: StartModalContent;
   /** The company-first onboarding (the default; the logo switches to the
@@ -344,6 +350,10 @@ export interface QuoteModalContent {
   caseMatches: QuoteCaseMatch[];
   /** The existing customer (Case D), found by their phone number. */
   returningCustomer: ReturningCustomer;
+  /** The lead flow's onboarding: Profile is skipped (the hero took the name
+   *  and number), `dropFields` leave the later steps, and the email moves to
+   *  Risk, just before the sum insured, with this help line. */
+  leadFlow: { emailHelp: string; dropFields: string[] };
   /** Ordered form steps; `stepIndex` walks these. */
   steps: QuoteStep[];
   /** The left-panel task-runner (index-aligned to `steps`). */

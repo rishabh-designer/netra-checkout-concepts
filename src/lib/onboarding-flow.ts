@@ -2,11 +2,16 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Which onboarding the landing runs: "company" (the default, the
- *  original: the legal name first, straight into the onboarding) or "phone"
- *  (the number first, then the start modal: new customers A to C, or an
- *  existing one, D). */
-export type OnboardingFlow = "phone" | "company";
+/** Which onboarding the landing runs:
+ *  - "lead" (the default): the name and number first, then the company
+ *    popup, then straight into Business (no Profile step); the number is
+ *    verified on the quotes page;
+ *  - "company": the legal name first, straight into the onboarding;
+ *  - "phone": the number first, then the start modal (new customers A to C,
+ *    or an existing one, D). */
+export type OnboardingFlow = "lead" | "company" | "phone";
+
+const FLOWS: OnboardingFlow[] = ["lead", "company", "phone"];
 
 const STORAGE_KEY = "bimanetra.onboardingFlow";
 const listeners = new Set<() => void>();
@@ -15,9 +20,10 @@ let flow: OnboardingFlow | null = null;
 function read(): OnboardingFlow {
   if (flow) return flow;
   try {
-    flow = window.sessionStorage.getItem(STORAGE_KEY) === "phone" ? "phone" : "company";
+    const saved = window.sessionStorage.getItem(STORAGE_KEY) as OnboardingFlow | null;
+    flow = saved && FLOWS.includes(saved) ? saved : "lead";
   } catch {
-    flow = "company";
+    flow = "lead";
   }
   return flow;
 }
@@ -30,16 +36,17 @@ function subscribe(fn: () => void) {
 }
 
 /**
- * Prototype switch between the two onboardings (the navbar's logo flips
- * it). Kept for the tab's session, so a reload stays on the same one.
+ * Prototype switch between the three onboardings (the navbar's logo steps
+ * through them: lead, company, phone, then lead again). Kept for the tab's
+ * session, so a reload stays on the same one.
  * Usage: const flow = useOnboardingFlow();  toggleOnboardingFlow();
  */
 export function useOnboardingFlow(): OnboardingFlow {
-  return useSyncExternalStore(subscribe, read, () => "company");
+  return useSyncExternalStore(subscribe, read, () => "lead");
 }
 
 export function toggleOnboardingFlow() {
-  flow = read() === "phone" ? "company" : "phone";
+  flow = FLOWS[(FLOWS.indexOf(read()) + 1) % FLOWS.length];
   try {
     window.sessionStorage.setItem(STORAGE_KEY, flow);
   } catch {

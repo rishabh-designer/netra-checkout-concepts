@@ -87,27 +87,34 @@
   position: relative;
 }
 
+/* The lead flow: the name over the number, each keeping its 28 help row
+   (Figma 2074:22728). */
+.leadFields {
+  display: flex;
+  flex-direction: column;
+}
+
 /* Its states from the new DSL (Peetal DSL 4749:769 to 4749:896), where they
    differ from the shared field (doubled class: outranks its own rules); the
    company-first flow's name field keeps the shared look.
    Hover: the brand stroke, the placeholder a shade darker. */
-.nameField.nameField[data-flow="phone"] [data-status="empty"]:hover {
+.nameField.nameField:is([data-flow="phone"], [data-flow="lead"]) [data-status="empty"]:hover {
   border-bottom-color: var(--color-brand-primary);
 }
 
-.nameField.nameField[data-flow="phone"] [data-status="empty"]:hover input::placeholder {
+.nameField.nameField:is([data-flow="phone"], [data-flow="lead"]) [data-status="empty"]:hover input::placeholder {
   color: var(--color-label-placeholder);
 }
 
 /* Typing and Error: the number in dark ink. */
-.nameField.nameField[data-flow="phone"] [data-status="empty"]:focus-within,
-.nameField.nameField[data-flow="phone"] [data-status="error"] {
+.nameField.nameField:is([data-flow="phone"], [data-flow="lead"]) [data-status="empty"]:focus-within,
+.nameField.nameField:is([data-flow="phone"], [data-flow="lead"]) [data-status="error"] {
   --field-ink: var(--color-label-primary);
 }
 
 /* Prefilled (the demo number): white, the resting grey stroke, dark ink,
    the purple check. */
-.nameField.nameField[data-flow="phone"] [data-status="userFilled"] {
+.nameField.nameField:is([data-flow="phone"], [data-flow="lead"]) [data-status="userFilled"] {
   border-bottom-color: var(--color-input-stroke);
   background: var(--color-card);
   --field-ink: var(--color-label-primary);

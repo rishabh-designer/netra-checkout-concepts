@@ -283,11 +283,19 @@ export const mockProductPageContent: ProductPageContent = {
     // a number per case, A → B → C → D. A new customer's (A to C) carries
     // its company: the start modal's company info icon fills that one first.
     demoPhones: [
-      { phone: "9008600661", company: "Pepe Jeans Innerfashion Private Limited" },
-      { phone: "9007296854", company: "Sabyasachi Calcutta LLP" },
-      { phone: "9830315312", company: "Studio Two Rupees LLP" },
-      { phone: "6261447476" },
+      { phone: "9008600661", company: "Pepe Jeans Innerfashion Private Limited", name: "Amit Sharma" },
+      { phone: "9007296854", company: "Sabyasachi Calcutta LLP", name: "Sabyasachi Mukherjee" },
+      { phone: "9830315312", company: "Studio Two Rupees LLP", name: "Ashlen Singh" },
+      { phone: "6261447476", name: "Chandra Subhash" },
     ],
+    // The default flow (Figma 2074:22728): the name and number first; either
+    // field's info icon cycles the demo customers above (A → B → C → D).
+    leadFlow: {
+      namePlaceholder: "Enter Full Name",
+      nameTooltip: "The name we'll put on your quotes and your policy.",
+      nameError: "Enter your full name",
+      phonePlaceholder: "0000 000 000",
+    },
     // The default flow: the legal name first (the logo switches to the
     // phone first).
     companyFlow: {
@@ -312,6 +320,7 @@ export const mockProductPageContent: ProductPageContent = {
         companyLabel: "Select Your Company",
         companyPlaceholder: "Select your company",
         companyTooltip: "The companies on your BimaKavach account.",
+        addLabel: "Add a New Company",
         confirm: {
           title: "Confirm Company",
           intro: "We've fetched the details to verify your company. Choose the one that's yours. You can use its CIN to tell which one it is.",
@@ -420,6 +429,12 @@ export const mockProductPageContent: ProductPageContent = {
           values: { type: "Partnership Firm", business: "Retail & Wholesale", turnover: "Up to ₹1 Cr", cin: "AAKFC8831J", coverage: "₹10 Cr" },
         },
       ],
+    },
+    // The lead flow: no Profile step and no PAN in Business (it's read from
+    // the uploads at checkout); the email is asked in Risk instead.
+    leadFlow: {
+      emailHelp: "Your email address helps us give you the best experience",
+      dropFields: ["cin"],
     },
     stepperLabels: ["Profile", "Business", "Risk"],
     ctaLabel: "Get Instant Quotes",

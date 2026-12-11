@@ -16,6 +16,8 @@ import { BotIntro } from "../BotIntro";
 import { RiskScoreBadge } from "../RiskScore";
 import type { UpgradeStage } from "../UpgradeBanner";
 import { QuotesFeed } from "../QuotesFeed";
+import { PhoneVerify } from "../PhoneVerify";
+import { LEAD_FIRST_STEP, leadFlowContent } from "@/lib/lead-flow";
 import { QuotesSkeleton } from "../QuotesSkeleton";
 import { QuotesChat, useQuotesChat } from "../QuotesChat";
 import { AskNetra } from "../AskNetra";
@@ -63,8 +65,16 @@ export function QuotesView(props: QuotesViewProps) {
   return hydrated ? <QuotesScreen {...props} /> : null;
 }
 
-function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
+function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const { result, setResult } = useQuoteFlow();
+  // The lead flow never asks for the PAN (it's read at checkout), so Your
+  // Details leaves out the rows it skips.
+  const content = useMemo(() => {
+    if (!result?.leadFlow) return pageContent;
+    const skipped = new Set(quoteModal.leadFlow.dropFields);
+    const rows = pageContent.detailsPanel.rows.filter((r) => !r.key || !skipped.has(r.key));
+    return { ...pageContent, detailsPanel: { ...pageContent.detailsPanel, rows } };
+  }, [pageContent, quoteModal, result?.leadFlow]);
   const values = result?.values;
   // Every price on the page follows this business's cover and turnover: the
   // flow's answers, else the Your Details defaults (off-flow), so the prices
@@ -96,7 +106,13 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
   const [editOpen, setEditOpen] = useState(false);
   // Bumped on each Edit Details save → re-runs the loading skeleton.
   const [loadKey, setLoadKey] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [timerLoading, setLoading] = useState(true);
+  // The lead flow: the number is verified first (the popup over the
+  // skeleton); ‹ there reopens the onboarding on Risk to check the details.
+  const verifying = !!result?.verifyPhone;
+  const [checking, setChecking] = useState(false);
+  const loading = timerLoading || verifying;
+  const flowContent = useMemo(() => (result?.leadFlow ? leadFlowContent(quoteModal) : quoteModal), [result?.leadFlow, quoteModal]);
   // The Gold Quote waits behind the Reveal slot for the customer to open.
   // Cases A and B arrive nearly verified, so the banner finishes the count
   // from 89% as the page loads and the slot turns live. Held here so an
@@ -356,17 +372,50 @@ function QuotesScreen({ content, quoteModal }: QuotesViewProps) {
         />
       )}
 
+      {/* The lead flow's phone check: the quotes wait behind the skeleton. */}
+      {result?.leadFlow && (
+        <PhoneVerify
+          open={verifying && !checking}
+          content={content.phoneVerify}
+          name={(values?.["fullName"] ?? "").trim().split(/\s+/)[0] ?? ""}
+          phone={values?.["phone"] ?? ""}
+          onBack={() => setChecking(true)}
+          onVerified={(phone) => result && setResult({ ...result, values: { ...result.values, phone }, verifyPhone: false })}
+        />
+      )}
+
+      {/* Back from the phone check: the onboarding again, on Risk, every
+          step's research already in. Get Instant Quotes returns to it. */}
+      {result?.leadFlow && (
+        <QuoteModal
+          open={checking}
+          content={flowContent}
+          caseId={caseId ?? "C"}
+          companyName={result.companyName}
+          initialValues={values}
+          firstStep={LEAD_FIRST_STEP}
+          initialStep={flowContent.steps.length - 1}
+          resume
+          onClose={() => setChecking(false)}
+          onComplete={(next) => {
+            setResult({ ...result, values: next, reportInterest: next["reportInterest"] ?? "" });
+            setChecking(false);
+          }}
+        />
+      )}
+
       {/* Edit Details — the quote form only (no AI-search column), prefilled. */}
       <QuoteModal
         open={editOpen}
         formOnly
-        content={quoteModal}
+        content={flowContent}
         caseId={caseId ?? "C"}
         companyName={result?.companyName ?? ""}
         initialValues={values}
         onClose={() => setEditOpen(false)}
         onComplete={(next) => {
           setResult({
+            ...result,
             companyName: result?.companyName ?? "",
             caseId: flowCase ?? "C",
             values: next,

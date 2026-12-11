@@ -23,6 +23,11 @@ export interface QuoteFlowResult {
   values: Record<string, string>;
   /** The Risk-Report Yes/No answer ("Yes" | "No" | ""). */
   reportInterest: string;
+  /** Came through the lead flow (no Profile step, no PAN, email in Risk). */
+  leadFlow?: boolean;
+  /** The number still needs its OTP: the quotes page holds the skeleton
+   *  and asks for it first. */
+  verifyPhone?: boolean;
 }
 
 interface QuoteFlowStore {

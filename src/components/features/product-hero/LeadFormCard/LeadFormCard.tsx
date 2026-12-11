@@ -1,7 +1,7 @@
 "use client";
 
 import { NetraBot, type NetraBotHandle } from "@/components/ui/NetraBot";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { withCase } from "@/lib/case-route";
 import type { LeadFormContent, QuoteCaseMatch, QuoteModalContent } from "@/types/productPage";
@@ -9,6 +9,7 @@ import type { QuotesPreview } from "@/types/quotesPage";
 import { QuotesBackdrop } from "@/components/features/quotes/QuotesBackdrop";
 import { dataCase, useQuoteFlow, type FlowCaseId } from "@/lib/quote-flow";
 import { useOnboardingFlow } from "@/lib/onboarding-flow";
+import { LEAD_FIRST_STEP, leadFlowContent } from "@/lib/lead-flow";
 import { cn, formatPhone } from "@/lib/utils";
 import { IndicatorBadge } from "@/components/ui/IndicatorBadge";
 import { InteractiveInput } from "@/components/ui/InteractiveInput";
@@ -51,11 +52,13 @@ function resolveCase(name: string, matches: QuoteCaseMatch[]): { caseId: QuoteCa
 
 /**
  * LeadFormCard — pricing headline, the "New | Personalise my quote" banner,
- * the lead field, animated CTA, and the logo wall. By default the field
- * takes the company name, which routes the onboarding to Case A / B / C
- * (sent empty, it shows an error). The phone-first flow (the navbar's logo
- * switches to it) takes the number and opens the start modal: an existing
- * customer's goes on as Case D, a new customer's company name to A / B / C.
+ * the lead fields, animated CTA, and the logo wall. The navbar's logo steps
+ * through three onboardings:
+ * - lead (the default, Figma 2074:22728): the full name and number, then the
+ *   company popup (an existing customer, D, picks or adds a company; a new
+ *   name routes to A / B / C), then the onboarding from Business;
+ * - company: the legal name, which routes straight to Case A / B / C;
+ * - phone: the number, then the start modal (D, or a new company: A / B / C).
  * Usage: <LeadFormCard content={leadForm} quoteModal={quoteModal} />
  */
 /** What NetraBot does over each What Is BimaNetra? point: searches (looking
@@ -72,6 +75,12 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
   // The hero asks for the phone number (digits only): it tells an existing
   // customer (Case D) from a new one in the start modal, which opens first.
   const [phone, setPhone] = useState("");
+  // The lead flow: the customer's full name, over the number.
+  const [fullName, setFullName] = useState("");
+  const [fullNameError, setFullNameError] = useState(false);
+  const lead = flow === "lead";
+  // The lead flow's onboarding: from Business, no PAN, the email in Risk.
+  const leadContent = useMemo(() => leadFlowContent(quoteModal), [quoteModal]);
   // The company-first flow: the legal name, with the MCA type-ahead; sent
   // empty, it shows the error until typed in.
   const [companyName, setCompanyName] = useState("");
@@ -120,6 +129,10 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
     setDemoIndex(next);
     setPhone(phones[next].phone);
     setPhoneError(false);
+    if (lead) {
+      setFullName(phones[next].name ?? "");
+      setFullNameError(false);
+    }
     setPrefilled(true);
     // Back to the field, so Enter goes on to the quote (not the icon again).
     phoneFieldRef.current?.querySelector("input")?.focus();
@@ -127,6 +140,9 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
 
   const phoneOk = phone.length === 10;
   const handleSubmit = () => {
+    // Already under way: the Enter that continued in the popup lands here
+    // too once focus returns to the CTA, and mustn't reopen it.
+    if (startOpen || modalOpen) return;
     emitHeroPulse("submit");
     // Company first: the name routes to Case A, B or C, straight into the
     // onboarding.
@@ -142,10 +158,10 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
       setModalOpen(true);
       return;
     }
-    if (!phoneOk) {
-      setPhoneError(true);
-      return;
-    }
+    const nameOk = !!fullName.trim();
+    if (lead && !nameOk) setFullNameError(true);
+    if (!phoneOk) setPhoneError(true);
+    if (!phoneOk || (lead && !nameOk)) return;
     preloadQuoteModal();
     setStartOpen(true);
   };
@@ -153,15 +169,18 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
   // The start modal's Continue: an existing customer runs as Case D with
   // their details on file; a new one's name routes to Case A, B or C.
   const startOnboarding = (choice: StartChoice) => {
+    // The lead flow carries the hero's name and number; the email is the
+    // customer's to type in Risk, so none comes from the account.
+    const given: Record<string, string> = lead ? { fullName: fullName.trim(), phone } : { phone };
     if (choice.kind === "returning") {
       setCaseId("D");
       setResolvedName(choice.legalName);
-      setPrefill({ ...quoteModal.returningCustomer.profile, ...choice.company.values, phone });
+      setPrefill(lead ? { ...choice.company.values, ...given } : { ...quoteModal.returningCustomer.profile, ...choice.company.values, ...given });
     } else {
       const { caseId: next, displayName } = resolveCase(choice.companyName, quoteModal.caseMatches);
       setCaseId(next);
       setResolvedName(displayName);
-      setPrefill({ phone });
+      setPrefill(given);
     }
     setStartOpen(false);
     setModalOpen(true);
@@ -170,7 +189,7 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
   // Enter with nothing focused (after a click on the page) opens the quote
   // too, once a number (or name) is in; inside a field or control, that
   // control decides.
-  const entered = flow === "company" ? companyName.trim() : phone;
+  const entered = flow === "company" ? companyName.trim() : lead ? fullName.trim() || phone : phone;
   const submitRef = useRef(handleSubmit);
   useEffect(() => {
     submitRef.current = handleSubmit;
@@ -195,6 +214,9 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
       caseId,
       values,
       reportInterest: values["reportInterest"] ?? "",
+      // The lead flow verifies the number on the quotes page, over the
+      // skeleton, before the quotes show.
+      ...(lead && { leadFlow: true, verifyPhone: true }),
     });
     setHandingOff(true);
     setModalOpen(false);
@@ -237,6 +259,61 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
               error={nameError ? content.companyFlow.emptyError : undefined}
               onFocus={preloadQuoteModal}
             />
+          ) : lead ? (
+            // The lead flow (Figma 2074:22728): the full name, then the number
+            // with "+91" always shown. Either info icon cycles the demo
+            // customers (name and number, A → B → C → D).
+            <div className={styles.leadFields}>
+              <InteractiveInput
+                size="lg"
+                placeholder={content.leadFlow.namePlaceholder}
+                name="name"
+                value={fullName}
+                onFocus={preloadQuoteModal}
+                onChange={(v) => {
+                  setFullName(v);
+                  setFullNameError(false);
+                  setPrefilled(false);
+                  emitHeroPulse("typing");
+                }}
+                status={fullNameError ? "error" : fullName.trim() ? (prefilled ? "userFilled" : "success") : "empty"}
+                helpText={fullNameError ? content.leadFlow.nameError : undefined}
+                helpTone="error"
+                showHelp
+                clearable
+                onClear={() => setDemoIndex(-1)}
+                infoTooltip={content.leadFlow.nameTooltip}
+                onInfoClick={cycleDemoPhone}
+                onSubmit={handleSubmit}
+              />
+              <InteractiveInput
+                size="lg"
+                placeholder={content.leadFlow.phonePlaceholder}
+                prefix={content.inputPrefix}
+                name="phone"
+                inputMode="tel"
+                value={formatPhone(phone)}
+                onFocus={preloadQuoteModal}
+                onBlur={() => {
+                  if (phone && !phoneOk) setPhoneError(true);
+                }}
+                onChange={(v) => {
+                  setPhone(formatPhone(v).replace(/\s/g, ""));
+                  setPhoneError(false);
+                  setPrefilled(false);
+                  emitHeroPulse("typing");
+                }}
+                status={phoneError ? "error" : prefilled && phoneOk ? "userFilled" : phoneOk ? "success" : "empty"}
+                helpText={phoneError ? content.phoneError : undefined}
+                helpTone="error"
+                showHelp
+                clearable
+                onClear={() => setDemoIndex(-1)}
+                infoTooltip={content.inputTooltip}
+                onInfoClick={cycleDemoPhone}
+                onSubmit={handleSubmit}
+              />
+            </div>
           ) : (
             <InteractiveInput
               size="lg"
@@ -297,11 +374,20 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
         onPhoneChange={setPhone}
         phoneMessage={quoteModal.validationMessages.phone ?? content.phoneError}
         onContinue={startOnboarding}
+        askPhone={!lead}
       />
       <QuoteModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        content={quoteModal}
+        content={lead ? leadContent : quoteModal}
+        // The lead flow starts on Business.
+        firstStep={lead ? LEAD_FIRST_STEP : 0}
+        // ‹ on the first step (there's no ×): back to the company popup (lead),
+        // the start modal (phone) or the hero (company).
+        onBack={() => {
+          setModalOpen(false);
+          if (flow !== "company") setStartOpen(true);
+        }}
         // An existing customer (D) runs on Case A's research and quotes.
         caseId={dataCase(caseId)}
         companyName={resolvedName}

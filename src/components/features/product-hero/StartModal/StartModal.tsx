@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { LeadFormContent, ReturningCompany, ReturningCustomer } from "@/types/productPage";
 import { SideDrawer } from "@/components/ui/SideDrawer";
-import { CloseButton, IconButton } from "@/components/ui/IconButton";
+import { IconButton } from "@/components/ui/IconButton";
 import { Chevron } from "@/components/icons/Chevron";
 import { InteractiveInput } from "@/components/ui/InteractiveInput";
 import { IkkatMark } from "@/components/ui/IkkatMark";
@@ -32,6 +32,9 @@ export interface StartModalProps {
   /** Continue's tooltip while the number is short. */
   phoneMessage: string;
   onContinue: (choice: StartChoice) => void;
+  /** The lead flow: the hero already took the number, so the popup asks
+   *  only for the company (Figma 2074:26812). Default true. */
+  askPhone?: boolean;
 }
 
 const digits = (v: string) => formatPhone(v).replace(/\s/g, "");
@@ -42,10 +45,12 @@ const digits = (v: string) => formatPhone(v).replace(/\s/g, "");
  * new one: "Welcome Back" (Figma 894:20648) lists their companies, then
  * Confirm Company (895:21298) has them pick its registered entity by CIN;
  * "Continue" (894:20939) takes a new customer's legal name, with the MCA
- * type-ahead. ‹ steps back (to the hero from the first step), × closes.
+ * type-ahead; an existing customer can also add a new company this way.
+ * The lead flow (askPhone false) asks only for the company: the hero took
+ * the number. There is no ×: ‹ steps back (to the hero from the first step).
  * Usage: <StartModal open={o} onClose={c} content={leadForm} customer={qm.returningCustomer} phone={p} onPhoneChange={setP} phoneMessage={msg} onContinue={go} />
  */
-export function StartModal({ open, onClose, content, customer, phone, onPhoneChange, phoneMessage, onContinue }: StartModalProps) {
+export function StartModal({ open, onClose, content, customer, phone, onPhoneChange, phoneMessage, onContinue, askPhone = true }: StartModalProps) {
   const reduced = useReducedMotion();
   const copy = content.start;
   const [confirming, setConfirming] = useState(false);
@@ -53,10 +58,14 @@ export function StartModal({ open, onClose, content, customer, phone, onPhoneCha
   const [accepted, setAccepted] = useState(false);
   const [picked, setPicked] = useState("");
   const [entity, setEntity] = useState(-1);
+  // An existing customer adding a company: the field takes a new legal name
+  // (with the MCA search), which routes as a new customer's does.
+  const [adding, setAdding] = useState(false);
   // Each opening starts on the first step (set during render, as it opens).
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
+    // (A company being added stays: ‹ from the onboarding comes back to it.)
     if (open) setConfirming(false);
   }
 
@@ -69,9 +78,9 @@ export function StartModal({ open, onClose, content, customer, phone, onPhoneCha
     ? [demoCompany, ...content.demoNames.filter((n) => n !== demoCompany)]
     : content.demoNames;
   const company = customer.companies.find((c) => c.name === picked);
-  const step = !returning ? "new" : confirming && company ? "confirm" : "returning";
+  const step = !returning || adding ? "new" : confirming && company ? "confirm" : "returning";
   const ready = step === "new" ? phoneOk && companyReady(name, accepted) : step === "returning" ? !!company : entity >= 0;
-  const title = step === "new" ? copy.newCustomer.title : step === "returning" ? copy.returning.title : copy.returning.confirm.title;
+  const title = step === "new" && !adding ? copy.newCustomer.title : step === "confirm" ? copy.returning.confirm.title : copy.returning.title;
 
   const next = () => {
     if (!ready) return;
@@ -79,10 +88,11 @@ export function StartModal({ open, onClose, content, customer, phone, onPhoneCha
     else if (step === "returning") setConfirming(true);
     else if (company) onContinue({ kind: "returning", company, legalName: company.entities[entity].legalName });
   };
-  const back = () => (step === "confirm" ? setConfirming(false) : onClose());
+  const back = () => (step === "confirm" ? setConfirming(false) : adding ? setAdding(false) : onClose());
 
   return (
-    <SideDrawer open={open} onClose={onClose} title={title} closeLabel={copy.closeLabel} width={474} placement="center" bare className={styles.panel}>
+    // No ×, Esc or scrim click before the quotes page: ‹ goes back instead.
+    <SideDrawer open={open} onClose={() => {}} title={title} closeLabel={copy.closeLabel} width={474} placement="center" bare className={styles.panel}>
       <div className={styles.modal}>
         <header className={styles.head}>
           <div className={styles.lead}>
@@ -91,7 +101,6 @@ export function StartModal({ open, onClose, content, customer, phone, onPhoneCha
             </IconButton>
             <h2 className={styles.title}>{title}</h2>
           </div>
-          <CloseButton label={copy.closeLabel} onClick={onClose} />
         </header>
 
         <AnimatePresence mode="wait" initial={false}>
@@ -110,33 +119,43 @@ export function StartModal({ open, onClose, content, customer, phone, onPhoneCha
               </>
             ) : (
               <>
-                <InteractiveInput
-                  size="lg"
-                  label={copy.phoneLabel}
-                  mandatory
-                  showHelp
-                  prefix={content.inputPrefix}
-                  name="phone"
-                  inputMode="tel"
-                  value={formatPhone(phone)}
-                  onChange={(v) => onPhoneChange(digits(v))}
-                  status={phoneOk ? "success" : "empty"}
-                  clearable
-                  infoTooltip={copy.phoneTooltip}
-                  onSubmit={next}
-                />
-                {returning ? (
+                {askPhone && (
+                  <InteractiveInput
+                    size="lg"
+                    label={copy.phoneLabel}
+                    mandatory
+                    showHelp
+                    prefix={content.inputPrefix}
+                    name="phone"
+                    inputMode="tel"
+                    value={formatPhone(phone)}
+                    onChange={(v) => onPhoneChange(digits(v))}
+                    status={phoneOk ? "success" : "empty"}
+                    clearable
+                    infoTooltip={copy.phoneTooltip}
+                    onSubmit={next}
+                  />
+                )}
+                {step === "returning" ? (
                   <InteractiveInput
                     size="lg"
                     label={copy.returning.companyLabel}
                     mandatory
                     showHelp
                     control="select"
-                    options={customer.companies.map((c) => c.name)}
+                    // Their companies, then a new one.
+                    options={[...customer.companies.map((c) => c.name), copy.returning.addLabel]}
                     placeholder={copy.returning.companyPlaceholder}
                     value={picked}
                     onChange={(v) => {
-                      setPicked(v);
+                      if (v === copy.returning.addLabel) {
+                        // We can't know which company they'll add: an empty
+                        // field to search or type it, nothing carried over.
+                        setAdding(true);
+                        setPicked("");
+                        setName("");
+                        setAccepted(false);
+                      } else setPicked(v);
                       setEntity(-1);
                     }}
                     status={company ? "success" : "empty"}

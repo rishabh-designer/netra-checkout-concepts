@@ -518,6 +518,31 @@ export interface QuotesPageContent {
   detailsPanel: DetailsPanelContent;
   feed: QuotesFeedContent;
   chat: QuotesChatContent;
+  phoneVerify: PhoneVerifyContent;
+}
+
+/** The lead flow's phone check (Figma 2075:32855, 2076:35695): it holds the
+ *  quotes behind the skeleton until the number is verified. */
+export interface PhoneVerifyContent {
+  title: string;
+  backLabel: string;
+  phoneLabel: string;
+  phoneTooltip: string;
+  phoneError: string;
+  otpLabel: string;
+  otpTooltip: string;
+  otpPlaceholder: string;
+  otpError: string;
+  /** `{name}` is the customer's first name. */
+  body: string;
+  sendLabel: string;
+  verifyLabel: string;
+  /** `{seconds}` counts down. */
+  resendIn: string;
+  resendLabel: string;
+  resendAfterSeconds: number;
+  /** The prototype's code. */
+  demoCode: string;
 }
 
 /** What the landing page needs to draw the Quotes page skeleton behind the

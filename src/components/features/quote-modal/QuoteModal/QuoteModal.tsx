@@ -98,6 +98,18 @@ export interface QuoteModalProps {
    *  modal leaves but the backdrop (the Quotes skeleton) stays up until the
    *  route swaps, so the page under it never shows through. */
   handingOff?: boolean;
+  /** The first step the customer sees (the lead flow skips Profile: 1).
+   *  Earlier steps count as done; their values come from `initialValues`. */
+  firstStep?: number;
+  /** Where it opens, from `firstStep` on (the quotes page's way back from
+   *  the phone check opens on Risk). Default: `firstStep`. */
+  initialStep?: number;
+  /** ‹ on the first step: back to what came before (the company popup).
+   *  None: no ‹ there. */
+  onBack?: () => void;
+  /** Reopened to check the details (from the phone check): every step's
+   *  research has already run, so nothing replays. */
+  resume?: boolean;
 }
 
 /**
@@ -121,6 +133,10 @@ export function QuoteModal({
   onComplete,
   backdrop,
   handingOff = false,
+  firstStep = 0,
+  initialStep,
+  onBack,
+  resume = false,
 }: QuoteModalProps) {
   const reduced = useReducedMotion();
   // Phones (≤900): the form is a bottom sheet (Figma 737:38615) that rises
@@ -171,7 +187,7 @@ export function QuoteModal({
     setEngineState((s) => (s === "open" || s === "intro" ? (reduced ? "closed" : "closing") : s));
   };
 
-  const [stepIndex, setStepIndex] = useState(0);
+  const [stepIndex, setStepIndex] = useState(initialStep ?? firstStep);
   const step = content.steps[stepIndex];
   const qc = step.cases[caseId];
   const lastStep = content.steps.length - 1;
@@ -201,10 +217,14 @@ export function QuoteModal({
   // (Re)opening resets the flow to the first step with fresh state.
   useEffect(() => {
     if (!open) return;
-    setStepIndex(0);
-    setValues({});
+    setStepIndex(initialStep ?? firstStep);
+    // Everything given before the modal (the lead flow's name and number,
+    // the details being checked) is in from the start, skipped steps too.
+    setValues(initialValues ? { ...initialValues } : {});
     setAffirmed(new Set());
     probedRef.current = new Set();
+    // Only on opening: what it opens with is read then.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   // Seed the current step's field values — merged, since field keys are unique
@@ -229,7 +249,7 @@ export function QuoteModal({
   // reduced motion and revisited steps start at rest.
   // The name is the customer's, and so are the declarations (Yes/No): neither waits on it.
   const researchKeys = useMemo(() => qc.fields.filter((f) => f.key !== "name" && !f.declared).map((f) => f.key), [qc.fields]);
-  const instant = formOnly || caseId === "C" || !!reduced || !!step.collectMode || probedRef.current.has(stepIndex);
+  const instant = formOnly || resume || caseId === "C" || !!reduced || !!step.collectMode || probedRef.current.has(stepIndex);
   const runKey = `${stepIndex}:${caseId}`;
   const probeMs = qc.search.body ? fetchDelay : Math.min(fetchDelay, EMPTY_PROBE_MS);
   const tl = useResearchTimeline({ runKey, active: open, instant, fieldKeys: researchKeys, probeMs });
@@ -304,7 +324,10 @@ export function QuoteModal({
   // Focus moves into the panel and stays there; Esc closes; the page behind
   // holds still; focus returns to the CTA that opened it.
   const panelRef = useRef<HTMLDivElement>(null);
-  useDialog({ open, onClose, panelRef });
+  // Nothing dismisses the onboarding until the quotes page is live: no ×,
+  // Esc or scrim click (‹ steps back instead). Edit Details, on the quotes
+  // page, closes as usual.
+  useDialog({ open, onClose, panelRef, closeOnEscape: formOnly });
 
   const allMandatoryFilled = (fields: QuoteModalField[]) =>
     fields.filter((f) => f.mandatory).every((f) => (values[f.key] ?? "").trim() !== "");
@@ -413,7 +436,8 @@ export function QuoteModal({
     window.setTimeout(advance, CELEBRATE_MS);
   };
   const handleBack = () => {
-    if (stepIndex > 0) setStepIndex((i) => i - 1);
+    if (stepIndex > firstStep) setStepIndex((i) => i - 1);
+    else onBack?.();
   };
 
   return (
@@ -435,7 +459,7 @@ export function QuoteModal({
         <motion.div
           key="overlay"
           className={cn(styles.overlay, formOnly && styles.overlayDrawer)}
-          onClick={onClose}
+          onClick={formOnly ? onClose : undefined}
           // Drawer (Edit Details): the scrim tints and blurs in as the panel
           // slides; the centred modal keeps its plain overlay fade.
           {...(formOnly
@@ -511,7 +535,7 @@ export function QuoteModal({
                     control on the right. */}
                 <header className={styles.header}>
                   <div className={styles.headerLead}>
-                    {stepIndex > 0 && !formOnly && (
+                    {(stepIndex > firstStep || !!onBack) && !formOnly && (
                       <IconButton label="Back" onClick={handleBack}>
                         <ChevronLeft />
                       </IconButton>
@@ -533,11 +557,13 @@ export function QuoteModal({
                         >
                           {content.stepperLabels[stepIndex]}
                         </h2>
-                        <StepPills steps={content.stepperLabels} active={stepIndex} />
+                        {/* Only the steps the customer walks (the lead flow's
+                            start at Business). */}
+                        <StepPills steps={content.stepperLabels.slice(firstStep)} active={stepIndex - firstStep} />
                       </>
                     )}
                   </div>
-                  <CloseButton label="Close" onClick={onClose} />
+                  {formOnly && <CloseButton label="Close" onClick={onClose} />}
                 </header>
 
                 <AnimatePresence mode="wait" initial={false}>
@@ -734,9 +760,10 @@ function Field({
   // guess (fuzzy); it disappears once the user corrects it to success. A
   // success- or basic-tone help line shows only on success. Row stays reserved regardless.
   const onResolved = field.helpTone === "success" || field.helpTone === "basic";
+  // The customer's own answer (the lead flow's email) keeps its line throughout.
   const visibleHelp =
     field.helpText &&
-    (onResolved ? uiStatus === "success" : uiStatus === "fuzzy")
+    (field.declared || (onResolved ? uiStatus === "success" : uiStatus === "fuzzy"))
       ? field.helpText
       : undefined;
 

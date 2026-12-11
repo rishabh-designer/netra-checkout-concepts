@@ -306,6 +306,26 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
 /** Fixture for the Quotes results page (Figma node 309:33542). The detailsPanel
  *  rows carry flow-field `key`s so live entries override the Case-C defaults. */
 export const mockQuotesPageContent: QuotesPageContent = {
+  // The lead flow's phone check, over the skeleton (Figma 2075:32855 and
+  // 2076:35695). The prototype's code is 123456.
+  phoneVerify: {
+    title: "Before You Insure",
+    backLabel: "Back",
+    phoneLabel: "Verify Phone Number",
+    phoneTooltip: "We'll send a one-time code to this number.",
+    phoneError: "Enter your 10-digit phone number",
+    otpLabel: "Verify OTP",
+    otpTooltip: "Enter the 6-digit code we sent to your phone.",
+    otpPlaceholder: "Enter 6-digit OTP",
+    otpError: "That code doesn't match. Try again.",
+    body: "Hey {name}. Before you can view your customised quotes, verify your phone number so we know it's you.",
+    sendLabel: "Send OTP",
+    verifyLabel: "Verify OTP",
+    resendIn: "Resend OTP in {seconds} seconds",
+    resendLabel: "Resend OTP",
+    resendAfterSeconds: 30,
+    demoCode: "123456",
+  },
   header: {
     logoSrc: "/figma/logotype.svg",
     logoAlt: "BimaKavach",

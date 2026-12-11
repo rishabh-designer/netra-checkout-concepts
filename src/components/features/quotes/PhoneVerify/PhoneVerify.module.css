@@ -1,0 +1,121 @@
+/* The phone check (Figma 2075:32855): r32, a hairline of soft orange, an
+   orange glow, and a white face warmed at its top and foot. */
+.panel.panel[data-bare] {
+  border: var(--border-hairline) solid var(--color-brand-secondary-border);
+  border-radius: var(--radius-32);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--color-brand-secondary) 12%, transparent);
+  background: linear-gradient(
+    189deg,
+    var(--color-brand-secondary-subtle) 5%,
+    var(--color-card) 17%,
+    var(--color-card) 81%,
+    var(--color-brand-secondary-subtle) 93%
+  );
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 20 round, no padding underneath (the footer's rule follows). */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: var(--spacing-20) var(--spacing-20) 0;
+}
+
+/* ‹ and the title, 12 apart. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-weight: 400;
+  /* Instrument Serif keeps its own spacing, not Anek's. */
+  letter-spacing: 0;
+  font-size: var(--font-size-heading-sm);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The code, spaced out digit by digit. */
+.code input {
+  letter-spacing: 0.3em;
+}
+
+.code input::placeholder {
+  letter-spacing: 0;
+}
+
+/* "Resend OTP in 10 seconds", right-aligned in caps (10, SemiBold). */
+.resend {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--spacing-12) var(--spacing-8);
+  font-size: var(--font-size-50);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-label-primary);
+}
+
+.resendLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--color-brand-primary);
+  cursor: pointer;
+}
+
+.resendLink:hover {
+  text-decoration: underline;
+}
+
+/* The greeting, grey (12, Medium). */
+.body {
+  padding: var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.3;
+  color: var(--color-label-tertiary);
+}
+
+/* A hairline, then the button on the warm foot (16/20). */
+.foot {
+  padding: var(--spacing-16) var(--spacing-20);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: 0 0 var(--radius-32) var(--radius-32);
+}
+
+/* Figma's larger button: 20/36 and an 18 label. */
+.cta {
+  padding: var(--spacing-20) calc(var(--spacing-32) + var(--spacing-4));
+  font-size: var(--font-size-300);
+}
+
+@media (max-width: 700px) {
+  .main {
+    padding: var(--spacing-16) var(--spacing-16) 0;
+  }
+
+  .foot {
+    padding: var(--spacing-16);
+  }
+}
