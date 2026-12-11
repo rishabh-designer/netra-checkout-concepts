@@ -26,10 +26,14 @@ function companyFields(
   place: string,
   address: string,
   addressStatus: CheckoutField["status"] = status,
+  // `readOnly`: nothing on file, so all three are locked and filled only by
+  // reading the uploaded GST certificate or PAN card (no typing).
+  readOnly = false,
 ): CheckoutField[] {
-  const pin: CheckoutField = { key: "pincode", label: "Pincode", mandatory: true, control: "text", value: pincode, status, placeholder: "Enter Pincode", inputMode: "numeric", maxLength: 6, validate: "pincode" };
-  const plc: CheckoutField = { key: "place", label: "Place of Incorporation", mandatory: true, control: "select", value: place, status, placeholder: "Select Place of Incorporation", options: PLACES };
-  const addr: CheckoutField = { key: "address", label: "Address", mandatory: true, control: "textarea", value: address, status: addressStatus, placeholder: "Enter your company's registered address" };
+  const locked = readOnly || undefined;
+  const pin: CheckoutField = { key: "pincode", label: "Pincode", mandatory: true, control: "text", value: pincode, status, placeholder: "Enter Pincode", inputMode: "numeric", maxLength: 6, validate: "pincode", locked };
+  const plc: CheckoutField = { key: "place", label: "Place of Incorporation", mandatory: true, control: "select", value: place, status, placeholder: "Select Place of Incorporation", options: PLACES, locked };
+  const addr: CheckoutField = { key: "address", label: "Address", mandatory: true, control: "textarea", value: address, status: addressStatus, placeholder: "Enter your company's registered address", locked };
   return [pin, plc, addr];
 }
 
@@ -148,8 +152,9 @@ export const mockCheckoutContent: CheckoutContent = {
         // B: pincode and place verified; the address is a web guess (fuzzy)
         // for the customer to check.
         B: companyFields("verified", "700029", "Kolkata, West Bengal", "1st Floor, 4B Panditia Road, Ballygunge, Kolkata, West Bengal 700029", "fuzzy"),
-        // C: nothing found, entered by hand.
-        C: companyFields("empty", "", "", ""),
+        // C: nothing on file. Locked and empty until a GST certificate or PAN
+        // card is uploaded: reading it fills all three.
+        C: companyFields("empty", "", "", "", "empty", true),
         // D: an existing customer's (CS Enterprise), on file and verified.
         D: companyFields("verified", "452001", "Indore, Madhya Pradesh", "2nd Floor, 14 Ratlam Kothi, Indore, Madhya Pradesh 452001"),
       },
