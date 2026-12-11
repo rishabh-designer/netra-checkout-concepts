@@ -104,9 +104,9 @@ export interface QuoteModalProps {
   /** Where it opens, from `firstStep` on (the quotes page's way back from
    *  the phone check opens on Risk). Default: `firstStep`. */
   initialStep?: number;
-  /** ‹ on the first step: back to what came before (the company popup).
-   *  None: no ‹ there. */
-  onBack?: () => void;
+  /** ‹ on the first step: back to what came before (the company popup),
+   *  with the answers so far. None: no ‹ there. */
+  onBack?: (values: Record<string, string>) => void;
   /** Reopened to check the details (from the phone check): every step's
    *  research has already run, so nothing replays. */
   resume?: boolean;
@@ -437,7 +437,7 @@ export function QuoteModal({
   };
   const handleBack = () => {
     if (stepIndex > firstStep) setStepIndex((i) => i - 1);
-    else onBack?.();
+    else onBack?.(values);
   };
 
   return (

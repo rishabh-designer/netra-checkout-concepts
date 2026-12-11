@@ -8,6 +8,15 @@ export function cn(...inputs: ClassValue[]): string {
 /** Indian mobile number as "xxxx xxx xxx": keeps digits only, drops a pasted
  *  country code / trunk prefix ("+91…", "0…"), caps at 10, and groups 4-3-3 as
  *  the user types (e.g. "9007296854" → "9007 296 854"). */
+/** Puts the customer's first name in for "{name}" ("{name}, we've …").
+ *  With no name (off-flow), the greeting drops and the sentence starts
+ *  capitalised ("We've …"). */
+export function withFirstName(text: string, fullName?: string): string {
+  const first = (fullName ?? "").trim().split(/\s+/)[0];
+  if (first) return text.replace("{name}", first);
+  return text.replace(/\{name\},\s*(.)/, (_, c: string) => c.toUpperCase());
+}
+
 export function formatPhone(value: string): string {
   let d = value.replace(/\D/g, "");
   if (d.length > 10 && d.startsWith("91")) d = d.slice(2);

@@ -200,6 +200,8 @@
 }
 
 .value {
+  /* A long email breaks rather than running past the panel. */
+  overflow-wrap: anywhere;
   font-size: var(--font-size-100);
   font-weight: 500;
   letter-spacing: var(--track-500);

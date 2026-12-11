@@ -21,11 +21,15 @@ export interface PhoneVerifyProps {
   phone: string;
   /** The code matched: hands on the number (corrected here, if it was). */
   onVerified: (phone: string) => void;
-  /** ‹ on the first step: back to the onboarding, to check the details. */
-  onBack: () => void;
+  /** ‹ on the first step: back to the onboarding, to check the details,
+   *  with the number as it stands (a correction is kept). */
+  onBack: (phone: string) => void;
 }
 
 const digits = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
+/** As the hero takes it: a pasted "+91 98765 43210" (or a leading 0) keeps
+ *  the 10-digit number. */
+const phoneDigits = (v: string) => formatPhone(v).replace(/\s/g, "");
 
 /**
  * PhoneVerify — the lead flow's phone check, over the quotes skeleton
@@ -78,7 +82,7 @@ export function PhoneVerify({ open, content, name, phone: given, onVerified, onB
     if (code !== content.demoCode) return setCodeError(true);
     onVerified(phone);
   };
-  const back = () => (step === "otp" ? setStep("phone") : onBack());
+  const back = () => (step === "otp" ? setStep("phone") : onBack(phone));
   const body = <p className={styles.body}>{content.body.replace("{name}", name)}</p>;
 
   return (
@@ -113,7 +117,7 @@ export function PhoneVerify({ open, content, name, phone: given, onVerified, onB
                     inputMode="tel"
                     value={formatPhone(phone)}
                     onChange={(v) => {
-                      setPhone(digits(v, 10));
+                      setPhone(phoneDigits(v));
                       setPhoneError(false);
                     }}
                     status={phoneError ? "error" : phoneOk ? "userFilled" : "empty"}
@@ -159,7 +163,7 @@ export function PhoneVerify({ open, content, name, phone: given, onVerified, onB
                   </div>
                   <div className={styles.resend}>
                     {wait > 0 ? (
-                      <span>{content.resendIn.replace("{seconds}", String(wait))}</span>
+                      <span>{(wait === 1 ? content.resendInOne : content.resendIn).replace("{seconds}", String(wait))}</span>
                     ) : (
                       <button type="button" className={styles.resendLink} onClick={send}>
                         {content.resendLabel}

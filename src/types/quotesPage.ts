@@ -21,6 +21,8 @@ export interface QuoteDetailRow {
   label: string;
   value: string;
   key?: string;
+  /** Before the value (the phone number's "+91"); the number is spaced 4-3-3. */
+  prefix?: string;
 }
 
 /** The "Ready to Upgrade?" banner under the details list (progress + Notify Me). */
@@ -539,6 +541,8 @@ export interface PhoneVerifyContent {
   verifyLabel: string;
   /** `{seconds}` counts down. */
   resendIn: string;
+  /** The last second. */
+  resendInOne: string;
   resendLabel: string;
   resendAfterSeconds: number;
   /** The prototype's code. */

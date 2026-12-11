@@ -1,6 +1,7 @@
 "use client";
 
 import { scoreWord } from "@/lib/score-band";
+import { withFirstName } from "@/lib/utils";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { QuotesPageContent } from "@/types/quotesPage";
@@ -352,7 +353,7 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
             setIntroDone(true);
           }}
           title={panel.upgraded.titleByCase?.[caseId] || panel.upgraded.title}
-          body={(panel.upgraded.bodyByCase?.[caseId] || panel.upgraded.body).replace("{company}", introCompany)}
+          body={withFirstName(panel.upgraded.bodyByCase?.[caseId] || panel.upgraded.body, values?.["fullName"]).replace("{company}", introCompany)}
           badge={
             <RiskScoreBadge
               score={scoreWord(panel.score.byCase[caseId], panel.score.bands)}
@@ -379,7 +380,11 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
           content={content.phoneVerify}
           name={(values?.["fullName"] ?? "").trim().split(/\s+/)[0] ?? ""}
           phone={values?.["phone"] ?? ""}
-          onBack={() => setChecking(true)}
+          onBack={(phone) => {
+            // A number corrected here is kept for when they come back.
+            if (phone !== values?.["phone"]) setResult({ ...result, values: { ...result.values, phone } });
+            setChecking(true);
+          }}
           onVerified={(phone) => result && setResult({ ...result, values: { ...result.values, phone }, verifyPhone: false })}
         />
       )}

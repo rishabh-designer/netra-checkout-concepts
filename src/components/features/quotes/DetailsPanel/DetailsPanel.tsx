@@ -1,6 +1,7 @@
 "use client";
 
 import { scoreWord } from "@/lib/score-band";
+import { formatPhone, withFirstName } from "@/lib/utils";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import type { DetailsPanelContent } from "@/types/quotesPage";
@@ -166,8 +167,9 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
     tabRefs.current[n]?.focus();
   };
 
-  // The banners' copy names the business: "We've verified Pepe Jeans …".
-  const named = (text: string) => text.replace("{company}", companyName || content.companyFallback);
+  // The banners' copy greets the customer and names the business:
+  // "Amit, we've verified Pepe Jeans …".
+  const named = (text: string) => withFirstName(text, values?.["fullName"]).replace("{company}", companyName || content.companyFallback);
   const scored = !!caseId && caseId !== "C" && !noRecords;
   const score = scoreWord(scored ? content.score.byCase[caseId] : content.score.byCase.C, content.score.bands);
   const n = content.score.listLength;
@@ -323,10 +325,11 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
             )}
             {content.rows.map((row) => {
               const live = row.key ? values?.[row.key]?.trim() : "";
+              const shown = live || row.value;
               return (
                 <div key={row.label} className={styles.row}>
                   <dt className={styles.label}>{row.label}</dt>
-                  <dd className={styles.value}>{live || row.value}</dd>
+                  <dd className={styles.value}>{row.prefix ? `${row.prefix} ${formatPhone(shown)}` : shown}</dd>
                 </div>
               );
             })}

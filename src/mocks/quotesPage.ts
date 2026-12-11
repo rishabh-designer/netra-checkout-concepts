@@ -322,6 +322,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     sendLabel: "Send OTP",
     verifyLabel: "Verify OTP",
     resendIn: "Resend OTP in {seconds} seconds",
+    resendInOne: "Resend OTP in 1 second",
     resendLabel: "Resend OTP",
     resendAfterSeconds: 30,
     demoCode: "123456",
@@ -423,6 +424,10 @@ export const mockQuotesPageContent: QuotesPageContent = {
     companyLabel: "Quotes for",
     companyInfo: "These quotes are for this company, as registered with the MCA. For a different company, start a new quote.",
     rows: [
+      // The customer's own details first, as Edit Details lists them.
+      { label: "Full Name", value: "Ashlen Singh", key: "fullName" },
+      { label: "Phone Number", value: "9830315312", key: "phone", prefix: "+91" },
+      { label: "Email Address", value: "cdo@studio2rs.in", key: "email" },
       { label: "Company Type", value: "Private Limited Company", key: "type" },
       { label: "Type of Business", value: "IT & Digital Businesses", key: "business" },
       { label: "Company's Annual Turnover", value: "₹50 Cr to ₹250 Cr", key: "turnover" },
@@ -433,7 +438,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     ],
     upgrade: {
       title: "Ready to Upgrade?",
-      body: "We're verifying {company} now and are preparing your Personalised Quote. We'll let you know when it's ready.",
+      body: "{name}, we're verifying {company} now and are preparing your Personalised Quote. We'll let you know when it's ready.",
       percent: 29,
       timeLeft: "Arriving Soon",
       ctaLabel: "Notify Me",
@@ -446,7 +451,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     },
     noRecords: {
       title: "Want a Sharper Price?",
-      body: "We couldn't find public records to verify {company}, so these are standard quotes. Our experts can help you find the right cover.",
+      body: "{name}, we couldn't find public records to verify {company}, so these are standard quotes. Our experts can help you find the right cover.",
       ctaLabel: "Speak to an Expert",
       ctaHref: "tel:+919007296854",
       webCtaLabel: "Book a Call",
@@ -454,14 +459,14 @@ export const mockQuotesPageContent: QuotesPageContent = {
     },
     upgraded: {
       title: "You're Upgraded!",
-      body: "We've verified {company} and priced your Personalised Quote.",
+      body: "{name}, we've verified {company} and priced your Personalised Quote.",
       titleByCase: { B: "We're Upgrading You!" },
       titleCtaByCase: {
         A: { label: "View Risk Report", notice: "viewReport" },
         B: { label: "Notify Me", notice: "notifyReport" },
       },
       bodyByCase: {
-        B: "We've verified parts of {company} and drafted your Personalised Quote. It gets its price and insurer once your Customised Risk Report is ready.",
+        B: "{name}, we've verified parts of {company} and drafted your Personalised Quote. It gets its price and insurer once your Customised Risk Report is ready.",
       },
       resetLabel: "Reset the upgrade demo",
     },

@@ -166,22 +166,36 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
     setStartOpen(true);
   };
 
+  // The answers given before ‹ went back to the company popup, by company:
+  // continuing with the same one picks up where they were.
+  const draftRef = useRef<{ key: string; values: Record<string, string> } | null>(null);
+  const [resumed, setResumed] = useState(false);
+
   // The start modal's Continue: an existing customer runs as Case D with
   // their details on file; a new one's name routes to Case A, B or C.
   const startOnboarding = (choice: StartChoice) => {
     // The lead flow carries the hero's name and number; the email is the
     // customer's to type in Risk, so none comes from the account.
     const given: Record<string, string> = lead ? { fullName: fullName.trim(), phone } : { phone };
+    let next: FlowCaseId;
+    let name: string;
+    let base: Record<string, string>;
     if (choice.kind === "returning") {
-      setCaseId("D");
-      setResolvedName(choice.legalName);
-      setPrefill(lead ? { ...choice.company.values, ...given } : { ...quoteModal.returningCustomer.profile, ...choice.company.values, ...given });
+      next = "D";
+      name = choice.legalName;
+      base = lead ? choice.company.values : { ...quoteModal.returningCustomer.profile, ...choice.company.values };
     } else {
-      const { caseId: next, displayName } = resolveCase(choice.companyName, quoteModal.caseMatches);
-      setCaseId(next);
-      setResolvedName(displayName);
-      setPrefill(given);
+      const resolved = resolveCase(choice.companyName, quoteModal.caseMatches);
+      next = resolved.caseId;
+      name = resolved.displayName;
+      base = {};
     }
+    // The same company as before ‹: its answers come back (research done).
+    const draft = draftRef.current?.key === `${next}|${name}` ? draftRef.current.values : undefined;
+    setCaseId(next);
+    setResolvedName(name);
+    setPrefill({ ...base, ...draft, ...given });
+    setResumed(!!draft);
     setStartOpen(false);
     setModalOpen(true);
   };
@@ -284,7 +298,12 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
                 onClear={() => setDemoIndex(-1)}
                 infoTooltip={content.leadFlow.nameTooltip}
                 onInfoClick={cycleDemoPhone}
-                onSubmit={handleSubmit}
+                // Enter with the number still to come moves on to it (no
+                // error on a field they haven't reached yet).
+                onSubmit={() => {
+                  if (fullName.trim() && !phoneOk) phoneFieldRef.current?.querySelector<HTMLInputElement>('input[name="phone"]')?.focus();
+                  else handleSubmit();
+                }}
               />
               <InteractiveInput
                 size="lg"
@@ -384,7 +403,8 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
         firstStep={lead ? LEAD_FIRST_STEP : 0}
         // ‹ on the first step (there's no ×): back to the company popup (lead),
         // the start modal (phone) or the hero (company).
-        onBack={() => {
+        onBack={(values) => {
+          draftRef.current = { key: `${caseId}|${resolvedName}`, values };
           setModalOpen(false);
           if (flow !== "company") setStartOpen(true);
         }}
@@ -392,6 +412,7 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
         caseId={dataCase(caseId)}
         companyName={resolvedName}
         initialValues={prefill}
+        resume={resumed}
         onComplete={handleComplete}
         backdrop={quotesPreview && <QuotesBackdrop preview={quotesPreview} caseId={dataCase(caseId)} />}
         handingOff={handingOff}
