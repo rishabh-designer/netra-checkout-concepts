@@ -3,6 +3,37 @@
 .page {
   min-height: 100dvh;
   background: var(--color-card);
+  /* The payment's status colours (the badge cycles them): green when paid. */
+  --status: var(--color-success);
+  --status-ink: var(--color-success);
+  --status-border: var(--color-success-border);
+  --status-subtle: var(--color-success-subtle);
+  --status-soft: var(--color-success-soft);
+  --paid-ink: var(--color-success);
+}
+
+/* Pending: orange, the amount greyed (not taken yet). */
+.page[data-status="pending"] {
+  --status: var(--color-pending);
+  --status-ink: var(--color-pending-deep);
+  --status-border: var(--color-pending-border);
+  --status-subtle: var(--color-pending-subtle);
+  --status-soft: var(--color-pending-soft);
+  --paid-ink: var(--color-label-secondary);
+  /* "Payment pending since …" in Retry Payment's orange ink. */
+  --paid-label-ink: var(--color-pending-deep);
+}
+
+/* Failed: red. */
+.page[data-status="failure"] {
+  --status: var(--color-error);
+  --status-ink: var(--color-error-deep);
+  --status-border: var(--color-error-border);
+  --status-subtle: var(--color-error-tint);
+  --status-soft: var(--color-error-soft);
+  /* The amount greys (nothing was taken); the line under it says why, in red. */
+  --paid-ink: var(--color-label-secondary);
+  --paid-label-ink: var(--color-error-deep);
 }
 
 .body {
@@ -50,8 +81,9 @@
   padding: var(--spacing-16) var(--spacing-12);
   border: var(--border-hairline) solid var(--color-card);
   border-radius: var(--radius-24);
-  background: linear-gradient(70.4deg, var(--color-card) 83.9%, var(--color-success-subtle) 100%);
-  box-shadow: inset 0 0 12px rgba(0, 178, 0, 0.12);
+  background: linear-gradient(70.4deg, var(--color-card) 83.9%, var(--status-subtle) 100%);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--status) 12%, transparent);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
 }
 
 /* Headline, greeting and stats left; the badge right. */
@@ -79,7 +111,7 @@
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
-  color: var(--color-success);
+  color: var(--status-ink);
 }
 
 /* Three equal columns, 32 apart (692:58162): 12 grey label over a 16
@@ -111,6 +143,50 @@
   letter-spacing: var(--track-500);
   line-height: 1;
   color: var(--color-label-tertiary);
+}
+
+/* Pending: Retry Payment under the stats. Counting down, an outline in the
+   status colour on its subtle wash (the old design's "Refreshing Page In");
+   ready, the brand's filled button. */
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: var(--border-hairline) solid var(--color-brand-primary);
+  border-radius: var(--radius-16);
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+  font: inherit;
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.15s ease;
+}
+
+.retry:hover:not(:disabled) {
+  background: var(--color-brand-primary-hover);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.retry:disabled {
+  border-color: var(--status-border);
+  background: var(--status-subtle);
+  color: var(--status-ink);
+  cursor: default;
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Pending or failed: nothing's confirmed, so the stats grey out. */
+.stats[data-muted] .stat dd {
+  color: var(--color-label-secondary);
 }
 
 .stat dd {
@@ -167,9 +243,21 @@
   height: 104px;
 }
 
+/* The badge is the demo's status toggle: a bare button around the seal. */
 .badge {
   width: 80px;
   height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: none;
+  cursor: pointer;
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--status);
+  outline-offset: 4px;
 }
 
 /* The ikkat rule above Suggests: its diamonds 24 clear of what you see on
@@ -263,9 +351,9 @@
   height: 1400px;
   background: conic-gradient(
     transparent 0% 62%,
-    var(--color-success-subtle) 72%,
-    var(--color-success-border) 82%,
-    color-mix(in srgb, var(--color-success) 55%, var(--color-success-border)) 90%,
+    var(--status-subtle) 72%,
+    var(--status-border) 82%,
+    color-mix(in srgb, var(--status) 55%, var(--status-border)) 90%,
     transparent 97% 100%
   );
   transform: translate(-50%, -50%) rotate(0deg);
@@ -282,7 +370,7 @@
 @media (prefers-reduced-motion: reduce) {
   .beamSpin {
     animation: none;
-    background: var(--color-success-border);
+    background: var(--status-border);
   }
   .beamRing {
     opacity: 0.5;

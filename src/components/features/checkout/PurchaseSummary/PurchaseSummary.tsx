@@ -46,7 +46,8 @@ export interface PurchaseSummaryProps {
    *  613:68858 / 613:69256). */
   footer?: ReactNode;
   /** Success page: a separate card stacked under the summary (the
-   *  Relationship Manager). */
+   *  Relationship Manager, or the payment note). It's a card of its own,
+   *  spanning the column; no card is wrapped around it. */
   below?: ReactNode;
 }
 
@@ -324,7 +325,7 @@ export function PurchaseSummary({ content, quote, coverages, paid, company, beam
           </span>
         )}
       </div>
-      {below && <div className={styles.below}>{below}</div>}
+      {below}
     </div>
   );
 }

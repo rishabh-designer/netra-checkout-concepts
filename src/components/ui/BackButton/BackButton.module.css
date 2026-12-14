@@ -21,3 +21,25 @@
   background: var(--color-brand-primary-subtle);
   color: var(--color-brand-primary);
 }
+
+/* Medium: 14px label and arrow, 10/14 padding, one step rounder. */
+.back[data-size="md"] {
+  gap: var(--spacing-8);
+  padding: var(--spacing-10) 14px;
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+/* Neutral: grey hairline and ink on white, for grey grounds (the report viewer). */
+.back[data-tone="neutral"] {
+  border-color: var(--color-border-neutral);
+  background: var(--color-card);
+  color: var(--color-label-secondary);
+}
+
+.back[data-tone="neutral"]:hover {
+  background: var(--color-card-sunken);
+  color: var(--color-label-primary);
+}

@@ -62,6 +62,11 @@ export interface DetailsPanelProps {
   companyName?: string;
   /** The Score tab's lists: the Gold Quote's coverages and exclusions. */
   scoreLists?: { coverages: string[]; exclusions: string[] };
+  /** Case B's Notify Me: opens the WhatsApp/email popup. None: the demo
+   *  notice. */
+  onNotifyReport?: () => void;
+  /** Case A's View Risk Report: opens the report in a new tab. */
+  onViewReport?: () => void;
 }
 
 /**
@@ -73,7 +78,7 @@ export interface DetailsPanelProps {
  * tab strip (an accordion). Chat isn't here: it opens in its own drawer.
  * Usage: <DetailsPanel content={detailsPanel} values={values} onEdit={fn} />
  */
-export function DetailsPanel({ content, values, onEdit, collapsed, onToggleCollapse, stage = "pending", onSimulate, onVerified, onReset, noRecords = false, verifyFrom, companyName, caseId, scoreLists }: DetailsPanelProps) {
+export function DetailsPanel({ content, values, onEdit, collapsed, onToggleCollapse, stage = "pending", onSimulate, onVerified, onReset, noRecords = false, verifyFrom, companyName, caseId, scoreLists, onNotifyReport, onViewReport }: DetailsPanelProps) {
   const accordion = useAtMost("stack");
   // Phones: a floating dock 12 off the foot that opens upward.
   const dock = useAtMost("mobile");
@@ -285,7 +290,15 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
             }}
             notify={
               caseId && content.upgraded.titleCtaByCase?.[caseId]
-                ? { label: content.upgraded.titleCtaByCase[caseId]!.label, onClick: () => notify(content.upgraded.titleCtaByCase![caseId]!.notice) }
+                ? {
+                    label: content.upgraded.titleCtaByCase[caseId]!.label,
+                    onClick: () => {
+                      const notice = content.upgraded.titleCtaByCase![caseId]!.notice;
+                      if (notice === "notifyReport" && onNotifyReport) onNotifyReport();
+                      else if (notice === "viewReport" && onViewReport) onViewReport();
+                      else notify(notice);
+                    },
+                  }
                 : undefined
             }
             progress={progress}

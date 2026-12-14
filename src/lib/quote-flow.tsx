@@ -28,6 +28,12 @@ export interface QuoteFlowResult {
   /** The number still needs its OTP: the quotes page holds the skeleton
    *  and asks for it first. */
   verifyPhone?: boolean;
+  /** The email passed its OTP (Mail Quotes): later sends skip the check. */
+  emailVerified?: boolean;
+  /** The quotes page's welcome popup (score or NetraBot) has shown: once a
+   *  flow, not again on a return, a reload or Edit Details. A new flow or
+   *  a case switch starts a fresh result, so it shows again there. */
+  introSeen?: boolean;
 }
 
 interface QuoteFlowStore {

@@ -1,0 +1,72 @@
+/* Floating at the foot, to the right: a white pill of three actions. */
+.dock {
+  position: fixed;
+  right: var(--spacing-32);
+  bottom: var(--spacing-32);
+  z-index: 20;
+  display: flex;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-20);
+  background: var(--color-card);
+  box-shadow: var(--shadow-popup);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 0;
+  border-radius: var(--radius-16);
+  background: none;
+  font: inherit;
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-brand-primary);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease-out);
+}
+
+.action:hover {
+  background: var(--color-brand-primary-subtle);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.action[data-primary] {
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+}
+
+.action[data-primary]:hover {
+  background: var(--color-brand-primary-hover);
+}
+
+/* Phones: the dock spans the foot, the three sharing its width. */
+@media (max-width: 700px) {
+  .dock {
+    left: var(--spacing-16);
+    right: var(--spacing-16);
+    bottom: var(--spacing-16);
+  }
+
+  .action {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: var(--spacing-8);
+    font-size: var(--font-size-75);
+  }
+}
+
+@media print {
+  .dock {
+    display: none;
+  }
+}

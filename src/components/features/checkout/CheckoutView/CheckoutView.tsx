@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { completionsFor } from "@/lib/completions";
 import { useRouter } from "next/navigation";
 import type { CheckoutContent, CheckoutStepId } from "@/types/checkout";
@@ -22,6 +23,7 @@ import { CheckoutEditDrawer } from "../CheckoutEditDrawer";
 import { PurchaseSummary } from "../PurchaseSummary";
 import { CheckoutFooter } from "../CheckoutFooter";
 import { Disclaimer } from "../Disclaimer";
+import { CheckoutSkeleton, type CheckoutSkeletonForm } from "../CheckoutSkeleton";
 import { readLastCheckout, writeLastCheckout } from "../lastStep";
 import { writeOrder } from "../order";
 import { formatInr, splitPrice } from "@/lib/checkout";
@@ -59,6 +61,19 @@ export interface CheckoutViewProps {
  */
 /** How long a document "reads" before its details fill in. */
 const READ_MS = 1200;
+/** How long the skeleton holds when checkout starts, before the page draws in. */
+const LOAD_MS = 1200;
+/** A step that mounts this soon after another one left is a step-to-step hop. */
+const HOP_MS = 1000;
+
+/* Checkout steps are separate routes, so each hop remounts the screen. These
+   module-level notes (they live for the whole client session) tell a hop from
+   a fresh start: on a hop the previous step is still mounted while the next
+   one renders (or has only just left), so the skeleton is skipped. It shows
+   only when checkout starts: from the quotes page, or a cold open / reload. */
+let mountedSteps = 0;
+let leftAt = 0;
+const isStepHop = () => mountedSteps > 0 || Date.now() - leftAt < HOP_MS;
 
 export function CheckoutView(props: CheckoutViewProps) {
   // Wait for the saved flow (a reload restores it before the first paint), so
@@ -83,6 +98,21 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
   // The step we arrived from, so the stepper animates the hand-off.
   const [from] = useState(() => readLastCheckout());
   const mobile = useCheckoutMobile();
+  // Starting checkout: a skeleton of the page holds for a beat, then the
+  // page draws in. Moving between steps goes straight to the page.
+  const [loading, setLoading] = useState(() => !isStepHop());
+  useEffect(() => {
+    mountedSteps++;
+    return () => {
+      mountedSteps--;
+      leftAt = Date.now();
+    };
+  }, []);
+  useEffect(() => {
+    if (!loading) return;
+    const id = window.setTimeout(() => setLoading(false), LOAD_MS);
+    return () => window.clearTimeout(id);
+  }, [loading]);
 
   const i = steps.indexOf(step);
   const chrome = content.steps[step];
@@ -179,6 +209,24 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
       completionsFor(f.key, { pincode: live("pincode"), place: live("place"), emailDomain: co.companyDomain }),
   };
 
+  // The skeleton's form, shaped like the step's (same fields, uploads, cells).
+  const skeletonForm: CheckoutSkeletonForm =
+    step === "review"
+      ? {
+          step: "review",
+          sections: [
+            co.fieldsFor("billing").map((f) => f.control === "textarea"),
+            [
+              ...co.fieldsFor("verification").slice(0, kyc.uploads.length).map((f) => f.control === "textarea"),
+              ...kyc.uploads.map(() => false),
+              ...co.fieldsFor("verification").slice(kyc.uploads.length).map((f) => f.control === "textarea"),
+            ],
+          ],
+        }
+      : step === "verification"
+        ? { step: "verification", uploads: kyc.uploads.map((u) => u.label), company: co.fieldsFor("company").map((f) => f.control === "textarea") }
+        : { step: "billing", fields: co.fieldsFor("billing").length };
+
   return (
     <div className={styles.page}>
       {/* Same megamenu bar as the Quotes page, with Contact Support. */}
@@ -191,6 +239,25 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
           <img src={content.header.supportIconSrc} alt="" aria-hidden className={styles.supportIcon} />
         }
       />
+      {/* Only the body shimmers; the header above stays put. */}
+      <AnimatePresence mode="wait" initial={false}>
+        {loading ? (
+          <motion.div key="skeleton" className={styles.swap} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
+            <CheckoutSkeleton
+              label={content.loadingLabel}
+              form={skeletonForm}
+              stepCount={steps.length + 1}
+              current={i}
+              mobile={mobile}
+              otherPerson={chrome.otherPerson !== "hidden"}
+              consent={stepConsent?.tone}
+              tag={!!co.quote.immediate}
+              company={!!companyName}
+              price={!!co.quote.price}
+            />
+          </motion.div>
+        ) : (
+      <motion.div key="content" className={styles.swap} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
       <div className={styles.body}>
         <div className={styles.formPanel}>
           {/* Enter in a form step saves and continues (not on Review: paying
@@ -302,6 +369,9 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
           <PurchaseSummary content={content.summary} quote={co.quote} compact />
         </CheckoutFooter>
       )}
+      </motion.div>
+        )}
+      </AnimatePresence>
 
       {mandate && (
         <MandateLetterModal

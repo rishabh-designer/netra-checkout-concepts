@@ -30,10 +30,11 @@
 }
 
 /* Paid (success page): tighter 20/16 padding, and the foot fades to a faint
-   green instead of lilac (the success tint at 40% on white). */
+   tint of the payment's status instead of lilac (green paid, orange pending,
+   red failed: the page's `--status-subtle` at 40% on white). */
 .card[data-paid] {
   padding: var(--spacing-20) var(--spacing-16);
-  --summary-foot: color-mix(in srgb, var(--color-success-subtle) 40%, var(--color-card));
+  --summary-foot: color-mix(in srgb, var(--status-subtle, var(--color-success-subtle)) 40%, var(--color-card));
 }
 
 /* Paid: the heading with the one chevron on its right (854:25433). */
@@ -57,13 +58,6 @@
 }
 
 /* Success page: the Relationship Manager, its own card under the summary. */
-.below {
-  padding: var(--spacing-12);
-  border: var(--border-hairline) solid var(--color-border-subtle);
-  border-radius: var(--radius-24);
-  background: var(--color-card);
-}
-
 .head {
   display: flex;
   align-items: center;
@@ -448,7 +442,8 @@
   line-height: 1;
   letter-spacing: -0.4px;
   font-variant-numeric: tabular-nums;
-  color: var(--color-success);
+  /* The page sets it per payment status: green paid, grey pending, red failed. */
+  color: var(--paid-ink, var(--color-success));
 }
 
 /* "Paid successfully on …": 12 Medium in the neutral secondary label. */
@@ -456,7 +451,8 @@
   font-size: var(--font-size-75);
   font-weight: 500;
   letter-spacing: var(--track-500);
-  color: var(--color-label-secondary);
+  /* The page sets it per payment status: red when the payment failed. */
+  color: var(--paid-label-ink, var(--color-label-secondary));
   white-space: nowrap;
 }
 

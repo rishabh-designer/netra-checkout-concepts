@@ -516,6 +516,8 @@ export interface QuotesChatContent {
 }
 
 export interface QuotesPageContent {
+  mailQuotes: MailQuotesContent;
+  notifyReport: NotifyReportContent;
   header: QuotesHeaderContent;
   detailsPanel: DetailsPanelContent;
   feed: QuotesFeedContent;
@@ -547,6 +549,41 @@ export interface PhoneVerifyContent {
   resendAfterSeconds: number;
   /** The prototype's code. */
   demoCode: string;
+}
+
+/** Mail Quotes (header CTA): the email from the onboarding, checked by OTP
+ *  like the phone, then the quotes are sent to it. */
+export interface MailQuotesContent extends Omit<PhoneVerifyContent, "phoneLabel" | "phoneTooltip" | "phoneError"> {
+  emailLabel: string;
+  emailTooltip: string;
+  emailError: string;
+  emailPlaceholder: string;
+  closeLabel: string;
+  /** After the code: the quotes are on their way. */
+  sent: MailQuotesSentContent;
+}
+
+/** Case B's Notify Me (Figma 2111:28014 on): the quotes already sent to
+ *  WhatsApp, then Send to Mail runs Mail Quotes' email check. */
+export interface NotifyReportContent {
+  title: string;
+  /** Under the email field. `{name}`: the first name. */
+  body: string;
+  whatsapp: { title: string; body: string };
+  dismissLabel: string;
+  sendToMailLabel: string;
+}
+
+/** Mail Quotes' success (Figma 2109:23779). */
+export interface MailQuotesSentContent {
+  title: string;
+  body: string;
+  /** The looping video behind the card; none until it's exported (the
+   *  poster shows, still). */
+  videoSrc?: string;
+  posterSrc: string;
+  cardSrc: string;
+  folderSrc: string;
 }
 
 /** What the landing page needs to draw the Quotes page skeleton behind the

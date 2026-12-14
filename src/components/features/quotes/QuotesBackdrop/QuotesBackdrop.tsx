@@ -24,7 +24,7 @@ export function QuotesBackdrop({ preview, caseId }: QuotesBackdropProps) {
     <div className={viewStyles.page}>
       <QuotesHeader content={preview.header} />
       <main className={viewStyles.body}>
-        <QuotesSkeleton cardCount={preview.cardCounts[caseId]} rowCount={preview.rowCount} collapsed={collapsed} />
+        <QuotesSkeleton cardCount={preview.cardCounts[caseId]} rowCount={preview.rowCount + 1} scored={caseId !== "C"} collapsed={collapsed} />
       </main>
     </div>
   );

@@ -1,22 +1,25 @@
-/* Mirrors SuccessView's layout (keep the two in step). */
+/* Mirrors SuccessView (and its parts) box for box: keep the two in step.
+   Block sizes on the Skeleton spans are scoped under .wrap so they win over
+   the primitive's own variant classes. Text stands in as a bar inside a box
+   the height of the real line: `.lines` boxes hold n bars of (line - 8),
+   8 apart with 4 above and below, so n lines take n × line-height. */
 .wrap {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-32);
 }
 
+.wrap .phoneOnly,
+.wrap .midOnly {
+  display: none;
+}
+
+/* ---- The fold: journey column | side column (400), 12 apart. ---- */
 .fold {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
   align-items: start;
   gap: var(--spacing-12);
-}
-
-.side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-32);
-  padding-top: var(--spacing-24);
 }
 
 .main {
@@ -27,119 +30,380 @@
   padding: var(--spacing-24);
 }
 
-.hello {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-24);
-  padding: var(--spacing-12);
-  border: var(--border-hairline) solid var(--color-border-subtle);
-  border-radius: var(--radius-24);
-}
-
-.badge {
-  margin: var(--spacing-12);
-}
-
-.helloText {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--spacing-8);
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-32);
-  margin-top: var(--spacing-8);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
-}
-
-.step {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Journey pills: 6/8 around 14 type, hairline ring, 16 apart. */
 .pills {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-16);
 }
 
-.pill {
+.wrap .pill {
+  height: calc(var(--font-size-100) + 2 * var(--spacing-6) + 2 * var(--border-hairline));
+  font-size: var(--font-size-100);
   border-radius: 999px;
+}
+
+/* Greeting card: 16/12, r24, hairline; text left, the 104 badge box right. */
+.hello {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+  padding: var(--spacing-16) var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+}
+
+.helloText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  min-width: 0;
+  max-width: 685px;
+}
+
+.headline,
+.upNext,
+.stepCopy,
+.productName,
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-4);
+}
+
+.wrap .headline > * {
+  max-width: 100%;
+  height: calc(var(--font-size-heading-lg) - var(--spacing-8));
+}
+
+/* Stats: three columns, 32 apart; a 12 label over a 16 value, 4 apart. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-16) var(--spacing-32);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.wrap .statLabel {
+  max-width: 100%;
+  height: var(--font-size-75);
+}
+
+.wrap .statValue {
+  max-width: 100%;
+  height: var(--font-size-200);
+}
+
+/* Up Next (Case A): a hairline, 24 above the note (14 at 1.5). */
+.upNext {
+  padding-top: calc(var(--spacing-24) + var(--spacing-4));
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.wrap .upNext > * {
+  height: calc(var(--font-size-100) * 1.5 - var(--spacing-8));
+}
+
+.badgeBox {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+}
+
+.wrap .badge {
+  width: 80px;
+  height: 80px;
+}
+
+/* Timeline: side by side once the column fits two (as SuccessTimeline). */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  column-gap: var(--spacing-32);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stepLabel,
+.stepTitle,
+.summaryTitle,
+.summaryCompany,
+.paidAmount,
+.rmEyebrow,
+.rmName,
+.cardName {
+  display: flex;
+  align-items: center;
+}
+
+.stepLabel {
+  height: calc(var(--font-size-75) * 1.2);
+}
+
+.wrap .stepLabel > * {
+  height: var(--font-size-75);
+}
+
+.stepRow {
+  display: flex;
+}
+
+/* The dashed rail, 13 in, in its 28 gutter (8 clear above and below). */
+.rail {
+  display: flex;
+  flex-shrink: 0;
+  width: 28px;
+  padding: var(--spacing-8) 0 var(--spacing-8) 13px;
+}
+
+.rail::before {
+  content: "";
+  border-left: 1px dashed var(--color-border-subtle);
 }
 
 .stepBody {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--spacing-8);
-  margin-left: 13px;
-  padding: var(--spacing-16) 0 var(--spacing-16) 15px;
-  border-left: 1px dashed var(--color-border-subtle);
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding: var(--spacing-16) 0;
 }
 
-/* A folded step: just the dashed rail down to the next pill. */
-
-.action {
-  margin-top: var(--spacing-8);
+.stepTitle {
+  height: calc(var(--font-size-200) * 1.2);
 }
 
-.next {
+.wrap .stepTitle > * {
+  max-width: 100%;
+  height: var(--font-size-100);
+}
+
+.wrap .stepCopy > * {
+  height: calc(var(--font-size-100) * 1.35 - var(--spacing-8));
+}
+
+.stepActions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-24);
+  padding-top: var(--spacing-12);
+}
+
+/* The small row button: 10/14 around 12 type, r12. */
+.wrap .button {
+  height: calc(var(--font-size-75) + 2 * var(--spacing-10) + 2 * var(--border-hairline));
+  border-radius: var(--radius-12);
+}
+
+/* ---- Side column: the summary over the RM card, 24 apart. ---- */
+.side {
+  display: flex;
+  flex-direction: column;
   padding-top: var(--spacing-24);
-  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.sideStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  width: 100%;
+  max-width: 449px;
+  margin-inline: auto;
+}
+
+/* Paid Purchase Summary: 20/16, r24, hairline, 16 between rows. */
+.summary,
+.rm {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-20) var(--spacing-16);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: var(--color-card);
 }
 
 .summary {
-  display: flex;
-  flex-direction: column;
   gap: var(--spacing-16);
-  padding: var(--spacing-24) var(--spacing-20);
-  border: var(--border-hairline) solid var(--color-border-subtle);
-  border-radius: var(--radius-24);
-  background: linear-gradient(180deg, var(--color-card) 80%, var(--color-brand-primary-subtle));
 }
 
-/* The coverages box (count pill over the ticked chips). */
-.coverages {
-  height: 119px;
-}
-
-.wrap .phoneOnly {
-  display: none;
-}
-
-/* Price rows sit 24 apart like the real ones (16 gap + 4 either side). */
-.priceRow {
-  margin-block: var(--spacing-4);
+.summaryHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: var(--spacing-12);
+  gap: var(--spacing-8);
 }
 
-.paid {
+.summaryHeading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summaryTitle {
+  height: var(--font-size-200);
+}
+
+.wrap .summaryTitle > * {
+  height: var(--font-size-100);
+}
+
+.summaryCompany {
+  height: calc(var(--font-size-100) * 1.5);
+}
+
+.wrap .summaryCompany > * {
+  height: var(--font-size-75);
+}
+
+/* The 18 chevron box (r8, as IconButton size="sm"), in the summary and the
+   disclaimer. */
+.wrap .chevron {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-8);
+}
+
+/* Product: two 18 lines left, the 100 × 50 mark on a hairline right. */
+.product {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  border-bottom: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.productName {
+  align-self: flex-start;
+}
+
+.wrap .productName > * {
+  height: calc(var(--font-size-300) - var(--spacing-8));
+}
+
+.wrap .productIcon {
   align-self: flex-end;
+  width: 100px;
+  height: 50px;
+  margin-right: var(--spacing-4);
+  border-radius: var(--radius-12) var(--radius-12) 0 0;
 }
 
+/* The paid amount (40 serif) over its 12 date line, right, 8 apart. */
+.paid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-8);
+}
+
+.paidAmount {
+  height: var(--font-size-heading-xl);
+}
+
+.wrap .paidAmount > * {
+  height: calc(var(--font-size-heading-xl) - var(--spacing-8));
+}
+
+.wrap .paidLabel {
+  height: var(--font-size-75);
+  margin-block: var(--spacing-2);
+}
+
+/* RM card: its own card under the summary; eyebrow over the serif name
+   beside the 48 photo, then the phone button on the right. */
+.rm {
+  gap: var(--spacing-12);
+}
+
+.rmTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.rmText {
+  display: flex;
+  flex-direction: column;
+}
+
+.rmEyebrow {
+  height: calc(var(--font-size-75) * 1.5);
+}
+
+.wrap .rmEyebrow > * {
+  height: var(--font-size-75);
+}
+
+.rmName {
+  height: calc(var(--font-size-heading-sm) * 1.2);
+}
+
+.wrap .rmName > * {
+  height: calc(var(--font-size-heading-sm) - var(--spacing-4));
+}
+
+.wrap .photo {
+  width: 48px;
+  height: 48px;
+}
+
+.wrap .phone {
+  align-self: flex-end;
+  margin-top: var(--spacing-4);
+  height: calc(var(--font-size-75) + 2 * var(--spacing-10) + 2 * var(--border-hairline));
+  border-radius: var(--radius-12);
+}
+
+/* ---- Under both columns: the rule, then the suggestions, 24 apart. ---- */
 .more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.rule {
+  padding: var(--spacing-8) 0;
+}
+
+.wrap .rule > * {
+  height: var(--spacing-4);
+}
+
+.suggest {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);
 }
 
-.rm {
-  height: 140px;
-  border-radius: var(--radius-24);
+.suggestHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-12);
+}
+
+.wrap .suggestTitle {
+  max-width: 100%;
+  height: var(--font-size-200);
+}
+
+.wrap .bot {
+  width: 44px;
+  height: 44px;
 }
 
 .grid {
@@ -148,26 +412,117 @@
   gap: var(--spacing-20);
 }
 
+/* Product card: 12 in, r24, hairline; words, the mark on the foot, then
+   Find a Quote full width. */
 .card {
-  border-radius: var(--radius-16);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  container-type: inline-size;
 }
 
+.cardHead {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: 0 var(--spacing-8) var(--spacing-40);
+}
+
+.cardName {
+  height: calc(var(--font-size-300) * 1.2);
+}
+
+.wrap .cardName > * {
+  height: var(--font-size-200);
+}
+
+/* Narrow cards (as SuccessMore): names at 16, not 18. */
+@container (max-width: 320px) {
+  .cardName {
+    height: calc(var(--font-size-200) * 1.2);
+  }
+  .wrap .cardName > * {
+    height: var(--font-size-100);
+  }
+}
+
+.wrap .cardBody > * {
+  height: calc(var(--font-size-100) * 1.5 - var(--spacing-8));
+}
+
+.wrap .tag {
+  height: calc(var(--font-size-75) + 2 * var(--spacing-4) + 2 * var(--border-hairline));
+  margin-top: var(--spacing-4);
+  border-radius: var(--radius-8);
+}
+
+.wrap .mark {
+  position: absolute;
+  right: var(--spacing-8);
+  bottom: 0;
+  width: 96px;
+  height: 48px;
+  border-radius: var(--radius-12) var(--radius-12) 0 0;
+}
+
+.wrap .find {
+  height: calc(var(--font-size-100) + 2 * var(--spacing-12) + 2 * var(--border-hairline));
+  border-radius: var(--radius-12);
+}
+
+/* ---- Disclaimer row: 12 above, 32 below; title and chevron on a hairline. ---- */
+.disclaimer {
+  padding: var(--spacing-12) 0 var(--spacing-32);
+}
+
+.disclaimerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-8) 0;
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.wrap .disclaimerTitle {
+  height: var(--font-size-100);
+}
+
+/* Open on load (as Disclaimer defaultOpen): 24 under the rule, paragraphs
+   16 apart, 12 type at 1.5. */
+.disclaimerBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-24);
+}
+
+.disclaimerPara {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-4);
+}
+
+.wrap .disclaimerPara > * {
+  max-width: 100%;
+  height: calc(var(--font-size-75) * 1.5 - var(--spacing-8));
+}
+
+/* Stacked (≤1100, as useCheckoutMobile): one column; the summary and RM card
+   move in between the greeting card and the timeline (24 apart, as the
+   journey column's own gap), centred at most 449 wide. */
 @media (max-width: 1100px) {
   .fold {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-24);
   }
-  .grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-  /* Stacked, as the page: pills, greeting card, the summary (over the RM
-     card), then the steps and the rest. */
   .main,
   .side {
     display: contents;
-  }
-  .main > * {
-    order: 4;
   }
   .pills {
     order: 1;
@@ -175,33 +530,66 @@
   .hello {
     order: 2;
   }
-  .summary {
+  .sideStack {
     order: 3;
+  }
+  .timeline {
+    order: 4;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .wrap .midOnly {
+    display: block;
   }
 }
 
-/* Phones (SuccessView ≤700): the greeting stacks, badge over the headline;
-   the three stats stay in a row. */
+/* Below 1000: the pills share one line, their type tied to the row's width;
+   the badge at 56 in an 80 box; the paid amount at 32. */
+@media (max-width: 999px) {
+  .pills {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    gap: min(var(--spacing-16), 3cqi);
+  }
+  .wrap .pill {
+    height: calc(1.9em + 2 * var(--border-hairline));
+    font-size: min(var(--font-size-100), 3.3cqi);
+  }
+  .badgeBox {
+    width: 80px;
+    height: 80px;
+  }
+  .wrap .badge {
+    width: 56px;
+    height: 56px;
+  }
+  .paidAmount {
+    height: var(--font-size-heading-lg);
+  }
+  .wrap .paidAmount > * {
+    height: calc(var(--font-size-heading-lg) - var(--spacing-8));
+  }
+}
+
+/* Phones (≤700): the greeting stacks, the badge first (its box's 12 of air
+   pulled back left and below); the stats stay in a row, 16 apart; the
+   headline, Up Next and the mandate copy take one more line each. */
 @media (max-width: 700px) {
-  .hello,
-  .next {
+  .hello {
     flex-direction: column;
-    align-items: flex-start;
   }
   .helloText {
     width: 100%;
   }
-  .stats {
-    gap: var(--spacing-16);
+  .badgeBox {
+    order: -1;
+    margin: 0 0 calc(-1 * var(--spacing-12)) calc(-1 * var(--spacing-12));
   }
-  .stat > * {
-    max-width: 100%;
+  .stats {
+    column-gap: var(--spacing-16);
   }
   .wrap .phoneOnly {
     display: block;
-  }
-  /* The chips wrap to more lines on a phone. */
-  .coverages {
-    height: 179px;
   }
 }

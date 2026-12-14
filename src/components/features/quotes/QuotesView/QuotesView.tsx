@@ -8,7 +8,6 @@ import type { QuotesPageContent } from "@/types/quotesPage";
 import { withRiskFit } from "@/lib/risk-fit";
 import type { QuoteModalContent } from "@/types/productPage";
 import { dataCase, useQuoteFlow } from "@/lib/quote-flow";
-import { useDemoNotice } from "@/lib/demo-notice";
 import { QuoteModal } from "@/components/features/quote-modal/QuoteModal";
 import { QuotesHeader } from "../QuotesHeader";
 import { DetailsPanel } from "../DetailsPanel";
@@ -18,6 +17,9 @@ import { RiskScoreBadge } from "../RiskScore";
 import type { UpgradeStage } from "../UpgradeBanner";
 import { QuotesFeed } from "../QuotesFeed";
 import { PhoneVerify } from "../PhoneVerify";
+import { MailQuotesSent } from "../MailQuotesSent";
+import { PRODUCT_BASE, caseSlug } from "@/lib/case-route";
+import { isEmailVerified, markEmailVerified } from "@/lib/verified-emails";
 import { LEAD_FIRST_STEP, leadFlowContent } from "@/lib/lead-flow";
 import { QuotesSkeleton } from "../QuotesSkeleton";
 import { QuotesChat, useQuotesChat } from "../QuotesChat";
@@ -120,15 +122,32 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   // Edit Details reload keeps it.
   const lured = caseId === "A" || caseId === "B";
   const [upgradeStage, setUpgradeStage] = useState<UpgradeStage>(() => (lured ? "verifying" : "pending"));
-  const notify = useDemoNotice();
+  const [mailing, setMailing] = useState(false);
+  const [notifying, setNotifying] = useState(false);
+  // Read as each popup opens: their email already verified this session
+  // (here or in any case) skips the check.
+  const [emailKnown, setEmailKnown] = useState(false);
+  const openWithEmail = (open: (v: boolean) => void) => {
+    setEmailKnown(!!result?.emailVerified || isEmailVerified(values?.["email"]));
+    open(true);
+  };
+  const emailVerifiedNow = (email: string) => {
+    markEmailVerified(email);
+    if (result) setResult({ ...result, values: { ...result.values, email }, emailVerified: true });
+  };
   // A verified business (A, B) is greeted, right after the skeleton, by a
   // popup explaining the score and the key lines the quotes are matched
-  // against: on every visit (each load or return to the page), not again
-  // after an Edit Details reload within it.
+  // against: the first visit only (see `introSeen`).
   const [introOpen, setIntroOpen] = useState(false);
   // The Gold Quote's reveal waits for the popup to be dismissed.
   const [introDone, setIntroDone] = useState(false);
   const introShown = useRef(false);
+  // Seen this flow: no popup, and the Gold reveal needn't wait for it.
+  const introSeen = !!result?.introSeen;
+  const markIntroSeen = () => {
+    introShown.current = true;
+    if (result) setResult({ ...result, introSeen: true });
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -206,7 +225,7 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   // The Gold Quote's shimmer plays once verified and past the popup; the
   // sidebar holds its upgraded banner (at 100%) until a beat after, so the
   // quote lights up first, then the score.
-  const unlocked = upgradeStage === "upgraded" && (!introEligible || introDone);
+  const unlocked = upgradeStage === "upgraded" && (!introEligible || introDone || introSeen);
   const [panelCaughtUp, setPanelCaughtUp] = useState(false);
   useEffect(() => {
     if (!unlocked || panelCaughtUp) return;
@@ -219,22 +238,24 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const botIntroEligible = caseId === "C";
   const [botIntroOpen, setBotIntroOpen] = useState(false);
   useEffect(() => {
-    if (loading || !botIntroEligible || introShown.current) return;
+    if (loading || !botIntroEligible || introShown.current || introSeen) return;
     const id = window.setTimeout(() => {
-      introShown.current = true;
+      markIntroSeen();
       setBotIntroOpen(true);
     }, 350);
     return () => window.clearTimeout(id);
-  }, [loading, botIntroEligible]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- marks once as it opens
+  }, [loading, botIntroEligible, introSeen]);
   useEffect(() => {
-    if (loading || !introEligible || introShown.current) return;
+    if (loading || !introEligible || introShown.current || introSeen) return;
     // As the page fades in from the skeleton.
     const id = window.setTimeout(() => {
-      introShown.current = true;
+      markIntroSeen();
       setIntroOpen(true);
     }, 350);
     return () => window.clearTimeout(id);
-  }, [loading, introEligible]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- marks once as it opens
+  }, [loading, introEligible, introSeen]);
 
   return (
     <div className={styles.page}>
@@ -245,7 +266,8 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
         label={content.header.compareCtaLabel}
         icon={<ArrowRight size={12} />}
         iconAfter
-        onCta={() => notify("mailQuotes")}
+        // The email check the first time (A to C), then the quotes go out.
+        onCta={() => openWithEmail(setMailing)}
       />
       <main className={styles.body}>
         <AnimatePresence mode="wait" initial={false}>
@@ -261,7 +283,10 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
               <QuotesSkeleton
                 cardCount={cardCount}
                 collapsed={detailsCollapsed}
-                rowCount={content.detailsPanel.rows.length}
+                // The Profile tab leads with Legal Company Name when there's one.
+                rowCount={content.detailsPanel.rows.length + (result?.companyName ? 1 : 0)}
+                scored={caseId === "A" || caseId === "B"}
+                listLength={content.detailsPanel.score.listLength}
               />
             </motion.div>
           ) : (
@@ -284,6 +309,9 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
                 verifyFrom={lured ? VERIFY_FROM : undefined}
                 companyName={result?.companyName || undefined}
                 scoreLists={scoreLists}
+                onNotifyReport={() => openWithEmail(setNotifying)}
+                // A new tab (not noopener, so it carries this tab's flow).
+                onViewReport={() => window.open(`${PRODUCT_BASE}/${caseSlug(flowCase ?? "A")}/risk-report`, "_blank")}
                 onSimulate={() => setUpgradeStage("verifying")}
                 onVerified={() => setUpgradeStage("upgraded")}
                 onReset={
@@ -373,6 +401,46 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
         />
       )}
 
+      {/* Mail Quotes: the email from the onboarding, checked by OTP. */}
+      <PhoneVerify
+        open={mailing}
+        content={content.mailQuotes}
+        name={values?.["fullName"] ?? ""}
+        phone={values?.["email"] ?? ""}
+        onClose={() => setMailing(false)}
+        // Then "sent": the popup stays, on the success, until closed.
+        done={<MailQuotesSent content={content.mailQuotes.sent} />}
+        // Straight to "sent" for an existing customer (D: email on file) or
+        // an email already verified here.
+        skipToDone={flowCase === "D" || emailKnown}
+        // An address corrected here is the one kept, now verified.
+        onVerified={emailVerifiedNow}
+      />
+
+      {/* Case B's Notify Me: sent to WhatsApp (the number is verified), then
+          Send to Mail checks the email (once) and sends there too. */}
+      <PhoneVerify
+        open={notifying}
+        content={{ ...content.mailQuotes, title: content.notifyReport.title, body: content.notifyReport.body }}
+        name={values?.["fullName"] ?? ""}
+        phone={values?.["email"] ?? ""}
+        onClose={() => setNotifying(false)}
+        // Email already verified this session: straight to "sent to your
+        // Email", no WhatsApp step and no Send to Mail.
+        intro={
+          emailKnown
+            ? undefined
+            : {
+                node: <MailQuotesSent content={content.mailQuotes.sent} copy={content.notifyReport.whatsapp} />,
+                dismissLabel: content.notifyReport.dismissLabel,
+                nextLabel: content.notifyReport.sendToMailLabel,
+              }
+        }
+        done={<MailQuotesSent content={content.mailQuotes.sent} />}
+        skipToDone={emailKnown}
+        onVerified={emailVerifiedNow}
+      />
+
       {/* The lead flow's phone check: the quotes wait behind the skeleton. */}
       {result?.leadFlow && (
         <PhoneVerify
@@ -425,6 +493,8 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
             caseId: flowCase ?? "C",
             values: next,
             reportInterest: next["reportInterest"] ?? "",
+            // A new email needs its own check before quotes go to it.
+            emailVerified: result?.emailVerified && next["email"] === values?.["email"],
           });
           setEditOpen(false);
           setLoadKey((k) => k + 1);

@@ -72,6 +72,15 @@
   --color-roundel-border: #cdd8f0; /* surface/border/300/primary: logo & avatar roundels */
   --color-error: #f10000;
   --color-error-subtle: rgba(241, 0, 0, 0.05);
+  --color-error-border: #ffb4b4; /* failed payment seal hairline, beam */
+  --color-error-soft: #ffd6d6; /* failed payment seal gradient top */
+  /* Payment pending: a warning orange, apart from the brand's orange
+     (BimaNetra). Seal, beam, headline and its status note. */
+  --color-pending: #f39200;
+  --color-pending-deep: #a85f00;
+  --color-pending-border: #ffd79a;
+  --color-pending-subtle: #fff6e8;
+  --color-pending-soft: #ffe6bf;
 
   /* surfaces */
   --color-card: #ffffff;

@@ -1,0 +1,671 @@
+/* Mirrors CheckoutView's body and its parts (keep them in step):
+   CheckoutView, CheckoutStepper, FormCard, StepForm, InteractiveInput,
+   UploadField, ReviewStep, Disclaimer, PurchaseSummary, CheckoutFooter.
+   Radius overrides sit under .root so they outrank Skeleton's own variant. */
+
+.root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Body: form (fills, scrolls) | summary panel (515) ─────────────────── */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 515px;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: clip;
+}
+
+/* Scrolls as the real form panel does, so a classic scrollbar takes the
+   same room in both. */
+.formPanel {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-48);
+  max-width: 997px;
+  margin: 0 auto;
+  padding: var(--spacing-12) var(--spacing-32) 0;
+}
+
+/* Head: back chip, then the title and stepper on one row over a hairline;
+   the form starts 24 below it. */
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-24);
+}
+
+.head + * {
+  margin-top: calc(-1 * var(--spacing-24));
+}
+
+/* Back chip: 8/10 around a 12 line, hairline (≈29 tall), r12. */
+.root .back {
+  height: 29px;
+  border-radius: var(--radius-12);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-64);
+  width: 100%;
+  padding-bottom: var(--spacing-16);
+  border-bottom: var(--border-hairline) solid var(--color-divider);
+}
+
+/* "Checkout": serif 48 / 1.2. */
+.root .title {
+  flex-shrink: 0;
+  width: 172px;
+  height: 58px;
+  border-radius: var(--radius-8);
+}
+
+/* Stepper: equal columns 24 apart, each a pill over a 3px bar, 8 apart. */
+.stepper {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  min-width: 0;
+}
+
+.step {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.root .pill,
+.root .stepPill,
+.root .track {
+  border-radius: 1000px;
+  corner-shape: round;
+}
+
+/* StepPill: 6/8 and a hairline round the 12 glyph, 4 gap and its label
+   (widths and size per pill, set inline from its state). */
+.root .stepPill {
+  width: calc(2 * var(--spacing-8) + 2 * var(--border-hairline) + 12px + var(--spacing-4) + var(--label-w));
+  height: calc(2 * var(--spacing-6) + 2 * var(--border-hairline) + max(12px, var(--label-size)));
+}
+
+/* ── Form (FormCard): banner, then the section, 24 apart ──────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+/* Caution banner: 12 padding and a hairline round its 14 / 1.5 copy (12
+   below 1000), r8. Its line count per step and width is set under
+   "Copy heights" below. */
+.root .banner {
+  --banner-lines: 2;
+  --banner-size: var(--font-size-100);
+  height: calc(2 * var(--spacing-12) + 2 * var(--border-hairline) + var(--banner-lines) * 1.5 * var(--banner-size));
+  border-radius: var(--radius-8);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-12);
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  min-height: 32px;
+}
+
+.root .chip {
+  border-radius: var(--radius-12);
+}
+
+.divider {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-divider);
+}
+
+/* StepForm: two columns 16 apart (KYC 24), one below 760. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-16);
+}
+
+.kyc {
+  column-gap: var(--spacing-24);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.kycColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-width: 0;
+}
+
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.partTitle {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* One field: the 12/8 label row (14 text), the input (12 round an 18
+   value), the reserved 28 help row. */
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-12) var(--spacing-8);
+}
+
+/* An upload's label: UploadField's own label row (12/8 padding, 14px
+   Medium at line-height 1, 2 to the mark), its words in grey on grey, so it
+   takes the real label's lines at every width. */
+.uploadLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-12) var(--spacing-8);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  opacity: 0;
+  animation: upload-label-in 0.4s var(--ease-out) var(--sk-delay, 0ms) forwards;
+}
+
+.ink {
+  color: transparent;
+  background: color-mix(in srgb, var(--color-card-recessed) 70%, var(--color-card-sunken));
+  border-radius: var(--radius-6);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@keyframes upload-label-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uploadLabel {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.root .input,
+.root .textarea {
+  height: 46px;
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
+}
+
+/* Address: 54 of text area inside the 12 padding. */
+.root .textarea {
+  height: 78px;
+}
+
+.help {
+  height: 28px;
+}
+
+/* Upload drop zone: 200 tall, r24. */
+.root .zone {
+  height: 200px;
+  border-radius: var(--radius-24);
+}
+
+/* Review: sections 32 apart; a 46 strip (r12) over its cells, 24 apart. */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.reviewSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.root .strip {
+  height: 46px;
+  border-radius: var(--radius-12);
+}
+
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-64);
+  row-gap: var(--spacing-12);
+}
+
+/* 12 / 1.5 label over a 14 / 1.5 value. */
+.cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--spacing-8);
+  min-width: 132px;
+  min-height: 39px;
+}
+
+.wide {
+  flex-basis: 100%;
+}
+
+/* Disclaimer, folded: 12 above, the 8/0 head row over a hairline, 32 below. */
+.disclaimer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-12);
+  margin-bottom: var(--spacing-32);
+  padding: var(--spacing-8) 0;
+  border-bottom: var(--border-hairline) solid var(--color-divider);
+}
+
+/* IconButton size="sm": 18, r8. */
+.root .iconBox {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-8);
+}
+
+/* ── Summary panel: lavender fading to white, never scrolls ───────────── */
+.summaryPanel {
+  min-height: 0;
+  overflow: clip;
+  background: linear-gradient(to bottom, var(--color-brand-primary-subtle), var(--color-card));
+}
+
+.summaryStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+  padding: 36px var(--spacing-32) var(--spacing-32);
+}
+
+.root .preparing {
+  border-radius: 1000px;
+  corner-shape: round;
+}
+
+.summaryColumn {
+  width: 100%;
+  max-width: 449px;
+}
+
+/* The card: 24/20, r24, hairline, lilac foot. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24) var(--spacing-20);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: linear-gradient(
+    184.36deg,
+    var(--color-brand-primary-subtle) 1.04%,
+    var(--color-card) 5.65%,
+    var(--color-card) 80.04%,
+    var(--color-brand-primary-subtle) 94.92%
+  );
+}
+
+.summaryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The company line: 14 / 1.5. */
+.companyLine {
+  display: flex;
+  align-items: center;
+  height: 21px;
+}
+
+/* Product name: two 20 / 1 lines. */
+.product {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 40px;
+}
+
+/* Insurer box: 68, r8. */
+.root .insurer {
+  height: 68px;
+  border-radius: var(--radius-8);
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-12);
+}
+
+/* Price Details: 16 / 1.2. */
+.priceTitle {
+  display: flex;
+  align-items: center;
+  height: 19px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 22px;
+}
+
+/* Total Cost: a lilac rule midway in the gap above. */
+.total {
+  margin-top: calc(-1 * var(--spacing-12));
+  padding-top: var(--spacing-12);
+  border-top: var(--border-hairline) solid var(--color-brand-primary-border);
+}
+
+.summaryFooter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+/* Consent box: 8/12 and a hairline round its 12 / 1.4 lines, r12. In the
+   449 card the text runs 359 wide: Review's check takes two lines, the
+   broker mandate (with View Mandate Letter) four. */
+.root .consent {
+  --consent-lines: 2;
+  height: calc(2 * var(--spacing-8) + 2 * var(--border-hairline) + var(--consent-lines) * 1.4 * var(--font-size-75));
+  border-radius: var(--radius-12);
+}
+
+.root[data-consent="info"] .consent {
+  --consent-lines: 4;
+}
+
+/* The large button: 48 tall, r24. */
+.root .cta {
+  border-radius: var(--radius-24);
+}
+
+/* ── Mobile footer bar (CheckoutFooter): pinned to the foot ───────────── */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24) var(--spacing-12) max(var(--spacing-24), env(safe-area-inset-bottom));
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-bottom: 0;
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+  background: var(--color-card);
+  box-shadow: var(--shadow-footer);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding-right: var(--spacing-8);
+}
+
+/* Footer consent: 4/8 round its 12 / 1.4 lines, running the screen's width
+   less 59 (padding, hairlines, the 12 box and its 6 gap); its line count by
+   width is under "Copy heights" below. */
+.root .footerConsent {
+  --consent-lines: 1;
+  height: calc(2 * var(--spacing-4) + var(--consent-lines) * 1.4 * var(--font-size-75));
+  border-radius: var(--radius-12);
+}
+
+.root[data-consent="info"] .footerConsent {
+  --consent-lines: 2;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+/* Total: the 14 label over the 28 serif price, 2 apart. */
+.footerTotal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex-shrink: 0;
+}
+
+.footerCta {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Breakpoints, as the real page ─────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .titleRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-16);
+  }
+  .stepper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* "Checkout" at 34. */
+  .root .title {
+    width: 122px;
+    height: 41px;
+  }
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formPanel {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 999px) {
+  .content {
+    padding-inline: var(--spacing-16);
+  }
+  /* Stepper: columns as wide as their pills, 8 apart. */
+  .stepper {
+    gap: var(--spacing-8);
+  }
+  .step {
+    flex: 1 0 auto;
+  }
+  /* Compact pills: 6 all round, 3 gap, labels a step smaller. */
+  .root .stepPill {
+    width: calc(2 * var(--spacing-6) + 2 * var(--border-hairline) + 12px + 3px + var(--label-w-compact));
+    height: calc(2 * var(--spacing-6) + 2 * var(--border-hairline) + 12px);
+  }
+  .cardBody {
+    padding-inline: 0;
+  }
+  /* The section title over the Another Person switch. */
+  .section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Values at 16 instead of 18. */
+  .root .input {
+    height: 43px;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 374px) {
+  .stepper {
+    gap: var(--spacing-4);
+  }
+  /* 4 at the sides, every label 10. */
+  .root .stepPill {
+    width: calc(2 * var(--spacing-4) + 2 * var(--border-hairline) + 12px + 3px + var(--label-w-tight));
+  }
+}
+
+/* ── Copy heights: lines per step, by the width the copy runs in ─────────
+   Measured from the mock copy in Anek Medium. Banner: the form column less
+   113 on web (14), the screen less 81 below 1000 (12). Footer consent: the
+   screen less 59 (12). */
+.root[data-step="review"] .banner {
+  --banner-lines: 1;
+}
+
+@media (min-width: 1000px) and (max-width: 1100px), (min-width: 1451px) {
+  .root[data-step="verification"] .banner {
+    --banner-lines: 1;
+  }
+}
+
+@media (max-width: 999px) {
+  .root .banner {
+    --banner-size: var(--font-size-75);
+    --banner-lines: 1;
+  }
+}
+
+@media (max-width: 858px) {
+  .root[data-step="billing"] .banner {
+    --banner-lines: 2;
+  }
+}
+
+@media (max-width: 785px) {
+  .root[data-step="verification"] .banner {
+    --banner-lines: 2;
+  }
+}
+
+@media (max-width: 666px) {
+  .root[data-consent="review"] .footerConsent {
+    --consent-lines: 2;
+  }
+}
+
+@media (max-width: 630px) {
+  .root[data-consent="info"] .footerConsent {
+    --consent-lines: 3;
+  }
+}
+
+@media (max-width: 472px) {
+  .root[data-step="billing"] .banner {
+    --banner-lines: 3;
+  }
+}
+
+@media (max-width: 462px) {
+  .root[data-consent="info"] .footerConsent {
+    --consent-lines: 4;
+  }
+}
+
+@media (max-width: 433px) {
+  .root[data-step="verification"] .banner {
+    --banner-lines: 3;
+  }
+}
+
+@media (max-width: 366px) {
+  .root[data-consent="review"] .footerConsent {
+    --consent-lines: 3;
+  }
+}
+
+@media (max-width: 354px) {
+  .root[data-consent="info"] .footerConsent {
+    --consent-lines: 5;
+  }
+}
+
+@media (max-width: 351px) {
+  .root[data-step="billing"] .banner {
+    --banner-lines: 4;
+  }
+  .root[data-step="review"] .banner {
+    --banner-lines: 2;
+  }
+}
+
+@media (max-width: 321px) {
+  .root[data-step="verification"] .banner {
+    --banner-lines: 4;
+  }
+}

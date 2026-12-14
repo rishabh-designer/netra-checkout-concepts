@@ -9,16 +9,19 @@ export interface DisclaimerProps {
   title: string;
   toggleLabel: string;
   paragraphs: string[];
+  /** Starts open (the success page); the chevron still folds it. */
+  defaultOpen?: boolean;
 }
 
 /**
  * Disclaimer — the legal accordion under every checkout step (Figma 613:67716):
  * a muted title over a hairline rule with a boxed chevron, then the broker's
- * disclosures. Collapsed by default; the chevron opens it.
+ * disclosures. Collapsed by default (`defaultOpen` starts it open); the
+ * chevron toggles it.
  * Usage: <Disclaimer title="Disclaimer" toggleLabel="…" paragraphs={[…]} />
  */
-export function Disclaimer({ title, toggleLabel, paragraphs }: DisclaimerProps) {
-  const [open, setOpen] = useState(false);
+export function Disclaimer({ title, toggleLabel, paragraphs, defaultOpen = false }: DisclaimerProps) {
+  const [open, setOpen] = useState(defaultOpen);
   const bodyId = useId();
   return (
     <section className={styles.wrap}>

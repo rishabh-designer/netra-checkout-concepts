@@ -1,0 +1,378 @@
+/* A document viewer: a recessed grey ground, the pages on it. */
+.viewer {
+  min-height: 100vh;
+  background: var(--color-card-recessed);
+}
+
+/* The slim bar: the file's icon, name and page count. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-24);
+  border-bottom: var(--border-hairline) solid var(--color-border-neutral);
+  background: var(--color-card);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-primary);
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pages {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-label-tertiary);
+}
+
+/* A4 at a viewer's default size (794 × 1123), centred, room either side;
+   space at the foot so the dock never sits on the last page's text. */
+.document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-24);
+  padding: var(--spacing-32) var(--spacing-16) calc(var(--spacing-64) * 2);
+}
+
+/* Back to Quotes: the first page's width, so the chip starts on its left edge. */
+.backRow {
+  width: min(794px, 100%);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: min(794px, 100%);
+  min-height: 1123px;
+  padding: var(--spacing-40) var(--spacing-48);
+  background: var(--color-card);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-label-primary);
+}
+
+.runningHead,
+.runningFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+.runningHead {
+  padding-bottom: var(--spacing-12);
+  border-bottom: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.runningFoot {
+  margin-top: auto;
+  padding-top: var(--spacing-12);
+  border-top: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.pageBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  padding: var(--spacing-32) 0;
+}
+
+/* Page 1: the cover, the medal beside the title. */
+.cover {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--spacing-24);
+  padding: var(--spacing-32);
+  border-radius: var(--radius-20);
+  background: linear-gradient(160deg, var(--color-brand-primary-subtle), var(--color-card) 70%);
+}
+
+.eyebrow {
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  text-transform: uppercase;
+  color: var(--color-brand-primary);
+}
+
+.coverTitle {
+  margin-top: var(--spacing-8);
+  font-family: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: var(--font-size-display-sm);
+  line-height: 1.05;
+}
+
+.company {
+  margin-top: var(--spacing-16);
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+}
+
+.meta {
+  margin-top: var(--spacing-8);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-secondary);
+}
+
+.medal {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: 220px;
+}
+
+/* Four key figures in a row. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-12);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--spacing-4);
+  padding: var(--spacing-16);
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-16);
+}
+
+.figure dd {
+  font-family: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  letter-spacing: 0;
+  font-size: var(--font-size-heading-md);
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+
+.figure dt {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-secondary);
+}
+
+.h2 {
+  margin-bottom: var(--spacing-8);
+  font-size: var(--font-size-400);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  color: var(--color-brand-primary);
+}
+
+.h3 {
+  margin-bottom: var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  text-transform: uppercase;
+  color: var(--color-label-secondary);
+}
+
+.text {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.6;
+  color: var(--color-label-secondary);
+}
+
+/* Page 2: the risk areas. */
+.table {
+  width: 100%;
+  margin-top: var(--spacing-16);
+  border-collapse: collapse;
+  font-size: var(--font-size-100);
+  letter-spacing: var(--track-500);
+}
+
+.table th,
+.table td {
+  padding: var(--spacing-16) var(--spacing-12);
+  border-bottom: var(--border-hairline) solid var(--color-border-neutral);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.table thead th {
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  text-transform: uppercase;
+  color: var(--color-label-tertiary);
+}
+
+.table tbody th {
+  width: 28%;
+  font-weight: 600;
+}
+
+.table td {
+  font-weight: 500;
+  color: var(--color-label-secondary);
+}
+
+.level {
+  display: inline-block;
+  padding: var(--spacing-4) var(--spacing-10);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  white-space: nowrap;
+}
+
+.level[data-level="Low"] {
+  background: var(--color-success-subtle);
+  color: var(--color-success-deep);
+}
+
+.level[data-level="Moderate"] {
+  background: var(--color-caution-subtle);
+  color: var(--color-caution-label);
+}
+
+.level[data-level="High"] {
+  background: var(--color-error-subtle);
+  color: var(--color-error-deep);
+}
+
+/* Page 3: what cover should include. */
+.group {
+  margin-top: var(--spacing-20);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-12);
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-16);
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+}
+
+.features strong {
+  font-weight: 600;
+}
+
+.features span {
+  font-weight: 500;
+  color: var(--color-label-secondary);
+}
+
+.callout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-16);
+  margin-top: var(--spacing-24);
+  padding: var(--spacing-20);
+  border-radius: var(--radius-16);
+  background: var(--color-brand-primary-subtle);
+}
+
+.calloutLabel {
+  grid-column: 1 / -1;
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  text-transform: uppercase;
+  color: var(--color-brand-primary);
+}
+
+.calloutValue {
+  font-family: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  letter-spacing: 0;
+  font-size: var(--font-size-heading-md);
+  line-height: 1;
+}
+
+.calloutNote {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-secondary);
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-left: var(--spacing-20);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-secondary);
+}
+
+.disclaimer {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-tertiary);
+}
+
+/* Download is the browser's Save as PDF: the pages alone, one a sheet. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .viewer {
+    background: none;
+  }
+
+  .bar,
+  .backRow {
+    display: none;
+  }
+
+  .document {
+    padding: 0;
+    gap: 0;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    box-shadow: none;
+    break-after: page;
+  }
+}

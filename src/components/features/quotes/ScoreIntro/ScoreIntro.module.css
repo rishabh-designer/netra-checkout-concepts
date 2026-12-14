@@ -216,4 +216,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-12);
   }
+  /* Show Quotes runs the popup's full width: label left, arrow right, as on
+     Visit Dashboard and Get a Quote (20 in from the sides, like Get a Quote). */
+  .cta {
+    align-self: stretch;
+    justify-content: space-between;
+    padding-inline: var(--spacing-20);
+  }
 }

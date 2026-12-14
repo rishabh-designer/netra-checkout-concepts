@@ -26,11 +26,21 @@
   padding: var(--spacing-20) var(--spacing-20) 0;
 }
 
+/* The success step: 20 all round, no footer. */
+.main[data-done] {
+  padding-bottom: var(--spacing-20);
+}
+
 /* ‹ and the title, 12 apart. */
 .head {
   display: flex;
   align-items: center;
   gap: var(--spacing-12);
+}
+
+/* × at the far end of the title row (Mail Quotes). */
+.close {
+  margin-left: auto;
 }
 
 .title {
@@ -102,6 +112,18 @@
   padding: var(--spacing-16) var(--spacing-20);
   border-top: var(--border-hairline) solid var(--color-border-subtle);
   border-radius: 0 0 var(--radius-32) var(--radius-32);
+}
+
+/* Two buttons, 12 apart, sharing the width. */
+.pair {
+  display: flex;
+  gap: var(--spacing-12);
+}
+
+.pair > .cta {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: var(--spacing-12);
 }
 
 /* Figma's larger button: 20/36 and an 18 label. */

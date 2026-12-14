@@ -1,13 +1,20 @@
+import { Fragment } from "react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import styles from "./QuotesSkeleton.module.css";
 
 export interface QuotesSkeletonProps {
   /** Number of cards to mirror (incl. Case B's ghost card). */
   cardCount: number;
-  /** Details rail collapsed → the rail narrows to 70px. */
+  /** Your Details folded shut (the stacked page and phones only): just its
+   *  tab strip. Wide screens always show the full column, as the panel. */
   collapsed?: boolean;
-  /** Details rows to mirror (label/value pairs). */
+  /** Scored cases (A, B) open on the Score tab; unscored ones (Case C, no
+   *  records) open on Profile, as DetailsPanel's tab order. */
+  scored?: boolean;
+  /** Profile's label/value rows (Your Details). */
   rowCount?: number;
+  /** Lines per Score list group (content.detailsPanel.score.listLength). */
+  listLength?: number;
 }
 
 /** Stagger step (ms) — each block draws in and shimmers a beat after the last. */
@@ -17,52 +24,94 @@ const d = (n: number) => Math.min(n * STEP, MAX_DELAY);
 
 /**
  * QuotesSkeleton — the Quotes body while results "load", shaped like the
- * 2-column page (sidebar 280 | feed): the details rail with its banner pinned
- * to the bottom, and the feed — its top section (breadcrumb, title, the Need
- * Help card, rule), the controls row and card placeholders in the feed's
- * grid. The 1 / 2 / 3-up choice is made in CSS (container queries on the
- * feed's width), so the grid is right from the first server paint.
+ * real page (QuotesView .swap): DetailsPanel (320) | QuotesFeed.
+ * The panel: its card shell, the segmented tab strip, then the Score tab
+ * the scored cases open on (the banner's title, copy and meter, the badge,
+ * the key-lines list: its title, then Coverages and Exclusions, each a
+ * heading over listLength lines), or the Profile tab the unscored ones open
+ * on (the head with its Edit pill, then rowCount label/value pairs).
+ * The feed: its top section (title over Ask Netra on the left, breadcrumb over Need Help on the right, the ikkat rule), the
+ * controls row and QuoteCard shells in the feed's grid. The 1 / 2 / 3-up
+ * choice is made in CSS (container queries on the feed's width), so the
+ * grid is right from the first server paint.
+ * Stacked (≤1100) the panel runs full width over the feed, folded to its tab
+ * strip and chevron; on phones (≤999) it floats as the bottom dock and the
+ * controls become the one-line bar (Immediate switch | Sort & Filter).
  * Blocks stagger in top-left → bottom-right and the shimmer cascades.
- * Mobile follows the stacked page: the details fold to their header bar (the
- * accordion, closed), the help card runs full width and the controls become
- * the one-line bar (Immediate switch | Sort & Filter).
- * Usage: <QuotesSkeleton cardCount={7} collapsed={false} />
+ * Usage: <QuotesSkeleton cardCount={7} scored listLength={6} rowCount={11} collapsed={false} />
  */
-export function QuotesSkeleton({ cardCount, collapsed = false, rowCount = 7 }: QuotesSkeletonProps) {
+export function QuotesSkeleton({ cardCount, collapsed = false, scored = true, rowCount = 11, listLength = 6 }: QuotesSkeletonProps) {
   return (
     <div className={styles.body} data-collapsed={collapsed || undefined} role="status" aria-label="Loading your quotes">
-      {/* Your Details rail */}
-      {/* Your Details rail. Collapsed: empty on web (the 70px rail); on
-          mobile just its header bar, the accordion shut. */}
+      {/* DetailsPanel: the tab strip over the chosen tab. */}
       <aside className={styles.rail}>
-        <div className={styles.railTop}>
-          {/* The tab strip: Score | Profile (Case C: Profile | Score). */}
-          <div className={styles.railHead}>
-            <Skeleton variant="rounded" width="47%" height={32} delay={d(0)} />
-            <Skeleton variant="rounded" width="47%" height={32} delay={d(1)} />
+        {/* The segmented control (Score | Profile); the accordion's chevron
+            on the stacked page. */}
+        <div className={styles.tabBar}>
+          <Skeleton height={42} delay={d(0)} className={styles.tabs} />
+          <span className={styles.chevron}>
+            <Skeleton variant="rounded" width={16} height={16} delay={d(1)} />
+          </span>
+        </div>
+        {scored ? (
+          /* The Score tab: the banner's title, copy and meter, then the
+             badge, a rule and the key-lines list. */
+          <div className={styles.pane}>
+            <Skeleton width="72%" delay={d(1)} className={styles.paneTitle} />
+            <div className={styles.lines}>
+              <Skeleton width="100%" height={12} delay={d(2)} />
+              <Skeleton width="92%" height={12} delay={d(2) + 20} />
+              <Skeleton width="56%" height={12} delay={d(2) + 40} />
+            </div>
+            <Skeleton height={4} delay={d(3)} className={styles.meter} />
+            <div className={styles.badge}>
+              <Skeleton variant="circular" width={149} height={149} delay={d(4)} />
+              <Skeleton width={120} height={12} delay={d(5)} />
+            </div>
+            {/* ScoreList: the serif title, then Coverages and Exclusions,
+                each a heading over its lines. */}
+            <div className={styles.list}>
+              <Skeleton width="64%" delay={d(6)} className={styles.listTitle} />
+              {[0, 1].map((g) => (
+                <Fragment key={g}>
+                  <Skeleton width={g ? 80 : 88} delay={d(7 + g * (listLength + 1))} className={styles.listGroup} />
+                  <div className={styles.items}>
+                    {Array.from({ length: listLength }, (_, i) => (
+                      <Skeleton key={i} width={i % 3 === 1 ? "56%" : "84%"} delay={d(8 + g * (listLength + 1) + i)} className={styles.item} />
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
+            </div>
           </div>
-          {!collapsed && (
+        ) : (
+          /* The Profile tab: Your Details' head (title + Edit pill), then
+             the label/value rows. */
+          <div className={styles.profile}>
+            <div className={styles.profileHead}>
+              <Skeleton width={96} delay={d(1)} className={styles.profileTitle} />
+              <Skeleton width={84} delay={d(1) + 20} className={styles.editPill} />
+            </div>
             <div className={styles.rows}>
               {Array.from({ length: rowCount }, (_, i) => (
                 <div key={i} className={styles.row}>
-                  <Skeleton width="64%" height={14} delay={d(2 + i)} />
-                  <Skeleton width={i % 3 === 1 ? "44%" : "80%"} height={16} delay={d(2 + i) + 20} />
+                  <Skeleton width={i % 2 ? 72 : 96} delay={d(2 + i)} className={styles.rowLabel} />
+                  <Skeleton width={i % 3 === 1 ? "48%" : "68%"} delay={d(2 + i) + 20} className={styles.rowValue} />
                 </div>
               ))}
             </div>
-          )}
-        </div>
-        {!collapsed && <Skeleton variant="rounded" height={95} delay={d(rowCount + 2)} className={styles.full} />}
+          </div>
+        )}
       </aside>
 
-      {/* Feed: top section, controls, grid */}
+      {/* QuotesFeed: top section, controls, grid */}
       <div className={styles.feed}>
         <div className={styles.top}>
           <div className={styles.topRow}>
             {/* The title, then the Ask Netra box; the breadcrumb over Need Help. */}
             <div className={styles.heading}>
               <Skeleton width={446} delay={d(1)} className={styles.titleBar} />
-              <Skeleton variant="rounded" height={100} delay={d(2)} className={styles.full} />
+              <Skeleton variant="rounded" delay={d(2)} className={styles.ask} />
             </div>
             <div className={styles.aside}>
               <Skeleton width={236} height={10} delay={d(1)} className={styles.crumbBar} />
@@ -71,17 +120,18 @@ export function QuotesSkeleton({ cardCount, collapsed = false, rowCount = 7 }: Q
           </div>
           <Skeleton height={4} delay={d(4)} className={styles.rule} />
         </div>
+        {/* FeedControls row: Filtering and Sorting left, the switch box right. */}
         <div className={styles.controls}>
           <div className={styles.fields}>
-            <Skeleton variant="rounded" width={260} height={56} delay={d(5)} />
-            <Skeleton variant="rounded" width={260} height={56} delay={d(5) + 20} />
+            <Skeleton width={200} height={32} delay={d(5)} className={styles.field} />
+            <Skeleton width={180} height={32} delay={d(5) + 20} className={styles.field} />
           </div>
-          <Skeleton variant="rounded" width={200} height={32} delay={d(6)} />
+          <Skeleton width={200} height={32} delay={d(6)} className={styles.toggle} />
         </div>
-        {/* Mobile controls bar (FeedControls ≤760): switch | Sort & Filter. */}
+        {/* Phones' controls bar (FeedControls ≤760): switch | Sort & Filter. */}
         <div className={styles.mobileBar}>
           <Skeleton width={190} height={16} delay={d(5)} />
-          <Skeleton width={96} height={20} delay={d(5) + 20} />
+          <Skeleton width={96} delay={d(5) + 20} className={styles.sheetBar} />
         </div>
         <div className={styles.stack}>
           {Array.from({ length: cardCount }, (_, i) => {
@@ -89,19 +139,19 @@ export function QuotesSkeleton({ cardCount, collapsed = false, rowCount = 7 }: Q
             return (
               <div key={i} className={styles.card}>
                 {/* As QuoteCard: the corner tag (Coverage Match), the logo,
-                    the name, then features & compare, the rule, Sum Insured
-                    & price. */}
-                <Skeleton variant="rounded" width={140} height={27} delay={base + 10} className={styles.cardTag} />
+                    the two-line name, then features & compare, the rule,
+                    Sum Insured & price. */}
+                <Skeleton width={140} height={27} delay={base + 10} className={styles.cardTag} />
                 <div className={styles.cardHead}>
-                  <div className={styles.cardBrand}>
-                    <Skeleton variant="rounded" width={56} height={32} delay={base} />
+                  <Skeleton variant="rounded" width={56} height={32} delay={base} />
+                  <div className={styles.cardName}>
+                    <Skeleton width="58%" height={14} delay={base + 20} />
+                    <Skeleton width="42%" height={14} delay={base + 40} />
                   </div>
-                  <Skeleton width="58%" height={18} delay={base + 20} />
-                  <Skeleton width="42%" height={18} delay={base + 40} />
                 </div>
                 <Skeleton variant="rounded" height={38} delay={base + 60} className={styles.full} />
-                <Skeleton height={2} delay={base + 80} className={styles.full} />
-                <Skeleton variant="rounded" height={51} delay={base + 100} className={styles.full} />
+                <Skeleton height={2} delay={base + 80} className={styles.cardRule} />
+                <Skeleton height={51} delay={base + 100} className={styles.cardBar} />
               </div>
             );
           })}

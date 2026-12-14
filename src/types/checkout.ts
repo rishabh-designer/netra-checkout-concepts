@@ -130,6 +130,8 @@ export interface CheckoutContent {
   /** Agent Progress above the summary: runs from checkout's first step until
    *  the final CTA is pressed. */
   preparingLabel: string;
+  /** Screen-reader note while the checkout's skeleton holds, on arrival. */
+  loadingLabel: string;
   /** Mobile: the pinned footer (Figma 734:35259 / 734:34798): the final
    *  price's label beside the CTA, and the toggle that opens the summary. */
   footer: { totalLabel: string; showSummaryLabel: string; hideSummaryLabel: string };
@@ -206,6 +208,18 @@ export interface SuccessSuggestion {
   botReaction?: string;
 }
 
+/** A payment status other than paid: what replaces the paid copy and the
+ *  Relationship Manager card. */
+export interface PaymentStatusContent {
+  badgeAlt: string;
+  /** `{name}`: the buyer's first name. */
+  headline: string;
+  /** Under the amount: `{date}`. */
+  paidLabel: string;
+  /** In place of the RM card: what's happening, then what happens next. */
+  note: { title: string; body: string; footer: string };
+}
+
 /** Checkout (Success), Figma 670:51168: the end of the journey after Pay. */
 export interface CheckoutSuccessContent {
   /** The greeting card's serif headline (692:58159); `{name}` is the buyer's
@@ -253,6 +267,17 @@ export interface CheckoutSuccessContent {
   personalizedLabel: string;
   /** `body`, a line about them, is optional (left out for now). */
   rm: { eyebrow: string; name: string; photoSrc: string; body?: string; phone: string; phoneHref: string; phoneIconSrc: string };
+  /** The badge cycles the payment's status (a demo control): its label. */
+  statusToggleLabel: string;
+  /** Payment pending: no next action; Retry Payment waits out a countdown. */
+  pending: PaymentStatusContent & {
+    retryLabel: string;
+    /** `{time}`: m:ss left. */
+    retryInLabel: string;
+    retrySeconds: number;
+  };
+  /** Payment failed: one next action, Speak to an Expert. */
+  failure: PaymentStatusContent & { expert: SuccessTimelineRow & { label: string } };
   suggestions: { title: string; ctaLabel: string; immediateLabel: string; immediateTip: string; items: SuccessSuggestion[] };
   /** Screen-reader note while the page loads. */
   loadingLabel: string;

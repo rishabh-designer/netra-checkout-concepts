@@ -1,0 +1,82 @@
+/* The stage, then the copy, 24 apart. */
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+/* 2109:24772: 240 tall, r20, a hairline of soft violet, violet-tinted at
+   the top fading to white by 55%. */
+.stage {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-20);
+  background: linear-gradient(to bottom, var(--color-brand-primary-subtle), var(--color-card) 55.3%);
+}
+
+/* The video, a touch wider than the stage and just right of centre. */
+.video {
+  position: absolute;
+  left: calc(50% + 5px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* A brand-violet overlay that tints the video. */
+.tint {
+  position: absolute;
+  inset: -12px 0;
+  background: var(--color-brand-primary);
+  mix-blend-mode: overlay;
+}
+
+/* The quotes card, rising from the foot. */
+.card {
+  position: absolute;
+  left: 39px;
+  top: 113px;
+  width: 342px;
+  height: auto;
+}
+
+/* The envelope folder over the card, its glow included. */
+.folder {
+  position: absolute;
+  left: 166px;
+  top: 50px;
+  width: 87px;
+  height: auto;
+}
+
+/* White rising over the foot of the card. */
+.fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -24px;
+  height: 37px;
+  background: linear-gradient(to bottom, transparent 12.4%, var(--color-card) 37.6%);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.5;
+  color: var(--color-brand-primary);
+}
+
+.body {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-brand-primary-muted);
+}

@@ -1,0 +1,40 @@
+/* The RM card's slot, as a card of its own spanning the column (no card
+   around it): the summary's r24 and 20/16 padding, a hairline and a wash in
+   the status colour from the top right, as the old status cards had. */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-20) var(--spacing-16);
+  border: var(--border-hairline) solid var(--status-border);
+  border-radius: var(--radius-24);
+  background: radial-gradient(120% 90% at 100% 0%, var(--status-subtle), var(--color-card) 60%);
+}
+
+.title {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.25;
+  color: var(--status-ink);
+}
+
+.body {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-secondary);
+}
+
+/* What happens next: under a hairline, in brand ink. */
+.footer {
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-12);
+  border-top: var(--border-hairline) solid var(--status-border);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.45;
+  color: var(--color-brand-primary);
+}

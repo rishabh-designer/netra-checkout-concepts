@@ -308,6 +308,44 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
 export const mockQuotesPageContent: QuotesPageContent = {
   // The lead flow's phone check, over the skeleton (Figma 2075:32855 and
   // 2076:35695). The prototype's code is 123456.
+  mailQuotes: {
+    title: "Mail Your Quotes",
+    backLabel: "Back",
+    closeLabel: "Close",
+    sent: {
+      title: "Quotes sent to your Email",
+      body: "Please check your Inbox for Quotes",
+      posterSrc: "/media/mail-quotes/transition-poster.png",
+      cardSrc: "/media/mail-quotes/quotes-card.png",
+      folderSrc: "/media/mail-quotes/quotes-folder.png",
+    },
+    emailLabel: "Verify Email Address",
+    emailTooltip: "We'll send a one-time code to this email address.",
+    emailError: "Enter a valid email address",
+    emailPlaceholder: "Enter Email Address",
+    otpLabel: "Verify OTP",
+    otpTooltip: "Enter the 6-digit code we sent to your email.",
+    otpPlaceholder: "Enter 6-digit OTP",
+    otpError: "That code doesn't match. Try again.",
+    body: "{name}, verify your email address and we'll send the quotes on this page to it.",
+    sendLabel: "Send OTP",
+    verifyLabel: "Verify OTP",
+    resendIn: "Resend OTP in {seconds} seconds",
+    resendInOne: "Resend OTP in 1 second",
+    resendLabel: "Resend OTP",
+    resendAfterSeconds: 30,
+    demoCode: "123456",
+  },
+  notifyReport: {
+    title: "Your Customised Risk Report",
+    body: "{name}, verify your email address and we'll send your quotes there too.",
+    whatsapp: {
+      title: "Quotes sent to your WhatsApp",
+      body: "Please check your WhatsApp for Quotes",
+    },
+    dismissLabel: "Close",
+    sendToMailLabel: "Send to Mail",
+  },
   phoneVerify: {
     title: "Before You Insure",
     backLabel: "Back",

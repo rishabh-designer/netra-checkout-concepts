@@ -1,5 +1,5 @@
-/* Mirrors the 2-column Quotes shell (QuotesView .swap) so the reveal lands
-   without a layout jump. */
+/* Mirrors the 2-column Quotes shell (QuotesView .swap: panel 320 | feed,
+   16 apart) so the reveal lands without a layout jump. */
 .body {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
@@ -9,42 +9,144 @@
   min-height: 0;
 }
 
-.body[data-collapsed] {
-  grid-template-columns: 70px minmax(0, 1fr);
-}
-
-
 .full {
   width: 100%;
 }
 
-/* Sidebar — same shell as DetailsPanel .panel; banner pinned to the bottom. */
+/* DetailsPanel .panel: white card, lavender hairline, r16, 8 inside, the
+   tab strip 12 over the tab. */
 .rail {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--spacing-24);
+  gap: var(--spacing-12);
   height: 100%;
+  min-height: 0;
   padding: var(--spacing-8);
   border: var(--border-hairline) solid var(--color-brand-primary-border);
   border-radius: var(--radius-16);
-  background: linear-gradient(to bottom, rgba(244, 241, 255, 0.5), rgba(255, 255, 255, 0.5) 50%);
+  background: var(--color-card);
+  overflow: hidden;
 }
 
-.railTop {
+/* .tabBar: the segmented control (two 40 tabs in a 1px track, r24); the
+   accordion's chevron only on the stacked page. */
+.tabBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.tabs.tabs {
+  flex: 1;
+  border-radius: var(--radius-24);
+}
+
+.chevron {
+  display: none;
+  padding: var(--spacing-4);
+}
+
+/* The Score tab (UpgradeBanner filling the tab: 8 inside, 8 between its
+   title, copy and meter; the badge and list after). */
+.pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8);
+  overflow: hidden;
+}
+
+/* The serif heading's line (28). */
+.paneTitle.paneTitle {
+  height: var(--font-size-heading-md);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.meter.meter {
+  width: 100%;
+  margin-top: var(--spacing-4);
+  border-radius: 999px;
+}
+
+/* The badge (149 art over its caption), 16 above and below. */
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-16);
+}
+
+/* ScoreList under the banner's hairline rule (24 over it): the 20/1.2 serif
+   title, then each group's 14/1 heading over its 14/1.4 lines, 12 apart
+   throughout, the lines 8 in. */
+.list {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-12);
+  padding: var(--spacing-24) var(--spacing-8) 0;
+  border-top: var(--border-hairline) solid var(--color-border-neutral);
 }
 
-.railHead {
+.listTitle.listTitle {
+  height: calc(1.2 * var(--font-size-400));
+}
+
+.listGroup.listGroup {
+  height: var(--font-size-100);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding-inline: var(--spacing-8);
+}
+
+.item.item {
+  height: calc(1.4 * var(--font-size-100));
+}
+
+/* The Profile tab — DetailsPanel .details: 8 in, 12 between the head and
+   the rows. */
+.profile {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8);
+  overflow: hidden;
+}
+
+/* .head: the 16/1.5 title and the Edit pill, 8 in, over a lilac rule. */
+.profileHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--spacing-8);
-  border-bottom: 1px solid var(--color-brand-primary-subtle-bold);
+  border-bottom: var(--border-hairline) solid var(--color-brand-primary-subtle-bold);
 }
 
+.profileTitle.profileTitle {
+  height: calc(1.5 * var(--font-size-200));
+}
+
+/* .edit: 12/1 label, 8 over and under, a hairline round it, r12. */
+.editPill.editPill {
+  height: calc(var(--font-size-75) + 2 * var(--spacing-8) + 2 * var(--border-hairline));
+  border-radius: var(--radius-12);
+}
+
+/* .rows: 24 apart, 12 in; each a 12/1 label 8 over its 14/1 value. */
 .rows {
   display: flex;
   flex-direction: column;
@@ -58,7 +160,16 @@
   gap: var(--spacing-8);
 }
 
-/* Feed column — same geometry as QuotesFeed: top section, controls, grid. */
+.rowLabel.rowLabel {
+  height: var(--font-size-75);
+}
+
+.rowValue.rowValue {
+  height: var(--font-size-100);
+}
+
+/* Feed column — QuotesFeed .feed: 16 in from the column on each side (its
+   glow room nets out to that), 16 over the top section. */
 .feed {
   container: quotes-feed / inline-size;
   display: flex;
@@ -67,7 +178,7 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding-top: var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-16) 0;
   overflow: hidden;
 }
 
@@ -75,6 +186,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);
+  flex-shrink: 0;
 }
 
 .topRow {
@@ -107,47 +219,66 @@
   max-width: 100%;
 }
 
+/* NeedHelpCard: 307 wide. */
 .help {
   flex-shrink: 0;
   width: 307px;
 }
 
 /* The serif title's line (32 on web). */
-.titleBar {
-  height: 32px;
+.titleBar.titleBar {
+  height: var(--font-size-heading-lg);
 }
 
-/* The ikkat rule under the top section, with the real rule's 8 of room
-   above and below. */
-.rule {
+/* AskNetra's box: 12 in, the 40 field row, 16, the 25 chip row. */
+.ask.ask {
   width: 100%;
-  margin-block: var(--spacing-8);
+  height: calc(2 * var(--spacing-12) + 40px + var(--spacing-16) + 25px + 2 * var(--border-hairline));
 }
 
-/* Web collapsed rail (70px): nothing in it. */
-.body[data-collapsed] .railHead {
-  display: none;
+/* The ikkat rule: 4 marks inside 8/12 of padding. */
+.rule {
+  margin: var(--spacing-8) var(--spacing-12);
 }
 
-/* Mobile's controls bar; web keeps the fields row. */
+/* Phones' controls bar; wide screens keep the fields row. */
 .mobileBar {
   display: none;
 }
 
+/* Sort & Filter's 14/1.5 label line. */
+.sheetBar.sheetBar {
+  height: calc(1.5 * var(--font-size-100));
+}
+
+/* FeedControls .row: the hugging fields 16 apart, the 32 switch box right;
+   32 down to the grid (the feed's 24 plus 8). */
 .controls {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--spacing-16);
-  margin-bottom: var(--spacing-8); /* the feed's 32 between controls and grid */
+  margin-bottom: var(--spacing-8);
 }
 
 .fields {
   display: flex;
-  gap: var(--spacing-32);
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  min-width: 0;
 }
 
-/* The grid — QuotesFeed's columnsFor in CSS: 304 min cards, 24 gap, so two
+.field.field {
+  max-width: 100%;
+  border-radius: 0;
+}
+
+.toggle.toggle {
+  border-radius: var(--radius-8);
+}
+
+/* The grid — QuotesFeed's columnsFor in CSS: 312 min cards, 24 gap, so two
    fit from 648px of feed and three from 984px. */
 .stack {
   display: grid;
@@ -167,45 +298,57 @@
   }
 }
 
-/* Card shell — same radius / stroke / rhythm as QuoteCard. */
+/* Card shell — QuoteCard: 8 in at the sides, the 27 tag row then the inner
+   12 above the head, 8 below the price bar; head and body 12 apart. */
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-12);
-  /* 27 for the tag row the real card keeps, then its 12. */
-  padding: 39px var(--spacing-8) var(--spacing-8);
+  padding: calc(27px + var(--spacing-12)) var(--spacing-8) var(--spacing-8);
   border: var(--border-hairline) solid var(--color-border-subtle);
   border-radius: var(--radius-16);
   background: var(--color-card);
 }
 
+/* The logo's 32 row, 16 over the two-line name, 4 in. */
 .cardHead {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
-  padding: 0 var(--spacing-4) var(--spacing-4);
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-4);
+}
+
+/* Two 18/1.1 name lines. */
+.cardName {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: calc(2 * 1.1 * var(--font-size-300));
 }
 
 /* The corner tag, hung off the top edge like the real one. */
-.cardTag {
+.cardTag.cardTag {
   position: absolute;
   top: 0;
-  right: 12px;
+  right: var(--spacing-10);
   border-radius: 0 0 var(--radius-12) var(--radius-12);
 }
 
-/* The logo, one 32 row. */
-.cardBrand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-8);
+/* The ikkat rule, 12 in. */
+.cardRule {
+  margin-inline: var(--spacing-12);
 }
 
+.cardBar.cardBar {
+  width: 100%;
+  border-radius: var(--radius-8);
+}
+
+/* Stacked page: one column, the panel full width over the feed at its
+   content's height, folded to the tab strip and chevron. */
 @media (max-width: 1100px) {
-  .body,
-  .body[data-collapsed] {
+  .body {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--spacing-24);
     height: auto;
@@ -214,15 +357,36 @@
   .feed {
     height: auto;
   }
-  /* Mirrors the mobile Details panel: no padding, 16 corners. */
-  .rail {
-    padding: 0;
-    border-radius: var(--radius-16);
+  .feed {
+    padding-inline: 0;
   }
-  /* The accordion, shut: just its header, no underline. */
-  .body[data-collapsed] .railHead {
-    display: flex;
-    border-bottom-color: transparent;
+  .chevron {
+    display: inline-flex;
+  }
+  .body[data-collapsed] .rail {
+    gap: 0;
+  }
+  .body[data-collapsed] .pane,
+  .body[data-collapsed] .profile {
+    display: none;
+  }
+}
+
+/* Phones: the panel floats as DetailsPanel's dock, 16 in and 12 off the
+   foot, its tab strip at the bottom; no chevron. */
+@media (max-width: 999px) {
+  .rail {
+    position: fixed;
+    left: var(--spacing-16);
+    right: var(--spacing-16);
+    bottom: calc(var(--compare-sheet-h, 0px) + var(--spacing-12) + env(safe-area-inset-bottom));
+    z-index: 35;
+    max-height: calc(100dvh - var(--nav-height) - 2 * var(--spacing-12));
+    flex-direction: column-reverse;
+    box-shadow: var(--shadow-raised);
+  }
+  .chevron {
+    display: none;
   }
 }
 
@@ -237,26 +401,33 @@
   .crumbBar {
     order: -1;
   }
-  /* Heading bars never wider than the screen; the help card full width. */
+  /* Heading bars never wider than the screen. */
   .heading > * {
     max-width: 100%;
   }
-  .help {
-    width: 100%;
-  }
-  .titleBar {
-    height: 24px;
+  .titleBar.titleBar {
+    height: var(--font-size-heading-sm);
   }
   .controls {
     display: none;
   }
+  /* The switch left, Sort & Filter right, 12 above and below, on a lilac
+     hairline; the taller Sort & Filter line sets the height, as the real
+     bar. */
   .mobileBar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 46px;
+    gap: var(--spacing-16);
     padding: var(--spacing-12) 0;
-    border-bottom: var(--border-hairline) solid var(--color-divider);
+    border-bottom: var(--border-hairline) solid var(--color-brand-primary-border);
     margin-bottom: var(--spacing-8);
+  }
+}
+
+/* NeedHelpCard runs full width from 600 down. */
+@media (max-width: 600px) {
+  .help {
+    width: 100%;
   }
 }

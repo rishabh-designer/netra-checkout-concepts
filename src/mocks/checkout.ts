@@ -83,6 +83,7 @@ export const mockCheckoutContent: CheckoutContent = {
   backLabel: "Back to Quotes",
   backToStepLabel: "Back to {step}",
   preparingLabel: "Preparing Checkout",
+  loadingLabel: "Preparing your checkout",
   footer: { totalLabel: "Total Cost:", showSummaryLabel: "Show Purchase Summary", hideSummaryLabel: "Hide Purchase Summary" },
   saveLabel: "Save & Continue",
   ctaBlocked: { fields: "Fill in the required fields first", consent: "Tick the box to confirm first" },
@@ -319,6 +320,38 @@ export const mockCheckoutContent: CheckoutContent = {
       phone: "+91-90072-96854",
       phoneHref: "tel:+919007296854",
       phoneIconSrc: "/media/gold-inquiry/call.svg",
+    },
+    statusToggleLabel: "Show the next payment status",
+    // Payment pending: nothing to do but wait; Retry Payment opens once the
+    // countdown ends. The note replaces the Relationship Manager card.
+    pending: {
+      badgeAlt: "Payment pending",
+      headline: "{name}, We're Confirming Your Payment",
+      paidLabel: "Payment pending since {date}",
+      retryLabel: "Retry Payment",
+      retryInLabel: "Retry Payment in {time}",
+      retrySeconds: 120,
+      note: {
+        title: "Confirming Your Payment",
+        body: "This can take a few minutes. If it hasn't gone through when the timer ends, you can retry your payment.",
+        footer: "We'll email you your payment status shortly.",
+      },
+    },
+    // Payment failed: no retry; the one next action is an expert.
+    failure: {
+      badgeAlt: "Payment failed",
+      headline: "{name}, Your Payment Didn't Go Through",
+      paidLabel: "Payment failed on {date}",
+      expert: {
+        title: "Get Help With Your Payment",
+        body: "We'll find out what went wrong and help you complete your purchase.",
+        label: "Speak to an Expert",
+      },
+      note: {
+        title: "Payment Was Unsuccessful",
+        body: "Your payment didn't go through. Our support team is here if you need help.",
+        footer: "If any amount was debited, it'll be refunded within 48 hours and reach your account in 5 to 7 working days.",
+      },
     },
     suggestions: {
       title: "Your Personalised Suggestions",

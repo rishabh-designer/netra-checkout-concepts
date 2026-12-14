@@ -1,7 +1,7 @@
 /* Glow (Figma: 0 0 8px, success at 24%), softened to a wide, faint halo. */
 .badge {
   overflow: visible;
-  filter: drop-shadow(0 0 10px rgba(0, 178, 0, 0.16));
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--status, var(--color-success)) 16%, transparent));
 }
 
 .seal {
