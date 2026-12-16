@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { DemoNoticeContent, DemoNoticeKey } from "@/types/demoNotice";
 import { Toast } from "@/components/ui/Toast";
+import { productFromPath, type ProductId } from "@/lib/products";
+import { usePathname } from "next/navigation";
 
 const DemoNoticeContext = createContext<((key: DemoNoticeKey) => void) | null>(null);
 
@@ -11,10 +13,12 @@ const DemoNoticeContext = createContext<((key: DemoNoticeKey) => void) | null>(n
  * take anywhere yet (Ask BimaNetra, Find a Quote…), so nothing is a dead
  * click. `useDemoNotice()` returns `notify(key)`; any `<a href="#">` (nav,
  * breadcrumbs) shows the generic "link" notice instead of jumping to the top.
- * Mounted once in the root layout.
+ * Mounted once in the root layout, with every product's copy: the current
+ * route's product picks its set.
  * Usage: const notify = useDemoNotice(); <button onClick={() => notify("findQuote")} />
  */
-export function DemoNoticeProvider({ content, children }: { content: DemoNoticeContent; children: ReactNode }) {
+export function DemoNoticeProvider({ content: byProduct, children }: { content: Record<ProductId, DemoNoticeContent>; children: ReactNode }) {
+  const content = byProduct[productFromPath(usePathname())];
   const [key, setKey] = useState<DemoNoticeKey | null>(null);
   const [open, setOpen] = useState(false);
   const notify = useCallback((k: DemoNoticeKey) => {

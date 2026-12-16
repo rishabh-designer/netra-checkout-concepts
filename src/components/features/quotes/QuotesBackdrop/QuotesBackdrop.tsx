@@ -8,6 +8,10 @@ import { isAtMost } from "@/lib/media";
 export interface QuotesBackdropProps {
   preview: QuotesPreview;
   caseId: QuoteCaseId;
+  /** Your Details' tab strip (off: Profile alone, as Workmen's Compensation). */
+  tabs?: boolean;
+  /** The Ask Netra box under the title (off: a product without the chat). */
+  assist?: boolean;
 }
 
 /**
@@ -17,14 +21,21 @@ export interface QuotesBackdropProps {
  * On mobile (≤1100) Your Details is drawn shut, as the page opens.
  * Usage: <QuoteModal backdrop={<QuotesBackdrop preview={p} caseId="B" />} … />
  */
-export function QuotesBackdrop({ preview, caseId }: QuotesBackdropProps) {
+export function QuotesBackdrop({ preview, caseId, tabs = true, assist = true }: QuotesBackdropProps) {
   // Only rendered while the modal is up (client-side), so matchMedia is safe.
   const collapsed = isAtMost("stack");
   return (
     <div className={viewStyles.page}>
       <QuotesHeader content={preview.header} />
       <main className={viewStyles.body}>
-        <QuotesSkeleton cardCount={preview.cardCounts[caseId]} rowCount={preview.rowCount + 1} scored={caseId !== "C"} collapsed={collapsed} />
+        <QuotesSkeleton
+          cardCount={preview.cardCounts[caseId]}
+          rowCount={preview.rowCount + 1}
+          scored={caseId !== "C"}
+          collapsed={collapsed}
+          tabs={tabs}
+          assist={assist}
+        />
       </main>
     </div>
   );

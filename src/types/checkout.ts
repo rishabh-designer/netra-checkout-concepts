@@ -1,7 +1,20 @@
-import type { FlowCaseId } from "@/lib/quote-flow";
+import type { DoCaseId } from "@/lib/cases";
 import type { AmountWords } from "@/lib/utils";
 
-export type CheckoutStepId = "billing" | "verification" | "review";
+/** D&O's checkout steps. */
+export type DoCheckoutStepId = "billing" | "verification" | "review";
+
+/** Workmen's Compensation's checkout steps (`paths.steps`). */
+export type WcStepId = "primary" | "project" | "company" | "kyc" | "review";
+/** WC's form steps (every step but Review). */
+export type WcFormStep = Exclude<WcStepId, "review">;
+/** Which WC checkout runs, from the buy popup's answers: a company (not a
+ *  sole proprietor), a sole proprietor without a GST certificate, or one
+ *  with it (a trade name). */
+export type WcPathId = "company" | "proprietor" | "tradeGst";
+
+/** Any product's checkout step (one URL each). */
+export type CheckoutStepId = DoCheckoutStepId | WcStepId;
 
 /** The form sections: Billing, and the two that make up Verification (KYC
  *  first, then Company). */
@@ -11,11 +24,20 @@ export type CheckoutSection = "billing" | "company" | "kyc";
  *  Company together). */
 export type CheckoutFormPart = CheckoutSection | "verification";
 
+/** A D&O form part or a WC form step. */
+export type CheckoutPart = CheckoutFormPart | WcFormStep;
+
 /** How a field's status reads before the user touches it. */
 export type CheckoutFieldStatus = "verified" | "success" | "fuzzy" | "userFilled" | "empty";
 
 /** Named validators (see lib/checkout.ts). */
-export type CheckoutValidator = "phone" | "email" | "pincode" | "gstin" | "pan";
+export type CheckoutValidator = "phone" | "email" | "pincode" | "gstin" | "pan" | "date";
+
+/** Shown only while another field holds `equals` (or, without it, any value). */
+export interface CheckoutShowIf {
+  key: string;
+  equals?: string;
+}
 
 /** One checkout input. `value` is the per-case default; `seedFrom` pulls a live
  *  value from the lead flow instead ("companyName" or a flow field key). */
@@ -45,6 +67,19 @@ export interface CheckoutField {
   /** A rupee amount: digits only, Indian grouping as they type, and the
    *  amount in words under the field ("Rupees 800 Crore"). */
   amountWords?: AmountWords;
+  /** Digits only (a count). */
+  digits?: boolean;
+  /** Shown (and required) only while another field's value matches. */
+  showIf?: CheckoutShowIf;
+  /** A dependent select: its options are `paths.options[optionsFrom]` for
+   *  the parent's value, and it stays locked until the parent is picked. */
+  dependsOn?: { key: string; optionsFrom: string };
+  /** Locked until this other field has a value (Risk State waits for the
+   *  Risk Address). Unlike dependsOn, editing that field clears nothing. */
+  lockedUntil?: string;
+  /** Emptied when this other field changes (a document number when the
+   *  document type does). */
+  clearsWith?: string;
 }
 
 /** A document upload (KYC). The stored value is the uploaded file's name. */
@@ -53,6 +88,58 @@ export interface CheckoutUpload {
   label: string;
   reviewLabel: string;
   title: string;
+  /** File types the picker takes (default: images and PDF). */
+  accept?: string;
+  showIf?: CheckoutShowIf;
+  /** Removed when this field changes (a document's scans when the
+   *  document type does). */
+  clearsWith?: string;
+}
+
+/** A titled group of a WC step's fields (Project Details' Worker Details
+ *  and Risk Location). The first group sits under the step's own title. */
+export interface WcFieldGroup {
+  /** Omitted on the first group (the step's section title heads it). */
+  title?: string;
+  /** A read-only line under the title: `{key}` tokens are filled from the
+   *  flow ("Type of Business: {business}"). */
+  subline?: string;
+  /** Field keys, in order. */
+  keys: string[];
+  /** Of `keys`, the ones that share one three-column row, after the rest
+   *  (Pincode, Risk State, Risk City). */
+  trio?: string[];
+  /** A switch on the title row that sets a field between two values (Risk
+   *  Location: on = All India Coverage, off = Specific Location). */
+  toggle?: { key: string; label: string; on: string; off: string };
+}
+
+/** One WC checkout step for one path. Labels may carry `{token}`s
+ *  (`paths.tokens`) filled from another field's value ("{doc} Number"). */
+export interface WcStepContent extends CheckoutStepChrome {
+  /** The step's section title on Review. */
+  reviewTitle: string;
+  fields: CheckoutField[];
+  uploads?: CheckoutUpload[];
+  groups?: WcFieldGroup[];
+  /** A line over the uploads (shown with them). */
+  uploadsHint?: string;
+  /** One row: the upload first, the fields it fills beside it. */
+  uploadsBeside?: boolean;
+}
+
+/** Workmen's Compensation's checkout: five steps, three paths. */
+export interface WcCheckoutContent {
+  steps: WcStepId[];
+  stepperLabels: Record<WcStepId, string>;
+  byPath: Record<WcPathId, Record<WcFormStep, WcStepContent>>;
+  /** `{token}` → the field key whose value fills it ({ doc: "docType" }). */
+  tokens: Record<string, string>;
+  /** Dependent selects' options, by list, then by the parent's value. */
+  options: Record<string, Record<string, string[]>>;
+  /** The existing customer's details on file (Case F): field values show
+   *  verified, upload keys hold the document already with us. */
+  existing?: { values: Record<string, string>; files: Record<string, string> };
 }
 
 export interface CheckoutUploadCopy {
@@ -114,6 +201,9 @@ export interface CheckoutSummaryContent {
   totalLabel: string;
   /** GST rate as a fraction (0.18). */
   gstRate: number;
+  /** false: the quote's price is the premium, GST goes on top (WC, as on
+   *  the live site). Default true: the price is the GST-inclusive total. */
+  priceIncludesGst?: boolean;
   insurerInfoLabel: string;
   /** Tooltips: the tags and the insurer info mark (`{insurer}` filled in). */
   tips: { immediate: string; insurer: string };
@@ -139,7 +229,7 @@ export interface CheckoutContent {
   saveLabel: string;
   /** Tooltips on the greyed step CTA: why it can't be pressed yet. */
   ctaBlocked: { fields: string; consent: string };
-  stepperLabels: Record<CheckoutStepId, string>;
+  stepperLabels: Record<DoCheckoutStepId, string>;
   /** The journey's last step, after checkout (Policy Issuance): never
    *  reached here, it says a few small tasks follow payment. */
   stepperFinal: { label: string; tip: string };
@@ -154,17 +244,17 @@ export interface CheckoutContent {
     verification: CheckoutStepChrome & { mandate?: CheckoutMandateContent };
     /** Company Registration Details (Verification's second section), per
      *  flow case: an existing customer (D) has its own, already on file. */
-    company: CheckoutStepChrome & { cases: Record<FlowCaseId, CheckoutField[]> };
+    company: CheckoutStepChrome & { cases: Record<DoCaseId, CheckoutField[]> };
     kyc: CheckoutStepChrome & {
       uploads: CheckoutUpload[];
-      cases: Record<FlowCaseId, CheckoutField[]>;
+      cases: Record<DoCaseId, CheckoutField[]>;
       /** Documents already on hand, by upload key: fetched from the MCA
        *  (Case A) or on file for an existing customer (D). */
-      fetched?: Partial<Record<FlowCaseId, Record<string, string>>>;
+      fetched?: Partial<Record<DoCaseId, Record<string, string>>>;
       /** What "OCR" reads off either document (the GST certificate or the
        *  PAN card), by field key, per case: it fills the KYC numbers and the
        *  company details. */
-      ocr: Record<FlowCaseId, Record<string, string>>;
+      ocr: Record<DoCaseId, Record<string, string>>;
       /** The help line under a field the OCR filled, by upload key ("Read
        *  from your GST certificate"). */
       ocrNotes: Record<string, string>;
@@ -188,6 +278,9 @@ export interface CheckoutContent {
   /** Lead-flow values used when checkout is opened without a flow (reload / direct URL). */
   fallbackValues: Record<string, string>;
   fallbackCompanyName: string;
+  /** Workmen's Compensation only: its own steps and paths in place of
+   *  Billing → Verification → Review. */
+  paths?: WcCheckoutContent;
 }
 
 /** A next step on the success page. `{…}` tokens in `body` are filled
@@ -259,6 +352,9 @@ export interface CheckoutSuccessContent {
   nextUp: string;
   /** Hides the bottom Next Up bar (kept for later). */
   hideNextUp?: boolean;
+  /** The policy is issued on payment (WC): no "After {days} Working Days"
+   *  step, and the letter that opens is the policy itself. */
+  policyOnPayment?: boolean;
   /** Sign Mandate Letter: the letter is emailed (`{email}`). */
   mandateToast: { title: string; description: string };
   /** Summary card, once paid: `{date}`. */
@@ -306,7 +402,7 @@ export interface CheckoutSuccessContent {
 /** Verification's broker mandate: a consent tick (blue, info) that gates
  *  Save & Continue in the listed cases. */
 export interface CheckoutMandateContent {
-  cases: FlowCaseId[];
+  cases: DoCaseId[];
   consentText: string;
   /** The link after the tick's text: opens `letter`. */
   viewLabel: string;

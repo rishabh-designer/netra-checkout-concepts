@@ -36,6 +36,8 @@ export interface StepFormProps {
   model: FormModel;
   /** Single column (edit drawer). */
   stacked?: boolean;
+  /** Company-style steps: three columns in one row (WC's Pincode, State, City). */
+  trio?: boolean;
 }
 
 /**
@@ -49,7 +51,7 @@ export interface StepFormProps {
  * `stacked` collapses to one column for the 624px edit drawer.
  * Usage: <StepForm step="verification" fields={kyc} companyFields={company} companyTitle="…" uploads={u} uploadCopy={c} model={m} />
  */
-export function StepForm({ step, fields, companyFields = [], companyTitle, uploads = [], uploadCopy, model, stacked = false }: StepFormProps) {
+export function StepForm({ step, fields, companyFields = [], companyTitle, uploads = [], uploadCopy, model, stacked = false, trio = false }: StepFormProps) {
   const input = (raw: Field) => {
     const f = model.show?.(raw) ?? raw;
     return (
@@ -72,7 +74,7 @@ export function StepForm({ step, fields, companyFields = [], companyTitle, uploa
   }
 
   const company = (list: Field[]) => (
-    <div className={styles.grid} data-stacked={stacked || undefined}>
+    <div className={styles.grid} data-stacked={stacked || undefined} data-trio={trio || undefined}>
       {list.map((f) => (
         <div key={f.key} className={f.control === "textarea" ? styles.full : undefined}>
           {input(f)}

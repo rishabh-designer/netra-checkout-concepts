@@ -1,6 +1,6 @@
 import type { GoldInquiryContent } from "@/types/goldInquiry";
 
-const EXPERT_PHONE = "tel:+919007296854";
+const EXPERT_PHONE = "tel:+919036554785";
 
 /** Fixture for the Gold Inquiry page (Figma 642:30248). */
 export const mockGoldInquiryContent: GoldInquiryContent = {
@@ -42,7 +42,7 @@ export const mockGoldInquiryContent: GoldInquiryContent = {
     avatarsAlt: "BimaKavach insurance experts",
     contacts: [
       { label: "Mail Us", href: "mailto:quotes@bimakavach.com", iconSrc: "/media/gold-inquiry/mail.svg" },
-      { label: "WhatsApp Us", href: "https://wa.me/919007296854", iconSrc: "/media/gold-inquiry/whatsapp.svg" },
+      { label: "WhatsApp Us", href: "https://wa.me/919036554785", iconSrc: "/media/gold-inquiry/whatsapp.svg" },
       { label: "Schedule a Call", href: EXPERT_PHONE, iconSrc: "/media/gold-inquiry/call.svg", primary: true },
     ],
   },

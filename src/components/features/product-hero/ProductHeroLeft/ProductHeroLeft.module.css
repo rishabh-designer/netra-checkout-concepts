@@ -35,6 +35,7 @@
   letter-spacing: calc(var(--track-600) + 0.01em);
   text-transform: uppercase;
   color: var(--color-label-primary);
+  text-decoration: none;
 }
 
 .title {

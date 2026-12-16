@@ -9,6 +9,10 @@
   column-gap: var(--spacing-24);
 }
 
+.grid[data-trio] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .grid[data-stacked] {
   grid-template-columns: minmax(0, 1fr);
 }

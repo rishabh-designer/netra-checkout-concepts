@@ -21,7 +21,7 @@ export const mockDemoNotices: DemoNoticeContent = {
   },
   contactSupport: {
     title: "Speak to an Expert is next",
-    description: "This connects you to an expert, on call or chat. For now, reach us on +91-90072-96854.",
+    description: "This connects you to an expert, on call or chat. For now, reach us on +91-90365-54785.",
   },
   findQuote: {
     title: "Get a Quote is next",

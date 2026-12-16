@@ -4,6 +4,7 @@ import { NetraBot, type NetraBotHandle } from "@/components/ui/NetraBot";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { withCase } from "@/lib/case-route";
+import { useProduct } from "@/lib/use-product";
 import type { LeadFormContent, QuoteCaseMatch, QuoteModalContent } from "@/types/productPage";
 import type { QuotesPreview } from "@/types/quotesPage";
 import { QuotesBackdrop } from "@/components/features/quotes/QuotesBackdrop";
@@ -59,6 +60,8 @@ function resolveCase(name: string, matches: QuoteCaseMatch[]): { caseId: QuoteCa
  *   name routes to A / B / C), then the onboarding from Business;
  * - company: the legal name, which routes straight to Case A / B / C;
  * - phone: the number, then the start modal (D, or a new company: A / B / C).
+ * Workmen's Compensation (no Netra) has no personalisation banner, and its
+ * cases are E (every new customer) and F (the existing one).
  * Usage: <LeadFormCard content={leadForm} quoteModal={quoteModal} />
  */
 /** What NetraBot does over each What Is BimaNetra? point: searches (looking
@@ -68,6 +71,15 @@ const POINT_BOT: ({ state: string } | { react: string })[] = [{ state: "searchin
 
 export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlot, bottomSlot }: LeadFormCardProps) {
   const router = useRouter();
+  const product = useProduct();
+  const { features, cases } = product;
+  // A new customer's case: the product's one (Workmen's Compensation: E),
+  // else the typed name's (D&O: A, B or C). The name may still swap in its
+  // legal name.
+  const routeNew = (name: string): { caseId: FlowCaseId; displayName: string } => {
+    const resolved = resolveCase(name, quoteModal.caseMatches);
+    return { caseId: cases.newCustomer ?? resolved.caseId, displayName: resolved.displayName };
+  };
   const { setResult } = useQuoteFlow();
   // Which onboarding runs (the navbar's logo switches it): the company name
   // first (the default), or the phone first.
@@ -151,7 +163,7 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
         setNameError(true);
         return;
       }
-      const { caseId: next, displayName } = resolveCase(companyName, quoteModal.caseMatches);
+      const { caseId: next, displayName } = routeNew(companyName);
       setCaseId(next);
       setResolvedName(displayName);
       setPrefill({});
@@ -171,8 +183,9 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
   const draftRef = useRef<{ key: string; values: Record<string, string> } | null>(null);
   const [resumed, setResumed] = useState(false);
 
-  // The start modal's Continue: an existing customer runs as Case D with
-  // their details on file; a new one's name routes to Case A, B or C.
+  // The start modal's Continue: an existing customer runs as the product's
+  // existing case (D&O: D; Workmen's Compensation: F) with their details on
+  // file; a new one routes as routeNew says (D&O: A, B or C; WC: E).
   const startOnboarding = (choice: StartChoice) => {
     // The lead flow carries the hero's name and number; the email is the
     // customer's to type in Risk, so none comes from the account.
@@ -181,11 +194,11 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
     let name: string;
     let base: Record<string, string>;
     if (choice.kind === "returning") {
-      next = "D";
+      next = cases.existing;
       name = choice.legalName;
       base = lead ? choice.company.values : { ...quoteModal.returningCustomer.profile, ...choice.company.values };
     } else {
-      const resolved = resolveCase(choice.companyName, quoteModal.caseMatches);
+      const resolved = routeNew(choice.companyName);
       next = resolved.caseId;
       name = resolved.displayName;
       base = {};
@@ -234,24 +247,28 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
     });
     setHandingOff(true);
     setModalOpen(false);
-    router.push(withCase("/directors-and-officers-insurance/quotes", caseId));
+    router.push(withCase(`${product.basePath}/quotes`, caseId));
   };
 
   return (
     <div className={cn(styles.card, focus && styles.cardFocus)}>
       <div className={styles.top}>
         {topSlot}
-        <div className={styles.promoBanner}>
-          <div className={styles.promoLeft}>
-            <IndicatorBadge label={content.promoBadge} tone="secondary" />
-            <span className={styles.promoLabel}>{content.promoLabel}</span>
+        {/* BimaNetra's personalisation and its Know More: only for a product
+            with Netra (not Workmen's Compensation). */}
+        {features.netra && (
+          <div className={styles.promoBanner}>
+            <div className={styles.promoLeft}>
+              <IndicatorBadge label={content.promoBadge} tone="secondary" />
+              <span className={styles.promoLabel}>{content.promoLabel}</span>
+            </div>
+            <div className={styles.promoRight}>
+              <button type="button" className={styles.promoLink} onClick={() => setKnowMoreOpen(true)} aria-haspopup="dialog">
+                {content.promoLinkLabel}
+              </button>
+            </div>
           </div>
-          <div className={styles.promoRight}>
-            <button type="button" className={styles.promoLink} onClick={() => setKnowMoreOpen(true)} aria-haspopup="dialog">
-              {content.promoLinkLabel}
-            </button>
-          </div>
-        </div>
+        )}
       </div>
       <div className={styles.bottom}>
         <div className={styles.nameField} data-flow={flow} ref={phoneFieldRef}>
@@ -408,54 +425,61 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
           setModalOpen(false);
           if (flow !== "company") setStartOpen(true);
         }}
-        // An existing customer (D) runs on Case A's research and quotes.
+        // An existing customer (D) runs on Case A's research and quotes;
+        // Workmen's Compensation's E and F on Case C's (nothing researched).
         caseId={dataCase(caseId)}
         companyName={resolvedName}
         initialValues={prefill}
         resume={resumed}
         onComplete={handleComplete}
-        backdrop={quotesPreview && <QuotesBackdrop preview={quotesPreview} caseId={dataCase(caseId)} />}
+        backdrop={
+          quotesPreview && (
+            <QuotesBackdrop preview={quotesPreview} caseId={dataCase(caseId)} tabs={features.detailsTabs} assist={features.chat} />
+          )
+        }
         handingOff={handingOff}
       />
-      <SideDrawer
-        open={knowMoreOpen}
-        onClose={closeKnowMore}
-        title={content.knowMore.title}
-        closeLabel={content.knowMore.closeLabel}
-        placement="center"
-        // Wide enough for the three points side by side.
-        width={720}
-        // NetraBot itself, over the title: it rises in and watches the pointer.
-        aboveTitle={
-          // Hovering the bot itself makes it happy.
-          <span className={styles.knowMoreBot} onPointerEnter={() => setBotState("happyIdle")} onPointerLeave={() => setBotState("idle")}>
-            <NetraBot ref={botRef} state={botState} follow="page" size={56} visible={knowMoreOpen && !botAway} enter="blurRise" exit="ditherOut" />
-          </span>
-        }
-        onCloseHover={setBotAway}
-      >
-        <div className={styles.knowMore}>
-          <p className={styles.knowMoreIntro}>{content.knowMore.intro}</p>
-          <ul className={styles.knowMoreList}>
-            {content.knowMore.points.map((point, i) => (
-              <li
-                key={point.title}
-                className={styles.knowMorePoint}
-                onPointerEnter={() => {
-                  const act = POINT_BOT[i];
-                  if (!act) return;
-                  if ("react" in act) botRef.current?.react(act.react);
-                  else setBotState(act.state);
-                }}
-                onPointerLeave={() => setBotState("idle")}
-              >
-                <span className={styles.knowMoreTitle}>{point.title}</span>
-                <span className={styles.knowMoreBody}>{point.body}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </SideDrawer>
+      {features.netra && (
+        <SideDrawer
+          open={knowMoreOpen}
+          onClose={closeKnowMore}
+          title={content.knowMore.title}
+          closeLabel={content.knowMore.closeLabel}
+          placement="center"
+          // Wide enough for the three points side by side.
+          width={720}
+          // NetraBot itself, over the title: it rises in and watches the pointer.
+          aboveTitle={
+            // Hovering the bot itself makes it happy.
+            <span className={styles.knowMoreBot} onPointerEnter={() => setBotState("happyIdle")} onPointerLeave={() => setBotState("idle")}>
+              <NetraBot ref={botRef} state={botState} follow="page" size={56} visible={knowMoreOpen && !botAway} enter="blurRise" exit="ditherOut" />
+            </span>
+          }
+          onCloseHover={setBotAway}
+        >
+          <div className={styles.knowMore}>
+            <p className={styles.knowMoreIntro}>{content.knowMore.intro}</p>
+            <ul className={styles.knowMoreList}>
+              {content.knowMore.points.map((point, i) => (
+                <li
+                  key={point.title}
+                  className={styles.knowMorePoint}
+                  onPointerEnter={() => {
+                    const act = POINT_BOT[i];
+                    if (!act) return;
+                    if ("react" in act) botRef.current?.react(act.react);
+                    else setBotState(act.state);
+                  }}
+                  onPointerLeave={() => setBotState("idle")}
+                >
+                  <span className={styles.knowMoreTitle}>{point.title}</span>
+                  <span className={styles.knowMoreBody}>{point.body}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </SideDrawer>
+      )}
     </div>
   );
 }

@@ -1,0 +1,1 @@
+export { ProductQuoteInquiryPage } from "./ProductQuoteInquiryPage";

@@ -34,6 +34,10 @@ export interface SelectMenuProps {
   listClassName?: string;
   /** Splits the list under group headers; takes the place of `options`. */
   groups?: SelectOptionGroup[];
+  /** A long list: a filter box tops it, and typing narrows the options
+   *  (case-insensitive, anywhere in the text). `empty` shows when nothing
+   *  matches. Groups are dropped while a filter is typed. */
+  search?: { placeholder: string; empty: string };
 }
 
 /**
@@ -59,8 +63,14 @@ export function SelectMenu({
   triggerClassName,
   listClassName,
   groups,
+  search,
 }: SelectMenuProps) {
-  const options = groups ? groups.flatMap((g) => g.options) : flatOptions;
+  const [query, setQuery] = useState("");
+  const allOptions = groups ? groups.flatMap((g) => g.options) : flatOptions;
+  const needle = query.trim().toLowerCase();
+  const options = needle ? allOptions.filter((o) => o.toLowerCase().includes(needle)) : allOptions;
+  const searchRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   // The chosen value carries its group's mark (Immediate Purchase).
   const immediate = !!value && !!groups?.some((g) => g.tone === "immediate" && g.options.includes(value));
   const bag = (size: number) => <ShoppingBagIcon size={size} color="var(--color-success)" isAnimated={false} aria-hidden />;
@@ -73,7 +83,10 @@ export function SelectMenu({
   const setOpen = (next: boolean) => {
     setOpenState(next);
     onOpenChange?.(next);
-    if (next) setActive(Math.max(0, options.indexOf(value)));
+    // Focus was in the search box: hand it back to the trigger once it shows.
+    if (!next && search && document.activeElement === searchRef.current) requestAnimationFrame(() => triggerRef.current?.focus());
+    setQuery("");
+    if (next) setActive(Math.max(0, allOptions.indexOf(value)));
   };
 
   // Outside press closes; the list is brought into view inside the form's
@@ -81,6 +94,7 @@ export function SelectMenu({
   useEffect(() => {
     if (!open) return;
     listRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    searchRef.current?.focus({ preventScroll: true });
     const onDown = (e: PointerEvent) => {
       const host = rootRef.current?.parentElement;
       if (host && !host.contains(e.target as Node)) setOpen(false);
@@ -95,7 +109,7 @@ export function SelectMenu({
     setOpen(false);
   };
 
-  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (disabled) return;
     if (e.key === "Escape" && open) {
       e.stopPropagation(); // close the list only, not the modal
@@ -106,17 +120,46 @@ export function SelectMenu({
       e.preventDefault();
       if (!open) return setOpen(true);
       const step = e.key === "ArrowDown" ? 1 : -1;
-      setActive((i) => (i + step + options.length) % options.length);
-    } else if (e.key === "Enter" || e.key === " ") {
+      if (options.length) setActive((i) => (i + step + options.length) % options.length);
+    } else if (e.key === "Enter" || (e.key === " " && e.currentTarget.tagName === "BUTTON")) {
       e.preventDefault();
-      if (open && active >= 0) pick(options[active]);
+      if (open && active >= 0 && options[active]) pick(options[active]);
       else setOpen(true);
     }
   };
 
+  // Searchable and open: the field itself takes the typing (DSL select:
+  // dropdown, "Search by Keyword"); the trigger hides until the list closes.
+  const typing = open && !!search;
+
   return (
     <div ref={rootRef} className={styles.root}>
+      {typing && (
+        <input
+          ref={searchRef}
+          type="text"
+          role="combobox"
+          className={cn(styles.trigger, styles.searchInput, triggerClassName)}
+          placeholder={search.placeholder}
+          aria-label={ariaLabel ?? search.placeholder}
+          aria-expanded
+          aria-controls={listId}
+          aria-activedescendant={active >= 0 && options[active] ? `${listId}-${active}` : undefined}
+          autoComplete="off"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setActive(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Tab") e.preventDefault(); // stay in the box until Esc or a pick
+            onKeyDown(e);
+          }}
+        />
+      )}
       <button
+        hidden={typing}
+        ref={triggerRef}
         id={id}
         type="button"
         role="combobox"
@@ -143,10 +186,15 @@ export function SelectMenu({
       </button>
 
       {open && (
-        <ul ref={listRef} id={listId} role="listbox" className={cn(styles.list, listClassName)}>
+        <ul ref={listRef} id={listId} role="listbox" className={cn(styles.list, search && styles.searchList, listClassName)}>
+          {search && !options.length && (
+            <li role="presentation" className={styles.searchEmpty}>
+              {search.empty}
+            </li>
+          )}
           {options.map((opt, i) => {
             const selected = opt === value;
-            const group = groups?.find((g) => g.options[0] === opt);
+            const group = needle ? undefined : groups?.find((g) => g.options[0] === opt);
             return (
               <Fragment key={opt}>
               {group && (

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { InteractiveInput, type FieldStatus } from "@/components/ui/InteractiveInput";
 import { formatINR, formatPhone, inrInWords } from "@/lib/utils";
 import { useFieldTip } from "@/lib/field-tips";
+import { formatDate } from "@/lib/checkout";
 import type { CheckoutField as Field } from "@/types/checkout";
 
 export interface CheckoutFieldProps {
@@ -35,7 +36,17 @@ export function CheckoutField({ field, value, status, error, onChange, variant =
   const tip = useFieldTip(field.key);
   const shown = touched ? error : null;
   const format = (v: string) =>
-    field.validate === "phone" ? formatPhone(v) : field.amountWords ? formatINR(v) : field.upper ? v.toUpperCase() : v;
+    field.validate === "phone"
+      ? formatPhone(v)
+      : field.validate === "date"
+        ? formatDate(v)
+        : field.amountWords
+          ? formatINR(v)
+          : field.digits
+            ? v.replace(/\D/g, "")
+            : field.upper
+              ? v.toUpperCase()
+              : v;
   // Amounts read back in words as they're typed.
   const words = field.amountWords && value ? inrInWords(value, field.amountWords) : "";
   // A locked field filled by reading a document (Case C's GST and PAN) shows

@@ -38,6 +38,8 @@ export interface InteractiveInputProps {
   /** A select's options under group headers (Sum Insured: Immediate
    *  Purchase, Other Options). */
   optionGroups?: SelectOptionGroup[];
+  /** A select with a filter box atop its list (see SelectMenu `search`). */
+  optionSearch?: { placeholder: string; empty: string };
   value: string;
   onChange?: (value: string) => void;
   onClear?: () => void;
@@ -109,6 +111,7 @@ export function InteractiveInput({
   control = "text",
   options,
   optionGroups,
+  optionSearch,
   value,
   onChange,
   onClear,
@@ -277,14 +280,20 @@ export function InteractiveInput({
             value={value}
             options={options ?? []}
             groups={optionGroups}
+            search={optionSearch}
             placeholder={placeholder}
             onChange={onChange}
             disabled={loading}
             ariaLabel={ariaLabel ?? label}
             onOpenChange={setMenuOpen}
             // The chevron sits inside the trigger, so tapping it opens the list.
+            // A searchable list shows a magnifier instead (DSL select: dropdown).
             adornment={
-              loading ? undefined : (
+              loading ? undefined : optionSearch ? (
+                <span className={styles.searchMark}>
+                  <SearchIcon />
+                </span>
+              ) : (
                 <span className={styles.chevron}>
                   <ChevronDown />
                 </span>

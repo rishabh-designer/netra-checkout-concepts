@@ -1,0 +1,121 @@
+import { mockProducts } from "@/mocks/products";
+import type { FlowCaseId } from "@/lib/cases";
+
+/**
+ * The product dimension. Every product page (landing, quotes, checkout, …)
+ * lives under its product's base path and asks the api getters for that
+ * product's content; D&O ("do") is the default everywhere, so code that
+ * doesn't pass a product keeps behaving exactly as before.
+ */
+export type ProductId = "do" | "wc";
+
+export const PRODUCT_IDS: ProductId[] = ["do", "wc"];
+export const DEFAULT_PRODUCT: ProductId = "do";
+
+/**
+ * What of BimaNetra (the research engine) a product shows. Components read
+ * these, never the product id. D&O has everything on.
+ */
+export interface ProductFeatures {
+  /** BimaNetra's personalisation: the landing's "Personalise my quote"
+   *  banner and its Know More popup. */
+  netra: boolean;
+  /** Ask NetraBot: the feed's Ask Netra box and the chat drawer. */
+  chat: boolean;
+  /** The Customised Risk Report (View Risk Report and its route). */
+  riskReport: boolean;
+  /** The quotes page's welcome popup (the score, or NetraBot for Case C). */
+  scoreIntro: boolean;
+  /** Your Details' Score | Profile tab strip; off, it's Profile alone. */
+  detailsTabs: boolean;
+  /** The quote card's price-bar detail: a flow answer by key (the label is
+   *  the feed's sumInsuredLabel), and its value when there's no answer. */
+  cardMeta: { key: string; fallback?: string };
+}
+
+/** A product's cases (their URL slugs are case-<id>). */
+export interface ProductCases {
+  ids: FlowCaseId[];
+  /** The existing customer, found by their phone number. */
+  existing: FlowCaseId;
+  /** Every new customer's case. None: the typed company name picks one
+   *  (D&O's A, B or C, by quoteModal.caseMatches). */
+  newCustomer?: FlowCaseId;
+}
+
+export interface Product {
+  id: ProductId;
+  /** The product's root route, e.g. "/workmens-compensation-insurance". */
+  basePath: string;
+  /** Full display name, e.g. "Workmen's Compensation Insurance". */
+  name: string;
+  /** Short display name, e.g. "WC". */
+  short: string;
+  metaTitle: string;
+  metaDescription: string;
+  features: ProductFeatures;
+  cases: ProductCases;
+}
+
+const BASE_PATHS: Record<ProductId, string> = {
+  do: "/directors-and-officers-insurance",
+  wc: "/workmens-compensation-insurance",
+};
+
+/** D&O: Cases A to C by the company name, D by the number. Workmen's
+ *  Compensation (no Netra, nothing to tell companies apart by): E for
+ *  every new customer, F for the existing one. */
+const CASES: Record<ProductId, ProductCases> = {
+  do: { ids: ["A", "B", "C", "D"], existing: "D" },
+  wc: { ids: ["E", "F"], existing: "F", newCustomer: "E" },
+};
+
+export const PRODUCTS: Record<ProductId, Product> = {
+  do: { id: "do", basePath: BASE_PATHS.do, cases: CASES.do, ...mockProducts.do },
+  wc: { id: "wc", basePath: BASE_PATHS.wc, cases: CASES.wc, ...mockProducts.wc },
+};
+
+export const getProduct = (id: ProductId = DEFAULT_PRODUCT): Product => PRODUCTS[id];
+
+/** The product a path sits under; anything else (/, /netrabot…) is D&O. */
+export function productFromPath(pathname: string | null | undefined): ProductId {
+  const path = pathname ?? "";
+  for (const id of PRODUCT_IDS) {
+    const base = BASE_PATHS[id];
+    if (path === base || path.startsWith(`${base}/`) || path.startsWith(`${base}?`) || path.startsWith(`${base}#`)) return id;
+  }
+  return DEFAULT_PRODUCT;
+}
+
+/** A link inside a product: productHref("wc", "/case-b/quotes"). */
+export const productHref = (id: ProductId, path = "") => `${BASE_PATHS[id]}${path}`;
+
+/** Case pages' links: the quotes page of one case slug ("case-b"). */
+export const quotesHref = (id: ProductId, caseSlug: string) => productHref(id, `/${caseSlug}/quotes`);
+
+/** Any product base path at the start of a link, followed by /, ?, # or the end. */
+const ANY_BASE = new RegExp(`^(${PRODUCT_IDS.map((id) => BASE_PATHS[id]).join("|")})(?=[/?#]|$)`);
+
+/** Moves a product link onto another product's base path (other links pass through). */
+export function rebaseHref(href: string, id: ProductId): string {
+  return href.replace(ANY_BASE, BASE_PATHS[id]);
+}
+
+/** D&O's base path anywhere in a string (mock hrefs), for the content rewrite. */
+const DO_BASE_ANYWHERE = new RegExp(`${BASE_PATHS.do.replace(/[/-]/g, "\\$&")}(?=[/?#"']|$)`, "g");
+
+/** Rewrites every D&O base path inside a string onto the product's base. */
+export function rebaseString(value: string, id: ProductId): string {
+  return id === "do" ? value : value.replace(DO_BASE_ANYWHERE, BASE_PATHS[id]);
+}
+
+/**
+ * A sessionStorage key for one product's state: D&O keeps the plain key (so
+ * flows saved before products existed still load), others get a suffix.
+ */
+export const productStorageKey = (key: string, id: ProductId) => (id === DEFAULT_PRODUCT ? key : `${key}.${id}`);
+
+/** The product of the current page, outside React (sessionStorage helpers). */
+export function currentProduct(): ProductId {
+  return typeof window === "undefined" ? DEFAULT_PRODUCT : productFromPath(window.location.pathname);
+}

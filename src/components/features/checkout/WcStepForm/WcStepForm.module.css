@@ -1,0 +1,78 @@
+/* Groups 32 apart, as Verification's KYC and Company parts. */
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+/* A later group's title row and hairline (as FormCard's section head). */
+.partTitle {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+/* Title left, an optional switch chip right (as the Primary step's
+   "Buy in Another Person's Name"). */
+.partHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.chip {
+  display: inline-flex;
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-rule);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  color: var(--color-label-primary);
+}
+
+.partRule {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-divider);
+}
+
+/* Read-only line ("Type of Business: Crane Drivers") and the uploads' hint. */
+.subline {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.4;
+  color: var(--color-label-secondary);
+}
+
+/* Uploads side by side (front and back), 24 apart, as KYC's. */
+.uploads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-24);
+}
+
+.uploads[data-stacked] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  .uploads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

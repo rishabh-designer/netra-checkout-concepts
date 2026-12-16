@@ -32,6 +32,8 @@ const RULE_COLOR = {
 } as const;
 
 export interface QuoteCardLabels {
+  /** The product mark, half-cropped behind the insurer name (the feed's title icon). */
+  markSrc: string;
   sumInsured: string;
   getQuote: string;
   /** "Add To Compare" */
@@ -201,14 +203,14 @@ export function QuoteCard({ quote, labels, onViewFeatures, onSelect, mini = fals
       data-tone={tone}
       {...hover}
     >
-      {/* D&O mark, bottom half cropped away, placed absolutely behind the
+      {/* Product mark, bottom half cropped away, placed absolutely behind the
           name (Figma 827:20909). */}
       <span className={styles.markClip} aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/checkout/product-icon.png" alt="" className={styles.mark} />
+        <img src={labels.markSrc} alt="" className={styles.mark} />
         {shine !== "off" && (
           <DitherImage
-            src="/media/checkout/product-icon.png"
+            src={labels.markSrc}
             width={130}
             height={130}
             energy={shineEnergy}
@@ -256,7 +258,7 @@ export function QuoteCard({ quote, labels, onViewFeatures, onSelect, mini = fals
               </div>
 
               <div className={styles.rule} data-reveal="rule">
-                <IkkatDivider height={2} unit={19} color={RULE_COLOR[tone]} />
+                <IkkatDivider height={3} unit={15.5} color={RULE_COLOR[tone]} />
               </div>
             </>
           )}

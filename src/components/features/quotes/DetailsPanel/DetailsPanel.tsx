@@ -67,6 +67,10 @@ export interface DetailsPanelProps {
   onNotifyReport?: () => void;
   /** Case A's View Risk Report: opens the report in a new tab. */
   onViewReport?: () => void;
+  /** The Score | Profile tab strip (default on). Off, for a product without
+   *  Netra (Workmen's Compensation): Profile alone, with no strip, never
+   *  folded and, on phones, in the page's flow rather than a dock. */
+  tabs?: boolean;
 }
 
 /**
@@ -78,14 +82,16 @@ export interface DetailsPanelProps {
  * tab strip (an accordion). Chat isn't here: it opens in its own drawer.
  * Usage: <DetailsPanel content={detailsPanel} values={values} onEdit={fn} />
  */
-export function DetailsPanel({ content, values, onEdit, collapsed, onToggleCollapse, stage = "pending", onSimulate, onVerified, onReset, noRecords = false, verifyFrom, companyName, caseId, scoreLists, onNotifyReport, onViewReport }: DetailsPanelProps) {
-  const accordion = useAtMost("stack");
+export function DetailsPanel({ content, values, onEdit, collapsed, onToggleCollapse, stage = "pending", onSimulate, onVerified, onReset, noRecords = false, verifyFrom, companyName, caseId, scoreLists, onNotifyReport, onViewReport, tabs: tabStrip = true }: DetailsPanelProps) {
+  // Profile alone has no strip to fold onto or open a dock from: it's
+  // always open, in the page's flow.
+  const accordion = useAtMost("stack") && tabStrip;
   // Phones: a floating dock 12 off the foot that opens upward.
-  const dock = useAtMost("mobile");
+  const dock = useAtMost("mobile") && tabStrip;
   const notify = useDemoNotice();
   const baseId = useId();
   // A and B open on Score; Case C has no score to show, so it opens on Profile.
-  const tabs = noRecords || caseId === "C" ? TABS_UNSCORED : TABS;
+  const tabs: Tab[] = !tabStrip ? ["profile"] : noRecords || caseId === "C" ? TABS_UNSCORED : TABS;
   const [tab, setTab] = useState<Tab>(tabs[0]);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const folded = accordion && collapsed;
@@ -203,12 +209,15 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
         />
     ) : undefined;
 
-  const pane = (key: Tab) => ({
-    id: `${baseId}-panel-${key}`,
-    role: "tabpanel",
-    "aria-labelledby": `${baseId}-tab-${key}`,
-    hidden: tab !== key || folded,
-  });
+  const pane = (key: Tab) =>
+    tabStrip
+      ? {
+          id: `${baseId}-panel-${key}`,
+          role: "tabpanel",
+          "aria-labelledby": `${baseId}-tab-${key}`,
+          hidden: tab !== key || folded,
+        }
+      : { hidden: tab !== key };
 
   return (
     <>
@@ -226,91 +235,95 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
         />
       )}
     </AnimatePresence>
-    <aside className={styles.panel} data-collapsed={folded || undefined}>
-      <div className={styles.tabBar}>
-        <div className={styles.tabs} role="tablist" aria-label={content.title} onKeyDown={onTabKey}>
-          {tabs.map((key, i) => (
-            <button
-              key={key}
-              ref={(el) => {
-                tabRefs.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${key}`}
-              aria-selected={tab === key}
-              aria-controls={`${baseId}-panel-${key}`}
-              tabIndex={tab === key ? 0 : -1}
-              className={styles.tab}
-              onClick={() => choose(key)}
-            >
-              {tab === key && !folded && (
-                <motion.span layoutId={`${baseId}-ink`} className={styles.ink} transition={{ duration: reduced ? 0 : 0.3, ease: EASE_OUT }} />
-              )}
-              <span className={styles.tabLabel}>
-                <span className={styles.tabIcon} aria-hidden>{TAB_ICON[key]}</span>
-                {content.tabs[key]}
-                {/* Phones' dock, open: an × on the chosen tab, which closes it. */}
-                {dock && !folded && tab === key && (
-                  <svg className={styles.tabClose} viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden>
-                    <path d="m3 3 6 6M9 3 3 9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-                  </svg>
+    <aside className={styles.panel} data-collapsed={folded || undefined} data-profile-only={!tabStrip || undefined}>
+      {tabStrip && (
+        <div className={styles.tabBar}>
+          <div className={styles.tabs} role="tablist" aria-label={content.title} onKeyDown={onTabKey}>
+            {tabs.map((key, i) => (
+              <button
+                key={key}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`${baseId}-tab-${key}`}
+                aria-selected={tab === key}
+                aria-controls={`${baseId}-panel-${key}`}
+                tabIndex={tab === key ? 0 : -1}
+                className={styles.tab}
+                onClick={() => choose(key)}
+              >
+                {tab === key && !folded && (
+                  <motion.span layoutId={`${baseId}-ink`} className={styles.ink} transition={{ duration: reduced ? 0 : 0.3, ease: EASE_OUT }} />
                 )}
-              </span>
+                <span className={styles.tabLabel}>
+                  <span className={styles.tabIcon} aria-hidden>{TAB_ICON[key]}</span>
+                  {content.tabs[key]}
+                  {/* Phones' dock, open: an × on the chosen tab, which closes it. */}
+                  {dock && !folded && tab === key && (
+                    <svg className={styles.tabClose} viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden>
+                      <path d="m3 3 6 6M9 3 3 9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                    </svg>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+          {/* The accordion's chevron; the phones' dock opens and closes from
+              its tabs instead. */}
+          {accordion && !dock && (
+            <button
+              type="button"
+              className={styles.collapse}
+              onClick={onToggleCollapse}
+              aria-label={collapsed ? "Expand details" : "Collapse details"}
+              aria-expanded={!collapsed}
+            >
+              <Chevron style={{ transform: collapsed ? undefined : "rotate(180deg)", transition: "transform 0.3s ease" }} />
             </button>
-          ))}
+          )}
         </div>
-        {/* The accordion's chevron; the phones' dock opens and closes from
-            its tabs instead. */}
-        {accordion && !dock && (
-          <button
-            type="button"
-            className={styles.collapse}
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? "Expand details" : "Collapse details"}
-            aria-expanded={!collapsed}
-          >
-            <Chevron style={{ transform: collapsed ? undefined : "rotate(180deg)", transition: "transform 0.3s ease" }} />
-          </button>
-        )}
-      </div>
+      )}
 
       {/* Score (Figma 776:32097): the banner, grown into the score. */}
-      <div className={styles.pane} {...pane("score")}>
-        {noRecords ? (
-          <NoRecordsBanner content={{ ...content.noRecords, body: named(content.noRecords.body) }} onTitleCta={() => notify("scheduleCall")} />
-        ) : (
-          <UpgradeBanner
-            stage={stage}
-            content={{ ...content.upgrade, body: named(content.upgrade.body) }}
-            upgraded={{
-              ...content.upgraded,
-              title: (caseId && content.upgraded.titleByCase?.[caseId]) || content.upgraded.title,
-              body: named((caseId && content.upgraded.bodyByCase?.[caseId]) || content.upgraded.body),
-            }}
-            notify={
-              caseId && content.upgraded.titleCtaByCase?.[caseId]
-                ? {
-                    label: content.upgraded.titleCtaByCase[caseId]!.label,
-                    onClick: () => {
-                      const notice = content.upgraded.titleCtaByCase![caseId]!.notice;
-                      if (notice === "notifyReport" && onNotifyReport) onNotifyReport();
-                      else if (notice === "viewReport" && onViewReport) onViewReport();
-                      else notify(notice);
-                    },
-                  }
-                : undefined
-            }
-            progress={progress}
-            onSimulate={onSimulate}
-            onReset={onReset}
-            replayKey={accordion ? openCount : undefined}
-          >
-            {badge}
-            {scoreList}
-          </UpgradeBanner>
-        )}
-      </div>
+      {tabStrip && (
+        <div className={styles.pane} {...pane("score")}>
+          {noRecords ? (
+            <NoRecordsBanner content={{ ...content.noRecords, body: named(content.noRecords.body) }} onTitleCta={() => notify("scheduleCall")} />
+          ) : (
+            <UpgradeBanner
+              stage={stage}
+              content={{ ...content.upgrade, body: named(content.upgrade.body) }}
+              upgraded={{
+                ...content.upgraded,
+                title: (caseId && content.upgraded.titleByCase?.[caseId]) || content.upgraded.title,
+                body: named((caseId && content.upgraded.bodyByCase?.[caseId]) || content.upgraded.body),
+              }}
+              notify={
+                caseId && content.upgraded.titleCtaByCase?.[caseId]
+                  ? {
+                      label: content.upgraded.titleCtaByCase[caseId]!.label,
+                      onClick: () => {
+                        const notice = content.upgraded.titleCtaByCase![caseId]!.notice;
+                        if (notice === "notifyReport" && onNotifyReport) onNotifyReport();
+                        else if (notice === "viewReport" && onViewReport) onViewReport();
+                        else notify(notice);
+                      },
+                    }
+                  : undefined
+              }
+              progress={progress}
+              onSimulate={onSimulate}
+              onReset={onReset}
+              replayKey={accordion ? openCount : undefined}
+            >
+              {badge}
+              {scoreList}
+            </UpgradeBanner>
+          )}
+        </div>
+      )}
 
       {/* Profile (Figma 776:32413): Your Details. */}
       <div className={styles.pane} {...pane("profile")}>
@@ -337,12 +350,17 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
               </div>
             )}
             {content.rows.map((row) => {
+              const answer = (key: string) =>
+                values?.[key]?.trim() || content.rows.find((r) => r.key === key)?.value || "";
+              if (row.showIf && answer(row.showIf.key) !== row.showIf.equals) return null;
               const live = row.key ? values?.[row.key]?.trim() : "";
               const shown = live || row.value;
               return (
                 <div key={row.label} className={styles.row}>
                   <dt className={styles.label}>{row.label}</dt>
-                  <dd className={styles.value}>{row.prefix ? `${row.prefix} ${formatPhone(shown)}` : shown}</dd>
+                  <dd className={styles.value}>
+                    {row.prefix ? `${row.prefix} ${formatPhone(shown)}` : row.unit ? `${row.unit}${shown}` : shown}
+                  </dd>
                 </div>
               );
             })}

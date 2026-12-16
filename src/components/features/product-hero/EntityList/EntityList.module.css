@@ -18,8 +18,6 @@
   padding-right: var(--spacing-8);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-brand-primary-subtle-bold) var(--color-brand-primary-subtle);
 }
 
 /* A row: the name over its CIN (12 apart), the tick top-right. Resting

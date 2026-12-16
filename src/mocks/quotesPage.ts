@@ -446,6 +446,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
         "I can't pick an insurer for you, but I can show how they differ. Try asking which is the lowest price, which you can buy now, or to compare two of them.",
       whatIsDo:
         "Directors & Officers insurance pays legal costs, settlements and damages when your directors or officers are sued over decisions they made running the company.",
+      whatIsTerms: ["what is d", "what's d", "d&o", "d and o", "directors and officers", "directors & officers"],
       claimsBasis: "All of these are claims made: they pay for claims first made against you while the policy is active.",
       help: "You can call our IRDAI-certified Bima Experts on {phone}, or keep asking me here.",
       thanks: "Happy to help. Ask me anything else about these quotes.",
@@ -491,7 +492,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
       title: "Want a Sharper Price?",
       body: "{name}, we couldn't find public records to verify {company}, so these are standard quotes. Our experts can help you find the right cover.",
       ctaLabel: "Speak to an Expert",
-      ctaHref: "tel:+919007296854",
+      ctaHref: "tel:+919036554785",
       webCtaLabel: "Book a Call",
       titleCtaLabel: "Book a Call",
     },
@@ -568,7 +569,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     needHelp: {
       title: "Need Help?",
       subtitle: "Contact our IRDAI-certified Bima Experts",
-      phone: "+91-90072-96854",
+      phone: "+91-90365-54785",
       avatarsSrc: "/media/experts/avatars.webp",
       avatarsAlt: "BimaKavach insurance experts",
       chatLabel: "Chat with Us",

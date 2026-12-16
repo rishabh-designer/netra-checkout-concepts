@@ -18,8 +18,13 @@ export interface SegmentedFieldProps {
   showLabel?: boolean;
   /** Show the "(i)" affordance in the label row. */
   info?: boolean;
-  /** Exactly two options; defaults to Yes / No. */
+  /** Two options (Yes / No by default); with `wrap`, any number. */
   options?: string[];
+  /** A line under each option, index-aligned to `options` (option cards). */
+  notes?: string[];
+  /** Pills size to their text and wrap onto new rows (chips), instead of
+   *  two equal columns. */
+  wrap?: boolean;
   value: string;
   onChange?: (value: string) => void;
   /** fuzzy → yellow selection with a "!"; loading → spinner replaces the tick. */
@@ -44,6 +49,8 @@ export function SegmentedField({
   showLabel = !!label,
   info = false,
   options = ["Yes", "No"],
+  notes,
+  wrap = false,
   value,
   onChange,
   status = "empty",
@@ -66,8 +73,8 @@ export function SegmentedField({
         </div>
       )}
 
-      <div className={styles.row} role="radiogroup" aria-label={label || undefined}>
-        {options.map((opt) => {
+      <div className={cn(styles.row, wrap && styles.rowWrap)} role="radiogroup" aria-label={label || undefined}>
+        {options.map((opt, i) => {
           const selected = value === opt;
           return (
             <button
@@ -76,12 +83,19 @@ export function SegmentedField({
               role="radio"
               aria-checked={selected}
               name={name}
-              className={cn(styles.opt, selected && styles.optOn)}
+              className={cn(styles.opt, selected && styles.optOn, notes && styles.optCard)}
               data-status={selected ? status : undefined}
               onClick={() => onChange?.(opt)}
               disabled={loading}
             >
-              <span>{opt}</span>
+              {notes?.[i] ? (
+                <span className={styles.optText}>
+                  <span>{opt}</span>
+                  <span className={styles.note}>{notes[i]}</span>
+                </span>
+              ) : (
+                <span>{opt}</span>
+              )}
               {loading ? <Spinner /> : selected ? status === "fuzzy" ? <Alert /> : <FilledCheck color="var(--color-success)" /> : <MutedDot />}
             </button>
           );

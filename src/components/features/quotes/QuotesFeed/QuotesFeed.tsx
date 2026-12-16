@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCaseHref } from "@/lib/use-case-href";
-import { GOLD_DETAILS_KEY, useQuoteFlow } from "@/lib/quote-flow";
+import { goldDetailsKey, useQuoteFlow } from "@/lib/quote-flow";
 import { coverageMatch } from "@/lib/risk-fit";
 import { resetCheckoutClock } from "@/components/features/checkout/useCheckoutClock";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -14,6 +14,8 @@ import type { QuoteCaseId } from "@/lib/quote-flow";
 import { FeedControls } from "../FeedControls";
 import { FeaturesModal, type QuoteTone } from "../FeaturesModal";
 import { AdditionalDetailsDrawer, GoldGateModal } from "../GoldGate";
+import { BuyDetailsModal } from "../BuyDetailsModal";
+import { wcBuyValues, type WcBuyAnswers } from "@/lib/wc-checkout";
 import { QuoteCard } from "../QuoteCard";
 import { NeedHelpCard } from "../HelpDesk";
 import { CompareSheet } from "../CompareSheet";
@@ -27,7 +29,10 @@ export interface QuotesFeedProps {
   /** The resolved flow case — selects a per-case quote list + the Gold Quote. */
   caseId?: QuoteCaseId;
   /** The Sum Insured the user chose in the flow ("₹10 Cr") — shown on every
-   *  card in place of the mock's value. Off-flow, the mock value stays. */
+   *  card in place of the mock's value. Off-flow, the mock value stays.
+   *  Another product's price-bar detail goes here too (Workmen's
+   *  Compensation: the Policy Period, "12 Months"), under the feed's
+   *  sumInsuredLabel. */
   sumInsured?: string;
   /** Cases A and B: verified and the feed in view (past the welcome popup):
    *  the Gold card's shimmer plays. */
@@ -53,7 +58,7 @@ const MAX_COLS = 3;
 /* The gated Gold Quote (Case B) remembers its Additional Details for the run. */
 const readGoldDetails = () => {
   try {
-    return window.sessionStorage.getItem(GOLD_DETAILS_KEY) !== null;
+    return window.sessionStorage.getItem(goldDetailsKey()) !== null;
   } catch {
     return false;
   }
@@ -112,6 +117,7 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
   }, []);
 
   const labels = {
+    markSrc: content.titleIconSrc,
     sumInsured: content.sumInsuredLabel,
     getQuote: content.getQuoteLabel,
     compare: content.compareLabel,
@@ -168,14 +174,23 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
   // Only an Immediate Purchase quote (Case A's Gold Quote is one) checks out
   // online. Every other insurer, priced or not, asks the underwriting
   // questions first, then goes to the Quote Request page.
+  // Workmen's Compensation asks a few details first (the buy popup); its
+  // answers start the checkout and pick its path.
+  const [buyFor, setBuyFor] = useState<QuoteCardData | null>(null);
+  const startCheckout = (q: QuoteCardData, answers?: WcBuyAnswers) => {
+    setSelectedQuote(q);
+    setCheckout(answers ? wcBuyValues(answers) : {});
+    resetCheckoutClock();
+    router.push(href(content.checkoutHref));
+  };
   const checkoutFor = (q: QuoteCardData) =>
     q.immediate
-      ? () => {
-          setSelectedQuote(q);
-          setCheckout({});
-          resetCheckoutClock();
-          router.push(href(content.checkoutHref));
-        }
+      ? content.buyDetails
+        ? () => {
+            setFeaturesOpen(false);
+            setBuyFor(q);
+          }
+        : () => startCheckout(q)
       : () => {
           setFeaturesOpen(false);
           setRequestFor(q);
@@ -194,7 +209,7 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
           };
   const proceedWithGold = (values: Record<string, string>) => {
     try {
-      window.sessionStorage.setItem(GOLD_DETAILS_KEY, JSON.stringify(values));
+      window.sessionStorage.setItem(goldDetailsKey(), JSON.stringify(values));
     } catch {}
     setGoldDetailsIn(true);
     router.push(href(gate!.inquiryHref));
@@ -290,7 +305,13 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
           feet level; a full-width ikkat rule under. */}
       <div className={styles.top}>
         <div className={styles.topRow}>
-          <div className={styles.heading}>
+          <div className={styles.heading} data-bare={!assist || undefined}>
+            {/* No Ask Netra (WC): the breadcrumb stacks over the title. */}
+            {!assist && (
+              <div className={styles.crumbs}>
+                <BreadcrumbTrail items={content.breadcrumb} variant="slash" />
+              </div>
+            )}
             <h1 className={styles.title}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={content.titleIconSrc} alt="" aria-hidden className={styles.titleIcon} />
@@ -315,10 +336,12 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
             </h1>
             {assist}
           </div>
-          <div className={styles.aside}>
-            <div className={styles.crumbs}>
-              <BreadcrumbTrail items={content.breadcrumb} variant="slash" />
-            </div>
+          <div className={styles.aside} data-bare={!assist || undefined}>
+            {!!assist && (
+              <div className={styles.crumbs}>
+                <BreadcrumbTrail items={content.breadcrumb} variant="slash" />
+              </div>
+            )}
             {/* Dissolves while Ask BimaNetra is open (the chat covers help), and
                 comes back when it closes. */}
             <AnimatePresence initial={false}>
@@ -466,6 +489,14 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
         onProceed={sendRequest}
         priced={!!requestFor?.price}
       />
+      {content.buyDetails && (
+        <BuyDetailsModal
+          open={!!buyFor}
+          content={content.buyDetails}
+          onClose={() => setBuyFor(null)}
+          onContinue={(answers) => buyFor && startCheckout(buyFor, answers)}
+        />
+      )}
       {gate && (
         <>
           <GoldGateModal

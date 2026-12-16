@@ -258,6 +258,14 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  /* Profile alone (no tab strip to open a dock from): it stays in the
+     page's flow over the feed, as on the stacked page. */
+  .panel[data-profile-only] {
+    position: static;
+    max-height: none;
+    flex-direction: column;
+    box-shadow: none;
+  }
   /* Open, the dock sits in a lightbox: the page behind blurs and dims under
      the drawers' scrim, just below the dock (35). */
   .scrim {

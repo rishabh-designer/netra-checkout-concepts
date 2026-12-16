@@ -36,6 +36,11 @@
   position: relative;
 }
 
+/* A searchable select's magnifier: stays put. */
+.searchMark {
+  display: inline-flex;
+}
+
 /* select chevron flips while the option list is open */
 .chevron {
   display: inline-flex;
@@ -54,6 +59,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-8);
+}
+
+/* A searchable select hides its trigger while the field takes the typing. */
+.wrapper .selectTrigger.selectTrigger[hidden] {
+  display: none;
 }
 
 /* Keyboard focus on a select: the field's own focus look (purple stroke,

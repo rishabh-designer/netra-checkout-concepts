@@ -15,6 +15,12 @@ export interface QuotesSkeletonProps {
   rowCount?: number;
   /** Lines per Score list group (content.detailsPanel.score.listLength). */
   listLength?: number;
+  /** Your Details' tab strip. Off (a product without the Score tab, as
+   *  Workmen's Compensation): Profile alone, no strip, never folded, and
+   *  on phones in the page's flow rather than a dock (as DetailsPanel). */
+  tabs?: boolean;
+  /** The Ask Netra box under the title (off: a product without the chat). */
+  assist?: boolean;
 }
 
 /** Stagger step (ms) — each block draws in and shimmers a beat after the last. */
@@ -40,20 +46,28 @@ const d = (n: number) => Math.min(n * STEP, MAX_DELAY);
  * Blocks stagger in top-left → bottom-right and the shimmer cascades.
  * Usage: <QuotesSkeleton cardCount={7} scored listLength={6} rowCount={11} collapsed={false} />
  */
-export function QuotesSkeleton({ cardCount, collapsed = false, scored = true, rowCount = 11, listLength = 6 }: QuotesSkeletonProps) {
+export function QuotesSkeleton({ cardCount, collapsed = false, scored = true, rowCount = 11, listLength = 6, tabs = true, assist = true }: QuotesSkeletonProps) {
   return (
-    <div className={styles.body} data-collapsed={collapsed || undefined} role="status" aria-label="Loading your quotes">
+    <div
+      className={styles.body}
+      data-collapsed={(tabs && collapsed) || undefined}
+      data-profile-only={!tabs || undefined}
+      role="status"
+      aria-label="Loading your quotes"
+    >
       {/* DetailsPanel: the tab strip over the chosen tab. */}
       <aside className={styles.rail}>
         {/* The segmented control (Score | Profile); the accordion's chevron
-            on the stacked page. */}
-        <div className={styles.tabBar}>
-          <Skeleton height={42} delay={d(0)} className={styles.tabs} />
-          <span className={styles.chevron}>
-            <Skeleton variant="rounded" width={16} height={16} delay={d(1)} />
-          </span>
-        </div>
-        {scored ? (
+            on the stacked page. None for Profile alone. */}
+        {tabs && (
+          <div className={styles.tabBar}>
+            <Skeleton height={42} delay={d(0)} className={styles.tabs} />
+            <span className={styles.chevron}>
+              <Skeleton variant="rounded" width={16} height={16} delay={d(1)} />
+            </span>
+          </div>
+        )}
+        {scored && tabs ? (
           /* The Score tab: the banner's title, copy and meter, then the
              badge, a rule and the key-lines list. */
           <div className={styles.pane}>
@@ -109,9 +123,9 @@ export function QuotesSkeleton({ cardCount, collapsed = false, scored = true, ro
         <div className={styles.top}>
           <div className={styles.topRow}>
             {/* The title, then the Ask Netra box; the breadcrumb over Need Help. */}
-            <div className={styles.heading}>
+            <div className={styles.heading} data-bare={!assist || undefined}>
               <Skeleton width={446} delay={d(1)} className={styles.titleBar} />
-              <Skeleton variant="rounded" delay={d(2)} className={styles.ask} />
+              {assist && <Skeleton variant="rounded" delay={d(2)} className={styles.ask} />}
             </div>
             <div className={styles.aside}>
               <Skeleton width={236} height={10} delay={d(1)} className={styles.crumbBar} />

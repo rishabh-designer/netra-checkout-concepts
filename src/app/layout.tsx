@@ -19,6 +19,7 @@ import { getDemoNotices } from "@/lib/api/demoNotices";
 import { TooltipLayer } from "@/components/ui/Tooltip";
 import { FieldTipsProvider } from "@/lib/field-tips";
 import { getFieldTips } from "@/lib/api/fieldTips";
+import { getProduct, type ProductId } from "@/lib/products";
 
 /*
  * Typography mandate: only Anek (every script it ships) and Instrument Serif
@@ -62,9 +63,11 @@ const fontVariables = [
   .map((f) => f.variable)
   .join(" ");
 
+// The fallback (each product route sets its own): D&O, the default product.
+const defaultProduct = getProduct();
 export const metadata: Metadata = {
-  title: "Directors & Officers Insurance | BimaKavach",
-  description: "Protects executives when business decisions lead to lawsuits",
+  title: defaultProduct.metaTitle,
+  description: defaultProduct.metaDescription,
 };
 
 // viewport-fit=cover: the page runs under the iPhone home bar, so the pinned
@@ -78,7 +81,15 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [notices, fieldTips] = await Promise.all([getDemoNotices(), getFieldTips()]);
+  // Every product's alerts and field tips: the providers pick the current route's.
+  const [doNotices, wcNotices, doTips, wcTips] = await Promise.all([
+    getDemoNotices("do"),
+    getDemoNotices("wc"),
+    getFieldTips("do"),
+    getFieldTips("wc"),
+  ]);
+  const notices: Record<ProductId, typeof doNotices> = { do: doNotices, wc: wcNotices };
+  const fieldTips: Record<ProductId, typeof doTips> = { do: doTips, wc: wcTips };
   return (
     <html lang="en" className={fontVariables}>
       <body>

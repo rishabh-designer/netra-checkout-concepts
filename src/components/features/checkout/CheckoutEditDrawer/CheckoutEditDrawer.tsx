@@ -4,15 +4,19 @@ import { useEffect, useState } from "react";
 import { completionsFor } from "@/lib/completions";
 import { onEnterSubmit } from "@/lib/enter-submit";
 import { SideDrawer } from "@/components/ui/SideDrawer";
-import type { CheckoutField, CheckoutUpload, CheckoutUploadCopy } from "@/types/checkout";
+import type { CheckoutField, CheckoutUpload, CheckoutUploadCopy, WcFormStep } from "@/types/checkout";
 import type { CheckoutState } from "../useCheckout";
 import { StepForm } from "../StepForm";
+import { WcStepForm } from "../WcStepForm";
 import styles from "./CheckoutEditDrawer.module.css";
 import { Button } from "@/components/ui/Button";
 
 export interface CheckoutEditDrawerProps {
-  /** Open (Verification) or closed. */
-  section: "verification" | null;
+  /** Open (the section being edited) or closed. */
+  section: string | null;
+  /** Workmen's Compensation: the step being edited, shown as it shows on
+   *  the step (from the draft), in place of the fields below. */
+  wcStep?: WcFormStep;
   title: string;
   /** KYC numbers (index-aligned with `uploads`). */
   fields: CheckoutField[];
@@ -33,9 +37,12 @@ export interface CheckoutEditDrawerProps {
  * "Save Changes" (enabled once everything mandatory is valid) writes them back.
  * Usage: <CheckoutEditDrawer section="verification" title="Verification" fields={kyc} companyFields={company} companyTitle="…" uploads={…} co={co} … />
  */
-export function CheckoutEditDrawer({ section, title, fields: kycFields, companyFields, companyTitle, uploads, uploadCopy, co, labels, onClose }: CheckoutEditDrawerProps) {
+export function CheckoutEditDrawer({ section, wcStep, title, fields: kycFields, companyFields, companyTitle, uploads: doUploads, uploadCopy, co, labels, onClose }: CheckoutEditDrawerProps) {
   const [draft, setDraft] = useState<Record<string, string>>({});
-  const fields = [...kycFields, ...companyFields];
+  // WC: the step's fields as the draft has them (a revealed field joins).
+  const wcView = wcStep && section ? co.wcStep(wcStep, (k) => draft[k] ?? co.current(k)) : null;
+  const fields = wcView ? wcView.fields : [...kycFields, ...companyFields];
+  const uploads = wcView ? wcView.uploads : doUploads;
 
   // A fresh draft from the live values each time a section opens.
   useEffect(() => {
@@ -43,6 +50,7 @@ export function CheckoutEditDrawer({ section, title, fields: kycFields, companyF
     const next: Record<string, string> = {};
     for (const f of fields) next[f.key] = co.valueOf(f);
     for (const u of uploads) next[u.key] = co.get(u.key);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDraft(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section]);
@@ -71,7 +79,25 @@ export function CheckoutEditDrawer({ section, title, fields: kycFields, companyF
       }
     >
       <div className={styles.body} onKeyDown={onEnterSubmit(save, valid)}>
-        {section && (
+        {wcView && (
+          <WcStepForm
+            view={wcView}
+            uploadCopy={uploadCopy}
+            stacked
+            model={{
+              value,
+              status: (f) => co.statusOf(f, value(f)),
+              error: (f) => co.errorOf(f, value(f)),
+              file: (key) => draft[key] ?? "",
+              onChange: (key, v) => setDraft((d) => ({ ...d, ...co.patchFor(key, v, (k) => d[k] ?? co.current(k)) })),
+              completions: (f) => {
+                const read = (k: string) => draft[k] ?? co.current(k);
+                return completionsFor(f.key, { pincode: read("pincode"), place: read("place"), emailDomain: co.companyDomain });
+              },
+            }}
+          />
+        )}
+        {section && !wcView && (
           <StepForm
             step="verification"
             fields={kycFields}

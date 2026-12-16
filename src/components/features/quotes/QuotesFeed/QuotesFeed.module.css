@@ -52,6 +52,21 @@
   min-width: 0;
 }
 
+/* No Ask Netra box (a product without the chat): the title keeps to the
+   top, level with the breadcrumb. */
+.heading[data-bare] {
+  align-self: flex-start;
+  gap: var(--spacing-16);
+}
+.heading[data-bare] .crumbs {
+  justify-content: flex-start;
+}
+
+/* WC: Need Help alone on the right, up top where the breadcrumb sat. */
+.aside[data-bare] {
+  justify-content: flex-start;
+}
+
 /* The right column, as tall as the row: the breadcrumb level with the
    title's top, the Need Help card level with the Ask box's foot. */
 .aside {
@@ -226,6 +241,9 @@
   .topRow {
     flex-direction: column;
     align-items: stretch;
+  }
+  .heading[data-bare] {
+    align-self: stretch;
   }
   .aside {
     display: contents;

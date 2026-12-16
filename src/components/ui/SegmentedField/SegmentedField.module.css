@@ -36,6 +36,18 @@
   gap: var(--spacing-12);
 }
 
+/* Chips: each pill as wide as its text, wrapping onto new rows. */
+.rowWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.rowWrap .opt {
+  max-width: 100%;
+  text-align: start;
+}
+
 /* option pill — more corner radius than before (squircle, not fully circular) */
 .opt {
   display: flex;
@@ -59,6 +71,27 @@
   border-color: var(--color-brand-primary);
   color: var(--color-label-basic);
   --dot-ink: var(--color-label-secondary);
+}
+
+/* Option card: the option over a line about what it means. */
+.optCard {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.optText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.note {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.3;
+  color: var(--color-label-tertiary);
 }
 
 .opt:disabled {

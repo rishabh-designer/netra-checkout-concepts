@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { completionsFor } from "@/lib/completions";
 import { useRouter } from "next/navigation";
-import type { CheckoutContent, CheckoutStepId } from "@/types/checkout";
+import type { CheckoutContent, CheckoutStepId, WcFormStep } from "@/types/checkout";
 import type { QuoteCardData } from "@/types/quotesPage";
 import { AgentProgress } from "@/components/ui/AgentProgress";
 import { QuotesHeader } from "@/components/features/quotes/QuotesHeader";
 import { useQuoteFlow } from "@/lib/quote-flow";
+import { wcHolderKey } from "@/lib/wc-checkout";
+import { useProduct } from "@/lib/use-product";
 import { useDemoNotice } from "@/lib/demo-notice";
 import { MANDATE_KEY, useCheckout } from "../useCheckout";
 import { MandateLetterModal } from "../MandateLetterModal";
@@ -18,6 +20,7 @@ import { CheckoutStepper } from "../CheckoutStepper";
 import { FormCard } from "../FormCard";
 import { StepForm } from "../StepForm";
 import { ReviewStep } from "../ReviewStep";
+import { WcStepForm } from "../WcStepForm";
 import { StepConsent, StepCta } from "../StepActions";
 import { CheckoutEditDrawer } from "../CheckoutEditDrawer";
 import { PurchaseSummary } from "../PurchaseSummary";
@@ -87,9 +90,10 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
   const co = useCheckout(content, fallbackQuote);
   const clock = useCheckoutClock();
   const notify = useDemoNotice();
+  const { features } = useProduct();
   const [consent, setConsent] = useState(false);
   const [letterOpen, setLetterOpen] = useState(false);
-  const [editing, setEditing] = useState<"verification" | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
   // A document being "read" (OCR): the fields it fills show a reading
   // placeholder for a beat, then fill in green.
   const [reading, setReading] = useState<string | null>(null);
@@ -115,7 +119,12 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
   }, [loading]);
 
   const i = steps.indexOf(step);
-  const chrome = content.steps[step];
+  // Workmen's Compensation: its own steps on the buy popup's path.
+  const wc = content.paths;
+  const wcForms = (wc?.steps.filter((s) => s !== "review") ?? []) as WcFormStep[];
+  const wcView = wc && step !== "review" ? co.wcStep(step as WcFormStep) : null;
+  const chrome = wcView ? wcView.chrome : step === "review" ? content.steps.review : content.steps[step as "billing" | "verification"];
+  const stepperLabels: Partial<Record<CheckoutStepId, string>> = wc?.stepperLabels ?? content.stepperLabels;
   useEffect(() => {
     writeLastCheckout({ step });
   }, [step]);
@@ -130,8 +139,8 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
   const progress =
     step === "review"
       ? {
-          done: (["billing", "verification"] as const).filter((s) => co.isComplete(s)).length + (consent ? 1 : 0),
-          total: 3,
+          done: (wc ? wcForms : (["billing", "verification"] as const)).filter((s) => co.isComplete(s)).length + (consent ? 1 : 0),
+          total: (wc ? wcForms.length : 2) + 1,
         }
       : co.progressOf(step);
   const barPercent = Math.round(8 + (progress.total ? progress.done / progress.total : 1) * 87);
@@ -152,12 +161,19 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
           label: co.quote.price
             ? mobile
               ? content.steps.review.payNowLabel
-              : content.steps.review.payLabel.replace("{price}", co.quote.price)
+              : content.steps.review.payLabel.replace(
+                  "{price}",
+                  // Premium + GST on top (WC): pay the total, not the card price.
+                  content.summary.priceIncludesGst === false
+                    ? formatInr(splitPrice(co.quote.price, content.summary.gstRate, false).total)
+                    : co.quote.price,
+                )
             : content.steps.review.requestLabel,
           enabled: consent,
           blockedTip: content.ctaBlocked.consent,
-          // The journey's final CTA: BimaNetra's orange (secondary 500).
-          tone: "secondary" as const,
+          // The journey's final CTA: BimaNetra's orange (secondary 500), on a
+          // product with Netra; without it (features.netra off), the plain primary.
+          tone: features.netra ? ("secondary" as const) : ("primary" as const),
           // Pay ends the journey: the clock stops, the order is written and
           // the success page takes over.
           onClick: () => {
@@ -175,12 +191,17 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
 
   // Live value of a Company field by key (seed or edit), for the pincode autofill.
   const live = (key: string) => {
+    if (wc) return co.current(key);
     const f = co.fieldsFor("company").find((x) => x.key === key);
     return f ? co.valueOf(f) : co.get(key);
   };
 
   // Billing's (locked) company name: who the policy is for, in the summary.
-  const nameField = co.fieldsFor("billing").find((f) => f.key === "companyName");
+  // WC: the company or trade name, or a sole proprietor's own name.
+  const wcPrimary = wc ? (co.wcStep("primary")?.fields ?? []) : [];
+  const nameField = wc
+    ? wcPrimary.find((f) => f.key === wcHolderKey(co.path ?? "company"))
+    : co.fieldsFor("billing").find((f) => f.key === "companyName");
   const companyName = nameField ? co.valueOf(nameField) : "";
 
   type Field = Parameters<typeof co.statusOf>[0];
@@ -210,8 +231,15 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
   };
 
   // The skeleton's form, shaped like the step's (same fields, uploads, cells).
-  const skeletonForm: CheckoutSkeletonForm =
-    step === "review"
+  const wcSections = wcForms.map((s) => {
+    const v = co.wcStep(s)!;
+    return { id: s, title: v.chrome.reviewTitle, fields: v.fields, uploads: v.uploads, locked: s === "primary" };
+  });
+  const skeletonForm: CheckoutSkeletonForm = wc
+    ? step === "review"
+      ? { step: "review", sections: wcSections.map((s) => [...s.fields.map((f) => f.control === "textarea"), ...s.uploads.map(() => false)]) }
+      : { step: "billing", fields: (wcView?.fields.length ?? 0) + (wcView?.uploads.length ?? 0) }
+    : step === "review"
       ? {
           step: "review",
           sections: [
@@ -267,7 +295,7 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
               {/* Back goes one step at a time: the previous step, or the
                   quotes from the first. */}
               <BackButton href={i > 0 ? hrefFor(steps[i - 1]) : quotesHref}>
-                {i > 0 ? content.backToStepLabel.replace("{step}", content.stepperLabels[steps[i - 1]]) : content.backLabel}
+                {i > 0 ? content.backToStepLabel.replace("{step}", stepperLabels[steps[i - 1]] ?? "") : content.backLabel}
               </BackButton>
               {/* Title and stepper share one row (Figma 639:24325), closed by a
                   hairline; they stack on narrower screens. */}
@@ -277,7 +305,7 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
                   <CheckoutStepper
                     steps={steps}
                     current={step}
-                    labels={content.stepperLabels}
+                    labels={stepperLabels}
                     ariaLabel={content.stepperAriaLabel}
                     from={from?.step ?? null}
                     barPercent={barPercent}
@@ -304,7 +332,10 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
                   valueOf={co.valueOf}
                   fileOf={co.get}
                   onEdit={setEditing}
+                  sections={wc ? wcSections : undefined}
                 />
+              ) : wcView ? (
+                <WcStepForm view={wcView} uploadCopy={content.upload} model={model} />
               ) : step === "verification" ? (
                 <StepForm
                   step="verification"
@@ -362,7 +393,7 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
         <CheckoutFooter
           preparing={{ label: content.preparingLabel, seconds: clock.seconds, running: clock.running }}
           labels={{ total: content.footer.totalLabel, show: content.footer.showSummaryLabel, hide: content.footer.hideSummaryLabel }}
-          price={co.quote.price ? formatInr(splitPrice(co.quote.price, content.summary.gstRate).total) : undefined}
+          price={co.quote.price ? formatInr(splitPrice(co.quote.price, content.summary.gstRate, content.summary.priceIncludesGst).total) : undefined}
           cta={cta}
           consent={stepConsent}
         >
@@ -386,7 +417,8 @@ function CheckoutScreen({ step, steps, basePath, quotesHref, content, fallbackQu
 
       <CheckoutEditDrawer
         section={editing}
-        title={editing ? content.steps.review.sectionTitles[editing] : ""}
+        wcStep={wc && editing ? (editing as WcFormStep) : undefined}
+        title={editing ? (wc ? (wcSections.find((s) => s.id === editing)?.title ?? "") : content.steps.review.sectionTitles[editing as "verification"]) : ""}
         fields={co.fieldsFor("kyc")}
         companyFields={co.fieldsFor("company")}
         companyTitle={company.sectionTitle}

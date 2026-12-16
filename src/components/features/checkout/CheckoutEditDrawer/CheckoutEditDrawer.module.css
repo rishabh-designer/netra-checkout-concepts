@@ -4,7 +4,5 @@
   min-height: 0;
   overflow-y: auto;
   padding-right: var(--spacing-4);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-brand-primary-subtle-bold) transparent;
 }
 

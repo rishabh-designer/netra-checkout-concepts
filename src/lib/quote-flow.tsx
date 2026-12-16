@@ -1,19 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { QuoteCardData } from "@/types/quotesPage";
+import { currentProduct, productFromPath, productStorageKey, type ProductId } from "@/lib/products";
 
-/** The A/B/C outcome resolved from the typed company name: each has its own
- *  research, quotes and Gold Quote. */
-export type QuoteCaseId = "A" | "B" | "C";
-
-/** A flow's case as its pages and the saved flow carry it: A to C (new
- *  customers), or D, an existing customer found by their phone number, who
- *  runs on Case A's research and quotes with their own details. */
-export type FlowCaseId = QuoteCaseId | "D";
-
-/** The case whose research, quotes and Gold Quote a flow runs on. */
-export const dataCase = (id: FlowCaseId): QuoteCaseId => (id === "D" ? "A" : id);
+// The case ids and their helpers live in a plain module (server pages use
+// them too); re-exported here for the client code that imports them with
+// the flow.
+export type { QuoteCaseId, DoCaseId, FlowCaseId } from "@/lib/cases";
+export { dataCase, isExistingCustomer, mirrorCase } from "@/lib/cases";
+import type { FlowCaseId } from "@/lib/cases";
 
 /** The result of one completed lead flow, carried onto the Quotes page. */
 export interface QuoteFlowResult {
@@ -56,14 +53,21 @@ interface Saved {
   checkout: Record<string, string>;
 }
 
+/** One saved flow per product, so a tab moving between products never
+ *  carries one product's flow into the other. D&O keeps the original key
+ *  ("bimanetra.flow"); other products add a suffix ("bimanetra.flow.wc"). */
 const STORAGE_KEY = "bimanetra.flow";
-/** Case B's Additional Details (the gated Gold Quote). They belong to one
- *  quote run: a new result clears them, so its first Get Quote opens the gate. */
-export const GOLD_DETAILS_KEY = "bimanetra.goldDetails";
+const flowKey = (product: ProductId) => productStorageKey(STORAGE_KEY, product);
 
-function readSaved(): Saved | null {
+/** Case B's Additional Details (the gated Gold Quote). They belong to one
+ *  quote run: a new result clears them, so its first Get Quote opens the gate.
+ *  Per product, like the flow (defaults to the current page's product). */
+export const goldDetailsKey = (product: ProductId = currentProduct()) =>
+  productStorageKey("bimanetra.goldDetails", product);
+
+function readSaved(product: ProductId): Saved | null {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(flowKey(product));
     return raw ? (JSON.parse(raw) as Saved) : null;
   } catch {
     return null;
@@ -77,44 +81,52 @@ const QuoteFlowContext = createContext<QuoteFlowStore | null>(null);
  * user chose to buy and their checkout entries, so separate routes (Quotes,
  * Checkout) can render live data. Mounted in the root layout; it also saves to
  * sessionStorage, so a reload in the same tab keeps the customer's details.
+ * Each product (from the route) has its own saved flow: moving to another
+ * product's pages loads that product's flow in place of this one.
  * Usage: wrap {children} once.
  */
 export function QuoteFlowProvider({ children }: { children: ReactNode }) {
+  const product = productFromPath(usePathname());
   const [result, setResult] = useState<QuoteFlowResult | null>(null);
   const [selectedQuote, setSelectedQuote] = useState<QuoteCardData | null>(null);
   const [checkout, setCheckout] = useState<Record<string, string>>({});
-  const [hydrated, setHydrated] = useState(false);
-  const startResult = useCallback((next: QuoteFlowResult | null) => {
-    try {
-      window.sessionStorage.removeItem(GOLD_DETAILS_KEY);
-    } catch {
-      /* storage unavailable: nothing was saved */
-    }
-    setResult(next);
-  }, []);
+  // The product whose saved flow the state holds (null before the first read).
+  const [loadedFor, setLoadedFor] = useState<ProductId | null>(null);
+  const hydrated = loadedFor === product;
+  const startResult = useCallback(
+    (next: QuoteFlowResult | null) => {
+      try {
+        window.sessionStorage.removeItem(goldDetailsKey(product));
+      } catch {
+        /* storage unavailable: nothing was saved */
+      }
+      setResult(next);
+    },
+    [product],
+  );
 
-  // Read the saved flow back before the first paint (a layout effect), so the
-  // restored details replace the server render without a visible swap.
+  // Read the product's saved flow back before the first paint (a layout
+  // effect), so the restored details replace the server render without a
+  // visible swap. Runs again when the route moves to another product.
   useLayoutEffect(() => {
-    const saved = readSaved();
-    /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from storage */
-    if (saved) {
-      setResult(saved.result);
-      setSelectedQuote(saved.selectedQuote);
-      setCheckout(saved.checkout ?? {});
-    }
-    setHydrated(true);
+    const saved = readSaved(product);
+    /* eslint-disable react-hooks/set-state-in-effect -- restore from storage (per product) */
+    setResult(saved?.result ?? null);
+    setSelectedQuote(saved?.selectedQuote ?? null);
+    setCheckout(saved?.checkout ?? {});
+    setLoadedFor(product);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [product]);
 
   useEffect(() => {
-    if (!hydrated) return;
+    // Only once the state is this product's: never write one product's flow under another's key.
+    if (loadedFor !== product) return;
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ result, selectedQuote, checkout } satisfies Saved));
+      window.sessionStorage.setItem(flowKey(product), JSON.stringify({ result, selectedQuote, checkout } satisfies Saved));
     } catch {
       /* storage unavailable (private mode): the flow just won't survive a reload */
     }
-  }, [hydrated, result, selectedQuote, checkout]);
+  }, [loadedFor, product, result, selectedQuote, checkout]);
 
   return (
     <QuoteFlowContext.Provider value={{ result, setResult: startResult, selectedQuote, setSelectedQuote, checkout, setCheckout, hydrated }}>

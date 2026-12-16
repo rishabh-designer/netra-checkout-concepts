@@ -1,5 +1,8 @@
 import { mockRiskReportContent } from "@/mocks/riskReport";
 import type { RiskReportContent } from "@/types/riskReport";
+import { wcRiskReportOverlay } from "@/mocks/wc/riskReport";
+import { contentFor } from "@/lib/overlay";
+import type { ProductId } from "@/lib/products";
 
 function simulateNetworkDelay(ms = 40): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -7,9 +10,10 @@ function simulateNetworkDelay(ms = 40): Promise<void> {
 
 /**
  * Fetch the Customised Risk Report (Case A's View Risk Report).
+ * `product` picks the product (D&O by default; others are D&O plus an overlay).
  * The single seam to swap for a real backend later — callers never change.
  */
-export async function getRiskReportContent(): Promise<RiskReportContent> {
+export async function getRiskReportContent(product: ProductId = "do"): Promise<RiskReportContent> {
   await simulateNetworkDelay();
-  return mockRiskReportContent;
+  return contentFor(product, mockRiskReportContent, { wc: wcRiskReportOverlay });
 }

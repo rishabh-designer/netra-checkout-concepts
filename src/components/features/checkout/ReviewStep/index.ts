@@ -1,2 +1,2 @@
 export { ReviewStep } from "./ReviewStep";
-export type { ReviewStepProps, ReviewSection } from "./ReviewStep";
+export type { ReviewStepProps, ReviewSection, ReviewSectionInput } from "./ReviewStep";

@@ -121,7 +121,21 @@ export function PhoneVerify({ open, content, name, phone: given, onVerified, onB
           <Chevron dir="left" />
         </IconButton>
       )}
-      <h2 className={styles.title}>{content.title}</h2>
+      {/* Demo shortcut: on the code step, clicking the title fills the
+          prototype's code (like the info icon). */}
+      <h2
+        className={styles.title}
+        onClick={
+          step === "otp"
+            ? () => {
+                setCode(content.demoCode);
+                setCodeError(false);
+              }
+            : undefined
+        }
+      >
+        {content.title}
+      </h2>
       {onClose && "closeLabel" in content && <CloseButton className={styles.close} label={content.closeLabel} onClick={onClose} />}
     </header>
   );

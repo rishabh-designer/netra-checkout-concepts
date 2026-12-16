@@ -23,6 +23,10 @@ export interface QuoteDetailRow {
   key?: string;
   /** Before the value (the phone number's "+91"); the number is spaced 4-3-3. */
   prefix?: string;
+  /** Before the value as is, no spacing (a currency sign, "₹"). */
+  unit?: string;
+  /** Listed only when another flow answer holds this value. */
+  showIf?: { key: string; equals: string };
 }
 
 /** The "Ready to Upgrade?" banner under the details list (progress + Notify Me). */
@@ -304,9 +308,23 @@ export interface QuotePricing {
   roundTo: number;
 }
 
+/** Workmen's Compensation's popup before checkout ("Just a Few More
+ *  Details"): its answers pick the checkout path. */
+export interface BuyDetailsContent {
+  title: string;
+  closeLabel: string;
+  /** Yes / No, none picked at first. `options` are [yes, no]. */
+  soleProprietor: { label: string; options: [string, string] };
+  /** Asked only when the buyer is a sole proprietor. */
+  gstCertificate: { label: string; options: [string, string] };
+  continueLabel: string;
+}
+
 export interface QuotesFeedContent {
   /** Where a quote's price button leads (checkout, first step). */
   checkoutHref: string;
+  /** Workmen's Compensation: a popup asks these before checkout opens. */
+  buyDetails?: BuyDetailsContent;
   /** Where an offline quote's Get Quote leads (the quote request page). */
   quoteInquiryHref: string;
   /** Feed title (658:45856), the breadcrumb level with it on the right; `{count}` is the number of quotes. */
@@ -504,7 +522,10 @@ export interface QuotesChatContent {
     sumInsured: string;
     details: string;
     noRecommend: string;
+    /** "What is this insurance?": the answer, and the product's names a
+     *  question can use for it (lower case, matched as substrings). */
     whatIsDo: string;
+    whatIsTerms: string[];
     claimsBasis: string;
     help: string;
     thanks: string;

@@ -282,3 +282,11 @@ video {
   outline: 2px solid var(--color-brand-primary);
   outline-offset: 2px;
 }
+
+/* Scrollbars: the browser's own bar, thin, its thumb in brand primary
+   subtle on a clear track. Elements that hide their bar
+   (scrollbar-width: none) keep doing so. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-primary-subtle) transparent;
+}

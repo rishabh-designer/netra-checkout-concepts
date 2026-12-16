@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useCaseHref } from "@/lib/use-case-href";
+import { useProduct } from "@/lib/use-product";
 import { priceFeed } from "@/lib/pricing";
 import { useDemoNotice } from "@/lib/demo-notice";
-import { GOLD_DETAILS_KEY, dataCase, useQuoteFlow } from "@/lib/quote-flow";
+import { goldDetailsKey, dataCase, useQuoteFlow } from "@/lib/quote-flow";
 import { resetCheckoutClock } from "@/components/features/checkout/useCheckoutClock";
 import { BreadcrumbTrail } from "@/components/ui/BreadcrumbTrail";
 import { IkkatDivider } from "@/components/ui/IkkatDivider";
@@ -56,7 +57,7 @@ const PagerChevron = ({ flip = false, size = 16 }: { flip?: boolean; size?: numb
 /** Were Case B's Additional Details sent (Unlock Quote), or skipped for a call? */
 const readDetailsSent = () => {
   try {
-    return window.sessionStorage.getItem(GOLD_DETAILS_KEY) !== null;
+    return window.sessionStorage.getItem(goldDetailsKey()) !== null;
   } catch {
     return false;
   }
@@ -84,8 +85,12 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
   // Priced for this business, as on the Quotes page.
   const feed = priceFeed(baseFeed, { sumInsured, turnover: result?.values?.["turnover"] });
   const detailsSent = useSyncExternalStore(noSubscribe, readDetailsSent, () => false);
+  // The cards' price-bar detail and its stat: the Sum Insured (D&O), or the
+  // product's own answer (Workmen's Compensation: the Policy Period).
+  const { cardMeta: meta } = useProduct().features;
+  const cardMeta = result?.values?.[meta.key] || meta.fallback || undefined;
 
-  const allQuotes = ((caseId && feed.quotesByCase?.[caseId]) ?? feed.quotes).map((q) => (sumInsured ? { ...q, sumInsured } : q));
+  const allQuotes = ((caseId && feed.quotesByCase?.[caseId]) ?? feed.quotes).map((q) => (cardMeta ? { ...q, sumInsured: cardMeta } : q));
   // Quote request: the offline insurer picked on the Quotes page (else the
   // first offline one); it drops out of Other Quotes.
   const isRequest = variant === "quote";
@@ -94,6 +99,7 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
   const quotes = requested ? allQuotes.filter((q) => q.insurer !== requested.insurer) : allQuotes;
   const fill = (text: string) => text.replace("{insurer}", requested?.insurer ?? "").replace("{price}", requested?.price ?? "");
   const labels: QuoteCardLabels = {
+    markSrc: feed.titleIconSrc,
     sumInsured: feed.sumInsuredLabel,
     getQuote: feed.getQuoteLabel,
     compare: feed.compareLabel,
@@ -237,7 +243,7 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
                 </div>
                 <div className={styles.stat}>
                   <dt className={styles.statLabel}>{inquiry.sumInsuredLabel}</dt>
-                  <dd className={styles.statValue}>{sumInsured ?? quotes[0]?.sumInsured}</dd>
+                  <dd className={styles.statValue}>{cardMeta ?? quotes[0]?.sumInsured}</dd>
                 </div>
                 {isRequest ? (
                   <>

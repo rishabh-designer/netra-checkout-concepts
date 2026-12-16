@@ -3,11 +3,12 @@
 import { useRef, type ReactNode } from "react";
 import type { QuotesHeaderContent } from "@/types/quotesPage";
 import { MailIcon, type MailIconHandle } from "@/components/icons/MailIcon";
+import { useProduct } from "@/lib/use-product";
 import styles from "./QuotesHeader.module.css";
 
 export interface QuotesHeaderProps {
   content: QuotesHeaderContent;
-  /** Where the logotype links (defaults to the landing page). */
+  /** Where the logotype links (defaults to the current product's landing page). */
   logoHref?: string;
   /** Leading CTA icon; defaults to the animated mail icon (Mail Quotes). */
   icon?: ReactNode;
@@ -33,11 +34,12 @@ export interface QuotesHeaderProps {
  * Checkout reuses it with "Contact Support" and a headset icon.
  * Usage: <QuotesHeader content={content.header} />
  */
-export function QuotesHeader({ content, logoHref = "/directors-and-officers-insurance", icon, onCta, ctaPressed, iconAfter = false, label, tone = "primary", variant = "fill", leadCta }: QuotesHeaderProps) {
+export function QuotesHeader({ content, logoHref, icon, onCta, ctaPressed, iconAfter = false, label, tone = "primary", variant = "fill", leadCta }: QuotesHeaderProps) {
   const mailRef = useRef<MailIconHandle>(null);
+  const product = useProduct();
   return (
     <header className={styles.bar}>
-      <a href={logoHref} className={styles.logo} aria-label={content.logoAlt}>
+      <a href={logoHref ?? product.basePath} className={styles.logo} aria-label={content.logoAlt}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={content.logoSrc} alt={content.logoAlt} />
       </a>

@@ -1,4 +1,5 @@
 import type { CheckoutValidator } from "./checkout";
+import type { AmountWords } from "@/lib/utils";
 
 /** Shared content types for the product page. All copy flows from /lib/api. */
 
@@ -160,7 +161,8 @@ export interface LeadFormContent {
   providerShowcase: InsurerLogo[][];
 }
 
-export type QuoteFieldControl = "text" | "select" | "toggle" | "search";
+/** "chips": a wrapping row of single-choice pills. */
+export type QuoteFieldControl = "text" | "select" | "toggle" | "search" | "chips";
 /** verified = Name (purple), success = confirmed/match (green), userFilled =
  *  user-supplied under review (purple, basic ink), fuzzy = web guess (orange),
  *  empty = nothing found (grey placeholder), error = invalid (red). */
@@ -204,6 +206,18 @@ export interface QuoteModalField {
   maxLength?: number;
   /** Uppercase as typed (PAN). */
   upper?: boolean;
+  /** Toggle only: a line under each option, index-aligned to `options`. */
+  optionNotes?: string[];
+  /** Select only: a filter box atop a long list; `empty` shows when
+   *  nothing matches. */
+  search?: { placeholder: string; empty: string };
+  /** Asked only when another field holds this answer (hidden fields aren't
+   *  required). */
+  showIf?: { key: string; equals: string };
+  /** A rupee amount: digits grouped as typed, read out in words below. */
+  amountWords?: AmountWords;
+  /** Numeric text: anything but digits is dropped as typed. */
+  digitsOnly?: boolean;
 }
 
 export interface QuoteSearchBody {

@@ -1,0 +1,1 @@
+export { ProductRiskReportPage } from "./ProductRiskReportPage";

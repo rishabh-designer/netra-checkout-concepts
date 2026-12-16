@@ -10,7 +10,7 @@ import styles from "./CheckoutStepper.module.css";
 export interface CheckoutStepperProps {
   steps: CheckoutStepId[];
   current: CheckoutStepId;
-  labels: Record<CheckoutStepId, string>;
+  labels: Partial<Record<CheckoutStepId, string>>;
   ariaLabel: string;
   /** The step the user just left (null on arrival): pills that changed state
    *  animate from their previous look. */
@@ -51,7 +51,7 @@ export function CheckoutStepper({ steps, current, labels, ariaLabel, from = null
         const changed = !reduced && stateAt(i, was) !== state;
         const justCurrent = changed && state === "current";
         const fill = state === "done" ? 100 : state === "current" ? barPercent : 0;
-        const pill = <StepPill state={state} label={labels[s]} from={stateAt(i, was)} tip={state === "upcoming" ? upcomingTip : undefined} compact />;
+        const pill = <StepPill state={state} label={labels[s] ?? ""} from={stateAt(i, was)} tip={state === "upcoming" ? upcomingTip : undefined} compact />;
         return (
           <li key={s} className={styles.step} aria-current={state === "current" ? "step" : undefined}>
             {state === "done" ? (

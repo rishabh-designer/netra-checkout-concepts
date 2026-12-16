@@ -5,7 +5,8 @@ import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react
 import type { CheckoutContent } from "@/types/checkout";
 import type { QuoteCardData } from "@/types/quotesPage";
 import { useRouter } from "next/navigation";
-import { useQuoteFlow } from "@/lib/quote-flow";
+import { mirrorCase, useQuoteFlow } from "@/lib/quote-flow";
+import { wcHolderKey, wcPathOf } from "@/lib/wc-checkout";
 import { useDemoNotice } from "@/lib/demo-notice";
 import { formatInr, splitPrice } from "@/lib/checkout";
 import { QuotesHeader } from "@/components/features/quotes/QuotesHeader";
@@ -21,6 +22,7 @@ import { SuccessSteps, SuccessTimeline, type SuccessStep, type SuccessTimelineIt
 import { SuccessSkeleton } from "../SuccessSkeleton";
 import { RmCard, Suggestions } from "../SuccessMore";
 import type { NetraBotHandle } from "@/components/ui/NetraBot";
+import { useProduct } from "@/lib/use-product";
 import { SuccessBadge, type PaymentStatus } from "../SuccessBadge";
 import { PaymentNote } from "../PaymentNote";
 import { RiskHeldModal } from "../RiskHeldModal";
@@ -113,7 +115,8 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
   const s = content.success;
   const { result, selectedQuote, checkout } = useQuoteFlow();
   const quote = selectedQuote ?? fallbackQuote;
-  const caseId = result?.caseId ?? "C";
+  // As D&O's checkout ran it (E as C, F as D).
+  const caseId = mirrorCase(result?.caseId ?? "C");
   const flow = result?.values ?? content.fallbackValues;
   const name = checkout.fullName || flow.fullName || content.fallbackValues.fullName;
   const email = checkout.email || flow.email || content.fallbackValues.email;
@@ -175,7 +178,7 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
   ends.setFullYear(ends.getFullYear() + 1);
   ends.setDate(ends.getDate() - 1);
   const issueDate = ddmmyyyy(addWorkingDays(paidAt, s.upNext.issueWorkingDays));
-  const final = splitPrice(quote.price ?? "", content.summary.gstRate).total;
+  const final = splitPrice(quote.price ?? "", content.summary.gstRate, content.summary.priceIncludesGst).total;
   const count = (quote.coverages ?? quote.policy?.top ?? []).length;
   // A scored quote counts its key coverages and exclusions (as on the quote
   // cards); otherwise its top coverages.
@@ -192,7 +195,9 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
   };
   // The Suggests bot also eggs on the page's actions: a nod for the mandate
   // and a curious look at whatever a chevron is about to reveal.
+  // No Netra on the product (features.netra off): no bot, so these are no-ops.
   const bot = useRef<NetraBotHandle>(null);
+  const { features } = useProduct();
   const cheerSign = () => bot.current?.react("nodYes");
   const peekDetails = () => bot.current?.react("curiousPeek");
   // Opening a fold earns a soft smile; closing one, a glance as it's tucked away.
@@ -200,7 +205,10 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
 
   // The broker mandate was given at checkout: nothing left to sign; the next
   // action is the Risk Held Letter.
-  const signed = !!content.steps.verification.mandate?.cases.includes(caseId);
+  // WC has no Verification step, so no tick: its mandate is signed after paying.
+  const signed = !content.paths && !!content.steps.verification.mandate?.cases.includes(caseId);
+  // Issued on payment (WC): no mandate, no next action, the journey done.
+  const issued = !!s.policyOnPayment;
   const downloadRiskHeld = () => finishRiskHeld(s.riskHeld.downloadToast);
   // The journey's pills (692:58157): done up to checkout, then where it is now.
   // Not paid (pending or failed): still at Checkout, Policy Issuance ahead.
@@ -209,8 +217,8 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
         { label: s.stepLabels[0], state: "done" },
         { label: s.stepLabels[1], state: "done" },
         { label: s.stepLabels[2], state: "done" },
-        ...(signed ? [] : [{ label: s.stepLabels[3], state: "active" as const }]),
-        { label: s.stepLabels[4], state: signed ? "active" : "pending" },
+        ...(signed || issued ? [] : [{ label: s.stepLabels[3], state: "active" as const }]),
+        { label: s.stepLabels[4], state: issued ? "done" : signed ? "active" : "pending" },
       ]
     : [
         { label: s.stepLabels[0], state: "done" },
@@ -225,17 +233,24 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
     signed
       ? { label: s.next.now, state: "active", title: s.riskHeldStep.title, body: s.riskHeldStep.body, action: { label: s.riskHeldLabel, onClick: downloadRiskHeld, onHover: cheerSign, download: true } }
       : { label: s.next.now, state: "active", title: s.mandate.title, body: fill(s.mandate.body ?? "", { mandate: s.mandate.link }, ["mandate"]), action: { label: s.signLabel, onClick: sign, onHover: cheerSign } },
-    {
-      label: s.next.after.replace("{days}", String(s.upNext.issueWorkingDays)),
-      state: "pending",
-      title: s.issuance.title,
-      body: s.issuance.body?.replace("{issueDate}", issueDate),
-      action: { label: s.viewPolicyLabel, pendingTip: s.viewPolicyPendingTip },
-    },
+    // Issued on payment (WC): nothing to wait for.
+    ...(s.policyOnPayment
+      ? []
+      : [
+          {
+            label: s.next.after.replace("{days}", String(s.upNext.issueWorkingDays)),
+            state: "pending" as const,
+            title: s.issuance.title,
+            body: s.issuance.body?.replace("{issueDate}", issueDate),
+            action: { label: s.viewPolicyLabel, pendingTip: s.viewPolicyPendingTip },
+          },
+        ]),
   ];
   const next: SuccessTimelineItem[] =
     status === "success"
-      ? paidNext
+      ? issued
+        ? []
+        : paidNext
       : status === "failure"
         ? [{ label: s.next.now, state: "active", title: s.failure.expert.title, body: s.failure.expert.body, action: { label: s.failure.expert.label, onClick: speakToExpert } }]
         : [];
@@ -250,10 +265,14 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
       ? retryLeft > 0
         ? { label: s.pending.retryInLabel.replace("{time}", mss(retryLeft)), onClick: () => {}, disabled: true }
         : { label: s.pending.retryLabel, onClick: retryPayment }
-      : signed
+      : signed || issued
         ? { label: s.dashboardLabel, onClick: () => notify("dashboard") }
         : { label: s.signLabel, onClick: sign };
-  const company = checkout.companyName || result?.companyName || content.fallbackCompanyName;
+  // WC: the same holder as checkout's summary (company, trade name, or a
+  // sole proprietor's own name).
+  const holderKey = content.paths ? wcHolderKey(wcPathOf((k) => checkout[k] ?? "")) : "companyName";
+  const company =
+    holderKey === "fullName" ? name : checkout[holderKey] || result?.companyName || content.fallbackCompanyName;
   // "Amit, Your Policy Booking is Confirmed!": the buyer by first name.
   const shown = isPaid ? null : s[status];
   const headline = (shown?.headline ?? s.headline).replace("{name}", name.trim().split(/\s+/)[0] ?? "");
@@ -406,7 +425,7 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
 
                   {/* What comes next (692:58157): the action now, then the policy copy. */}
                   {/* Pending has no next action: no timeline (not even an empty one). */}
-                  {status !== "pending" && <SuccessTimeline items={next} delay={0.5} />}
+                  {status !== "pending" && next.length > 0 && <SuccessTimeline items={next} delay={0.5} />}
 
                   {!s.hideNextUp && (
                     <motion.div className={styles.next} {...rise(1.25)}>
@@ -436,7 +455,7 @@ function SuccessScreen({ content, quotesHref, fallbackQuote }: SuccessViewProps)
                   <IkkatDivider height={4} unit={22} />
                 </motion.div>
 
-                <Suggestions suggestions={s.suggestions} delay={1.2} botRef={bot} />
+                <Suggestions suggestions={s.suggestions} delay={1.2} botRef={bot} showBot={features.netra} />
               </div>
               )}
 

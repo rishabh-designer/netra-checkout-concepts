@@ -204,6 +204,12 @@
   min-width: 0;
 }
 
+/* No Ask Netra box (a product without the chat): the title keeps to the
+   top, level with the breadcrumb. */
+.heading[data-bare] {
+  align-self: flex-start;
+}
+
 /* The breadcrumb top right, Need Help at the foot (as the feed). */
 .aside {
   display: flex;
@@ -388,12 +394,23 @@
   .chevron {
     display: none;
   }
+  /* Profile alone (no tab strip to open a dock from): it stays in the
+     page's flow over the feed, as on the stacked page. */
+  .body[data-profile-only] .rail {
+    position: static;
+    max-height: none;
+    flex-direction: column;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 760px) {
   .topRow {
     flex-direction: column;
     align-items: stretch;
+  }
+  .heading[data-bare] {
+    align-self: stretch;
   }
   .aside {
     display: contents;

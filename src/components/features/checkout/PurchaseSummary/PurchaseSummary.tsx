@@ -69,7 +69,7 @@ const RULE_COLOR = {
  */
 export function PurchaseSummary({ content, quote, coverages, paid, company, beam = true, compact = false, footer, below }: PurchaseSummaryProps) {
   const bagRef = useRef<ShoppingBagIconHandle>(null);
-  const base = splitPrice(quote.price ?? "", content.gstRate);
+  const base = splitPrice(quote.price ?? "", content.gstRate, content.priceIncludesGst);
   const tone = quote.gold ? "gold" : quote.immediate ? "immediate" : "neutral";
   const [line1, line2] = splitName(quote.insurer);
   const productIcon = (

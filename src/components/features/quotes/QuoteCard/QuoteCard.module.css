@@ -330,8 +330,10 @@
 }
 
 /* 4 in, then 8 more for the marks themselves (827:20957). */
+/* Ikkat rule: 4 in from the card's sides; 6×3 marks, one per 15.5px (20 on a
+   standard 3-up card; more as the card widens). */
 .rule {
-  padding: 0 var(--spacing-12);
+  padding: 0 var(--spacing-4);
 }
 
 /* Footer box: coverages chip left, Add To Compare right (658:47661).
@@ -352,6 +354,17 @@
     var(--color-card) 6.5%,
     var(--color-card) 93.2%,
     var(--color-info-subtle) 100%
+  );
+}
+
+/* Request Quote cards stay monochrome: grey corners, not blue. */
+.card[data-tone="quote"] .foot {
+  background: linear-gradient(
+    127deg,
+    var(--color-card-sunken) 0%,
+    var(--color-card) 6.5%,
+    var(--color-card) 93.2%,
+    var(--color-card-sunken) 100%
   );
 }
 

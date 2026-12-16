@@ -88,8 +88,6 @@
   gap: var(--spacing-24);
   overflow-y: auto;
   padding-right: var(--spacing-4);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-brand-secondary-subtle-bold) transparent;
 }
 
 .intro {

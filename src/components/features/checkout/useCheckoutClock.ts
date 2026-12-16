@@ -1,8 +1,10 @@
 "use client";
 
+import { currentProduct, productStorageKey } from "@/lib/products";
 import { useCallback, useEffect, useState } from "react";
 
-const KEY = "bimanetra.checkoutClock";
+/** Per product (D&O keeps the plain key), so products never share it. */
+const key = () => productStorageKey("bimanetra.checkoutClock", currentProduct());
 
 interface Clock {
   start: number;
@@ -12,7 +14,7 @@ interface Clock {
 
 function read(): Clock | null {
   try {
-    const raw = window.sessionStorage.getItem(KEY);
+    const raw = window.sessionStorage.getItem(key());
     return raw ? (JSON.parse(raw) as Clock) : null;
   } catch {
     return null;
@@ -21,7 +23,7 @@ function read(): Clock | null {
 
 function write(clock: Clock) {
   try {
-    window.sessionStorage.setItem(KEY, JSON.stringify(clock));
+    window.sessionStorage.setItem(key(), JSON.stringify(clock));
   } catch {
     /* storage unavailable: the clock just lives in memory */
   }
@@ -30,7 +32,7 @@ function write(clock: Clock) {
 /** Start the next checkout's timer from zero (called when a quote is chosen). */
 export function resetCheckoutClock() {
   try {
-    window.sessionStorage.removeItem(KEY);
+    window.sessionStorage.removeItem(key());
   } catch {
     /* nothing stored */
   }

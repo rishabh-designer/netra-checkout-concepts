@@ -9,8 +9,6 @@
   z-index: 40;
   overflow-y: auto;
   background: var(--color-card);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-brand-primary-subtle-bold) transparent;
 }
 
 .inner {

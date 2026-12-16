@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { RiskReportContent } from "@/types/riskReport";
 import type { MailQuotesContent } from "@/types/quotesPage";
-import { useQuoteFlow } from "@/lib/quote-flow";
+import { isExistingCustomer, useQuoteFlow } from "@/lib/quote-flow";
 import { isEmailVerified, markEmailVerified } from "@/lib/verified-emails";
 import { PhoneVerify } from "@/components/features/quotes/PhoneVerify";
 import { MailQuotesSent } from "@/components/features/quotes/MailQuotesSent";
@@ -36,7 +36,7 @@ export function ReportActions({ content, mailQuotes, title, name }: ReportAction
   const popup = { ...mailQuotes, title, body: content.emailBody };
 
   const openInbox = () => {
-    setEmailKnown(result?.caseId === "D" || !!result?.emailVerified || isEmailVerified(email));
+    setEmailKnown(isExistingCustomer(result?.caseId) || !!result?.emailVerified || isEmailVerified(email));
     setSend("inbox");
   };
 

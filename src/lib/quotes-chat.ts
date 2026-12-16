@@ -183,7 +183,7 @@ export function answerQuotesQuestion(question: string, ctx: QuotesChatContext, r
   if (has(q, /claims made|claims basis|claims-made/)) return r.claimsBasis;
   if (has(q, /my details|my company|\bpan\b|turnover|business type|about me|details/))
     return fill(r.details, { company: ctx.company, list: bullets(ctx.details.map((d) => `${d.label}: ${d.value}`)) });
-  if (has(q, /what is d|what's d|d&o|d and o|directors and officers|directors & officers|what does this insurance/)) return r.whatIsDo;
+  if (r.whatIsTerms.some((t) => q.includes(t)) || has(q, /what does this insurance/)) return r.whatIsDo;
   if (has(q, /how many|number of quotes|count|all (the )?quotes|list/))
     return fill(r.count, { count: String(all.length), list: bullets(all.map((x) => x.insurer)) });
   if (has(q, /help|call|expert|phone|human|agent|talk to|contact/)) return fill(r.help, { phone: ctx.phone });

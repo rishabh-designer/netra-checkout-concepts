@@ -69,15 +69,18 @@ export interface SuggestionsProps {
   delay?: number;
   /** Lets the page make the bot react to things outside the section too. */
   botRef?: RefObject<NetraBotHandle | null>;
+  /** NetraBot over the heading (default on). Off for a product without
+   *  Netra (features.netra), where the title stands alone. */
+  showBot?: boolean;
 }
 
 /**
  * Suggestions — BimaNetra Suggests (Figma 673:54531), in the journey column
  * under the timeline: the title, then a row of product cards (name, line, cropped product
  * mark, Immediate Purchase tag and Find a Quote), rising in one by one.
- * Usage: <Suggestions suggestions={s.suggestions} delay={1.35} />
+ * Usage: <Suggestions suggestions={s.suggestions} delay={1.35} showBot={features.netra} />
  */
-export function Suggestions({ suggestions, delay = 0, botRef }: SuggestionsProps) {
+export function Suggestions({ suggestions, delay = 0, botRef, showBot = true }: SuggestionsProps) {
   const rise = riseFrom(useReducedMotion(), delay);
   const notify = useDemoNotice();
   // Hovering a card cheers it on: each one has its own reaction (nod, hop, laugh).
@@ -88,7 +91,7 @@ export function Suggestions({ suggestions, delay = 0, botRef }: SuggestionsProps
       {/* NetraBot over the heading: it's BimaNetra doing the suggesting. */}
       <motion.div className={styles.suggestHead} {...rise(0)}>
         <h2 className={styles.suggestTitle}>{suggestions.title}</h2>
-        <NetraBot ref={bot} state="idle" follow="page" size={44} />
+        {showBot && <NetraBot ref={bot} state="idle" follow="page" size={44} />}
       </motion.div>
       <ul className={styles.grid}>
         {suggestions.items.map((item, i) => (

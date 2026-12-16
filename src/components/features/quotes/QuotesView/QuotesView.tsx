@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { QuotesPageContent } from "@/types/quotesPage";
 import { withRiskFit } from "@/lib/risk-fit";
 import type { QuoteModalContent } from "@/types/productPage";
-import { dataCase, useQuoteFlow } from "@/lib/quote-flow";
+import { dataCase, isExistingCustomer, useQuoteFlow } from "@/lib/quote-flow";
 import { QuoteModal } from "@/components/features/quote-modal/QuoteModal";
 import { QuotesHeader } from "../QuotesHeader";
 import { DetailsPanel } from "../DetailsPanel";
@@ -18,7 +18,8 @@ import type { UpgradeStage } from "../UpgradeBanner";
 import { QuotesFeed } from "../QuotesFeed";
 import { PhoneVerify } from "../PhoneVerify";
 import { MailQuotesSent } from "../MailQuotesSent";
-import { PRODUCT_BASE, caseSlug } from "@/lib/case-route";
+import { caseSlug } from "@/lib/case-route";
+import { useProduct } from "@/lib/use-product";
 import { isEmailVerified, markEmailVerified } from "@/lib/verified-emails";
 import { LEAD_FIRST_STEP, leadFlowContent } from "@/lib/lead-flow";
 import { QuotesSkeleton } from "../QuotesSkeleton";
@@ -70,6 +71,10 @@ export function QuotesView(props: QuotesViewProps) {
 
 function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const { result, setResult } = useQuoteFlow();
+  const product = useProduct();
+  // What of BimaNetra this product shows (Workmen's Compensation: none of
+  // it: no chat, welcome popup, risk report or Score tab).
+  const { features } = product;
   // The lead flow never asks for the PAN (it's read at checkout), so Your
   // Details leaves out the rows it skips.
   const content = useMemo(() => {
@@ -85,6 +90,9 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const detail = (key: string) =>
     values?.[key]?.trim() || content.detailsPanel.rows.find((r) => r.key === key)?.value;
   const sumInsured = detail("coverage");
+  // The card's price-bar detail: the Sum Insured (D&O), or the product's
+  // own answer (Workmen's Compensation: the Policy Period).
+  const cardMeta = detail(features.cardMeta.key) || features.cardMeta.fallback;
   // The flow's own case (D, an existing customer, keeps its pages), and the
   // one whose quotes it shows (D's are Case A's).
   const flowCase = result?.caseId;
@@ -150,6 +158,7 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the skeleton for each new load
     setLoading(true);
     const id = window.setTimeout(() => setLoading(false), LOAD_MS);
     return () => window.clearTimeout(id);
@@ -220,8 +229,9 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const introCoverages = scoreLists?.coverages.slice(0, listLength) ?? [];
   const introExclusions = scoreLists?.exclusions.slice(0, listLength) ?? [];
   const introCompany = result?.companyName || panel.companyFallback;
-  // Only A and B, with key lines to show, get the popup (and wait on it).
-  const introEligible = (caseId === "A" || caseId === "B") && !!scoreLists;
+  // Only A and B, with key lines to show, get the popup (and wait on it),
+  // where the product has one.
+  const introEligible = features.scoreIntro && (caseId === "A" || caseId === "B") && !!scoreLists;
   // The Gold Quote's shimmer plays once verified and past the popup; the
   // sidebar holds its upgraded banner (at 100%) until a beat after, so the
   // quote lights up first, then the score.
@@ -235,7 +245,8 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const panelStage: UpgradeStage = upgradeStage === "upgraded" && !panelCaughtUp ? "verifying" : upgradeStage;
   // Case C has no score to show: its popup introduces NetraBot instead.
   // Continue just closes it; the chat opens only when asked.
-  const botIntroEligible = caseId === "C";
+  // A product without the welcome popup (Workmen's Compensation) skips it.
+  const botIntroEligible = features.scoreIntro && caseId === "C";
   const [botIntroOpen, setBotIntroOpen] = useState(false);
   useEffect(() => {
     if (loading || !botIntroEligible || introShown.current || introSeen) return;
@@ -287,6 +298,8 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
                 rowCount={content.detailsPanel.rows.length + (result?.companyName ? 1 : 0)}
                 scored={caseId === "A" || caseId === "B"}
                 listLength={content.detailsPanel.score.listLength}
+                tabs={features.detailsTabs}
+                assist={features.chat}
               />
             </motion.div>
           ) : (
@@ -311,7 +324,13 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
                 scoreLists={scoreLists}
                 onNotifyReport={() => openWithEmail(setNotifying)}
                 // A new tab (not noopener, so it carries this tab's flow).
-                onViewReport={() => window.open(`${PRODUCT_BASE}/${caseSlug(flowCase ?? "A")}/risk-report`, "_blank")}
+                onViewReport={
+                  features.riskReport
+                    ? () => window.open(`${product.basePath}/${caseSlug(flowCase ?? "A")}/risk-report`, "_blank")
+                    : undefined
+                }
+                // Profile alone where the product has no Score tab.
+                tabs={features.detailsTabs}
                 onSimulate={() => setUpgradeStage("verifying")}
                 onVerified={() => setUpgradeStage("upgraded")}
                 onReset={
@@ -327,16 +346,19 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
                 showGold={showGold}
                 content={feed}
                 caseId={caseId}
-                sumInsured={sumInsured}
+                sumInsured={cardMeta}
+                // The Ask Netra box: only where the product has the chat.
                 assist={
-                  <AskNetra
-                    placeholder={content.chat.placeholder}
-                    askLabel={content.chat.askLabel}
-                    prompts={content.chat.askPrompts}
-                    suggestions={chatContext.keyLines && content.chat.askSuggestionsScored ? content.chat.askSuggestionsScored : content.chat.suggestions.slice(0, 3)}
-                    onOpen={() => setChatOpen(true)}
-                    onAsk={askAndOpen}
-                  />
+                  features.chat && (
+                    <AskNetra
+                      placeholder={content.chat.placeholder}
+                      askLabel={content.chat.askLabel}
+                      prompts={content.chat.askPrompts}
+                      suggestions={chatContext.keyLines && content.chat.askSuggestionsScored ? content.chat.askSuggestionsScored : content.chat.suggestions.slice(0, 3)}
+                      onOpen={() => setChatOpen(true)}
+                      onAsk={askAndOpen}
+                    />
+                  )
                 }
               />
             </motion.div>
@@ -344,22 +366,25 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
         </AnimatePresence>
       </main>
 
-      {/* Ask BimaNetra, in a drawer on the right (a tall sheet on phones). */}
-      <SideDrawer
-        open={chatOpen}
-        onClose={() => setChatOpen(false)}
-        title={content.chat.title}
-        // NetraBot before the title, its eyes on the pointer, thinking while
-        // a reply is composed (the drawer's replies have no avatar).
-        titleIcon={<NetraBot state={chat.thinking ? "thinking" : "idle"} follow="page" size={36} />}
-        closeLabel={content.chat.closeLabel}
-        // Figma 880:29334: 624 wide (the default), the rule 16 under the title.
-        headGap={16}
-        sheetOnMobile
-        className={styles.chatDrawer}
-      >
-        <QuotesChat content={content.chat} context={chatContext} session={chat} variant="drawer" open={chatOpen} onAction={onChatAction} />
-      </SideDrawer>
+      {/* Ask BimaNetra, in a drawer on the right (a tall sheet on phones):
+          only where the product has the chat. */}
+      {features.chat && (
+        <SideDrawer
+          open={chatOpen}
+          onClose={() => setChatOpen(false)}
+          title={content.chat.title}
+          // NetraBot before the title, its eyes on the pointer, thinking while
+          // a reply is composed (the drawer's replies have no avatar).
+          titleIcon={<NetraBot state={chat.thinking ? "thinking" : "idle"} follow="page" size={36} />}
+          closeLabel={content.chat.closeLabel}
+          // Figma 880:29334: 624 wide (the default), the rule 16 under the title.
+          headGap={16}
+          sheetOnMobile
+          className={styles.chatDrawer}
+        >
+          <QuotesChat content={content.chat} context={chatContext} session={chat} variant="drawer" open={chatOpen} onAction={onChatAction} />
+        </SideDrawer>
+      )}
 
       {/* Case C's welcome: NetraBot, and a chat that plays itself. */}
       {botIntroEligible && (
@@ -410,9 +435,9 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
         onClose={() => setMailing(false)}
         // Then "sent": the popup stays, on the success, until closed.
         done={<MailQuotesSent content={content.mailQuotes.sent} />}
-        // Straight to "sent" for an existing customer (D: email on file) or
-        // an email already verified here.
-        skipToDone={flowCase === "D" || emailKnown}
+        // Straight to "sent" for an existing customer (D, F: email on file)
+        // or an email already verified here.
+        skipToDone={isExistingCustomer(flowCase) || emailKnown}
         // An address corrected here is the one kept, now verified.
         onVerified={emailVerifiedNow}
       />

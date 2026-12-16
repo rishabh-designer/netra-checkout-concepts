@@ -317,8 +317,8 @@ export const mockCheckoutContent: CheckoutContent = {
       eyebrow: "Meet Your Relationship Manager",
       name: "Shubh Bangar",
       photoSrc: "/media/success/rm-photo.png",
-      phone: "+91-90072-96854",
-      phoneHref: "tel:+919007296854",
+      phone: "+91-90365-54785",
+      phoneHref: "tel:+919036554785",
       phoneIconSrc: "/media/gold-inquiry/call.svg",
     },
     statusToggleLabel: "Show the next payment status",
@@ -408,6 +408,8 @@ export const mockCheckoutContent: CheckoutContent = {
     pincode: "Pincodes have 6 digits",
     gstin: "GST numbers look like 29ABCDE1234F1Z5",
     pan: "PAN numbers look like ABCDE1234F",
+    // WC's dates (D&O asks none).
+    date: "Enter a date as DD/MM/YYYY",
   },
   // Studio Two Rupees (Case C) demo entries, used when checkout opens without a flow.
   fallbackValues: { fullName: "Ashlen Singh", phone: "9830315312", email: "cdo@studio2rs.in", cin: "AAABC1234A", coverage: "₹5 Cr" },
