@@ -7,9 +7,9 @@ import type { FlowCaseId } from "@/lib/cases";
  * product's content; D&O ("do") is the default everywhere, so code that
  * doesn't pass a product keeps behaving exactly as before.
  */
-export type ProductId = "do" | "wc" | "fire" | "car" | "ear" | "cpm";
+export type ProductId = "do" | "wc" | "fire" | "car" | "ear" | "cpm" | "flop" | "mbd" | "mlop" | "office" | "marine" | "pl" | "crime";
 
-export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire", "car", "ear", "cpm"];
+export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire", "car", "ear", "cpm", "flop", "mbd", "mlop", "office", "marine", "pl", "crime"];
 export const DEFAULT_PRODUCT: ProductId = "do";
 
 /**
@@ -67,13 +67,21 @@ const BASE_PATHS: Record<ProductId, string> = {
   car: "/contractors-all-risk-insurance",
   ear: "/erection-all-risk-insurance",
   cpm: "/contractors-plant-and-machinery-insurance",
+  flop: "/fire-loss-of-profit-insurance",
+  mbd: "/machinery-breakdown-insurance",
+  mlop: "/machinery-loss-of-profit-insurance",
+  office: "/office-package-insurance",
+  marine: "/marine-insurance",
+  pl: "/product-liability-insurance",
+  crime: "/commercial-crime-insurance",
 };
 
 /** D&O: Cases A to C by the company name, D by the number. Workmen's
  *  Compensation (no Netra, nothing to tell companies apart by): E for
  *  every new customer, F for the existing one. Fire (no Netra either): G
  *  new, H existing. Engineering (no instant quotes): CAR I/J, EAR K/L,
- *  CPM M/N. */
+ *  CPM M/N. Property, likewise: FLOP O/P, MBD Q/R, MLOP S/T, Office U/V. Marine W/X,
+ *  Product Liability Y/Z, Crime AA/AB. */
 const CASES: Record<ProductId, ProductCases> = {
   do: { ids: ["A", "B", "C", "D"], existing: "D" },
   wc: { ids: ["E", "F"], existing: "F", newCustomer: "E" },
@@ -81,6 +89,13 @@ const CASES: Record<ProductId, ProductCases> = {
   car: { ids: ["I", "J"], existing: "J", newCustomer: "I" },
   ear: { ids: ["K", "L"], existing: "L", newCustomer: "K" },
   cpm: { ids: ["M", "N"], existing: "N", newCustomer: "M" },
+  flop: { ids: ["O", "P"], existing: "P", newCustomer: "O" },
+  mbd: { ids: ["Q", "R"], existing: "R", newCustomer: "Q" },
+  mlop: { ids: ["S", "T"], existing: "T", newCustomer: "S" },
+  office: { ids: ["U", "V"], existing: "V", newCustomer: "U" },
+  marine: { ids: ["W", "X"], existing: "X", newCustomer: "W" },
+  pl: { ids: ["Y", "Z"], existing: "Z", newCustomer: "Y" },
+  crime: { ids: ["AA", "AB"], existing: "AB", newCustomer: "AA" },
 };
 
 export const PRODUCTS: Record<ProductId, Product> = {
@@ -90,6 +105,13 @@ export const PRODUCTS: Record<ProductId, Product> = {
   car: { id: "car", basePath: BASE_PATHS.car, cases: CASES.car, ...mockProducts.car },
   ear: { id: "ear", basePath: BASE_PATHS.ear, cases: CASES.ear, ...mockProducts.ear },
   cpm: { id: "cpm", basePath: BASE_PATHS.cpm, cases: CASES.cpm, ...mockProducts.cpm },
+  flop: { id: "flop", basePath: BASE_PATHS.flop, cases: CASES.flop, ...mockProducts.flop },
+  mbd: { id: "mbd", basePath: BASE_PATHS.mbd, cases: CASES.mbd, ...mockProducts.mbd },
+  mlop: { id: "mlop", basePath: BASE_PATHS.mlop, cases: CASES.mlop, ...mockProducts.mlop },
+  office: { id: "office", basePath: BASE_PATHS.office, cases: CASES.office, ...mockProducts.office },
+  marine: { id: "marine", basePath: BASE_PATHS.marine, cases: CASES.marine, ...mockProducts.marine },
+  pl: { id: "pl", basePath: BASE_PATHS.pl, cases: CASES.pl, ...mockProducts.pl },
+  crime: { id: "crime", basePath: BASE_PATHS.crime, cases: CASES.crime, ...mockProducts.crime },
 };
 
 export const getProduct = (id: ProductId = DEFAULT_PRODUCT): Product => PRODUCTS[id];

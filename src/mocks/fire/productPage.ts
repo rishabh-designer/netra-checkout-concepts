@@ -1,6 +1,6 @@
 import { deepMerge, replaceExact, type ContentOverlay } from "@/lib/overlay";
 import { FIRE_CASE_G_CUSTOMER } from "./caseGCustomer";
-import { FIRE_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import { DISTRICTS, PROPERTY_TYPES } from "./options";
 import type { ProductPageContent, QuoteModalField, QuoteStep } from "@/types/productPage";
 
@@ -121,7 +121,7 @@ const EXACT: Record<string, string> = {
 };
 
 export const fireProductPageOverlay: ContentOverlay<ProductPageContent> = (base) => {
-  const named = deepMerge(replaceExact(base, { ...EXACT, ...FIRE_CASE_G_CUSTOMER, ...FIRE_ASSETS }), {
+  const named = deepMerge(replaceExact(base, { ...EXACT, ...FIRE_CASE_G_CUSTOMER, ...productAssets("fire") }), {
     breadcrumbs: [{ label: "HOME", href: "#" }, { label: "Fire Insurance" }],
     title: "Get [₹50 Lakh] Cover Starting at\n[₹500/Year].",
     subtitle: "Protects your building, contents and stock against fire damage",

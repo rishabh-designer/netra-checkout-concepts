@@ -597,10 +597,10 @@ export const mockProductPageContent: ProductPageContent = {
     ],
   },
   tickerPhrases: ["quotes in minutes", "coverage in minutes"],
-  flourishSrc: "/media/do-logo.webp",
+  flourishSrc: "/media/products/do-large.png",
   focusHero: {
     eyebrow: "Directors & Officers Insurance",
-    plpIconSrc: "/media/plp-icon.svg",
+    plpIconSrc: "/media/products/do.png",
     // Starting (lowest) yearly premium per cover. Mock numbers: ₹10 Crore at
     // ₹10,000 matches the feed's priced quotes.
     coverOptions: [

@@ -33,7 +33,7 @@ const smooth = (e0: number, e1: number, x: number) => {
  * loop), plus clustered device-pixel glitter (see shade.ts). `energy`
  * excites it. Native pixel ratio (up to 2×), 60fps, paused off-screen;
  * reduced motion shows the plain image.
- * Usage: <DitherImage src="/media/plp-icon.svg" width={102} height={102} energy={energyRef} />
+ * Usage: <DitherImage src="/media/products/do.png" width={102} height={102} energy={energyRef} />
  */
 export function DitherImage({ src, width, height, chaos = 1, energy, className }: DitherImageProps) {
   const ref = useRef<HTMLCanvasElement>(null);

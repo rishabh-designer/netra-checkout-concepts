@@ -1,6 +1,6 @@
 import { deepMerge, replaceExact, type ContentOverlay, type DeepPartial } from "@/lib/overlay";
 import { FIRE_CASE_G_CUSTOMER } from "./caseGCustomer";
-import { FIRE_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import type { CompareViewContent, FeatureItem, QuoteCardData, QuotePolicy, QuotesPageContent } from "@/types/quotesPage";
 
 /**
@@ -133,7 +133,7 @@ const ROWS: QuotesPageContent["detailsPanel"]["rows"] = [
 ];
 
 export const fireQuotesPageOverlay: ContentOverlay<QuotesPageContent> = (base) => {
-  const named = deepMerge<QuotesPageContent>(replaceExact(base, { ...FIRE_CASE_G_CUSTOMER, ...FIRE_ASSETS }), PATCH);
+  const named = deepMerge<QuotesPageContent>(replaceExact(base, { ...FIRE_CASE_G_CUSTOMER, ...productAssets("fire") }), PATCH);
   return {
     ...named,
     detailsPanel: { ...named.detailsPanel, rows: ROWS },

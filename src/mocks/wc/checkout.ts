@@ -1,6 +1,6 @@
 import { deepMerge, replaceExact, type ContentOverlay } from "@/lib/overlay";
 import { WC_CASE_E_CUSTOMER } from "./caseECustomer";
-import { WC_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import { WC_CHECKOUT_PATHS } from "./checkoutPaths";
 import type { CheckoutContent } from "@/types/checkout";
 
@@ -14,7 +14,7 @@ export const wcCheckoutOverlay: ContentOverlay<CheckoutContent> = (base) =>
   deepMerge(
     replaceExact(base, {
       ...WC_CASE_E_CUSTOMER,
-      ...WC_ASSETS,
+      ...productAssets("wc"),
       "We, {company}, appoint BimaKavach Insurance Broking Pvt. Ltd. (IRDAI Registration No. 901) as our insurance broker for our Directors & Officers Insurance Policy.":
         "We, {company}, appoint BimaKavach Insurance Broking Pvt. Ltd. (IRDAI Registration No. 901) as our insurance broker for our Workmen's Compensation Insurance Policy.",
       // No BimaNetra on Workmen's Compensation.

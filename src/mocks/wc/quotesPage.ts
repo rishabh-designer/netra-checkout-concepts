@@ -1,6 +1,6 @@
 import { deepMerge, replaceExact, type ContentOverlay, type DeepPartial } from "@/lib/overlay";
 import { WC_CASE_E_CUSTOMER } from "./caseECustomer";
-import { WC_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import type {
   CompareViewContent,
   FeatureItem,
@@ -807,7 +807,7 @@ const WC_DETAIL_ROWS: QuotesPageContent["detailsPanel"]["rows"] = [
 ];
 
 export const wcQuotesPageOverlay: ContentOverlay<QuotesPageContent> = (base) => {
-  const named = deepMerge<QuotesPageContent>(replaceExact(base, { ...EXACT, ...WC_CASE_E_CUSTOMER, ...WC_ASSETS }), PATCH);
+  const named = deepMerge<QuotesPageContent>(replaceExact(base, { ...EXACT, ...WC_CASE_E_CUSTOMER, ...productAssets("wc") }), PATCH);
   const feed = named.feed;
   const gates = feed.goldGateByCase;
   // No NetraBot on Workmen's Compensation: an offline quote's Request a

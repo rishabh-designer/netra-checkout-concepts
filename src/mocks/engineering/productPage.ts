@@ -1,22 +1,30 @@
 import { deepMerge, replaceExact, type ContentOverlay } from "@/lib/overlay";
 import { FIRE_CASE_G_CUSTOMER } from "@/mocks/fire/caseGCustomer";
-import { ENGINEERING_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import { ENGINEERING, type EngineeringId } from "./products";
 import { ENGINEERING_STEPS, type EngineeringStep } from "./questions";
+import { PROPERTY, type PropertyId } from "@/mocks/property/products";
+import { PROPERTY_STEPS } from "@/mocks/property/questions";
 import type { ProductPageContent, QuoteStep } from "@/types/productPage";
 
 /**
- * One Engineering product over the D&O product page, built as Fire is
+ * One Engineering or Property product over the D&O product page, built as Fire is
  * (src/mocks/fire/productPage.ts). The demo customer is Fire's.
  */
-const overlay = (id: EngineeringId): ContentOverlay<ProductPageContent> => (base) => {
-  const { name, subtitle, covered, base: path } = ENGINEERING[id];
-  const steps = ENGINEERING_STEPS[id];
-  const named = deepMerge(replaceExact(base, { ...FIRE_CASE_G_CUSTOMER, ...ENGINEERING_ASSETS }), {
+const INFO = { ...ENGINEERING, ...PROPERTY };
+const STEPS = { ...ENGINEERING_STEPS, ...PROPERTY_STEPS };
+const PRICES: Partial<Record<EngineeringId | PropertyId, string>> = { marine: "₹7,000", pl: "₹4,000", crime: "₹7,872" };
+/** The headline's cover and starting price, as the live pages state them. */
+const PRICE = (id: EngineeringId | PropertyId) => (PRICES[id] ? `Get [₹25 Lakh] Cover Starting at\n[${PRICES[id]}/Year].` : id in PROPERTY ? "Get [₹50 Lakh] Cover Starting at\n[₹7,000/Year]." : "Get [₹1 Crore] Cover Starting at\n[₹4,500/Year].");
+
+const overlay = (id: EngineeringId | PropertyId): ContentOverlay<ProductPageContent> => (base) => {
+  const { name, subtitle, covered, base: path } = INFO[id];
+  const steps = STEPS[id];
+  const named = deepMerge(replaceExact(base, { ...FIRE_CASE_G_CUSTOMER, ...productAssets(id) }), {
     // No "Immediate Purchase": no insurer prices these online.
     tags: [],
     breadcrumbs: [{ label: "HOME", href: path }, { label: name }],
-    title: "Get [₹1 Crore] Cover Starting at\n[₹4,500/Year].",
+    title: PRICE(id),
     subtitle,
     media: { stillAlt: `Dithered halftone artwork for ${name}` },
     focusHero: { eyebrow: name, coveredChips: covered, privacyLine: "We only use your details to get your quotes ready." },
@@ -52,9 +60,12 @@ const overlay = (id: EngineeringId): ContentOverlay<ProductPageContent> => (base
         })),
       },
       stepperLabels: [modal.stepperLabels[0], ...steps.map((s) => s.label)],
-      steps: [profile, asking(business, first), ...rest.map((s) => asking(risk, s))],
+      // No questions (Office Package, Marine): Profile alone.
+      steps: first ? [profile, asking(business, first), ...rest.map((s) => asking(risk, s))] : [profile],
     },
   };
 };
 
 export const engineeringProductPageOverlays = { car: overlay("car"), ear: overlay("ear"), cpm: overlay("cpm") };
+
+export const propertyProductPageOverlays = { flop: overlay("flop"), mbd: overlay("mbd"), mlop: overlay("mlop"), office: overlay("office"), marine: overlay("marine"), pl: overlay("pl"), crime: overlay("crime") };

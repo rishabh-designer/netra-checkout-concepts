@@ -205,6 +205,15 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
     }
     // The same company as before ‹: its answers come back (research done).
     const draft = draftRef.current?.key === `${next}|${name}` ? draftRef.current.values : undefined;
+    // Nothing to ask (Office Package, Marine): straight to the thank-you page, with
+    // no OTP, as the live flow goes.
+    if (lead && quoteModal.steps.length <= LEAD_FIRST_STEP) {
+      setResult({ companyName: name, caseId: next, values: { ...base, ...given }, reportInterest: "", leadFlow: true });
+      setStartOpen(false);
+      setHandingOff(true);
+      router.push(withCase(`${product.basePath}/quotes/quote-inquiry`, next));
+      return;
+    }
     setCaseId(next);
     setResolvedName(name);
     setPrefill({ ...base, ...draft, ...given });

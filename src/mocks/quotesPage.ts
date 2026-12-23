@@ -224,7 +224,7 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
   pagerTip: "Quote {n} of {total}",
   prevQuoteLabel: "Previous Quote",
   nextQuoteLabel: "Next Quote",
-  productIconSrc: "/media/checkout/product-icon.png",
+  productIconSrc: "/media/products/do.png",
   productName: "Directors & Officers\nInsurance",
   territoryItems: { worldwide: WORLDWIDE_TERRITORY, india: INDIA_TERRITORY },
   topFeatureLabel: "Top Feature",
@@ -560,7 +560,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     checkoutHref: "/directors-and-officers-insurance/checkout/billing",
     quoteInquiryHref: "/directors-and-officers-insurance/quotes/quote-inquiry",
     availableLabel: "{count} Directors & Officers Insurance Quotes",
-    titleIconSrc: "/media/checkout/product-icon.png",
+    titleIconSrc: "/media/products/do.png",
     breadcrumb: [
       { label: "HOME", href: "/directors-and-officers-insurance" },
       { label: "DIRECTORS & OFFICERS INSURANCE", href: "/directors-and-officers-insurance" },

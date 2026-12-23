@@ -23,7 +23,7 @@ const TYPING_HOLD_MS = 1200;
  * "Sunrise": it rises from behind the rule, ignites as it clears, then keeps
  * re-igniting on a loose 3.5–5.5s loop. Typing the company name warms it and
  * Get My Quote fires a sparkle burst (via heroPulse). Decorative.
- * Usage: <PlpMark src="/media/plp-icon.svg" />
+ * Usage: <PlpMark src="/media/products/do.png" />
  */
 export function PlpMark({ src }: PlpMarkProps) {
   const reduced = useReducedMotion();

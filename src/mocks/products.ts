@@ -104,4 +104,116 @@ export const mockProducts = {
       cardMeta: { key: "machineryValue", fallback: "₹1,00,00,000" },
     },
   },
+  flop: {
+    name: "Fire Loss of Profit Insurance",
+    short: "FLOP",
+    metaTitle: "Fire Loss of Profit Insurance | BimaKavach",
+    metaDescription: "Protects business income when fire damages business",
+    // Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "grossProfit", fallback: "₹50,00,000" },
+    },
+  },
+  mbd: {
+    name: "Machinery Breakdown Insurance",
+    short: "MBD",
+    metaTitle: "Machinery Breakdown Insurance | BimaKavach",
+    metaDescription: "Protects businesses when machines break down",
+    // Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "machineryValue", fallback: "₹50,00,000" },
+    },
+  },
+  mlop: {
+    name: "Machinery Loss of Profit Insurance",
+    short: "MLOP",
+    metaTitle: "Machinery Loss of Profit Insurance | BimaKavach",
+    metaDescription: "Protects business income when machinery breaks down",
+    // Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "grossProfit", fallback: "₹50,00,000" },
+    },
+  },
+  office: {
+    name: "Office Package Insurance",
+    short: "Office",
+    metaTitle: "Office Package Insurance | BimaKavach",
+    metaDescription: "Protects offices from multiple risks under a single policy",
+    // Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "none", fallback: "To Be Confirmed" },
+    },
+  },
+  marine: {
+    name: "Marine Insurance",
+    short: "Marine",
+    metaTitle: "Marine Insurance | BimaKavach",
+    metaDescription: "Protects your business cargo in transit against loss, damage, and theft",
+    // As Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "none", fallback: "To Be Confirmed" },
+    },
+  },
+  pl: {
+    name: "Product Liability Insurance",
+    short: "Product Liability",
+    metaTitle: "Product Liability Insurance | BimaKavach",
+    metaDescription: "Protects businesses when products cause third-party injury or damage",
+    // As Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
+    },
+  },
+  crime: {
+    name: "Crime Insurance",
+    short: "Crime",
+    metaTitle: "Crime Insurance | BimaKavach",
+    metaDescription: "Protects businesses when theft or fraud causes financial losses",
+    // As Property: without Netra, and no instant quotes (an expert sends them).
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: false,
+      detailsTabs: false,
+      cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
+    },
+  },
 } as const;

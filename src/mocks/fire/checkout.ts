@@ -1,7 +1,7 @@
 import { deepMerge, replaceExact, type ContentOverlay } from "@/lib/overlay";
 import { WC_CHECKOUT_PATHS } from "@/mocks/wc/checkoutPaths";
 import { FIRE_CASE_G_CUSTOMER } from "./caseGCustomer";
-import { FIRE_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import type { CheckoutContent, CheckoutField, WcCheckoutContent, WcPathId, WcStepContent } from "@/types/checkout";
 
 /**
@@ -44,7 +44,7 @@ export const fireCheckoutOverlay: ContentOverlay<CheckoutContent> = (base) =>
   deepMerge(
     replaceExact(base, {
       ...FIRE_CASE_G_CUSTOMER,
-      ...FIRE_ASSETS,
+      ...productAssets("fire"),
       "We, {company}, appoint BimaKavach Insurance Broking Pvt. Ltd. (IRDAI Registration No. 901) as our insurance broker for our Directors & Officers Insurance Policy.":
         "We, {company}, appoint BimaKavach Insurance Broking Pvt. Ltd. (IRDAI Registration No. 901) as our insurance broker for our Fire Insurance Policy.",
       "As per IRDAI guidelines, KYC is mandatory to issue your policy. Upload your GST certificate or PAN card and BimaNetra will fill in your details.":

@@ -1,6 +1,6 @@
 import { deepMerge, replaceExact, type ContentOverlay } from "@/lib/overlay";
 import { WC_CASE_E_CUSTOMER } from "./caseECustomer";
-import { WC_ASSETS } from "./assets";
+import { productAssets } from "@/mocks/productAssets";
 import type { ProductPageContent, QuoteModalField, QuoteStep } from "@/types/productPage";
 
 /**
@@ -182,7 +182,7 @@ const WC_EXACT: Record<string, string> = {
 };
 
 export const wcProductPageOverlay: ContentOverlay<ProductPageContent> = (base) => {
-  const named = deepMerge(replaceExact(base, { ...WC_EXACT, ...WC_CASE_E_CUSTOMER, ...WC_ASSETS }), {
+  const named = deepMerge(replaceExact(base, { ...WC_EXACT, ...WC_CASE_E_CUSTOMER, ...productAssets("wc") }), {
     breadcrumbs: [{ label: "HOME", href: "#" }, { label: "Workmen's Compensation Insurance" }],
     title: "Get [₹15 Lakh] Cover Starting at\n[₹1,200/Year].",
     subtitle: "Protects workers when workplace accidents cause injury or death",

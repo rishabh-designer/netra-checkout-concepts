@@ -7,9 +7,9 @@ export interface HeroFlourishProps {
 /**
  * HeroFlourish — the concentric-ring D&O logo artwork anchored off the
  * bottom-left of the fold, with a white fade toward the page bottom.
- * Usage: <HeroFlourish src="/media/do-logo.webp" />
+ * Usage: <HeroFlourish src="/media/products/do-large.png" />
  */
-export function HeroFlourish({ src = "/media/do-logo.webp" }: HeroFlourishProps) {
+export function HeroFlourish({ src = "/media/products/do-large.png" }: HeroFlourishProps) {
   return (
     <div className={styles.stage} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -91,7 +91,7 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
   const { cardMeta: meta, instantQuotes } = features;
   const answer = result?.values?.[meta.key];
   // A rupee amount typed in the flow (Engineering's project value) gets its sign.
-  const cardMeta = (answer && !instantQuotes ? `₹${answer}` : answer) || meta.fallback || undefined;
+  const cardMeta = (answer && !instantQuotes && !answer.startsWith("₹") ? `₹${answer}` : answer) || meta.fallback || undefined;
 
   const allQuotes = ((caseId && feed.quotesByCase?.[caseId]) ?? feed.quotes).map((q) => (cardMeta ? { ...q, sumInsured: cardMeta } : q));
   // Quote request: the offline insurer picked on the Quotes page (else the
