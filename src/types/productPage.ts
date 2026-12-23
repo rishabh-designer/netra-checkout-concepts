@@ -162,7 +162,7 @@ export interface LeadFormContent {
 }
 
 /** "chips": a wrapping row of single-choice pills. */
-export type QuoteFieldControl = "text" | "select" | "toggle" | "search" | "chips";
+export type QuoteFieldControl = "text" | "select" | "toggle" | "search" | "chips" | "addon";
 /** verified = Name (purple), success = confirmed/match (green), userFilled =
  *  user-supplied under review (purple, basic ink), fuzzy = web guess (orange),
  *  empty = nothing found (grey placeholder), error = invalid (red). */
@@ -216,6 +216,10 @@ export interface QuoteModalField {
   showIf?: { key: string; equals: string };
   /** A rupee amount: digits grouped as typed, read out in words below. */
   amountWords?: AmountWords;
+  /** "addon" only: the card's line, its picture, and the value key that
+   *  records it's switched on ("1"). At least one add-on must be on, and
+   *  every one that's on needs its amount. */
+  addon?: { body: string; imageSrc: string; onKey: string; amountLabel: string };
   /** Numeric text: anything but digits is dropped as typed. */
   digitsOnly?: boolean;
 }

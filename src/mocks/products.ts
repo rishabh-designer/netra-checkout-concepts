@@ -37,4 +37,20 @@ export const mockProducts = {
       cardMeta: { key: "policyPeriod", fallback: "12 Months" },
     },
   },
+  fire: {
+    name: "Fire Insurance",
+    short: "Fire",
+    metaTitle: "Fire Insurance | BimaKavach",
+    metaDescription: "Protects your building, contents and stock against fire damage",
+    // Without Netra, as Workmen's Compensation. The card's Sum Insured is
+    // the total of the three values the customer entered.
+    features: {
+      netra: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      detailsTabs: false,
+      cardMeta: { key: "sumInsured", fallback: "₹30,00,000", sum: ["buildingValue", "contentValue", "stockValue"] },
+    },
+  },
 } as const;

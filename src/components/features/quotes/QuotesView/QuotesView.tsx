@@ -1,7 +1,7 @@
 "use client";
 
 import { scoreWord } from "@/lib/score-band";
-import { withFirstName } from "@/lib/utils";
+import { withFirstName, formatINR } from "@/lib/utils";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { QuotesPageContent } from "@/types/quotesPage";
@@ -92,7 +92,12 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   const sumInsured = detail("coverage");
   // The card's price-bar detail: the Sum Insured (D&O), or the product's
   // own answer (Workmen's Compensation: the Policy Period).
-  const cardMeta = detail(features.cardMeta.key) || features.cardMeta.fallback;
+  // A summed detail (Fire) totals the flow's amounts; off-flow, the fallback.
+  const total = ((features.cardMeta as { sum?: readonly string[] }).sum ?? []).reduce(
+    (n, key) => n + Number((values?.[key] ?? "").replace(/\D/g, "")),
+    0,
+  );
+  const cardMeta = total ? `₹${formatINR(String(total))}` : detail(features.cardMeta.key) || features.cardMeta.fallback;
   // The flow's own case (D, an existing customer, keeps its pages), and the
   // one whose quotes it shows (D's are Case A's).
   const flowCase = result?.caseId;

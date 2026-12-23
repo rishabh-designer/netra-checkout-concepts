@@ -7,9 +7,9 @@ import type { FlowCaseId } from "@/lib/cases";
  * product's content; D&O ("do") is the default everywhere, so code that
  * doesn't pass a product keeps behaving exactly as before.
  */
-export type ProductId = "do" | "wc";
+export type ProductId = "do" | "wc" | "fire";
 
-export const PRODUCT_IDS: ProductId[] = ["do", "wc"];
+export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire"];
 export const DEFAULT_PRODUCT: ProductId = "do";
 
 /**
@@ -30,7 +30,7 @@ export interface ProductFeatures {
   detailsTabs: boolean;
   /** The quote card's price-bar detail: a flow answer by key (the label is
    *  the feed's sumInsuredLabel), and its value when there's no answer. */
-  cardMeta: { key: string; fallback?: string };
+  cardMeta: { key: string; fallback?: string; sum?: readonly string[] };
 }
 
 /** A product's cases (their URL slugs are case-<id>). */
@@ -60,19 +60,23 @@ export interface Product {
 const BASE_PATHS: Record<ProductId, string> = {
   do: "/directors-and-officers-insurance",
   wc: "/workmens-compensation-insurance",
+  fire: "/fire-insurance",
 };
 
 /** D&O: Cases A to C by the company name, D by the number. Workmen's
  *  Compensation (no Netra, nothing to tell companies apart by): E for
- *  every new customer, F for the existing one. */
+ *  every new customer, F for the existing one. Fire (no Netra either): G
+ *  new, H existing. */
 const CASES: Record<ProductId, ProductCases> = {
   do: { ids: ["A", "B", "C", "D"], existing: "D" },
   wc: { ids: ["E", "F"], existing: "F", newCustomer: "E" },
+  fire: { ids: ["G", "H"], existing: "H", newCustomer: "G" },
 };
 
 export const PRODUCTS: Record<ProductId, Product> = {
   do: { id: "do", basePath: BASE_PATHS.do, cases: CASES.do, ...mockProducts.do },
   wc: { id: "wc", basePath: BASE_PATHS.wc, cases: CASES.wc, ...mockProducts.wc },
+  fire: { id: "fire", basePath: BASE_PATHS.fire, cases: CASES.fire, ...mockProducts.fire },
 };
 
 export const getProduct = (id: ProductId = DEFAULT_PRODUCT): Product => PRODUCTS[id];

@@ -15,7 +15,7 @@ export const caseSlug = (id: FlowCaseId) => `case-${id.toLowerCase()}`;
 /** "case-b" → "B"; anything else → undefined. Given a product, only that
  *  product's cases count ("case-e" is nothing on D&O). */
 export function caseFromSlug(slug: string | undefined, product?: ProductId): FlowCaseId | undefined {
-  const m = /^case-([a-f])$/.exec(slug ?? "");
+  const m = /^case-([a-h])$/.exec(slug ?? "");
   const id = m ? (m[1].toUpperCase() as FlowCaseId) : undefined;
   return id && (!product || caseIdsFor(product).includes(id)) ? id : undefined;
 }

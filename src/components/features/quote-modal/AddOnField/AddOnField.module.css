@@ -1,0 +1,68 @@
+/* Figma 3316:81949 "add.on-input". */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: var(--spacing-16);
+  background: var(--color-card);
+  border-bottom: var(--border-hairline) solid var(--color-divider);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-bottom-color: var(--color-brand-primary);
+}
+
+.card[data-open] {
+  border-bottom: 1px solid rgba(14, 43, 114, 0.16);
+  box-shadow: 0 2px 16px rgba(169, 172, 177, 0.24);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  cursor: pointer;
+}
+
+.image {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--font-size-300);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-brand-primary);
+}
+
+.card[data-open] .title {
+  color: #0e2b72;
+}
+
+.body {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.7;
+  color: var(--color-label-hint);
+}
+
+/* The card's switch: lavender with a purple knob when off (the DSL's). */
+.card:not([data-open]) .head [role="switch"] {
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  background: var(--color-brand-primary-subtle);
+}
+
+.card:not([data-open]) .head [role="switch"] > span {
+  top: 1.5px;
+  left: 1.5px;
+  background: var(--color-brand-primary);
+}

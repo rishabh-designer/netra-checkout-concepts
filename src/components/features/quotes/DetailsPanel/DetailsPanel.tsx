@@ -354,7 +354,10 @@ export function DetailsPanel({ content, values, onEdit, collapsed, onToggleColla
                 values?.[key]?.trim() || content.rows.find((r) => r.key === key)?.value || "";
               if (row.showIf && answer(row.showIf.key) !== row.showIf.equals) return null;
               const live = row.key ? values?.[row.key]?.trim() : "";
-              const shown = live || row.value;
+              // An optional row (an add-on the customer may skip) shows only what
+              // the flow actually holds, never the demo value in its place.
+              const shown = live || (row.optional && values ? "" : row.value);
+              if (row.optional && !shown) return null;
               return (
                 <div key={row.label} className={styles.row}>
                   <dt className={styles.label}>{row.label}</dt>

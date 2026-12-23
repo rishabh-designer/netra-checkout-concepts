@@ -1,6 +1,7 @@
 import { mockProductPageContent } from "@/mocks/productPage";
 import type { ProductPageContent } from "@/types/productPage";
 import { wcProductPageOverlay } from "@/mocks/wc/productPage";
+import { fireProductPageOverlay } from "@/mocks/fire/productPage";
 import { contentFor } from "@/lib/overlay";
 import type { ProductId } from "@/lib/products";
 
@@ -15,5 +16,5 @@ function simulateNetworkDelay(ms = 40): Promise<void> {
  */
 export async function getProductPageContent(product: ProductId = "do"): Promise<ProductPageContent> {
   await simulateNetworkDelay();
-  return contentFor(product, mockProductPageContent, { wc: wcProductPageOverlay });
+  return contentFor(product, mockProductPageContent, { wc: wcProductPageOverlay, fire: fireProductPageOverlay });
 }

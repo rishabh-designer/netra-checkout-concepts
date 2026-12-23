@@ -82,14 +82,16 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   // Every product's alerts and field tips: the providers pick the current route's.
-  const [doNotices, wcNotices, doTips, wcTips] = await Promise.all([
+  const [doNotices, wcNotices, fireNotices, doTips, wcTips, fireTips] = await Promise.all([
     getDemoNotices("do"),
     getDemoNotices("wc"),
+    getDemoNotices("fire"),
     getFieldTips("do"),
     getFieldTips("wc"),
+    getFieldTips("fire"),
   ]);
-  const notices: Record<ProductId, typeof doNotices> = { do: doNotices, wc: wcNotices };
-  const fieldTips: Record<ProductId, typeof doTips> = { do: doTips, wc: wcTips };
+  const notices: Record<ProductId, typeof doNotices> = { do: doNotices, wc: wcNotices, fire: fireNotices };
+  const fieldTips: Record<ProductId, typeof doTips> = { do: doTips, wc: wcTips, fire: fireTips };
   return (
     <html lang="en" className={fontVariables}>
       <body>

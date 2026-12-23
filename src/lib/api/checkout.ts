@@ -1,6 +1,7 @@
 import { mockCheckoutContent } from "@/mocks/checkout";
 import type { CheckoutContent } from "@/types/checkout";
 import { wcCheckoutOverlay } from "@/mocks/wc/checkout";
+import { fireCheckoutOverlay } from "@/mocks/fire/checkout";
 import { contentFor } from "@/lib/overlay";
 import type { ProductId } from "@/lib/products";
 
@@ -15,5 +16,5 @@ function simulateNetworkDelay(ms = 40): Promise<void> {
  */
 export async function getCheckoutContent(product: ProductId = "do"): Promise<CheckoutContent> {
   await simulateNetworkDelay();
-  return contentFor(product, mockCheckoutContent, { wc: wcCheckoutOverlay });
+  return contentFor(product, mockCheckoutContent, { wc: wcCheckoutOverlay, fire: fireCheckoutOverlay });
 }

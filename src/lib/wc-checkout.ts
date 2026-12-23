@@ -12,10 +12,13 @@ export interface WcBuyAnswers {
   soleProprietor: boolean;
   /** Asked only of a sole proprietor. */
   gstCertificate: boolean;
+  /** The product's own questions, by key. */
+  extra?: Record<string, string>;
 }
 
 /** The answers as checkout values (they reset the checkout for a new buy). */
 export const wcBuyValues = (a: WcBuyAnswers): Record<string, string> => ({
+  ...a.extra,
   [WC_SOLE_PROPRIETOR_KEY]: a.soleProprietor ? "1" : "0",
   [WC_GST_CERTIFICATE_KEY]: a.soleProprietor && a.gstCertificate ? "1" : "0",
 });

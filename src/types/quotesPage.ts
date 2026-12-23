@@ -27,6 +27,8 @@ export interface QuoteDetailRow {
   unit?: string;
   /** Listed only when another flow answer holds this value. */
   showIf?: { key: string; equals: string };
+  /** Left out when the flow has no answer (never filled by `value` then). */
+  optional?: boolean;
 }
 
 /** The "Ready to Upgrade?" banner under the details list (progress + Notify Me). */
@@ -316,7 +318,10 @@ export interface BuyDetailsContent {
   /** Yes / No, none picked at first. `options` are [yes, no]. */
   soleProprietor: { label: string; options: [string, string] };
   /** Asked only when the buyer is a sole proprietor. */
-  gstCertificate: { label: string; options: [string, string] };
+  gstCertificate?: { label: string; options: [string, string] };
+  /** Asked first, about what's insured (Fire's building): a text box, or
+   *  a choice when it has `options`. */
+  questions?: { key: string; label: string; options?: string[]; notes?: string[]; placeholder?: string; infoTooltip?: string }[];
   continueLabel: string;
 }
 

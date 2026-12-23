@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SideDrawer } from "@/components/ui/SideDrawer";
 import { SegmentedField } from "@/components/ui/SegmentedField";
 import { Button } from "@/components/ui/Button";
+import { InteractiveInput } from "@/components/ui/InteractiveInput";
 import type { BuyDetailsContent } from "@/types/quotesPage";
 import type { WcBuyAnswers } from "@/lib/wc-checkout";
 import styles from "./BuyDetailsModal.module.css";
@@ -26,18 +27,22 @@ export interface BuyDetailsModalProps {
 export function BuyDetailsModal({ open, content, onClose, onContinue }: BuyDetailsModalProps) {
   const [sole, setSole] = useState("");
   const [gst, setGst] = useState("");
+  const [extra, setExtra] = useState<Record<string, string>>({});
   // Each opening starts unanswered.
   useEffect(() => {
     if (!open) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSole("");
     setGst("");
+    setExtra({});
   }, [open]);
 
   const [yes] = content.soleProprietor.options;
   const isSole = sole === yes;
-  const ready = !!sole && (!isSole || !!gst);
-  const submit = () => onContinue({ soleProprietor: isSole, gstCertificate: isSole && gst === content.gstCertificate.options[0] });
+  const questions = content.questions ?? [];
+  const askGst = isSole && !!content.gstCertificate;
+  const ready = !!sole && (!askGst || !!gst) && questions.every((q) => extra[q.key]?.trim());
+  const submit = () => onContinue({ soleProprietor: isSole, gstCertificate: askGst && gst === content.gstCertificate?.options[0], extra });
 
   return (
     <SideDrawer
@@ -53,6 +58,15 @@ export function BuyDetailsModal({ open, content, onClose, onContinue }: BuyDetai
       }
     >
       <div className={styles.fields}>
+        {questions.map((q) => {
+          const value = extra[q.key] ?? "";
+          const set = (v: string) => setExtra((s) => ({ ...s, [q.key]: v }));
+          return q.options ? (
+            <SegmentedField key={q.key} label={q.label} mandatory options={q.options} notes={q.notes} value={value} status={value ? "success" : "empty"} onChange={set} />
+          ) : (
+            <InteractiveInput key={q.key} label={q.label} mandatory placeholder={q.placeholder} infoTooltip={q.infoTooltip} inputMode="numeric" maxLength={3} value={value} status={value ? "success" : "empty"} onChange={(v) => set(v.replace(/\D/g, ""))} />
+          );
+        })}
         <SegmentedField
           label={content.soleProprietor.label}
           mandatory
@@ -64,7 +78,7 @@ export function BuyDetailsModal({ open, content, onClose, onContinue }: BuyDetai
             if (v !== yes) setGst("");
           }}
         />
-        {isSole && (
+        {askGst && content.gstCertificate && (
           <SegmentedField
             label={content.gstCertificate.label}
             mandatory

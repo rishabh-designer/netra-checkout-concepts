@@ -4,7 +4,7 @@ import { NetraBot, type NetraBotHandle } from "@/components/ui/NetraBot";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { useStream } from "@/lib/useStream";
-import { cn, formatPhone } from "@/lib/utils";
+import { cn, formatINR, formatPhone, inrInWords } from "@/lib/utils";
 import { passesRule } from "@/lib/checkout";
 import { IkkatMark } from "@/components/ui/IkkatMark";
 import { IndicatorBadge } from "@/components/ui/IndicatorBadge";
@@ -12,6 +12,8 @@ import { RingSweep } from "@/components/ui/RingSweep";
 import { AITextLoading } from "@/components/ui/AITextLoading";
 import { InteractiveInput, type FieldStatus } from "@/components/ui/InteractiveInput";
 import { SegmentedField } from "@/components/ui/SegmentedField";
+import { QuoteChoiceField } from "../QuoteChoiceField";
+import { AddOnField } from "../AddOnField";
 import { AgentProgress } from "@/components/ui/AgentProgress";
 import { completionsFor } from "@/lib/completions";
 import { CloseButton, IconButton } from "@/components/ui/IconButton";
@@ -199,7 +201,7 @@ export function QuoteModal({
       st.cases[caseId].fields.filter((f) => (seen.has(f.key) ? false : (seen.add(f.key), true))),
     );
   }, [content.steps, caseId]);
-  const formFields = formOnly ? allFields : qc.fields;
+  const stepFields = formOnly ? allFields : qc.fields;
   /** Fields from a collect-mode step (Profile) keep that step's plain status. */
   const collectKeys = useMemo(
     () => new Set(content.steps.filter((st) => st.collectMode).flatMap((st) => st.cases[caseId].fields.map((f) => f.key))),
@@ -207,9 +209,14 @@ export function QuoteModal({
   );
 
   const [values, setValues] = useState<Record<string, string>>({});
-  // Dropdowns the customer opened and picked from, even the value already
-  // there: they've looked through the options and chosen, so a guess
-  // (fuzzy) stops being one.
+  // A follow-up question (showIf) is asked, and required, only when its answer applies.
+  const formFields = useMemo(
+    () => stepFields.filter((f) => !f.showIf || values[f.showIf.key] === f.showIf.equals),
+    [stepFields, values],
+  );
+  // Dropdowns and Yes/No fields the customer picked from, even the value
+  // already there: they've looked and chosen, so a guess (fuzzy) stops
+  // being one.
   const [affirmed, setAffirmed] = useState<Set<string>>(() => new Set());
   /** Steps whose probe has already resolved — revisiting skips the skeleton. */
   const probedRef = useRef<Set<number>>(new Set());
@@ -234,7 +241,7 @@ export function QuoteModal({
     if (!open) return;
     setValues((prev) => {
       const next = { ...prev };
-      formFields.forEach((f) => {
+      stepFields.forEach((f) => {
         if (f.key in next) return;
         // Prefill (edit mode) wins; else Name = the typed company name and
         // everything else takes its mock default.
@@ -242,7 +249,7 @@ export function QuoteModal({
       });
       return next;
     });
-  }, [open, stepIndex, caseId, companyName, formFields, initialValues]);
+  }, [open, stepIndex, caseId, companyName, stepFields, initialValues]);
 
   // One clock for the step's research. Form-only (edit), Profile (collect
   // mode), Case C (nothing to fetch: the customer types straight in),
@@ -342,6 +349,12 @@ export function QuoteModal({
     // Confirm and Continue is the confirmation (no separate tick).
     if (!allMandatoryFilled(formFields)) return false;
     if (formFields.some((f) => errorFor(f))) return false;
+    // Add-on cards: one at least, each with its amount.
+    const addons = formFields.filter((f) => f.addon);
+    if (addons.length) {
+      const picked = addons.filter((f) => values[f.addon!.onKey]);
+      if (!picked.length || picked.some((f) => !Number((values[f.key] ?? "").replace(/\D/g, "")))) return false;
+    }
     return true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, values, formFields]);
@@ -598,6 +611,10 @@ export function QuoteModal({
                         error={errorFor(field)}
                         nameHelp={field.key === "name" ? nameHelp : undefined}
                         affirmed={affirmed.has(field.key)}
+                        on={!!field.addon && !!values[field.addon.onKey]}
+                        onToggle={(isOn) =>
+                          field.addon && setValues((s) => ({ ...s, [field.addon!.onKey]: isOn ? "1" : "", ...(isOn ? {} : { [field.key]: "" }) }))
+                        }
                         // Enter submits the step, as Confirm and Continue does.
                         onEnter={handleSubmit}
                         onLeave={() => {
@@ -608,8 +625,17 @@ export function QuoteModal({
                           // Any edit, typed or picked (even the option already
                           // there): NetraBot leans in, then nods it through.
                           noteTyping(() => !field.validate || passesRule(field.validate, v));
-                          setValues((s) => ({ ...s, [field.key]: v }));
-                          if (field.control === "select") setAffirmed((s) => new Set(s).add(field.key));
+                          setValues((s) => {
+                            const next = { ...s, [field.key]: v };
+                            // An add-on this answer rules out (a Tenant's
+                            // Building) keeps no amount behind.
+                            for (const f of allFields) {
+                              if (f.addon && f.showIf?.key === field.key && f.showIf.equals !== v) next[f.key] = next[f.addon.onKey] = "";
+                            }
+                            return next;
+                          });
+                          // A pick (dropdown or Yes/No), even of the guessed option, confirms it.
+                          if (field.control === "select" || field.control === "toggle" || field.control === "chips") setAffirmed((s) => new Set(s).add(field.key));
                         }}
                       />
                     </Fragment>
@@ -712,6 +738,8 @@ function displayStatus(
 }
 
 function Field({
+  on,
+  onToggle,
   field,
   caseId,
   collectMode,
@@ -725,6 +753,9 @@ function Field({
   onLeave,
   onEnter,
 }: {
+  /** "addon" cards: switched on, and the switch. */
+  on?: boolean;
+  onToggle?: (on: boolean) => void;
   field: QuoteModalField;
   caseId: QuoteCaseId;
   collectMode: boolean;
@@ -767,6 +798,24 @@ function Field({
       ? field.helpText
       : undefined;
 
+  // A switch card that opens onto its amount (Fire's Building, Content, Stock).
+  if (field.control === "addon") {
+    return <AddOnField field={field} on={!!on} onToggle={(v) => onToggle?.(v)} value={value} onChange={onChange} onEnter={onEnter} />;
+  }
+
+  // A wrapping row of single-choice chips.
+  if (field.control === "chips") {
+    return (
+      <QuoteChoiceField
+        field={field}
+        value={value}
+        onChange={onChange}
+        status={uiStatus}
+        helpText={visibleHelp}
+      />
+    );
+  }
+
   // Binary Yes/No → the DSL SegmentedField (Insurance questions).
   if (field.control === "toggle") {
     return (
@@ -776,6 +825,7 @@ function Field({
         showLabel={!!field.label}
         mandatory={field.mandatory}
         options={field.options ?? ["Yes", "No"]}
+        notes={field.optionNotes}
         value={value}
         onChange={onChange}
         status={uiStatus}
@@ -788,7 +838,18 @@ function Field({
   }
 
   const shownError = touched && !fetching ? error : null;
-  const format = (v: string) => (field.key === "phone" ? formatPhone(v) : field.upper ? v.toUpperCase() : v);
+  const format = (v: string) =>
+    field.key === "phone"
+      ? formatPhone(v)
+      : field.amountWords
+        ? formatINR(v)
+        : field.digitsOnly
+          ? v.replace(/\D/g, "")
+          : field.upper
+            ? v.toUpperCase()
+            : v;
+  // A rupee amount reads out in words under the field ("Rupees 15 Thousand").
+  const inWords = field.amountWords && !fetching ? inrInWords(value, field.amountWords) || undefined : undefined;
 
   const control =
     field.control === "select" ? "select" : field.control === "search" ? "search" : "text";
@@ -803,6 +864,8 @@ function Field({
       mandatory={field.mandatory}
       control={control}
       options={field.options}
+      optionGroups={field.optionGroups}
+      optionSearch={field.search}
       value={fetching ? "" : shown}
       onChange={(v) => onChange(format(v))}
       readOnly={isName}
@@ -810,7 +873,7 @@ function Field({
       prefix={field.prefix}
       placeholder={fetching ? fetchingLabel : field.placeholder}
       status={shownError ? "error" : error && uiStatus === "success" ? "empty" : uiStatus}
-      helpText={shownError ?? nameHelp ?? visibleHelp}
+      helpText={shownError ?? nameHelp ?? visibleHelp ?? inWords}
       helpTone={shownError ? "error" : nameHelp ? "neutral" : field.helpTone}
       helpAlign={nameHelp && !shownError ? "end" : "start"}
       inputMode={field.inputMode}

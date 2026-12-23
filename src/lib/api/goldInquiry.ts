@@ -1,6 +1,7 @@
 import { mockGoldInquiryContent } from "@/mocks/goldInquiry";
 import type { GoldInquiryContent } from "@/types/goldInquiry";
 import { wcGoldInquiryOverlay } from "@/mocks/wc/goldInquiry";
+import { fireGoldInquiryOverlay } from "@/mocks/fire/goldInquiry";
 import { contentFor } from "@/lib/overlay";
 import type { ProductId } from "@/lib/products";
 
@@ -15,5 +16,5 @@ function simulateNetworkDelay(ms = 40): Promise<void> {
  */
 export async function getGoldInquiryContent(product: ProductId = "do"): Promise<GoldInquiryContent> {
   await simulateNetworkDelay();
-  return contentFor(product, mockGoldInquiryContent, { wc: wcGoldInquiryOverlay });
+  return contentFor(product, mockGoldInquiryContent, { wc: wcGoldInquiryOverlay, fire: fireGoldInquiryOverlay });
 }
