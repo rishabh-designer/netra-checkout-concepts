@@ -15,18 +15,25 @@ export type DoCaseId = QuoteCaseId | "D";
  *  Workmen's Compensation's two (a product without Netra): E, a new
  *  customer (as D&O's Case C: unscored, nothing researched), and F, an
  *  existing customer (as D&O's Case D, on Case C's quotes). Fire's G and H
- *  behave as E and F. Which cases a
+ *  behave as E and F, as do Engineering's: I/J (CAR), K/L (EAR), M/N (CPM). Which cases a
  *  product has: PRODUCTS[id].cases (src/lib/products.ts). */
-export type FlowCaseId = DoCaseId | "E" | "F" | "G" | "H";
+export type FlowCaseId = DoCaseId | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N";
+
+const NEW_WITHOUT_NETRA: FlowCaseId[] = ["E", "G", "I", "K", "M"];
+const EXISTING_WITHOUT_NETRA: FlowCaseId[] = ["F", "H", "J", "L", "N"];
 
 /** The D&O case a flow case behaves as (E as C, F as D): checkout's
  *  per-case fields, the existing-customer shortcuts. */
-export const mirrorCase = (id: FlowCaseId): DoCaseId => (id === "E" || id === "G" ? "C" : id === "F" || id === "H" ? "D" : id);
+export const mirrorCase = (id: FlowCaseId): DoCaseId =>
+  NEW_WITHOUT_NETRA.includes(id) ? "C" : EXISTING_WITHOUT_NETRA.includes(id) ? "D" : (id as DoCaseId);
 
 /** An existing customer (D, F): their details are on file. */
 export const isExistingCustomer = (id: FlowCaseId | undefined) => !!id && mirrorCase(id) === "D";
 
 /** The case whose research, quotes and Gold Quote a flow runs on: D runs on
- *  A's; E and F (no Netra, so nothing scored) on C's. */
-export const dataCase = (id: FlowCaseId): QuoteCaseId =>
-  id === "D" ? "A" : id === "E" || id === "F" || id === "G" || id === "H" ? "C" : id;
+ *  A's; the products without Netra (nothing scored) on C's. */
+export const dataCase = (id: FlowCaseId): QuoteCaseId => {
+  if (id === "D") return "A";
+  const mirrored = mirrorCase(id);
+  return mirrored === "D" ? "C" : mirrored;
+};

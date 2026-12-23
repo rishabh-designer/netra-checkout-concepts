@@ -1,3 +1,4 @@
+import { engineeringQuotesPageOverlays } from "@/mocks/engineering/quotesPage";
 import { mockQuotesPageContent } from "@/mocks/quotesPage";
 import type { QuotesPageContent } from "@/types/quotesPage";
 import { wcQuotesPageOverlay } from "@/mocks/wc/quotesPage";
@@ -16,5 +17,5 @@ function simulateNetworkDelay(ms = 40): Promise<void> {
  */
 export async function getQuotesPageContent(product: ProductId = "do"): Promise<QuotesPageContent> {
   await simulateNetworkDelay();
-  return contentFor(product, mockQuotesPageContent, { wc: wcQuotesPageOverlay, fire: fireQuotesPageOverlay });
+  return contentFor(product, mockQuotesPageContent, { wc: wcQuotesPageOverlay, fire: fireQuotesPageOverlay, ...engineeringQuotesPageOverlays });
 }

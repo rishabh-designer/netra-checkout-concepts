@@ -7,9 +7,9 @@ import type { FlowCaseId } from "@/lib/cases";
  * product's content; D&O ("do") is the default everywhere, so code that
  * doesn't pass a product keeps behaving exactly as before.
  */
-export type ProductId = "do" | "wc" | "fire";
+export type ProductId = "do" | "wc" | "fire" | "car" | "ear" | "cpm";
 
-export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire"];
+export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire", "car", "ear", "cpm"];
 export const DEFAULT_PRODUCT: ProductId = "do";
 
 /**
@@ -26,6 +26,9 @@ export interface ProductFeatures {
   riskReport: boolean;
   /** The quotes page's welcome popup (the score, or NetraBot for Case C). */
   scoreIntro: boolean;
+  /** Insurers price online. Off (Engineering): the verified number leads
+   *  straight to the thank-you page, and an expert sends the quotes. */
+  instantQuotes: boolean;
   /** Your Details' Score | Profile tab strip; off, it's Profile alone. */
   detailsTabs: boolean;
   /** The quote card's price-bar detail: a flow answer by key (the label is
@@ -61,22 +64,32 @@ const BASE_PATHS: Record<ProductId, string> = {
   do: "/directors-and-officers-insurance",
   wc: "/workmens-compensation-insurance",
   fire: "/fire-insurance",
+  car: "/contractors-all-risk-insurance",
+  ear: "/erection-all-risk-insurance",
+  cpm: "/contractors-plant-and-machinery-insurance",
 };
 
 /** D&O: Cases A to C by the company name, D by the number. Workmen's
  *  Compensation (no Netra, nothing to tell companies apart by): E for
  *  every new customer, F for the existing one. Fire (no Netra either): G
- *  new, H existing. */
+ *  new, H existing. Engineering (no instant quotes): CAR I/J, EAR K/L,
+ *  CPM M/N. */
 const CASES: Record<ProductId, ProductCases> = {
   do: { ids: ["A", "B", "C", "D"], existing: "D" },
   wc: { ids: ["E", "F"], existing: "F", newCustomer: "E" },
   fire: { ids: ["G", "H"], existing: "H", newCustomer: "G" },
+  car: { ids: ["I", "J"], existing: "J", newCustomer: "I" },
+  ear: { ids: ["K", "L"], existing: "L", newCustomer: "K" },
+  cpm: { ids: ["M", "N"], existing: "N", newCustomer: "M" },
 };
 
 export const PRODUCTS: Record<ProductId, Product> = {
   do: { id: "do", basePath: BASE_PATHS.do, cases: CASES.do, ...mockProducts.do },
   wc: { id: "wc", basePath: BASE_PATHS.wc, cases: CASES.wc, ...mockProducts.wc },
   fire: { id: "fire", basePath: BASE_PATHS.fire, cases: CASES.fire, ...mockProducts.fire },
+  car: { id: "car", basePath: BASE_PATHS.car, cases: CASES.car, ...mockProducts.car },
+  ear: { id: "ear", basePath: BASE_PATHS.ear, cases: CASES.ear, ...mockProducts.ear },
+  cpm: { id: "cpm", basePath: BASE_PATHS.cpm, cases: CASES.cpm, ...mockProducts.cpm },
 };
 
 export const getProduct = (id: ProductId = DEFAULT_PRODUCT): Product => PRODUCTS[id];

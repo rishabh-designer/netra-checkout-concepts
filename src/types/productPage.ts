@@ -216,10 +216,10 @@ export interface QuoteModalField {
   showIf?: { key: string; equals: string };
   /** A rupee amount: digits grouped as typed, read out in words below. */
   amountWords?: AmountWords;
-  /** "addon" only: the card's line, its picture, and the value key that
+  /** "addon" only (`optional`: an extra cover the customer may skip): the card's line, its picture, and the value key that
    *  records it's switched on ("1"). At least one add-on must be on, and
    *  every one that's on needs its amount. */
-  addon?: { body: string; imageSrc: string; onKey: string; amountLabel: string };
+  addon?: { body: string; imageSrc: string; onKey: string; amountLabel: string; optional?: boolean };
   /** Numeric text: anything but digits is dropped as typed. */
   digitsOnly?: boolean;
 }

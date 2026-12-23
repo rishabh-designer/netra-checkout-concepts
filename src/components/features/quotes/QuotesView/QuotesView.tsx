@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useCaseHref } from "@/lib/use-case-href";
 import { scoreWord } from "@/lib/score-band";
 import { withFirstName, formatINR } from "@/lib/utils";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -127,7 +129,15 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   // skeleton); ‹ there reopens the onboarding on Risk to check the details.
   const verifying = !!result?.verifyPhone;
   const [checking, setChecking] = useState(false);
-  const loading = timerLoading || verifying;
+  // No insurer prices this online (Engineering): once the number is
+  // verified, the thank-you page takes over (the skeleton holds till then).
+  const loading = timerLoading || verifying || !features.instantQuotes;
+  const thankYou = !features.instantQuotes && !!result && !verifying;
+  const router = useRouter();
+  const toThankYou = useCaseHref()(content.feed.quoteInquiryHref);
+  useEffect(() => {
+    if (thankYou) router.replace(toThankYou);
+  }, [thankYou, toThankYou, router]);
   const flowContent = useMemo(() => (result?.leadFlow ? leadFlowContent(quoteModal) : quoteModal), [result?.leadFlow, quoteModal]);
   // The Gold Quote waits behind the Reveal slot for the customer to open.
   // Cases A and B arrive nearly verified, so the banner finishes the count

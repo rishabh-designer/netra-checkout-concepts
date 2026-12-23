@@ -90,8 +90,9 @@ export default async function RootLayout({
     getFieldTips("wc"),
     getFieldTips("fire"),
   ]);
-  const notices: Record<ProductId, typeof doNotices> = { do: doNotices, wc: wcNotices, fire: fireNotices };
-  const fieldTips: Record<ProductId, typeof doTips> = { do: doTips, wc: wcTips, fire: fireTips };
+  // Engineering has no alerts or tips of its own: D&O's serve.
+  const notices: Record<ProductId, typeof doNotices> = { do: doNotices, wc: wcNotices, fire: fireNotices, car: doNotices, ear: doNotices, cpm: doNotices };
+  const fieldTips: Record<ProductId, typeof doTips> = { do: doTips, wc: wcTips, fire: fireTips, car: doTips, ear: doTips, cpm: doTips };
   return (
     <html lang="en" className={fontVariables}>
       <body>

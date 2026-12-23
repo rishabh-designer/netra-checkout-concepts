@@ -87,8 +87,11 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
   const detailsSent = useSyncExternalStore(noSubscribe, readDetailsSent, () => false);
   // The cards' price-bar detail and its stat: the Sum Insured (D&O), or the
   // product's own answer (Workmen's Compensation: the Policy Period).
-  const { cardMeta: meta } = useProduct().features;
-  const cardMeta = result?.values?.[meta.key] || meta.fallback || undefined;
+  const { basePath, features } = useProduct();
+  const { cardMeta: meta, instantQuotes } = features;
+  const answer = result?.values?.[meta.key];
+  // A rupee amount typed in the flow (Engineering's project value) gets its sign.
+  const cardMeta = (answer && !instantQuotes ? `₹${answer}` : answer) || meta.fallback || undefined;
 
   const allQuotes = ((caseId && feed.quotesByCase?.[caseId]) ?? feed.quotes).map((q) => (cardMeta ? { ...q, sumInsured: cardMeta } : q));
   // Quote request: the offline insurer picked on the Quotes page (else the
@@ -185,7 +188,8 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
           {/* Thank-you card (642:32710) */}
           <section className={styles.thanks}>
             <div className={styles.topRow}>
-              <BackButton href={quotesHref}>{content.backLabel}</BackButton>
+              {/* No quotes to go back to without instant ones. */}
+              <BackButton href={instantQuotes ? quotesHref : basePath}>{content.backLabel}</BackButton>
               <BreadcrumbTrail items={breadcrumb} variant="slash" />
             </div>
 
@@ -275,6 +279,7 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
           </section>
 
           {/* Other Quotes for This Policy (642:32815) */}
+          {instantQuotes && (
           <section className={styles.others}>
             <div className={styles.othersHead}>
               <h2 className={styles.othersTitle}>{content.otherQuotes.title.replace("{total}", String(quotes.length))}</h2>
@@ -295,6 +300,7 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
               ))}
             </div>
           </section>
+          )}
         </main>
         <AdditionalDetailsDrawer open={requestOpen} content={feed.quoteRequestDrawer} onClose={() => setRequestOpen(false)} onProceed={sendRequest} priced={!!requestFor?.price} />
 

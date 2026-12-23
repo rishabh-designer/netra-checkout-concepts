@@ -353,7 +353,7 @@ export function QuoteModal({
     const addons = formFields.filter((f) => f.addon);
     if (addons.length) {
       const picked = addons.filter((f) => values[f.addon!.onKey]);
-      if (!picked.length || picked.some((f) => !Number((values[f.key] ?? "").replace(/\D/g, "")))) return false;
+      if ((!picked.length && !addons.every((f) => f.addon!.optional)) || picked.some((f) => !Number((values[f.key] ?? "").replace(/\D/g, "")))) return false;
     }
     return true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
