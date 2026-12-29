@@ -216,4 +216,22 @@ export const mockProducts = {
       cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
     },
   },
+  eo: {
+    name: "Professional Indemnity Insurance",
+    short: "E&O",
+    metaTitle: "Professional Indemnity (E&O) Insurance | BimaKavach",
+    metaDescription: "Protects professionals if their work causes loss or damage to clients",
+    // BimaNetra researches the business in the onboarding; the quotes page
+    // is unscored, with no chat or risk report yet.
+    features: {
+      netra: true,
+      personalisedQuote: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: true,
+      detailsTabs: false,
+      cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
+    },
+  },
 } as const;

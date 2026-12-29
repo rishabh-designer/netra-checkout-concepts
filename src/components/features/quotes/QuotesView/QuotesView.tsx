@@ -103,7 +103,7 @@ function QuotesScreen({ content: pageContent, quoteModal }: QuotesViewProps) {
   // The flow's own case (D, an existing customer, keeps its pages), and the
   // one whose quotes it shows (D's are Case A's).
   const flowCase = result?.caseId;
-  const caseId = flowCase && dataCase(flowCase);
+  const caseId = flowCase && (features.personalisedQuote === false ? "C" : dataCase(flowCase));
   // The welcome popup's medal: 320 on wide screens, 160 on phones.
   const phone = useAtMost("mobile");
   const feed = useMemo(

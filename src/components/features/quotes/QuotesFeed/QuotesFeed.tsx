@@ -184,7 +184,7 @@ export function QuotesFeed({ content, caseId, sumInsured, unlocked = false, onCo
     router.push(href(content.checkoutHref));
   };
   const checkoutFor = (q: QuoteCardData) =>
-    q.immediate
+    q.immediate && content.checkoutHref
       ? content.buyDetails
         ? () => {
             setFeaturesOpen(false);

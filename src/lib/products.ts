@@ -7,9 +7,9 @@ import type { FlowCaseId } from "@/lib/cases";
  * product's content; D&O ("do") is the default everywhere, so code that
  * doesn't pass a product keeps behaving exactly as before.
  */
-export type ProductId = "do" | "wc" | "fire" | "car" | "ear" | "cpm" | "flop" | "mbd" | "mlop" | "office" | "marine" | "pl" | "crime";
+export type ProductId = "do" | "wc" | "fire" | "car" | "ear" | "cpm" | "flop" | "mbd" | "mlop" | "office" | "marine" | "pl" | "crime" | "eo";
 
-export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire", "car", "ear", "cpm", "flop", "mbd", "mlop", "office", "marine", "pl", "crime"];
+export const PRODUCT_IDS: ProductId[] = ["do", "wc", "fire", "car", "ear", "cpm", "flop", "mbd", "mlop", "office", "marine", "pl", "crime", "eo"];
 export const DEFAULT_PRODUCT: ProductId = "do";
 
 /**
@@ -20,6 +20,9 @@ export interface ProductFeatures {
   /** BimaNetra's personalisation: the landing's "Personalise my quote"
    *  banner and its Know More popup. */
   netra: boolean;
+  /** Off: the quotes page is unscored (no Personalised Quote or Coverage
+   *  Match), even where the onboarding researched the business. */
+  personalisedQuote?: boolean;
   /** Ask NetraBot: the feed's Ask Netra box and the chat drawer. */
   chat: boolean;
   /** The Customised Risk Report (View Risk Report and its route). */
@@ -74,6 +77,7 @@ const BASE_PATHS: Record<ProductId, string> = {
   marine: "/marine-insurance",
   pl: "/product-liability-insurance",
   crime: "/commercial-crime-insurance",
+  eo: "/professional-indemnity-insurance",
 };
 
 /** D&O: Cases A to C by the company name, D by the number. Workmen's
@@ -81,7 +85,8 @@ const BASE_PATHS: Record<ProductId, string> = {
  *  every new customer, F for the existing one. Fire (no Netra either): G
  *  new, H existing. Engineering (no instant quotes): CAR I/J, EAR K/L,
  *  CPM M/N. Property, likewise: FLOP O/P, MBD Q/R, MLOP S/T, Office U/V. Marine W/X,
- *  Product Liability Y/Z, Crime AA/AB. */
+ *  Product Liability Y/Z, Crime AA/AB. E&O researches the business, so
+ *  it takes D&O's A to D. */
 const CASES: Record<ProductId, ProductCases> = {
   do: { ids: ["A", "B", "C", "D"], existing: "D" },
   wc: { ids: ["E", "F"], existing: "F", newCustomer: "E" },
@@ -96,6 +101,7 @@ const CASES: Record<ProductId, ProductCases> = {
   marine: { ids: ["W", "X"], existing: "X", newCustomer: "W" },
   pl: { ids: ["Y", "Z"], existing: "Z", newCustomer: "Y" },
   crime: { ids: ["AA", "AB"], existing: "AB", newCustomer: "AA" },
+  eo: { ids: ["A", "B", "C", "D"], existing: "D" },
 };
 
 export const PRODUCTS: Record<ProductId, Product> = {
@@ -112,6 +118,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
   marine: { id: "marine", basePath: BASE_PATHS.marine, cases: CASES.marine, ...mockProducts.marine },
   pl: { id: "pl", basePath: BASE_PATHS.pl, cases: CASES.pl, ...mockProducts.pl },
   crime: { id: "crime", basePath: BASE_PATHS.crime, cases: CASES.crime, ...mockProducts.crime },
+  eo: { id: "eo", basePath: BASE_PATHS.eo, cases: CASES.eo, ...mockProducts.eo },
 };
 
 export const getProduct = (id: ProductId = DEFAULT_PRODUCT): Product => PRODUCTS[id];

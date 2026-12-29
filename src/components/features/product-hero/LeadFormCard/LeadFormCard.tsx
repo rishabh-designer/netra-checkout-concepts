@@ -443,7 +443,7 @@ export function LeadFormCard({ content, quoteModal, focus, quotesPreview, topSlo
         onComplete={handleComplete}
         backdrop={
           quotesPreview && (
-            <QuotesBackdrop preview={quotesPreview} caseId={dataCase(caseId)} tabs={features.detailsTabs} assist={features.chat} />
+            <QuotesBackdrop preview={quotesPreview} caseId={features.personalisedQuote === false ? "C" : dataCase(caseId)} tabs={features.detailsTabs} assist={features.chat} />
           )
         }
         handingOff={handingOff}

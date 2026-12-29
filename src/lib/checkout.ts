@@ -7,6 +7,7 @@ const RULES: Record<CheckoutValidator, (v: string) => boolean> = {
   pincode: (v) => /^[1-9]\d{5}$/.test(v.trim()),
   gstin: (v) => /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v.trim()),
   pan: (v) => /^[A-Z]{5}\d{4}[A-Z]$/.test(v.trim()),
+  percent: (v) => /^(100|[1-9]?\d)$/.test(v.trim()),
   date: (v) => {
     const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v.trim());
     if (!m) return false;

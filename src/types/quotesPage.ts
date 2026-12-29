@@ -327,6 +327,7 @@ export interface BuyDetailsContent {
 
 export interface QuotesFeedContent {
   /** Where a quote's price button leads (checkout, first step). */
+  /** Empty: no checkout is built, so every quote asks for a request. */
   checkoutHref: string;
   /** Workmen's Compensation: a popup asks these before checkout opens. */
   buyDetails?: BuyDetailsContent;

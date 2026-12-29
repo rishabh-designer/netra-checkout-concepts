@@ -454,6 +454,7 @@ export const mockProductPageContent: ProductPageContent = {
     // Live meter denominator: Company 1 + Profile 3 + Business 3 + Insurance 3.
     // CIN is non-mandatory (excluded).
     validationMessages: {
+      percent: "Enter a number from 0 to 100",
       phone: "Enter your 10-digit phone number",
       email: "Enter a valid email address",
       pan: "PAN numbers look like ABCDE1234F",

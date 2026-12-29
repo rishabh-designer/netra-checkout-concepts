@@ -97,7 +97,7 @@ export function GoldInquiryView({ content, header, feed: baseFeed, quotesHref, v
   // Quote request: the offline insurer picked on the Quotes page (else the
   // first offline one); it drops out of Other Quotes.
   const isRequest = variant === "quote";
-  const onSale = (q: QuoteCardData) => !!q.immediate;
+  const onSale = (q: QuoteCardData) => !!q.immediate && !!feed.checkoutHref;
   const requested = isRequest ? (selectedQuote && !onSale(selectedQuote) ? selectedQuote : allQuotes.find((q) => !onSale(q))) : undefined;
   const quotes = requested ? allQuotes.filter((q) => q.insurer !== requested.insurer) : allQuotes;
   const fill = (text: string) => text.replace("{insurer}", requested?.insurer ?? "").replace("{price}", requested?.price ?? "");

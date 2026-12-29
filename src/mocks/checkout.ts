@@ -410,6 +410,7 @@ export const mockCheckoutContent: CheckoutContent = {
     pan: "PAN numbers look like ABCDE1234F",
     // WC's dates (D&O asks none).
     date: "Enter a date as DD/MM/YYYY",
+    percent: "Enter a number from 0 to 100",
   },
   // Studio Two Rupees (Case C) demo entries, used when checkout opens without a flow.
   fallbackValues: { fullName: "Ashlen Singh", phone: "9830315312", email: "cdo@studio2rs.in", cin: "AAABC1234A", coverage: "₹5 Cr" },

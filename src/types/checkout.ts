@@ -31,7 +31,7 @@ export type CheckoutPart = CheckoutFormPart | WcFormStep;
 export type CheckoutFieldStatus = "verified" | "success" | "fuzzy" | "userFilled" | "empty";
 
 /** Named validators (see lib/checkout.ts). */
-export type CheckoutValidator = "phone" | "email" | "pincode" | "gstin" | "pan" | "date";
+export type CheckoutValidator = "phone" | "email" | "pincode" | "gstin" | "pan" | "date" | "percent";
 
 /** Shown only while another field holds `equals` (or, without it, any value). */
 export interface CheckoutShowIf {
