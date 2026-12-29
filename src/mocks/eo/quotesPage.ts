@@ -1,4 +1,5 @@
 import { deepMerge, replaceExact, type ContentOverlay, type DeepPartial } from "@/lib/overlay";
+import { netraScore, type CaseScore } from "@/mocks/netraScore";
 import { productAssets } from "@/mocks/productAssets";
 import type { CompareViewContent, FeatureItem, QuoteCardData, QuotePolicy, QuotesPageContent } from "@/types/quotesPage";
 
@@ -79,6 +80,58 @@ const QUOTES: QuoteCardData[] = [
   quote("SBI General Insurance", "SBI", { detailsUnavailable: true }),
 ];
 
+const SCORE_A: CaseScore = {
+  coverages: [
+    { title: "Client Contract Claims", body: "A client says your work broke the terms you agreed." },
+    { title: "Campaign IP Infringement", body: "Claims that your work used someone else's mark or design." },
+    { title: "Data Breach Defence", body: "Client or customer data lost or exposed." },
+    { title: "Lost Documents", body: "Replacing client papers or files that go missing." },
+    { title: "Sub-Contractor Errors", body: "Mistakes by people you hire to do the work." },
+    { title: "Defence Costs Advance", body: "Lawyers' bills paid before the case ends." },
+  ],
+  exclusions: [
+    { title: "Fraud & Dishonesty", body: "Only deliberate fraud a court has found." },
+    { title: "Unpaid Fees", body: "Arguments over your own bill, nothing wider." },
+    { title: "Known Disputes", body: "Only disputes you knew about before cover." },
+    { title: "Contract Penalties", body: "Agreed penalties only, not the client's real loss." },
+    { title: "Bodily Injury", body: "Physical injury only." },
+  ],
+  met: {
+    "HDFC ERGO General Insurance": { coverages: [1, 2, 3, 5], exclusions: [1, 2, 3, 4] },
+    "Generali Central Insurance": { coverages: [1, 3, 4], exclusions: [1, 2, 4] },
+    "IFFCO Tokio General Insurance": { coverages: [2, 5], exclusions: [1, 3, 5] },
+    "The New India Assurance Co. Ltd.": { coverages: [1, 6], exclusions: [1, 2] },
+    "Bajaj General Insurance": { coverages: [3], exclusions: [1] },
+  },
+  gold: { insurer: "HDFC ERGO General Insurance", logo: "HDFC", price: "\u20b98,500" },
+};
+
+const SCORE_B: CaseScore = {
+  coverages: [
+    { title: "Design IP Defence", body: "Claims that a design copies someone else's." },
+    { title: "Client Contract Claims", body: "A client says your work broke the terms you agreed." },
+    { title: "Designated Partner Cover", body: "The LLP's designated partners, by name." },
+    { title: "Defamation Claims", body: "Something you published harms a reputation." },
+    { title: "Vendor & Karigar Errors", body: "Mistakes by workshops you hire." },
+    { title: "Defence Costs Advance", body: "Lawyers' bills paid before the case ends." },
+  ],
+  exclusions: [
+    { title: "Fraud & Dishonesty", body: "Only deliberate fraud a court has found." },
+    { title: "Counterfeit Goods", body: "Only goods knowingly copied." },
+    { title: "Unpaid Fees", body: "Arguments over your own bill, nothing wider." },
+    { title: "Partner vs Partner", body: "Disputes between the partners." },
+    { title: "Known Disputes", body: "Only disputes you knew about before cover." },
+  ],
+  met: {
+    "HDFC ERGO General Insurance": { coverages: [1, 2, 4, 6], exclusions: [1, 2, 4] },
+    "Generali Central Insurance": { coverages: [1, 3, 5], exclusions: [1, 3, 4, 5] },
+    "IFFCO Tokio General Insurance": { coverages: [2, 4], exclusions: [1, 2] },
+    "The New India Assurance Co. Ltd.": { coverages: [1], exclusions: [1, 3] },
+    "Bajaj General Insurance": { coverages: [5], exclusions: [2] },
+  },
+  gold: { insurer: "Generali Central Insurance", logo: "Generali", price: "\u20b99,000" },
+};
+
 const COMPARE_SECTIONS: CompareViewContent["sections"] = [
   {
     key: "facts",
@@ -97,7 +150,16 @@ const COMPARE_SECTIONS: CompareViewContent["sections"] = [
 ];
 
 const PATCH: DeepPartial<QuotesPageContent> = {
-  header: { ctaLabel: "Mail Quotes" },
+  chat: {
+    suggestions: ["Which quote has the lowest price?", "Which quotes can I buy right now?", "Compare HDFC ERGO and Generali", "What does HDFC ERGO not cover?"],
+    suggestionsScored: ["What are my key coverages?", "What are my key exclusions?", "Does HDFC ERGO have all my key exclusions?", "Which of my key coverages does New India have?"],
+    replies: {
+      needs: "For {company}{about}, Professional Indemnity pays when a client says your work or advice caused them a loss. At its core: defence costs, compensation, and claims over data, documents or confidentiality. All {count} quotes are for {sum} of cover.",
+      whatIsDo: "Professional Indemnity insurance pays legal costs and compensation when a client says your work or advice caused them a loss.",
+      whatIsTerms: ["what is professional", "what's professional", "professional indemnity", "e&o", "errors and omissions", "errors & omissions", "what is pi"],
+      claimsBasis: "All of these are claims made: they pay for claims first made against you while the policy is active.",
+    },
+  },
   feed: {
     // No E&O checkout yet: every quote goes through Request a Quote.
     checkoutHref: "",
@@ -161,22 +223,36 @@ const ROWS: QuotesPageContent["detailsPanel"]["rows"] = [
 const REQUEST_FIELDS: NonNullable<QuotesPageContent["feed"]["quoteRequestDrawer"]>["fields"] = [
   { key: "incorporatedOn", label: "Date of Incorporation", mandatory: true, control: "text", status: "empty", placeholder: "DD/MM/YYYY", inputMode: "numeric", maxLength: 10 },
   { key: "operations", label: "Countries of Operation", mandatory: true, control: "select", status: "empty", placeholder: "Select", options: ["India Only", "India + 1 to 3 Countries", "India + 4 or More Countries"] },
-  { key: "employees", label: "Number of Employees", mandatory: true, control: "text", status: "empty", inputMode: "numeric", maxLength: 6 },
+  { key: "employees", label: "Number of Employees", mandatory: true, control: "select", status: "empty", placeholder: "Select", options: ["1 to 10", "11 to 50", "51 to 200", "201 to 500", "More Than 500"] },
 ];
 
+/* The same questions as NetraBot asks them in the drawer's chat. */
+const REQUEST_STEPS = REQUEST_FIELDS.map(({ key, options }, i) => ({
+  key,
+  question: ["When was your company incorporated?", "Which countries do you operate in?", "How many employees do you have?"][i],
+  ...(options ? { answer: "choice" as const, options } : { answer: "date" as const, placeholder: "DD/MM/YYYY" }),
+}));
+
 export const eoQuotesPageOverlay: ContentOverlay<QuotesPageContent> = (base) => {
-  const named = deepMerge<QuotesPageContent>(replaceExact(base, productAssets("eo")), PATCH);
+  const named = deepMerge<QuotesPageContent>(replaceExact(base, {
+    ...productAssets("eo"),
+    "What does D&O insurance do?": "What does Professional Indemnity do?",
+    "It pays the legal costs when a business decision is challenged.": "It pays when a client says your work caused them a loss.",
+    "Everyone who runs {company}: partners, directors and managers.": "{company}, its partners and its staff.",
+  }), PATCH);
   return {
     ...named,
     detailsPanel: { ...named.detailsPanel, rows: ROWS },
     feed: {
       ...named.feed,
       quotes: QUOTES,
-      quotesByCase: undefined,
-      riskFitByCase: undefined,
-      // No NetraBot chat on E&O yet: Request a Quote asks with the fields
-      // (the onboarding already has the risk answers).
-      quoteRequestDrawer: named.feed.quoteRequestDrawer && { ...named.feed.quoteRequestDrawer, chat: undefined, fields: REQUEST_FIELDS },
+      quotesByCase: { A: QUOTES, B: QUOTES },
+      ...netraScore(base, policy, SCORE_A, SCORE_B),
+      quoteRequestDrawer: named.feed.quoteRequestDrawer && {
+        ...named.feed.quoteRequestDrawer,
+        fields: REQUEST_FIELDS,
+        chat: named.feed.quoteRequestDrawer.chat && { ...named.feed.quoteRequestDrawer.chat, steps: REQUEST_STEPS },
+      },
     },
   };
 };

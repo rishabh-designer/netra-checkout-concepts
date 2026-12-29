@@ -221,16 +221,14 @@ export const mockProducts = {
     short: "E&O",
     metaTitle: "Professional Indemnity (E&O) Insurance | BimaKavach",
     metaDescription: "Protects professionals if their work causes loss or damage to clients",
-    // BimaNetra researches the business in the onboarding; the quotes page
-    // is unscored, with no chat or risk report yet.
+    // Everything BimaNetra brings, as on D&O.
     features: {
       netra: true,
-      personalisedQuote: false,
-      chat: false,
-      riskReport: false,
-      scoreIntro: false,
+      chat: true,
+      riskReport: true,
+      scoreIntro: true,
       instantQuotes: true,
-      detailsTabs: false,
+      detailsTabs: true,
       cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
     },
   },
@@ -239,16 +237,14 @@ export const mockProducts = {
     short: "CGL",
     metaTitle: "Commercial General Liability (CGL) Insurance | BimaKavach",
     metaDescription: "Protects businesses when operations cause third-party injury or damage",
-    // BimaNetra researches the business in the onboarding; the quotes page
-    // is unscored, with no chat or risk report yet.
+    // Everything BimaNetra brings, as on D&O.
     features: {
       netra: true,
-      personalisedQuote: false,
-      chat: false,
-      riskReport: false,
-      scoreIntro: false,
+      chat: true,
+      riskReport: true,
+      scoreIntro: true,
       instantQuotes: true,
-      detailsTabs: false,
+      detailsTabs: true,
       cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
     },
   },

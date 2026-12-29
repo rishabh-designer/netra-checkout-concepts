@@ -1,4 +1,5 @@
 import { deepMerge, replaceExact, type ContentOverlay, type DeepPartial } from "@/lib/overlay";
+import { netraScore, type CaseScore } from "@/mocks/netraScore";
 import { productAssets } from "@/mocks/productAssets";
 import type { CompareViewContent, FeatureItem, QuoteCardData, QuotePolicy, QuotesPageContent } from "@/types/quotesPage";
 
@@ -62,6 +63,58 @@ const QUOTES: QuoteCardData[] = [
   quote("SBI General Insurance", "SBI", { detailsUnavailable: true }),
 ];
 
+const SCORE_A: CaseScore = {
+  coverages: [
+    { title: "Customer Injury in Stores", body: "A shopper is hurt on your shop floor." },
+    { title: "Warehouse Visitor Injury", body: "A visitor or driver is hurt at your warehouse." },
+    { title: "Contractor Liability", body: "Harm caused by contractors working for you." },
+    { title: "Fire Damage to Neighbours", body: "A fire from your premises damages others' property." },
+    { title: "Advertising Injury", body: "A campaign defames someone or copies their work." },
+    { title: "Defence Costs Advance", body: "Lawyers' bills paid before the case ends." },
+  ],
+  exclusions: [
+    { title: "Employee Injury", body: "Only your own staff." },
+    { title: "Contractual Liability", body: "Only liability you took on beyond the law." },
+    { title: "Pollution", body: "Gradual pollution only; sudden accidents are covered." },
+    { title: "Deliberate Acts", body: "Only damage done on purpose." },
+    { title: "Known Incidents", body: "Only incidents you knew about before cover." },
+  ],
+  met: {
+    "Bajaj General Insurance": { coverages: [1, 2, 3, 5], exclusions: [1, 2, 3, 4] },
+    "ICICI Lombard General Insurance": { coverages: [1, 3, 4], exclusions: [1, 2, 4] },
+    "HDFC ERGO General Insurance": { coverages: [2, 5], exclusions: [1, 3, 5] },
+    "The New India Assurance Co. Ltd.": { coverages: [1, 6], exclusions: [1, 2] },
+    "SBI General Insurance": { coverages: [3], exclusions: [1] },
+  },
+  gold: { insurer: "Bajaj General Insurance", logo: "Bajaj", price: "\u20b92,700" },
+};
+
+const SCORE_B: CaseScore = {
+  coverages: [
+    { title: "Showroom Visitor Injury", body: "A visitor is hurt in your store or studio." },
+    { title: "Event & Fashion Show Liability", body: "Harm at shows and pop-ups you run." },
+    { title: "Workshop Contractor Liability", body: "Harm caused by workshops working for you." },
+    { title: "Client Property in Care", body: "Damage to other people's pieces while you hold them." },
+    { title: "Advertising Injury", body: "A campaign defames someone or copies their work." },
+    { title: "Defence Costs Advance", body: "Lawyers' bills paid before the case ends." },
+  ],
+  exclusions: [
+    { title: "Employee Injury", body: "Only your own staff." },
+    { title: "Counterfeit Goods", body: "Only goods knowingly copied." },
+    { title: "Contractual Liability", body: "Only liability you took on beyond the law." },
+    { title: "Deliberate Acts", body: "Only damage done on purpose." },
+    { title: "Known Incidents", body: "Only incidents you knew about before cover." },
+  ],
+  met: {
+    "Bajaj General Insurance": { coverages: [1, 2, 4, 6], exclusions: [1, 2, 4] },
+    "ICICI Lombard General Insurance": { coverages: [1, 3, 5], exclusions: [1, 3, 4, 5] },
+    "HDFC ERGO General Insurance": { coverages: [2, 4], exclusions: [1, 2] },
+    "The New India Assurance Co. Ltd.": { coverages: [1], exclusions: [1, 3] },
+    "SBI General Insurance": { coverages: [5], exclusions: [2] },
+  },
+  gold: { insurer: "ICICI Lombard General Insurance", logo: "ICICI", price: "\u20b92,900" },
+};
+
 const COMPARE_SECTIONS: CompareViewContent["sections"] = [
   {
     key: "facts",
@@ -80,7 +133,16 @@ const COMPARE_SECTIONS: CompareViewContent["sections"] = [
 ];
 
 const PATCH: DeepPartial<QuotesPageContent> = {
-  header: { ctaLabel: "Mail Quotes" },
+  chat: {
+    suggestions: ["Which quote has the lowest price?", "Which quotes can I buy right now?", "Compare HDFC ERGO and Bajaj", "What does HDFC ERGO not cover?"],
+    suggestionsScored: ["What are my key coverages?", "What are my key exclusions?", "Does HDFC ERGO have all my key exclusions?", "Which of my key coverages does New India have?"],
+    replies: {
+      needs: "For {company}{about}, General Liability pays when your premises or operations injure someone or damage their property. At its core: defence costs, compensation and medical costs. All {count} quotes are for {sum} of cover.",
+      whatIsDo: "Commercial General Liability insurance pays legal costs and compensation when your business injures someone or damages their property.",
+      whatIsTerms: ["what is general", "what's general", "general liability", "cgl", "what is commercial"],
+      claimsBasis: "Your quote's wording says whether it pays by when the incident happened or when the claim is made.",
+    },
+  },
   feed: {
     // No CGL checkout yet: every quote goes through Request a Quote.
     checkoutHref: "",
@@ -145,22 +207,36 @@ const ROWS: QuotesPageContent["detailsPanel"]["rows"] = [
 const REQUEST_FIELDS: NonNullable<QuotesPageContent["feed"]["quoteRequestDrawer"]>["fields"] = [
   { key: "incorporatedOn", label: "Date of Incorporation", mandatory: true, control: "text", status: "empty", placeholder: "DD/MM/YYYY", inputMode: "numeric", maxLength: 10 },
   { key: "operations", label: "Countries of Operation", mandatory: true, control: "select", status: "empty", placeholder: "Select", options: ["India Only", "India + 1 to 3 Countries", "India + 4 or More Countries"] },
-  { key: "employees", label: "Number of Employees", mandatory: true, control: "text", status: "empty", inputMode: "numeric", maxLength: 6 },
+  { key: "employees", label: "Number of Employees", mandatory: true, control: "select", status: "empty", placeholder: "Select", options: ["1 to 10", "11 to 50", "51 to 200", "201 to 500", "More Than 500"] },
 ];
 
+/* The same questions as NetraBot asks them in the drawer's chat. */
+const REQUEST_STEPS = REQUEST_FIELDS.map(({ key, options }, i) => ({
+  key,
+  question: ["When was your company incorporated?", "Which countries do you operate in?", "How many employees do you have?"][i],
+  ...(options ? { answer: "choice" as const, options } : { answer: "date" as const, placeholder: "DD/MM/YYYY" }),
+}));
+
 export const cglQuotesPageOverlay: ContentOverlay<QuotesPageContent> = (base) => {
-  const named = deepMerge<QuotesPageContent>(replaceExact(base, productAssets("cgl")), PATCH);
+  const named = deepMerge<QuotesPageContent>(replaceExact(base, {
+    ...productAssets("cgl"),
+    "What does D&O insurance do?": "What does General Liability do?",
+    "It pays the legal costs when a business decision is challenged.": "It pays when your business injures someone or damages their property.",
+    "Everyone who runs {company}: partners, directors and managers.": "{company}, its partners and its staff.",
+  }), PATCH);
   return {
     ...named,
     detailsPanel: { ...named.detailsPanel, rows: ROWS },
     feed: {
       ...named.feed,
       quotes: QUOTES,
-      quotesByCase: undefined,
-      riskFitByCase: undefined,
-      // No NetraBot chat on CGL yet: Request a Quote asks with the fields
-      // (the onboarding already has the risk answers).
-      quoteRequestDrawer: named.feed.quoteRequestDrawer && { ...named.feed.quoteRequestDrawer, chat: undefined, fields: REQUEST_FIELDS },
+      quotesByCase: { A: QUOTES, B: QUOTES },
+      ...netraScore(base, policy, SCORE_A, SCORE_B),
+      quoteRequestDrawer: named.feed.quoteRequestDrawer && {
+        ...named.feed.quoteRequestDrawer,
+        fields: REQUEST_FIELDS,
+        chat: named.feed.quoteRequestDrawer.chat && { ...named.feed.quoteRequestDrawer.chat, steps: REQUEST_STEPS },
+      },
     },
   };
 };
