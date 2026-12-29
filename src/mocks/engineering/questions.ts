@@ -28,12 +28,15 @@ const extra = (key: string, label: string, body: string): QuoteModalField => ({
   addon: { body, imageSrc: `/media/engineering/${key}.svg`, onKey: `${key}On`, amountLabel: "Sum Insured", optional: true },
 });
 
-const terrorism = choice("terrorism", "Add Terrorism Cover?", ["Yes", "No"]);
-const liability = choice("liability", "Add Third Party Liability?", ["Yes", "No"]);
-const limit: QuoteModalField = {
-  ...select("liabilityLimit", "Limit of Liability", LIABILITY_LIMITS, "Select a Limit"),
-  showIf: { key: "liability", equals: "Yes" },
-};
+const terrorism = extra("terrorism", "Terrorism", "Loss or damage caused by terrorism");
+const liability: QuoteModalField = (() => {
+  const card = extra("liability", "Third Party Liability", "Injury or damage to people outside the project");
+  return {
+    ...card, prefix: undefined, amountWords: undefined, maxLength: undefined, options: LIABILITY_LIMITS, placeholder: "Select a Limit",
+    addon: { ...card.addon!, imageSrc: "/media/engineering/product-icon.svg", amountLabel: "Limit of Liability" },
+  };
+})();
+terrorism.addon!.imageSrc = "/media/engineering/product-icon.svg";
 const surrounding = extra("surrounding", "Surrounding Property", "Damage to property near the construction site");
 const plant = extra("plant", "Plant & Machinery", "Equipment being used at the construction site");
 
@@ -44,9 +47,9 @@ const coverStep = (key: string, label: string, extras: QuoteModalField[]): Engin
       key, label, mandatory: true, control: "text", value: "", prefix: "₹", placeholder: "Amount in Rupees",
       inputMode: "numeric", maxLength: 13, amountWords: WORDS, status: "empty",
     },
-    terrorism, liability, limit, ...extras,
+    terrorism, liability, ...extras,
   ],
-  demo: { [key]: "1,00,00,000", terrorism: "Yes", liability: "No" },
+  demo: { [key]: "1,00,00,000", terrorism: "1,00,00,000", terrorismOn: "1" },
 });
 
 export const ENGINEERING_STEPS: Record<EngineeringId, EngineeringStep[]> = {
