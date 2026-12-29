@@ -1,0 +1,257 @@
+.cardContainer {
+  background: var(--secondaryLightLinearBg);
+  padding: 20px 30px;
+  border: 1px solid var(--secondaryDarkBorder);
+  border-radius: 8px;
+  transition: all ease-in 0.5s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  max-width: 590px;
+  min-height: 590px;
+  max-height: 590px;
+  margin: auto;
+}
+
+.cardContainer:hover {
+  /* background: linear-gradient(248.4deg, var(--muteDarkBg) 7.35%, var(--muteExtraLightBg) 37.54%); */
+}
+
+.riskCardTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 31.2px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 115%;
+}
+
+.riskCardDescription {
+  font-size: 16px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  min-height: 72px;
+}
+
+.animation {
+  opacity: 0;
+  transition: all ease-in 0.3s;
+  position: relative;
+  top: 10px;
+}
+
+.animation>b {
+  font-weight: 600;
+}
+
+.cardContainer:hover .animation {
+  opacity: 1;
+  top: 0px;
+}
+
+.header {
+  border-bottom: 1px solid var(--muteBorder);
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}
+
+.secondary {
+  border: 1px solid var(--primaryLightBorder) !important;
+  background: var(--primaryLightLinearBg);
+}
+
+.secondary .header {
+  border-bottom: 1px solid var(--primaryLightBorder);
+}
+
+.riskPointGroup {
+  display: flex;
+  /* gap: 24px; */
+  flex-direction: column;
+  min-height: 276px;
+}
+
+.point {
+  display: flex;
+  gap: 8px;
+}
+
+.point>svg {
+  margin-top: 3px;
+}
+
+.pointData {
+  position: relative;
+  width: 100%;
+}
+
+.pointData::after {
+  background-image: url("https://images.bimakavach.com/v3/dotedBlueLine.svg");
+  background-repeat: repeat-y;
+  background-size: 3px;
+  content: "";
+  width: 3px;
+  position: absolute;
+  left: -19px;
+  top: 27px;
+  bottom: 0;
+  transition: all ease-in 0.3s;
+  /* border: 0.25pt dashed var(--secondaryLightBorder); */
+}
+
+.secondaryPointData::after {
+  background-image: url("https://images.bimakavach.com/v3/dotedGreenLine.svg");
+  /* border: 0.25pt dashed var(--greenBorder) !important; */
+}
+
+.violetPointData::after {
+  background-image: url("https://images.bimakavach.com/v3/dotedVioletLine.svg");
+  /* border: 0.25pt dashed var(--violetBorder) !important; */
+}
+
+.point:last-child .pointData::after {
+  display: none;
+}
+
+.pointData>h4 {
+  font-size: 20px;
+  color: var(--blackText);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  margin: 0 0 8px 0;
+}
+
+.pointData>p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayText);
+  height: 0;
+  transition: all ease-in 0.3s;
+  margin-bottom: 12px;
+}
+
+.descriptionDefaultStyle {
+  height: auto !important;
+}
+
+.cardContainer:hover .pointData>p {
+  height: 48px;
+}
+
+.bottomContainer {
+  border-top: 1px solid var(--muteBorder);
+  padding-top: 30px;
+}
+
+.secondary .bottomContainer {
+  border-top: 1px solid var(--primaryBorder) !important;
+}
+
+.bottomContainer>p {
+  font-size: 12px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 20.4px;
+  letter-spacing: -0.04em;
+  text-align: left;
+  font-stretch: 100%;
+  max-width: 206px;
+}
+
+.image {
+  position: absolute;
+  right: 0;
+  bottom: -90px;
+  transition: all ease-in 0.4s;
+}
+
+.cardContainer:hover .image {
+  bottom: 0;
+}
+
+@media (min-width: 991px) and (max-width: 1299px) {
+  .cardContainer {
+    padding: 20px;
+  }
+
+  .pointData>h4 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .pointData>p {
+    font-size: 15px;
+    line-height: 20px;
+    margin-bottom: 10px;
+  }
+
+  .image {
+    right: -20px;
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+  .riskCardTitle {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .pointData>h4,
+  .riskCardDescription {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .pointData>p {
+    font-size: 14px;
+    line-height: 24px;
+    height: auto;
+  }
+
+  .animation {
+    opacity: 1;
+    top: 0px;
+  }
+
+  .riskPointGroup {
+    min-height: auto;
+  }
+
+  .bottomContainer {
+    padding-top: 20px;
+  }
+
+  .bottomContainer>p {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .image {
+    display: none;
+  }
+
+  .cardContainer {
+    min-height: auto;
+    max-height: inherit;
+    padding: 36px 18px;
+  }
+
+  .bottomContainer>button {
+    width: 100% !important;
+    text-align: center;
+  }
+}

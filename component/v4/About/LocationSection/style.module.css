@@ -1,0 +1,404 @@
+.section {
+  background: #ffffff;
+  padding: 80px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── Heading block ── */
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding-bottom: 48px;
+}
+
+.heading {
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.56px;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.headingItalic {
+  font-style: italic;
+  color: #4100cf;
+}
+
+.body {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1c1c1c;
+  margin: 0;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* ── 532px carousel zone — all children absolutely positioned ── */
+.carouselSection {
+  position: relative;
+  height: 532px;
+  overflow: hidden;
+}
+
+/* City cards — centered horizontally, bottom edge at marquee top */
+.cards {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1;
+}
+
+/* Width-based sizing so cards can collapse (width -> 0) and grow smoothly.
+   Margins (not flex gap) give the spacing, so a collapsed card leaves none. */
+.card {
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  margin: 0 6px;
+  background: transparent;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.5s ease,
+              margin 0.5s ease;
+}
+
+.cardImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardActive {
+  width: 460px;
+}
+
+.cardInactive {
+  width: 120px;
+  opacity: 0.8;
+}
+
+.cardInactive:hover {
+  opacity: 1;
+}
+
+/* Collapsed (hidden) card — takes no space, used while it wraps to the
+   other end of the row. */
+.cardHidden {
+  width: 0;
+  opacity: 0;
+  margin: 0;
+}
+
+/* Applied for one frame while a collapsed card is moved to the other end,
+   so the reposition doesn't tween. */
+.cardNoTrans {
+  transition: none;
+}
+
+/* ── City info panel — top right ── */
+.cityInfo {
+  position: absolute;
+  top: 42px;
+  right: 40px;
+  width: 356px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
+}
+
+.cityTagline {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.cityAddress {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #7e838b;
+  margin: 0;
+}
+
+/* ── Navigation arrows — row inside cityInfo panel ── */
+.arrowRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+}
+
+.arrowBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.arrowBtn:hover {
+  opacity: 0.7;
+}
+
+/* ── City marquee — pinned to bottom of the 532px zone ── */
+.marqueeOuter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background-color: #4011cf;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  animation: cityScroll 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes cityScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.divider {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.word {
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.fadeLeft,
+.fadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 192px;
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(270deg, rgba(64, 17, 207, 0) 0%, rgba(64, 17, 207, 1) 100%);
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(90deg, rgba(64, 17, 207, 0) 0%, rgba(64, 17, 207, 1) 100%);
+}
+
+/* ── Bottom text — outside the 532px zone ── */
+.bottomText {
+  display: flex;
+  justify-content: center;
+  padding: 0 40px 80px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .heading { font-size: 44px; }
+  .body    { font-size: 22px; }
+  .cardActive   { width: 340px; }
+  .cardInactive { width: 90px; }
+  .cityInfo { width: 280px; right: 24px; }
+  .carouselSection { height: 420px; }
+}
+
+@media (max-width: 991px) {
+  .carouselSection { height: auto; min-height: 360px; overflow: visible; }
+  .cards {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .cityInfo {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto 16px;
+  }
+  .marqueeOuter {
+    position: relative;
+    bottom: auto;
+  }
+  .cardActive { width: 280px; }
+}
+
+@media (max-width: 767px) {
+  /* Mobile per Figma 1005:27865 */
+  .section {
+    padding: 40px 12px 48px;
+    gap: 32px;
+  }
+
+  .inner {
+    padding: 0;
+    gap: 12px;
+  }
+
+  .heading {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.36px;
+  }
+
+  .body {
+    font-size: 24px;
+    line-height: 1.5;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  /* Re-order so cityInfo is on top, then active card image, then marquee */
+  .carouselSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .cityInfo {
+    position: relative;
+    order: 2;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 356px;
+    align-items: center;
+    text-align: center;
+    margin: 16px auto 0;
+  }
+
+  .cityTagline {
+    font-size: 20px;
+    line-height: 1.2;
+    color: #000000;
+    text-align: center;
+  }
+
+  .cityAddress {
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .arrowRow {
+    gap: 13px;
+    margin-top: 4px;
+    justify-content: center;
+  }
+
+  /* Smaller 32px buttons per Figma — no CSS border, SVG rect provides it */
+  .arrowBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+  }
+
+  .arrowBtn svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Single image card — hide inactive */
+  .cards {
+    position: relative;
+    order: 1;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .cardInactive {
+    display: none;
+  }
+
+  .cardActive {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .cardActive .cardImg {
+    width: 100%;
+    max-width: 364px;
+  }
+
+  /* Marquee at bottom */
+  .marqueeOuter {
+    order: 1;
+    position: relative;
+    bottom: auto;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  .fadeLeft,
+  .fadeRight {
+    width: 80px;
+  }
+
+  .bottomText {
+    padding: 0 0 0;
+  }
+}

@@ -1,0 +1,203 @@
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  list-style: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-success-border);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-success-subtle), var(--color-card));
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-label-primary);
+}
+
+.pill[data-state="active"] {
+  border-color: var(--color-brand-primary-border);
+  background: linear-gradient(180deg, var(--color-brand-primary-subtle), var(--color-card));
+}
+
+.pill[data-state="pending"] {
+  border-color: var(--color-border-subtle);
+  background: var(--color-card-sunken);
+  color: var(--color-label-tertiary);
+}
+
+.tick {
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  margin: 1px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--color-brand-primary);
+  box-shadow: 0 0 0 2px var(--color-brand-primary-subtle-bold);
+}
+
+.dot[data-state="pending"] {
+  background: var(--color-label-tertiary);
+  opacity: 0.56;
+  box-shadow: none;
+}
+
+
+.list {
+  display: grid;
+  /* min() keeps the column from overflowing narrow screens. */
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  column-gap: var(--spacing-32);
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.label {
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.2;
+  color: var(--color-label-primary);
+}
+
+.step[data-state="pending"] .label {
+  color: var(--color-label-tertiary);
+}
+
+.row {
+  display: flex;
+  align-self: stretch;
+}
+
+.gutter {
+  display: flex;
+  flex-shrink: 0;
+  width: 28px;
+  padding: var(--spacing-8) 0 var(--spacing-8) 13px;
+}
+
+.line {
+  width: 0;
+  border-left: 1px dashed var(--color-border-subtle);
+  transform-origin: top;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding: var(--spacing-16) 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-12);
+}
+
+.title {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.2;
+  color: var(--color-label-primary);
+}
+
+.copy {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.35;
+  color: var(--color-label-secondary);
+}
+
+/* Highlighted values in the copy look like plain text. */
+.copy :global(mark) {
+  background: none;
+  color: inherit;
+}
+
+.copy :global(u) {
+  color: var(--color-brand-primary);
+  text-underline-offset: 2px;
+}
+
+.step[data-state="pending"] .title,
+.step[data-state="pending"] .copy {
+  color: var(--color-label-tertiary);
+}
+
+.step[data-state="pending"] .copy {
+  opacity: 0.6;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  padding: var(--spacing-10) 14px;
+  border: var(--border-hairline) solid var(--color-brand-primary);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--color-brand-primary-subtle);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.action:disabled {
+  border-color: var(--color-border-subtle);
+  background: var(--color-card-sunken);
+  color: var(--color-label-tertiary);
+  cursor: not-allowed;
+}
+
+/* Phones: all four pills fit on one line; their size scales with the row width. */
+@media (max-width: 999px) {
+  .steps {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    gap: min(var(--spacing-16), 3cqi);
+  }
+  .pill {
+    gap: 0.3em;
+    padding: 0.45em 0.55em;
+    font-size: min(var(--font-size-100), 3.3cqi);
+  }
+  .tick {
+    width: 1em;
+    height: 1em;
+  }
+  .dot {
+    width: 0.72em;
+    height: 0.72em;
+    margin: 0.14em;
+  }
+}

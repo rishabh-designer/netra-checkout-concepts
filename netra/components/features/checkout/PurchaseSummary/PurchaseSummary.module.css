@@ -1,0 +1,582 @@
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  width: 100%;
+  max-width: 449px;
+}
+
+/* The top tint and ikkat rule follow the chosen quote: green for Immediate Purchase. */
+.card {
+  --summary-tint: var(--color-brand-primary-subtle);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24) var(--spacing-20);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: linear-gradient(
+    184.36deg,
+    var(--summary-tint) 1.04%,
+    var(--color-card) 5.65%,
+    var(--color-card) 80.04%,
+    var(--summary-foot, var(--color-brand-primary-subtle)) 94.92%
+  );
+}
+
+/* Paid = the success page. */
+.card[data-paid] {
+  padding: var(--spacing-20) var(--spacing-16);
+  /* A faint tint of the payment status (green paid, orange pending, red failed). */
+  --summary-foot: color-mix(in srgb, var(--status-subtle, var(--color-success-subtle)) 40%, var(--color-card));
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.detailsFold {
+  overflow: hidden;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.company {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-secondary);
+}
+
+.tag {
+  background: var(--color-card);
+}
+
+.pills {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+}
+
+.headStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.rule {
+  padding: 0;
+}
+
+.card[data-tone="immediate"] {
+  --summary-tint: var(--color-success-subtle);
+}
+
+
+.product {
+  position: relative;
+}
+
+.productName {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-400);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+
+/* Crops the 100px icon to its top half. */
+.productIconCrop {
+  position: absolute;
+  top: 91px;
+  right: var(--spacing-20);
+  width: 100px;
+  height: 50px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.card[data-paid] .title {
+  font-size: var(--font-size-200);
+}
+
+.card[data-paid] .productName {
+  font-size: var(--font-size-300);
+}
+
+.product[data-paid] {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  border-bottom: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.product[data-paid] .productName {
+  align-self: flex-start;
+}
+
+.product[data-paid] .productIconCrop {
+  position: static;
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-right: var(--spacing-4);
+}
+
+.productIcon {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.insurer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: 68px;
+  padding: var(--spacing-8);
+  border-radius: var(--radius-8);
+  background: var(--color-brand-primary-subtle);
+}
+
+.logo {
+  width: 55px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.vr {
+  align-self: stretch;
+  width: var(--border-hairline);
+  margin: var(--spacing-8) 0;
+  background: var(--color-brand-primary-border);
+}
+
+.insurerName {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.2;
+  color: var(--color-label-primary);
+}
+
+.insurer[data-paid] {
+  min-height: 0;
+}
+
+.insurer[data-paid] .insurerName {
+  order: -1;
+  flex: 1;
+  min-width: 0;
+}
+
+.insurer[data-paid] .vr {
+  align-self: center;
+  height: 36px;
+  margin: 0;
+}
+
+.insurer[data-paid] .logo {
+  order: 1;
+}
+
+.info {
+  position: absolute;
+  top: var(--spacing-8);
+  right: var(--spacing-8);
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-12);
+}
+
+.priceHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.priceTitle {
+  font-size: var(--font-size-200);
+  font-weight: 650;
+  letter-spacing: var(--track-650);
+  line-height: 1.2;
+  color: var(--color-brand-primary);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.row dt {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+.row dd {
+  margin: 0;
+  font-size: var(--font-size-300);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-primary);
+}
+
+/* The divider sits midway in the row gap (pull up 12, pad 12), so spacing stays even. */
+.row[data-total] {
+  margin-top: calc(-1 * var(--spacing-12));
+  padding-top: var(--spacing-12);
+  border-top: var(--border-hairline) solid var(--color-brand-primary-border);
+}
+
+.row[data-total] dt {
+  color: var(--color-label-primary);
+}
+
+.row[data-total] dd {
+  font-weight: 700;
+  letter-spacing: var(--track-700);
+  color: var(--color-brand-primary);
+}
+
+.coverages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-info-border);
+  border-radius: var(--radius-12);
+  background: linear-gradient(127deg, var(--color-info-subtle) 0%, var(--color-card) 12%, var(--color-card) 88%, var(--color-info-subtle) 100%);
+}
+
+.coveragesPill {
+  padding: var(--spacing-4) var(--spacing-6);
+  border: var(--border-hairline) solid var(--color-info-border);
+  border-radius: var(--radius-8);
+  background: var(--color-info-subtle);
+  color: var(--color-info-fill);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+}
+
+.coveragesHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  align-self: stretch;
+}
+
+.coveragesRule {
+  align-self: stretch;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+
+
+.coverageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  list-style: none;
+}
+
+.coverage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-6);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.paid {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.paidTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-8);
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+}
+
+.invoice {
+  padding: var(--spacing-8) var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  color: var(--color-label-primary);
+  font-family: inherit;
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.2;
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.invoice:hover {
+  border-color: var(--color-label-tertiary);
+}
+
+.invoice:focus-visible {
+  outline: 2px solid var(--color-brand-primary); /* brand colour for 3:1 contrast on white */
+  outline-offset: 2px;
+}
+
+.paidAmount {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-xl);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+  /* Set per payment status by the page: green paid, grey pending or failed. */
+  color: var(--paid-ink, var(--color-success-text));
+}
+
+.paidLabel {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  /* Set per payment status by the page: orange pending, red failed. */
+  color: var(--paid-label-ink, var(--color-label-secondary));
+  white-space: nowrap;
+}
+
+/* Slow rotating border beam (transform-only, so it stays cheap to animate). */
+.beam {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-24);
+  isolation: isolate;
+}
+
+.beamRing,
+.beamGlow {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beamRing {
+  inset: 0;
+  z-index: 2;
+  padding: var(--border-hairline);
+  border-radius: var(--radius-24);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.beamGlow {
+  inset: -2px;
+  z-index: 0;
+  border-radius: calc(var(--radius-24) + 2px);
+  filter: blur(10px);
+  opacity: 0.55;
+}
+
+.beamSpin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1400px;
+  height: 1400px;
+  background: conic-gradient(
+    transparent 0% 62%,
+    var(--color-brand-primary-subtle-bold) 72%,
+    var(--color-brand-primary-border) 82%,
+    color-mix(in srgb, var(--color-brand-primary) 45%, var(--color-brand-primary-border)) 90%,
+    transparent 97% 100%
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: summary-beam 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes summary-beam {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamSpin {
+    animation: none;
+    background: var(--color-brand-primary-border);
+  }
+  .beamRing {
+    opacity: 0.5;
+  }
+  .beamGlow {
+    opacity: 0.2;
+  }
+}
+
+/* Compact: checkout's mobile footer. */
+.card[data-compact] {
+  padding: var(--spacing-12);
+  border-radius: var(--radius-16);
+}
+
+.card[data-compact] .title {
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.card[data-compact] .product {
+  z-index: 0;
+}
+
+.card[data-compact] .productName {
+  font-size: var(--font-size-300);
+}
+
+.card[data-compact] .productIconCrop {
+  top: 7px;
+  right: 0;
+  bottom: calc(-1 * var(--spacing-16));
+  width: 97.5px;
+  height: auto;
+  z-index: -1;
+}
+
+.card[data-compact] .productIcon {
+  width: 97.5px;
+  height: 97.5px;
+}
+
+.card[data-compact] .insurer {
+  z-index: 1;
+  min-height: 0;
+  padding: var(--spacing-16);
+}
+
+.card[data-compact] .logo {
+  width: 43px;
+  height: 28px;
+}
+
+.card[data-compact] .vr {
+  margin: var(--spacing-4) 0;
+}
+
+.card[data-compact] .insurerName {
+  font-size: var(--font-size-75);
+}
+
+.card[data-compact] .prices {
+  gap: var(--spacing-16);
+  padding: var(--spacing-12);
+}
+
+.card[data-compact] .priceTitle {
+  font-size: var(--font-size-100);
+  line-height: 1;
+}
+
+.card[data-compact] .rows {
+  gap: 20px;
+}
+
+.card[data-compact] .row dt {
+  font-size: var(--font-size-75);
+}
+
+.card[data-compact] .row[data-total] {
+  margin-top: 0;
+  padding-top: 20px;
+}
+
+.beam[data-compact],
+.beam[data-compact] .beamRing {
+  border-radius: var(--radius-16);
+}
+
+.beam[data-compact] .beamGlow {
+  border-radius: calc(var(--radius-16) + 2px);
+}
+
+@media (max-width: 999px) {
+  .paidAmount {
+    font-size: var(--font-size-heading-lg);
+    letter-spacing: -0.01em;
+  }
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}

@@ -1,0 +1,59 @@
+.reviewInfoCard {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-around;
+    gap: 24px;
+}
+
+.reviewInfoCol {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+}
+
+.reviewInfoCol i {
+    color: var(--secondaryText);
+}
+
+.reviewInfoCol p {
+    font-size: 14px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .reviewInfoCard {
+        padding: 16px;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .reviewInfoCol {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .reviewInfoCol i svg {
+        width: 40px;
+    }
+
+    .reviewInfoCol p {
+        font-size: 14px;
+        line-height: 20px;
+        text-align: left;
+    }
+
+    .reviewInfoCol p br {
+        display: none;
+    }
+}

@@ -1,0 +1,120 @@
+.pymntTalkExprtCol {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+}
+
+.pymntTalkExprtHdr {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pymntTalkExprtTtl {
+    display: flex;
+    flex-direction: column;
+}
+
+.pymntTalkExprtTtl span {
+    background-color: var(--secondaryBg);
+    font-size: 14px;
+    color: var(--primaryText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    padding: 6px 12px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.pymntTalkExprtTtl h3 {
+    font-size: 24px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 20px 0 0 0;
+}
+
+.pymntTalkExprtTtl p {
+    font-size: 14px;
+    color: var(--grayExtraLightText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntTalkExprtIcon {
+    position: relative;
+    background-color: var(--primaryLightBg);
+    width: 80px;
+    min-width: 80px;
+    height: 80px;
+    border: 1px solid var(--secondaryBorder);
+    border-radius: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.pymntTalkExprtIcon span {
+    position: absolute;
+    color: var(--primaryText);
+}
+
+.starIcon1 {
+    left: 6px;
+    top: 0;
+}
+
+.starIcon2 {
+    right: 0;
+    bottom: 10px;
+}
+
+.pymntTalkExprtIcon span svg {
+    width: 9px;
+    height: 8px;
+}
+
+.pymntTalkExprtIcon i {
+    width: 52px;
+    height: 52px;
+    border-radius: 52px;
+    overflow: hidden;
+}
+
+.pymntTalkExprtInfo {
+    margin-top: 12px;
+}
+
+.pymntTalkExprtInfo p {
+    font-size: 14px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntTalkExprtBtn {
+    margin-top: 20px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {}
+
+@media (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+    .pymntTalkExprtCol {
+        padding: 16px;
+    }
+}

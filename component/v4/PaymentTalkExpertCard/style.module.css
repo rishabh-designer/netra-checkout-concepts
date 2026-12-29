@@ -1,0 +1,132 @@
+.pymntTalkExprtCol {
+  position: relative;
+  background: linear-gradient(180deg, #F4F1FF 0%, #FFFFFF 22%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 20px;
+  border: 1px solid #D1C6FF;
+  border-radius: 16px;
+  height: 100%;
+}
+
+.paymentExprtHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* ── Badge ── */
+.pymntTalkExprtBadge {
+  background-color: #FFF6ED;
+  border: 1px solid #FFD2A8;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: "Anek Latin", sans-serif;
+  font-size: clamp(10px , 2vw, 14px);
+  font-weight: 500;
+  line-height: 150%;
+  color: #FF7700;
+  white-space: nowrap;
+}
+
+/* ── Info block ── */
+.pymntTalkExprtInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pymntTalkExprtIcon {
+  position: relative;
+  background-color: #FFF8E6;
+  width: 80px;
+  min-width: 80px;
+  height: 80px;
+  border: 1px solid #0E2B72;
+  border-radius: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pymntTalkExprtIcon::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  background-color: #FFB400;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.pymntTalkExprtIcon span {
+  position: absolute;
+  color: #FFB400;
+  z-index: 2;
+}
+
+.starIcon1 {
+  left: 6px;
+  top: 0;
+}
+
+.starIcon2 {
+  right: 0;
+  bottom: 10px;
+}
+
+.pymntTalkExprtIcon span svg {
+  width: 9px;
+  height: 8px;
+}
+
+.pymntTalkExprtIcon i {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 52px;
+  overflow: hidden;
+}
+
+/* ── Text ── */
+.pymntTalkExprtText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pymntTalkExprtName {
+  color: #4100CF;
+}
+
+.pymntTalkExprtDesc {
+  color: #9082B3;
+  line-height: 170% !important;
+}
+
+/* ── Button ── */
+.pymntTalkExprtBtn {
+  text-align: right;
+}
+
+.pymntTalkExprtBtn a {
+  display: inline-block;
+}
+
+.pymntTalkExprtBtn button {
+  padding: 0 16px;
+  gap: 16px;
+  border-radius: 12px;
+  min-height: 44px !important;
+  border-color: #D1C6FF !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover — brand purple outline + glow */
+.pymntTalkExprtBtn button:hover,
+.pymntTalkExprtBtn button:focus {
+  border-color: #4100CF !important;
+  box-shadow: 0 0 16px 0 rgba(65, 0, 207, 0.24) !important;
+}

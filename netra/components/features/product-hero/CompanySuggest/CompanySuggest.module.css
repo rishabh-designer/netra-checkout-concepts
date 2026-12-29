@@ -1,0 +1,106 @@
+/* Dropdown under the company-name field; positioned by the parent wrapper. */
+.list {
+  position: absolute;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--spacing-8);
+  list-style: none;
+  background: var(--color-card);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-raised);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  min-height: 48px;
+  padding: 0 var(--spacing-16);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-secondary);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.option[data-active] {
+  background: var(--color-card-sunken);
+}
+
+/* The "No Result" row can't be selected; only its link is clickable. */
+.option[data-kind="new"] {
+  background: var(--color-card-sunken);
+  cursor: default;
+}
+
+.newLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-info);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+
+.option[data-kind="record"] {
+  padding: var(--spacing-16);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+  line-height: 1;
+}
+
+.label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.registered {
+  overflow: hidden;
+  font-size: var(--font-size-75);
+  color: var(--color-label-tertiary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.registeredLabel {
+  color: var(--color-label-placeholder);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16);
+}
+
+.dividerLabel {
+  flex-shrink: 0;
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+.dividerLine {
+  flex: 1;
+  height: 0;
+  border-top: var(--border-hairline) solid var(--color-divider);
+}

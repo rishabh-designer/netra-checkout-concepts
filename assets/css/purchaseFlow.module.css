@@ -1,0 +1,250 @@
+.purchaseFlowBlock {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+}
+
+.shieldRotateIcon {
+    position: absolute;
+    width: 100%;
+    height: 260px;
+    right: -180px;
+    bottom: -100px;
+    opacity: 0.2;
+    transition: all .4s ease 0s;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shieldRotateIcon:before {
+    background-image: url("https://images.bimakavach.com/v4/icons/shieldPrimaryLargeText.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    width: 390px;
+    height: 390px;
+    transition: all 5s ease 0s;
+    animation: rotate 15s linear infinite;
+    z-index: -1;
+}
+
+.shieldRotateIcon::after {
+    background-image: url("https://images.bimakavach.com/v4/icons/shieldPrimaryLargeShadow.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    position: absolute;
+    content: "";
+    left: 57px;
+    top: 57px;
+    width: 270px;
+    height: 270px;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg)
+    }
+
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+.shieldRotateIcon i {
+    position: absolute;
+    left: 190px;
+    top: 190px;
+    width: 140px;
+    height: auto;
+    transform: translate(-50%, -50%);
+    transition: all .8s ease 0s;
+}
+
+.purchaseFlowRow {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    z-index: 1;
+}
+
+.purchaseFlowBlock :global(.container) {
+    /* padding-left: 0; */
+    /* padding-right: 0; */
+}
+
+.purchaseFlowLeft {
+    background: var(--background-brand-brand-primary-subtle, #F4F1FF);
+    width: 100%;
+    padding: 96px 60px 0 clamp(24px, 6vw, 120px);
+    border-right: 1px solid var(--surface-border-300-primary, #CDD8F0);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.purchaseFlowTitle {
+    font-family: var(--type-system-font-family-Regular-latin, "Anek Latin");
+    font-size: 28px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 120%;
+    letter-spacing: -0.28px;
+    color: #4100CF;
+    font-feature-settings: 'dlig' on;
+}
+
+.kozamRow {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    margin-top: auto;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.kozam {
+    position: absolute;
+    width: 581px;
+    height: 581px;
+    top: 0;
+    opacity: 0.7;
+}
+
+.kozamLeft  { left:  -291px; }
+.kozamRight { right: -291px; }
+
+.purchaseFlowContent {
+    flex: 1;
+    padding: 8px;
+}
+
+.purchaseFlowLeftFtr {
+    margin-right: -60px;
+    margin-left: -60px;
+}
+
+.purchaseFlowHdrFixed {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--muteExtraLightBg);
+}
+
+/* Backward compatible alias */
+.purchaseFlowHdrSticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--muteExtraLightBg);
+}
+
+.purchaseFlowRight {
+    padding: 128px clamp(24px, 6vw, 120px) 78px 60px;
+}
+
+.summaryCardWrap {
+    position: relative;
+}
+
+.summaryCardTop {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 1299px) {
+    .purchaseFlowLeft {
+        padding: 96px 48px 0 48px;
+    }
+
+    .purchaseFlowLeftFtr {
+        margin-right: -48px;
+        margin-left: -48px;
+    }
+
+    .purchaseFlowRight {
+        width: 406px;
+        min-width: 406px;
+        padding: 96px 0 78px 48px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .purchaseFlowLeft {
+        padding: 96px 36px 0 36px;
+    }
+
+    .purchaseFlowLeftFtr {
+        margin-right: -36px;
+        margin-left: -36px;
+    }
+
+    .purchaseFlowRight {
+        width: 360px;
+        min-width: 360px;
+        padding: 96px 0 60px 36px;
+    }
+}
+
+@media (max-width: 991px) {
+    .purchaseFlowOuter {
+        padding-bottom: 160px;
+    }
+
+    .purchaseFlowBlock {
+        background: #ffffff;
+    }
+
+    .shieldRotateIcon {
+        display: none;
+    }
+
+    .purchaseFlowRow {
+        grid-template-columns: 1fr;
+    }
+
+    .purchaseFlowLeft {
+        background-color: transparent;
+        padding: 24px 0 0;
+        border-right: 0;
+        min-height: auto;
+    }
+
+    .purchaseFlowLeftFtr {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .purchaseFlowRight {
+        padding: 0;
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .purchaseFlowOuter {
+        padding-top: 16px;
+    }
+
+    .purchaseFlowLeft {
+        padding-top: 70px;
+    }
+
+    .purchaseFlowHdr {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+        margin: 0 -12px;
+        border-bottom: 1px solid #0E2B7229;
+    }
+}

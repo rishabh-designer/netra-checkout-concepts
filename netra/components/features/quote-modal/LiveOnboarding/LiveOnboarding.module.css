@@ -1,0 +1,125 @@
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* L1 questions inside the onboarding modal. The rules on classic class names
+   only affect the classic islands (fire, machinery, file questions). */
+.questions {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  font-family: var(--font-body);
+}
+
+.questions :global(#L1QuestionForm) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.questions [class*="_cmmnFrmBdy__"],
+.questions [class*="_commonForm__"] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The email after the questions stacks right under them: the form doesn't stretch to push it to the bottom. */
+.questions[data-email-after] :global(#L1QuestionForm),
+.questions[data-email-after] [class*="_cmmnFrmBdy__"],
+.questions[data-email-after] [class*="_commonForm__"] {
+  flex: none;
+  min-height: 0;
+}
+
+.questions [class*="_fieldLabel__"] {
+  margin: 0;
+  padding: var(--spacing-12) var(--spacing-8);
+}
+
+.questions [class*="_labelText__"] {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-basic);
+}
+
+.questions [class*="_required__"] {
+  color: var(--color-error);
+}
+
+.questions [class*="_fieldGroup__"] {
+  margin: 0 0 var(--spacing-16);
+}
+
+.questions [class*="_chipsRow__"] {
+  gap: var(--spacing-8);
+}
+
+.questions [class*="_chip__"] label {
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-8) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-input-stroke);
+  background: var(--color-card);
+  font-family: var(--font-body);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.2;
+  color: var(--color-label-basic);
+}
+
+.questions [class*="_chip__"] label:hover {
+  border-color: var(--color-brand-primary);
+  color: var(--color-label-primary);
+}
+
+.questions [class*="_chipActive__"] label {
+  border-color: var(--color-brand-primary) !important;
+  background: var(--color-brand-primary) !important;
+  color: var(--color-label-inverse) !important;
+}
+
+.questions :global(.select-search-input) {
+  font-family: var(--font-body);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+/* Fields fade in one after another. Fill mode is `backwards` on purpose: keeping
+   transform/filter after the animation would make the field below paint over
+   an open option list. */
+.questions [data-field] {
+  animation: field-in 240ms var(--ease-out) backwards;
+}
+
+.questions [data-field]:nth-child(2) { animation-delay: 40ms; }
+.questions [data-field]:nth-child(3) { animation-delay: 80ms; }
+.questions [data-field]:nth-child(4) { animation-delay: 120ms; }
+.questions [data-field]:nth-child(5) { animation-delay: 160ms; }
+.questions [data-field]:nth-child(n + 6) { animation-delay: 200ms; }
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questions [data-field] {
+    animation: none;
+  }
+}

@@ -1,0 +1,103 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-height: 24px;
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: 1000px;
+  corner-shape: round;
+  background: linear-gradient(to bottom, var(--color-card), var(--color-brand-primary-subtle));
+}
+
+.pill[data-state="done"] {
+  border-color: var(--color-success-border);
+  background: linear-gradient(to bottom, var(--color-card), var(--color-success-subtle));
+}
+
+.pill[data-state="upcoming"] {
+  border-color: var(--color-divider);
+  background: linear-gradient(to bottom, var(--color-card-sunken), var(--color-card-recessed));
+}
+
+.glyph {
+  display: inline-flex;
+}
+
+.label {
+  display: inline-block;
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--track-500);
+  white-space: nowrap;
+  color: var(--color-label-secondary);
+}
+
+.pill[data-state="current"] .label,
+.pill[data-state="done"] .label {
+  font-size: var(--font-size-100);
+}
+
+.pill[data-state="current"] .label {
+  color: var(--color-label-primary);
+}
+
+.pill[data-state="upcoming"] .label {
+  color: var(--color-label-disabled);
+}
+
+.ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border: 0.533px solid var(--color-success-border);
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.dot {
+  flex-shrink: 0;
+}
+
+.dot[data-state="current"] rect {
+  stroke: var(--color-brand-primary-border);
+}
+
+.dot[data-state="current"] circle {
+  fill: var(--color-brand-primary);
+}
+
+.dot[data-state="upcoming"] rect {
+  stroke: var(--color-input-stroke);
+}
+
+.dot[data-state="upcoming"] circle {
+  fill: var(--color-input-stroke);
+}
+
+@media (max-width: 999px) {
+  .pill[data-compact] {
+    gap: 3px;
+    padding: var(--spacing-6);
+  }
+  .pill[data-compact] .label {
+    font-size: var(--font-size-50);
+  }
+  .pill[data-compact][data-state="current"] .label,
+  .pill[data-compact][data-state="done"] .label {
+    font-size: var(--font-size-75);
+  }
+}
+
+@media (max-width: 374px) {
+  .pill[data-compact] {
+    padding: var(--spacing-6) var(--spacing-4);
+  }
+  .pill[data-compact][data-state="current"] .label,
+  .pill[data-compact][data-state="done"] .label {
+    font-size: var(--font-size-50);
+  }
+}

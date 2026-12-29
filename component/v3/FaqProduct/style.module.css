@@ -1,0 +1,329 @@
+.sectionContainer {
+  padding: 80px 0;
+}
+
+.faqHdngRght p {
+  font-size: 14px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 20.4px;
+  letter-spacing: -0.28px;
+  margin: 0;
+}
+
+.faqHdngBtns {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.lftBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 64px;
+  height: 100%;
+  position: sticky;
+  top: 100px;
+}
+
+.lftColHdng {
+  font-size: 18px;
+  color: #5A5F66;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: left;
+  font-stretch: 100%;
+  margin: 0 0 24px 0;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btnGroup+.btnGroup {
+  margin-top: 12px;
+}
+
+.btn {
+  background-color: var(--whiteBg);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--blackText1);
+  border: 1px solid #A9ACB199;
+  padding: 6px 12px;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+.btn.selected {
+  background-color: var(--secondaryBg);
+  color: var(--whiteBg);
+  border: 1px solid var(--secondaryBg);
+}
+
+.btn i {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn i span {
+  background-color: var(--greyBg);
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 8px;
+}
+
+.btn.selected i span {
+  display: none;
+}
+
+.btn i svg {
+  display: none;
+}
+
+.btn.selected i svg {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+}
+
+.btnTabGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-bottom: 1px solid var(--muteBorder);
+  justify-content: end;
+}
+
+.btnTab {
+  font-size: 20px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 46px;
+  letter-spacing: -0.28px;
+  font-stretch: 100%;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.btnTab.selected {
+  color: var(--secondaryText);
+  font-weight: 600;
+  border-color: var(--primaryBorder);
+}
+
+.faqTtl {
+  font-size: 28px;
+  color: var(--blackText1);
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0;
+  border-bottom: 1px solid var(--muteBorderNew3);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.faqAccordian {
+  min-height: 560px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-top: 1px solid var(--muteBorder);
+  margin-top: 14px;
+  padding: 14px;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--grayText);
+  font-weight: 600;
+  line-height: 20.4px;
+  letter-spacing: -0.28px;
+}
+
+.paginationBtn {
+  border: 1px solid var(--muteBorder);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.paginationBtn>svg {
+  width: 12px;
+  height: 12px;
+  color: var(--grayText);
+}
+
+@media (max-width: 1399px) {
+  .lftColHdng {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .faqAccordian {
+    min-height: 500px;
+  }
+
+  .btnTab {
+    font-size: 18px;
+    line-height: 44px;
+  }
+}
+
+@media (max-width: 1699px) {
+  .sectionContainer {
+    padding: 70px 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .lftBox {
+    padding: 32px 24px 210px 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .faqHdng h2,
+  .faqHdng p {
+    text-align: center;
+  }
+
+  .faqHdng h2 br {
+    display: none;
+  }
+
+  .faqHdngRght {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .faqHdngBtns {
+    justify-content: center;
+  }
+
+  .lftColHdng {
+    margin: 40px 0 24px 0;
+    text-align: center;
+  }
+
+  .faqTtl {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .askFaqBtm {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 991px) {
+  .faqSrch>h4 {
+    display: flex;
+  }
+
+  .faqSrchGrp {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 48px 0;
+  }
+
+  .faqHdng h2,
+  .faqHdng p {
+    text-align: center;
+  }
+
+  .faqHdngRght {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .faqHdngBtns {
+    flex-direction: column;
+  }
+
+  .lftBox {
+    background-image: inherit;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .lftBox h2 {
+    text-align: left;
+  }
+
+  .faqTtl {
+    font-size: 20px;
+    line-height: 24px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .askFaqBtm {
+    margin-top: 24px;
+  }
+
+  .askFaqBtn button {
+    width: 100% !important;
+  }
+
+  .btnTabGroup {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btnTab {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 40px;
+  }
+
+  .faqAccordian {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .btnTabGroup {
+    gap: 12px;
+  }
+
+  .btnTab {
+    font-size: 3.7vw;
+    font-weight: 600;
+    line-height: 36px;
+  }
+}

@@ -1,0 +1,125 @@
+/* On small screens this becomes display: contents so the stats can move below the media. */
+.column {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.heading {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-24);
+  padding: var(--spacing-24) var(--spacing-20) 0;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.eyebrow {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: calc(var(--track-600) + 0.01em);
+  text-transform: uppercase;
+  color: var(--color-label-primary);
+}
+
+.title {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: var(--font-size-display-xs);
+  font-style: italic;
+  line-height: 1;
+  color: var(--color-label-primary);
+  /* Wrap instead of overflowing into the media on narrow columns. */
+  text-wrap: balance;
+}
+
+/* The <br> in the title only applies when the heading is narrower than 800px. */
+.heading {
+  container-type: inline-size;
+}
+
+@container (min-width: 800px) {
+  .title br {
+    display: none;
+  }
+}
+
+.subtitle {
+  font-size: var(--font-size-300);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-muted-primary);
+}
+
+.trustSignals {
+  grid-area: stats;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  margin-top: var(--spacing-20);
+  padding: var(--spacing-24) var(--spacing-20);
+  border-radius: var(--radius-32);
+}
+
+.dividerLine {
+  width: 667px;
+  max-width: 100%;
+  height: var(--border-hairline);
+  background: var(--color-divider);
+  opacity: 0.5;
+}
+
+
+/* Below 1000px the heading and stats become separate grid areas. */
+@media (max-width: 999px) {
+  .column {
+    display: contents;
+  }
+
+  .title {
+    font-size: var(--font-size-display-sm);
+    white-space: normal;
+  }
+
+  .subtitle {
+    font-size: var(--font-size-200);
+  }
+
+  .heading {
+    padding: 0;
+  }
+
+  .trustSignals {
+    gap: var(--spacing-20);
+    margin-top: 0;
+    padding: 0 0 var(--spacing-24);
+  }
+
+  .dividerLine {
+    width: 100%;
+    margin-left: 0;
+  }
+
+}
+
+@media (max-width: 999px) {
+  .title {
+    font-size: var(--font-size-display-2xs);
+  }
+
+}

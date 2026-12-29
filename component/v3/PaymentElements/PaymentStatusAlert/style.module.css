@@ -1,0 +1,28 @@
+.pymntStsAlrtCol {
+    background-color: var(--lightBg);
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+
+.fill.pymntStsAlrtCol {
+    background-color: var(--primaryLightBg);
+    border-color: var(--primaryBorder);
+}
+
+.pymntStsAlrtCol i {
+    color: var(--primaryText);
+}
+
+.pymntStsAlrtCol p {
+    font-size: 16px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}

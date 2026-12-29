@@ -1,0 +1,36 @@
+.badgeTag {
+  background: var(--muteBg);
+  position: absolute;
+  font-size: 12px;
+  color: var(--secondaryLightText);
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.32px;
+  font-stretch: 100%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1.296px solid var(--muteDarkBorder);
+  border-radius: 1.12px 1.12px 1.12px 15.42px;
+  top: -1px;
+  right: -10px;
+}
+
+.badgeTag::before {
+  position: absolute;
+  content: "";
+  border-width: 9px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--secondaryMuteBorder);
+  right: -9px;
+  bottom: -9px;
+  z-index: -1;
+}
+
+@media (max-width: 767px) {
+  .badgeTag {
+    right: -4px;
+  }
+}

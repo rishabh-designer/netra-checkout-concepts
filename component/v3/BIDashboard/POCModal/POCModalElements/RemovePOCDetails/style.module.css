@@ -1,0 +1,34 @@
+.removePOCDetailCol>h3 {
+  line-height: 120%;
+  margin: 0;
+}
+
+.removePOCDetailCol>p {
+  line-height: 150%;
+  margin: 8px 0 0 0;
+}
+
+.removePOCDetailList {
+  margin-top: 20px;
+}
+
+.removePOCDetailItem+.removePOCDetailItem {
+  margin-top: 20px;
+}
+
+.removePOCDetailItem span {
+  color: #A9ACB199;
+  line-height: 150%;
+  display: block;
+}
+
+.removePOCDetailItem p {
+  line-height: 150%;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .removePOCDetailItem+.removePOCDetailItem {
+    margin-top: 12px;
+  }
+}

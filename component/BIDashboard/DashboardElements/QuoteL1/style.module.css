@@ -1,0 +1,220 @@
+.policyInfoCard {
+    background-color: var(--whiteBg);
+    padding: 20px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+}
+
+.policyInfoTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.policyActionBtn {
+    color: var(--grayText);
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--secondaryDarkBorder);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.policyInfoTtl {
+    margin-top: 12px;
+}
+
+.policyInfoTtl h4 {
+    font-size: 20px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.mblBadge {
+    margin-top: 12px;
+    display: none;
+}
+
+.policyInfoBody {
+    margin-top: 20px;
+}
+
+.policyInfoBody ul li+li {
+    margin-top: 8px;
+}
+
+.policyInfoBody ul li span {
+    font-size: 14px;
+    color: var(--grayExtraLightText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-block;
+}
+
+.policyInfoBody ul li p {
+    font-size: 16px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: -4px 0 0 0;
+}
+
+.policyInfoFtr {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+
+.policyOffcanvasDiv {
+    width: 500px;
+}
+
+.policyOffcanvasHeaderDiv {
+    position: relative;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.policyOffcanvasHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.policyOffcanvasHeader h3 {
+    font-size: 32px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasClose {
+    color: var(--grayText);
+    cursor: pointer;
+}
+
+.policyOffcanvasBodyDiv {
+    padding: 12px 32px 0 32px;
+    height: calc(100% - 236px);
+    flex-grow: inherit;
+}
+
+.policyOffcanvasBody {}
+
+.policyFormCard {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: max-content !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.policyFormBody {
+    margin: 0;
+}
+
+.policyFormProgress {
+    position: absolute;
+    left: 24px;
+    top: 76px;
+    right: 24px;
+}
+
+.policyFormBtns {
+    background-color: var(--whiteBg);
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    padding-bottom: 24px;
+    z-index: 9;
+}
+
+@media (max-width:1399px) {}
+
+@media (max-width:1199px) {}
+
+@media (max-width:991px) {
+    .policyActionBtn {
+        display: flex;
+    }
+
+    .policyInfoTtl,
+    .policyInfoBody,
+    .policyInfoFtr {
+        display: none;
+    }
+
+    .policyInfoCollapsedCard .policyInfoTtl,
+    .policyInfoCollapsedCard .policyInfoBody,
+    .policyInfoCollapsedCard .policyInfoFtr {
+        display: block;
+    }
+}
+
+@media (max-width:767px) {
+    .policyInfoCard {
+        padding: 12px 16px;
+    }
+
+    .policyInfoTtl {
+        padding-right: 0;
+    }
+
+    .mblBadge {
+        margin-top: 12px;
+        display: block;
+    }
+
+    .policyOffcanvasHeaderDiv {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .policyOffcanvasHeaderDiv h3 {
+        font-size: 22px;
+        line-height: 30px;
+    }
+
+    .policyOffcanvasBodyDiv {
+        padding: 12px 16px 0 16px;
+        height: calc(100% - 161px);
+    }
+
+    .policyFormProgress {
+        left: 16px;
+        top: 62px;
+        right: 16px;
+    }
+
+    .policyFormBtns {
+        left: 16px;
+        right: 16px;
+        padding-bottom: 16px;
+    }
+
+    .policyFormBtns hr {
+        margin-bottom: 16px !important;
+    }
+}

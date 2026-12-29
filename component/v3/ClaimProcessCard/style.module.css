@@ -1,0 +1,224 @@
+.claimPrcsCol+.claimPrcsCol {
+  margin-top: 40px;
+}
+
+.claimAccrdn {}
+
+.claimAccrdnItem {}
+
+.claimAccrdnHdr {}
+
+.claimAccrdnHdr button {
+  background-color: transparent !important;
+  position: relative;
+  font-size: 24px;
+  color: var(--grayText) !important;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  font-stretch: 110% !important;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--muteBorder) !important;
+  margin-bottom: 20px;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.claimAccrdnHdr button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23575757'%3e%3cpath fillRule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+  background-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.claimAccrdnBdy {
+  padding: 0;
+}
+
+.claimAccrdnInfo span {
+  font-size: 16px;
+  color: var(--secondaryLightText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  padding: 8px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--muteDarkBorder);
+  border-radius: 10px;
+}
+
+.claimAccrdnInfo span i {
+  background-color: var(--secondaryLightBg);
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+}
+
+.claimAccrdnInfo span.grey {
+  background-color: var(--lightBg);
+  border-color: var(--grayExtraLightBorder);
+  color: var(--grayText);
+}
+
+.claimAccrdnInfo span.grey i {
+  background-color: var(--grayBg);
+}
+
+.claimAccrdnInfo p {
+  font-size: 16px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  margin: 20px 0 0 0;
+}
+
+.claimAccrdnList {
+  background-color: var(--lightBg);
+  padding: 32px 24px;
+  border: 1px solid var(--grayExtraLightBorder);
+  border-radius: 8px;
+  margin-top: 24px;
+}
+
+.listTitle {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--grayExtraLightBorder);
+}
+
+.claimAccrdnTo span {
+  font-size: 16px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  display: inline-block;
+}
+
+.claimAccrdnToList {
+  margin-left: -8px;
+}
+
+.claimAccrdnToList a {
+  font-size: 16px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--muteDarkBorder);
+  border-radius: 10px;
+  margin: 8px 0 0 8px;
+}
+
+.listTitle h3 {
+  font-size: 24px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  margin: 0;
+}
+
+.claimAccrdnList ul li {
+  position: relative;
+  font-size: 16px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  padding-left: 24px;
+}
+
+.claimAccrdnList ul li+li,
+.claimAccrdnList ul ul {
+  margin-top: 16px;
+}
+
+.claimAccrdnList ul li i {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.claimAccrdnBtn {
+  margin-top: 24px;
+}
+
+.claimAccrdnNote {
+  margin-top: 12px;
+}
+
+.claimAccrdnNote p {
+  font-size: 14px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  margin: 0;
+}
+
+.claimAccrdnAlert {
+  margin-top: 12px;
+}
+
+.claimAccrdnAlert p {
+  font-size: 16px;
+  color: var(--redText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .claimPrcsCol+.claimPrcsCol {
+    margin-top: 24px;
+  }
+
+  .claimAccrdnHdr button {
+    font-size: 20px;
+    line-height: 24px;
+    padding: 10px 0 !important;
+  }
+
+  .claimAccrdnInfo span {
+    font-size: 14px;
+    line-height: 20px;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .claimAccrdnList {
+    padding: 16px;
+    margin-top: 20px;
+  }
+
+  .claimAccrdnToList {
+    margin-left: -6px;
+  }
+
+  .claimAccrdnToList a {
+    font-size: 14px;
+    line-height: 20px;
+    padding: 4px 10px;
+    margin: 6px 0 0 6px;
+  }
+
+  .listTitle h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}

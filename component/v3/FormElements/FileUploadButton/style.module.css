@@ -1,0 +1,50 @@
+.fileUploadBtn {
+  position: relative;
+  height: 56px;
+  border-radius: 10px;
+  padding: 16px 20px;
+  border: 1px solid var(--secondaryBorder);
+  display: flex;
+  align-items: center;
+}
+
+.fileUploadBtn input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.fileUploadBtn p {
+  font-size: 16px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.fileUploadBtn i {
+  color: var(--primaryText);
+}
+
+@media (max-width:767px) {
+  .fileUploadBtn {
+    height: 54px;
+    padding: 12px;
+  }
+
+  .fileUploadBtn p {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}

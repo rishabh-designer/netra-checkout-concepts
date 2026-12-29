@@ -1,0 +1,152 @@
+/*
+ * PurchaseFlowDisclaimerFooter — style.module.css
+ *
+ * Figma node 917:99383, file uwNglek14WpJ5tfumelVnR
+ * All values extracted directly from Figma design tokens.
+ */
+
+/* ── Outer wrapper (917:99383)
+   bg: #F4F1FF  |  border-top: 1px solid #CDD8F0
+   Figma: strokeWeight "0px 1px 0px 0px"  → only top side
+*/
+.dfRoot {
+    background-color: #F4F1FF;
+    border-top: 1px solid #CDD8F0;
+}
+
+.dfRootWhite {
+    background-color: #ffffff;
+    border-top-color: #DFE0E2;
+}
+
+/* ── Inner disclaimer frame (917:99384)
+   layout: column  |  gap: 24px  |  padding: 0 0 56px
+*/
+.dfInner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 0 56px;
+}
+
+/* ── Header row frame (917:99386)
+   layout: row, space-between, center  |  padding: 8px 0  |  align-self: stretch
+   border-bottom: 0.5px solid rgba(14, 43, 114, 0.16)
+   Inner padding context inherited from parent (dfHeaderWrap adds h-padding)
+*/
+.dfHeaderRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 24px;
+    border-bottom: 0.5px solid rgba(14, 43, 114, 0.16);
+}
+
+/* ── Header left (917:99387 — Frame 166468)
+   layout: row, align-center, hug×hug
+*/
+.dfHeaderLeft {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* ── Title text (917:99388)
+   font-family: Anek Latin  |  weight: 600 (SemiBold)  |  size: 20px
+   line-height: 100%  |  color: #6F7378
+*/
+.dfTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 100%;
+    color: #6F7378;
+    margin: 0;
+}
+
+/* ── Toggle button (917:99389 — Frame 1597884843)
+   layout: row, center  |  gap: 8px  |  padding: 8px
+   width: 28px  |  height: 28px
+   fill: #F4F5F6  |  border: 1px solid #D1C6FF  |  border-radius: 8px
+*/
+.dfToggleBtn {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    width: 28px;
+    height: 28px;
+    background-color: #F4F5F6;
+    border: 1px solid #D1C6FF;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.dfToggleBtn:hover {
+    background-color: #ede8ff;
+}
+
+/* ── Chevron rotation — collapsed state: points down, expanded: points up */
+.dfChevron {
+    transition: transform 0.25s ease;
+    transform: rotate(0deg);
+}
+
+.dfToggleBtnExpanded .dfChevron {
+    transform: rotate(180deg);
+}
+
+/* ── Body text block (917:99391)
+   layout: column  |  gap: 16px  |  padding: 0 24px  |  align-self: stretch
+*/
+.dfBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 24px;
+}
+
+/* ── Shared paragraph base (917:99392–99395)
+   body/100-m-regular token:
+   font-family: Anek Latin  |  weight: 500 (Medium)  |  size: 14px
+   line-height: 150%  |  paragraphSpacing: 12px
+   text-align: left
+*/
+.dfTextGray {
+    font-family: "Anek Latin", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 150%;
+    text-align: left;
+    margin: 0;
+}
+
+/* Legal gray text — fill_TLUX2Z: #A9ACB1 */
+.dfTextGray {
+    color: #A9ACB1;
+}
+
+.dfTextGray a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* ── Responsive: tighter bottom padding on mobile */
+@media (max-width: 767px) {
+    .dfInner {
+        padding-bottom: 32px;
+    }
+
+    .dfHeaderRow {
+        padding: 8px 16px;
+    }
+
+    .dfBody {
+        padding: 0 16px;
+    }
+}

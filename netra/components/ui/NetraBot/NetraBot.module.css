@@ -1,0 +1,14 @@
+.svg {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* Positioned so a spark burst centres on the bot. */
+.frame {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+  vertical-align: middle;
+}

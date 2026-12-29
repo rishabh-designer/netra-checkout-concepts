@@ -1,0 +1,15 @@
+.modalBody {
+  padding-bottom: 0;
+}
+
+.modalBodyWithInsurer {
+  background: linear-gradient(
+    180deg,
+    var(--primaryBg) -112.19%,
+    var(--whiteBg) 25.27%
+  );
+}
+
+.modalBody :global(.cntntMdlInfo) {
+  padding-top: 0;
+}

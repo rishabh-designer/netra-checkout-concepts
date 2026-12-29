@@ -1,0 +1,90 @@
+.proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+}
+
+.stat {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-lg);
+  font-style: italic;
+  font-weight: 400;
+  /* The serif font keeps its own letter spacing. */
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--color-brand-secondary);
+}
+
+.statLabel {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.125; /* Set explicitly so JS can count the lines */
+  text-wrap: balance;
+  color: var(--color-label-primary);
+}
+
+.proof[data-align="start"] {
+  justify-content: flex-start;
+  gap: var(--spacing-32);
+}
+
+.proof[data-align="start"] .stat {
+  flex: none;
+  align-items: flex-start;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@container (max-width: 440px) {
+  .proof[data-align="start"] {
+    align-items: flex-start;
+    gap: var(--spacing-12);
+  }
+
+  .proof[data-align="start"] > :not(.stat) {
+    display: none;
+  }
+
+  .proof[data-align="start"] .stat {
+    flex: 1 0 0;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 999px) {
+  /* Top-aligned so the numbers line up when only some labels wrap. */
+  .proof[data-align="start"] {
+    align-items: flex-start;
+    gap: var(--spacing-12);
+  }
+
+  .proof[data-align="start"] > :not(.stat) {
+    display: none;
+  }
+
+  .proof[data-align="start"] .stat {
+    flex: 1 0 0;
+    align-items: center;
+    text-align: center;
+    white-space: normal;
+  }
+
+}
+
+/* If one label wraps, wrap the rest too so all are two lines. */
+.proof[data-two-line] .statLabel[data-single] {
+  width: min-content;
+}

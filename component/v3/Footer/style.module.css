@@ -1,0 +1,405 @@
+.footerBlock {
+  position: relative;
+  background-color: var(--ftrBg);
+  overflow: hidden;
+  z-index: 1;
+  margin: 80px 0 0;
+}
+
+/* ---------- Video bg ---------- */
+.footerVideoBg {
+  width: 100%;
+  min-height: 1px;
+  overflow: hidden;
+  position: relative;
+  pointer-events: none;
+}
+
+.footerVideo {
+  width: 100%;
+  display: block;
+  mix-blend-mode: screen;
+}
+
+.ftrContainer {
+  position: relative;
+  padding: 64px 0px 0px;
+  z-index: 3;
+}
+
+.ftrContainerInner {
+  max-width: none !important;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Dark gradient overlay protects content readability against the video bg.
+   Lives inside .ftrContainer's z=3 stacking context (so it paints above the
+   z=0 video), but at z=-1 within that context (so it paints behind text).
+   Fade zone is a fixed 100px strip at the bottom — the video merges with
+   the footer bg in the same physical region at every viewport width, and
+   everything above (including the divider) stays on solid --ftrBg. */
+.ftrContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--ftrBg) 0%,
+    var(--ftrBg) calc(100% - 100px),
+    rgba(58, 0, 193, 0) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---------- Brand block (right column) ---------- */
+.ftrLftInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ftrLogo a {
+  display: inline-flex;
+  width: 210px;
+  max-width: 100%;
+}
+
+.ftrLogo a svg {
+  width: 210px;
+  max-width: 100%;
+  height: 24px;
+}
+
+.ftrCitiesRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ftrCity {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* .ftrCity:hover {
+  color: #ff7700;
+} */
+
+.ftrCityDivider {
+  color: #FF7700;
+  flex-shrink: 0;
+}
+
+.ftrBrandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  height: 100%;
+}
+
+/* ---------- Backed by ---------- */
+.ftrClntDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ftrClntSldr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  width: 100%;
+}
+
+.ftrBstBkdCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+}
+
+.ftrBstBkdCol img {
+  width: auto;
+  height: 28px;
+  max-width: 100%;
+}
+
+/* ---------- Footer widget (link columns) ---------- */
+.ftrWdgt + .ftrWdgt {
+  margin-top: 32px;
+}
+
+.ftrWdgt h3 {
+  margin-bottom: 0;
+}
+
+.ftrWdgt ul {
+  padding: 0;
+  margin: 12px 0 0 0;
+  list-style: none;
+}
+
+.ftrWdgt ul li + li {
+  margin-top: 12px;
+}
+
+.ftrWdgt ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px;
+  border-radius: 6px;
+  background-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ftrWdgt ul li a i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--ftrLinkText);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.ftrWdgt ul li a i svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ftrWdgt ul li a:hover {
+  background-color: var(--ftrLinkHoverBg);
+  color: var(--ftrAlertText) !important;
+}
+
+.ftrWdgt ul li a:hover i {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--ftrAlertText);
+}
+
+.ftrWdgt ul li a:focus-visible {
+  outline: 2px solid var(--ftrHeadingText);
+  outline-offset: 2px;
+}
+
+/* ---------- Disclaimer ---------- */
+.ftrDsclmr {
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ftrDsclmr a {
+  color: var(--ftrLinkText);
+  transition: color 0.3s ease 0s;
+}
+
+.ftrDsclmr a:hover {
+  color: var(--ftrAccentText);
+}
+
+/* ---------- Top wrapper ---------- */
+.ftrTopDiv {
+  padding-top: 24px;
+}
+
+/* ---------- Bottom divider with center icon ---------- */
+.ftrBtmDivider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  /* Keep above the gradient overlay no matter how the stacking shifts */
+  z-index: 1;
+}
+
+.ftrBtmDivider::before,
+.ftrBtmDivider::after {
+  background-color: #D1C6FF;
+  content: "";
+  height: 1px;
+  flex: 1 0 0;
+}
+
+.ftrBtmDividerIcon {
+  margin: 0 16px;
+  color: #FF7700;
+  flex-shrink: 0;
+}
+
+/* ---------- Mobile collapsible widget ---------- */
+.collapsibleTitle {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.toggleIcon {
+  margin-left: 8px;
+  line-height: 1;
+  color: var(--ftrHeadingText);
+}
+
+/* ---------- Responsive ----------
+   Top padding scales down with viewport, but padding-bottom stays at 80px
+   at every breakpoint so the video↔bg merge zone (last 100px) has the same
+   physical footprint as on desktop. */
+@media (max-width: 1399px) {
+  .ftrContainer {
+    padding: 56px 0 80px 0;
+  }
+
+  .ftrBtmDivider {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .ftrContainer {
+    padding: 48px 0 80px 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .ftrContainer {
+    padding: 40px 0 40px 0;
+  }
+
+  .ftrBrandCol {
+    gap: 24px;
+  }
+
+  .ftrBtmDivider {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ftrContainer {
+    padding: 20px;
+  }
+
+  .ftrContainerInner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Reorder per Figma 996:24820 — brand → links → disclaimer */
+  .ftrTopDiv :global(.row) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .ftrTopDiv :global(.row) > :global([class*="col-"]) {
+    display: contents;
+  }
+
+  .ftrBrandCol {
+    display: contents;
+  }
+
+  /* Brand block (logo+address) — first, centered */
+  .ftrLftInfo {
+    order: 1;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .ftrLogo {
+    display: flex;
+    justify-content: center;
+  }
+
+  .ftrLogo a,
+  .ftrLogo a svg {
+    width: 210px;
+    height: 24px;
+  }
+
+  /* Backed-by — second, label centered */
+  .ftrClntDiv {
+    order: 2;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .ftrClntSldr {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .ftrBstBkdCol {
+    justify-content: center;
+    width: auto;
+  }
+
+  /* Link columns — third, stacked */
+  .ftrTopDiv :global(.row) > :global([class*="col-xl-8"]) {
+    display: block;
+    order: 3;
+    margin-top: 48px;
+  }
+
+  .ftrTopDiv :global(.row) > :global([class*="col-xl-8"]) > :global(.row) {
+    margin: 0;
+  }
+
+  .ftrTopDiv :global(.row) > :global([class*="col-xl-8"]) > :global(.row) > :global([class*="col-"]) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding: 0;
+    margin-top: 0;
+  }
+
+  .ftrWdgt {
+    margin-bottom: 24px;
+  }
+
+  .ftrWdgt + .ftrWdgt {
+    margin-top: 0;
+  }
+
+  /* Disclaimer — last */
+  .ftrDsclmr {
+    order: 4;
+    margin-top: 48px;
+  }
+
+  .ftrBtmDivider {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  /* .footerVideo {
+    transform: translateY(45%);
+    clip-path: inset(0 0 45% 0);
+  } */
+}

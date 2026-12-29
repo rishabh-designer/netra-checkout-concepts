@@ -1,0 +1,164 @@
+.wrap {
+  min-width: 0;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-12);
+  background: linear-gradient(to bottom, var(--color-card) 86.3%, var(--color-brand-primary-subtle));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.bot {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* The field is a button that opens the chat. */
+.field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  padding: 5px var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background: var(--color-card);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.field:focus-visible {
+  outline: none;
+  border-color: var(--color-brand-primary);
+}
+
+@media (hover: hover) {
+  .field:hover {
+    border-color: var(--color-brand-primary-border);
+  }
+}
+
+.prompt {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-tertiary);
+}
+
+.prompt[data-typed] {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* At least the field's width; longer text overflows to the left so its end and the caret stay visible. */
+.typed {
+  flex: none;
+  min-width: 100%;
+  color: var(--color-label-primary);
+}
+
+.caret {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: var(--color-brand-primary);
+  animation: caretBlink 1s ease-in-out infinite;
+}
+
+.typed[data-typing] .caret {
+  animation: none;
+}
+
+@keyframes caretBlink {
+  0%, 45% { opacity: 0.95; }
+  55%, 100% { opacity: 0; }
+}
+
+.ask {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: var(--spacing-8) var(--spacing-10);
+  border: var(--border-hairline) solid var(--color-brand-secondary);
+  border-radius: var(--radius-12);
+  background: var(--color-brand-secondary);
+  font: inherit;
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-label-inverse);
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+@media (hover: hover) {
+  .field:hover .ask {
+    box-shadow: var(--shadow-button-secondary-hover);
+    filter: brightness(0.96);
+  }
+}
+
+/* Indented to line up with the field, past NetraBot. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 52px;
+  list-style: none;
+}
+
+.chip {
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-12);
+  background: var(--color-brand-primary-subtle);
+  font: inherit;
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-brand-primary-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--color-brand-primary);
+    color: var(--color-brand-primary);
+  }
+}
+
+@media (max-width: 999px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-left: 0;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+}

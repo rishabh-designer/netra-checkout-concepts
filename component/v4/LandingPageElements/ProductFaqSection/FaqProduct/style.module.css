@@ -1,0 +1,47 @@
+/* .faqAccordian {
+  min-height: 560px;
+} */
+
+.pagination {
+  font-size: 14px;
+  color: var(--grayText);
+  font-weight: 600;
+  line-height: 20.4px;
+  letter-spacing: -0.28px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 0 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--muteBorder);
+}
+
+.paginationBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--muteBorder);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.paginationBtn>svg {
+  width: 12px;
+  height: 12px;
+  color: var(--grayText);
+}
+
+@media (max-width: 1399px) {
+  /* .faqAccordian {
+    min-height: 500px;
+  } */
+}
+
+@media (max-width: 767px) {
+  .faqAccordian {
+    min-height: auto;
+  }
+}

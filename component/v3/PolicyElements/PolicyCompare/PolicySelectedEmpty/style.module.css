@@ -1,0 +1,16 @@
+.plcySlctdEmpty {
+    position: relative;
+    background-color: var(--whiteBg);
+    height: 64px;
+    border-width: 1.5px;
+    border-style: dashed;
+    border-color: var(--primaryBg);
+    border-radius: 16px;
+}
+
+@media (max-width:767px) {
+    .plcySlctdEmpty {
+        height: 40px;
+        border-radius: 12px;
+    }
+}

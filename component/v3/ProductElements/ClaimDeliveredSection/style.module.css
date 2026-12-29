@@ -1,0 +1,102 @@
+.sectionContainer {
+  padding: 80px 0;
+}
+
+.claimHdngRght p {
+  font-size: 14px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 20.4px;
+  letter-spacing: -0.28px;
+  margin: 0;
+}
+
+.claimHdngBtns {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.claimCntntSldr {
+  max-width: 336px;
+  margin: auto;
+}
+
+.claimMedia {
+  border: 1px solid var(--grayExtraLightBorder);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.claimImg {
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1200px) {
+  .claimCntntRow>div>div:last-child {
+    flex: 1 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 50px 0;
+  }
+
+  .claimHdngLft {
+    margin-bottom: 32px;
+  }
+
+  .claimHdngLft h2,
+  .claimHdngLft p {
+    text-align: center;
+  }
+
+  .claimHdngRght {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .claimHdngBtns {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+
+  .claimHdngRght {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .claimHdngBtns {
+    flex-direction: column;
+  }
+
+  .claimCntntRow {
+    padding-top: 20px;
+    margin-top: 20px;
+    /*border-top: 1px solid var(--grayDarkBorder);*/
+  }
+
+  .claimImg {
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .claimHdngBtns button {
+    width: 100% !important;
+  }
+}

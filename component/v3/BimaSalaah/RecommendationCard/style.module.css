@@ -1,0 +1,194 @@
+/* ── Card shell ── */
+.rcmndtnCard {
+  background: #ffffff;
+  border: 0.5px solid #d2d5d8;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Card body (scrollable content) ── */
+.rcmndtnCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 24px;
+  flex: 1;
+}
+
+/* ── Top row: info left + icon right ── */
+.rcmndtnCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 100px;
+}
+
+.rcmndtnCardInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 8px;
+}
+
+.rcmndtnCardTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #1c1d1f;
+  margin: 0;
+}
+
+/* ── Immediate purchase + badge ── */
+.rcmndtnCardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rcmndtnCardMetaLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #7e838b;
+}
+
+.rcmndtnCardBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgba(0, 178, 0, 0.08);
+  border: 0.5px solid #a9eaa2;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.rcmndtnCardBadgeTxt {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #1c1c1c;
+}
+
+.rcmndtnCardBadgeDot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: #00b200;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Product icon ── */
+.rcmndtnCardIconWrap {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.rcmndtnCardIconWrap img {
+  object-fit: contain;
+}
+
+/* ── Horizontal divider ── */
+.rcmndtnCardDivider {
+  border: none;
+  border-top: 0.5px solid #d2d5d8;
+  margin: 0;
+}
+
+/* ── Why section ── */
+.rcmndtnCardWhy {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rcmndtnCardWhyTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #1c1d1f;
+  margin: 0;
+}
+
+.rcmndtnCardWhyDesc {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #6f7378;
+  margin: 0;
+}
+
+/* ── Footer CTA ── */
+.rcmndtnCardFtr {
+  background: #f4f5f6;
+  padding: 16px 24px;
+}
+
+.rcmndtnCardBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 28px;
+  background: #4100cf;
+  border: 0.5px solid #4100cf;
+  border-radius: 16px;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.rcmndtnCardBtn:hover,
+.rcmndtnCardBtn:focus {
+  outline: none;
+  opacity: 0.92;
+}
+
+.rcmndtnCardBtnIcon {
+  display: flex;
+  align-items: center;
+}
+
+.rcmndtnCardBtnIcon svg {
+  width: 16px;
+  height: 16px;
+  color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .rcmndtnCardTitle {
+    font-size: 18px;
+  }
+
+  .rcmndtnCardWhyTitle {
+    font-size: 16px;
+  }
+
+  .rcmndtnCardWhyDesc {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rcmndtnCardBody {
+    gap: 24px;
+  }
+
+  .rcmndtnCardBtn {
+    padding: 14px 20px;
+  }
+}

@@ -1,0 +1,91 @@
+.whoNeedCol {
+  background-color: transparent;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: all 0.3s ease 0s;
+}
+
+.whoNeedCol:hover {
+  background-color: var(--muteText);
+  border-color: var(--secondaryText);
+}
+
+.whoNeedCol i {
+  color: var(--secondaryLightText);
+  min-width: 24px;
+}
+
+.whoNeedCol h4 {
+  font-size: 24px;
+  color: var(--secondaryExtraLightText);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 8px 0 12px 0;
+  transition: all 0.3s ease 0s;
+}
+
+.whoNeedCol p {
+  font-size: 16px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+  transition: all 0.3s ease 0s;
+}
+
+.whoNeedCol:hover h4 {
+  margin: 8px 0;
+}
+
+.whoNeedCol:hover h4,
+.whoNeedCol:hover p {
+  color: var(--secondaryText);
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .whoNeedCol h4 {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .whoNeedCol h4 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .whoNeedCol {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .whoNeedCol:hover {
+    background-color: transparent;
+  }
+
+  .whoNeedCol h4 {
+    font-size: 20px;
+    color: var(--blackText);
+  }
+
+  .whoNeedCol:hover h4 {
+    color: var(--blackText);
+  }
+
+  .whoNeedCol p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .whoNeedCol:hover p {
+    color: var(--grayDarkText);
+  }
+}

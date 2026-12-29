@@ -1,0 +1,426 @@
+.quoteCommSucsBlock {
+  position: relative;
+  z-index: 1;
+}
+
+.quoteCommSucsBlock::before {
+  background-color: var(--muteExtraLightBg);
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: -1;
+}
+
+.quoteCommSucsRow {
+  display: flex;
+  width: 100%;
+}
+
+.quoteCommSucsLft {
+  width: 330px;
+  min-width: 330px;
+  padding: 24px 24px 32px 0;
+}
+
+.quoteCommSucsRght {
+  width: calc(100% - 330px);
+  padding: 48px 0 48px 32px;
+}
+
+.quoteCommSucsMain {
+  margin-bottom: 48px;
+}
+
+.quoteCommSucsIcon {
+  position: relative;
+  width: 80px;
+  min-width: 80px;
+  height: 80px;
+  padding: 10px;
+  transition: all 0.4s ease 0s;
+  z-index: 1;
+}
+
+.quoteCommSucsIcon:before {
+  background-image: url("https://images.bimakavach.com/2026/common/modal/Shield_bg.webp");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.quoteCommSucsIcon i {
+  position: absolute;
+  left: 15px;
+  top: 13px;
+  width: 52px;
+  height: 52px;
+  transition: all 0.8s ease 0s;
+}
+
+.quoteCommSucsMain h1 {
+  margin: 12px 0 0 0;
+}
+
+.quoteCommSucsMain p {
+  margin: 8px 0 0 0;
+}
+
+.compareQuoteSldrOuter {
+  margin-top: 24px;
+}
+
+@media (min-width: 992px) {
+  .quoteCommSucsBlock::before {
+    width: calc((100% - 936px) / 2 + 330px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .quoteCommSucsBlock::before {
+    width: calc((100% - 1116px) / 2 + 330px);
+  }
+}
+
+@media (min-width: 1300px) {
+  .quoteCommSucsBlock::before {
+    width: calc((100% - 1200px) / 2 + 330px);
+  }
+}
+
+@media (min-width: 1400px) {
+  .quoteCommSucsBlock::before {
+    width: calc((100% - 1296px) / 2 + 330px);
+  }
+}
+
+@media (max-width: 1399px) {
+  .quoteCommSucsRght {
+    padding: 24px 0 24px 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .quoteCommSucsRow {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .quoteCommSucsLft {
+    width: 100%;
+    min-width: 100%;
+    padding: 0;
+    order: 2;
+  }
+
+  .quoteCommSucsRght {
+    width: 100%;
+    padding: 0;
+  }
+
+  .quoteCommSucsMain {
+    margin-bottom: 24px;
+    padding: 0 10px;
+  }
+
+  .quoteCommSucsTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .quoteCommSucsIcon {
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+    padding: 10px;
+  }
+
+  .quoteCommSucsIcon i {
+    width: 30px;
+    height: 30px;
+    left: 16px;
+    top: 15px;
+  }
+
+  .quoteCommSucsIcon i img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .quoteCommSucsMain h1 {
+    margin: 4px 0 0 0;
+  }
+}
+
+/* Added classes from ThankYouCard style file */
+.thankYouCol {
+  position: relative;
+  background: var(--whiteBg);
+  border: 1px solid var(--secondaryBg);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.showInsurer.thankYouCol {
+  background: linear-gradient(
+    180deg,
+    var(--primaryBg) -112.19%,
+    var(--whiteBg) 25.27%
+  );
+  border-color: var(--primaryBg);
+}
+
+.thankYouBg {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+}
+
+.thankYouHdr {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.thankYouHdrMbl {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.thankYouHdrMbl h3 {
+  line-height: 120%;
+  margin: 12px 0 0 0;
+}
+
+.thankYouIcon {
+  width: 117px;
+  min-width: 117px;
+  height: auto;
+}
+
+.thankYouHdrLogo {
+  padding: 4px;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.thankYouHdrLogo img {
+  width: auto;
+}
+
+.thankYouHdrInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+.thankYouHdrList {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.thankYouBody {
+  position: relative;
+  margin: 34px 0 168px 0;
+}
+
+.thankYouSmplCol .thankYouBody {
+  margin-bottom: 88px;
+}
+
+.thankYouBody h2 {
+  margin: 0;
+}
+
+.thankYouBody p {
+  max-width: 609px;
+  margin: 32px 0 20px 0;
+}
+
+.thankYouBody ul li {
+  display: flex;
+  gap: 4px;
+}
+
+.thankYouBody ul li + li {
+  margin-top: 8px;
+}
+
+.thankYouFtr {
+  position: relative;
+}
+
+.thankYouFtr p {
+  background-color: var(--primaryLightBg);
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 12px;
+  border: 1px solid var(--primaryLightBorder);
+  border-radius: 8px;
+  margin: 0;
+}
+
+.thankYouFtr a {
+  text-decoration: underline;
+}
+
+.thankYouFtr p i svg path {
+  stroke-opacity: 1;
+}
+
+@media (max-width: 1699px) {
+  .thankYouCol {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 1399px) {
+  .showInsurer .thankYouHdrInfo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 1199px) {
+  .thankYouHdrLogo {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .thankYouHdrInfo {
+    background-color: var(--muteExtraLightBg);
+    padding: 24px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 16px;
+  }
+
+  .thankYouSmplCol .thankYouHdrInfo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .thankYouHdrList {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .thankYouBody,
+  .thankYouSmplCol .thankYouBody {
+    margin: 32px 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .thankYouHdrInfo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .thankYouHdrList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .thankYouHdrList > div {
+    width: 48%;
+  }
+
+  .thankYouFtr p {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .thankYouCol {
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .thankYouHdrInfo {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .thankYouHdrList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .thankYouHdrList > div {
+    width: calc(50% - 3px);
+  }
+
+  .thankYouHdrList > div:nth-child(2) {
+    order: 4;
+  }
+
+  .thankYouHdrList > div:last-child {
+    order: 3;
+  }
+
+  .thankYouHdrList > div i img {
+    width: auto;
+    height: 40px;
+  }
+
+  .thankYouActnBtn {
+    background-color: var(--whiteBg);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 16px;
+    border-top: 1px solid var(--greyBg);
+    border-radius: 24px 24px 0 0;
+    z-index: 99;
+  }
+
+  .showInsurer .thankYouActnBtn {
+    background: linear-gradient(
+      180deg,
+      var(--whiteBg) 50%,
+      var(--primaryLightBg) 100%
+    );
+    border-color: var(--primaryLightBorder);
+  }
+
+  .thankYouActnBtn button {
+    width: 100% !important;
+  }
+}

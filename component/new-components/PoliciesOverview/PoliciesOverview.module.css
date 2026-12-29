@@ -1,0 +1,258 @@
+/* .overviewBlock {
+  position: relative;
+  top: 170px;
+  transition: all 0.3s ease 0s;
+  z-index: 9;
+} */
+
+.overviewBlock {
+  background-color: var(--dashboardBg);
+  /* position: sticky;
+  top: 160px; */
+  padding: 12px 0;
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+.overview {
+  background-color: var(--whiteBg);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(20px - (4px * var(--compactProgress, 0))) calc(32px - (8px * var(--compactProgress, 0)));
+  border: 1.5px solid #DFE0E2;
+  border-radius: 32px;
+  box-shadow: 0px -5px 16px 0px rgba(169, 172, 177, 0.24), inset 0px 0px 48px 0px rgba(65, 0, 207, 0.12);
+  width: 100%;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.compact .overview {
+  align-items: center;
+}
+
+.left {
+  max-width: 721px;
+  transition: transform 0.3s ease;
+}
+
+.left h1 {
+  display: flex;
+  align-items: center;
+  line-height: 120%;
+  margin: 0;
+  transform: translateY(calc(-6px * var(--compactProgress, 0)));
+  transition: transform 0.3s ease;
+}
+
+.left p {
+  margin: 0 0 0 0;
+  max-height: calc(80px * (1 - var(--compactProgress, 0)));
+  opacity: calc(1 - var(--compactProgress, 0));
+  transform: translateY(calc(-6px * var(--compactProgress, 0)));
+  overflow: hidden;
+}
+
+.compact .left p {}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.3s ease;
+  transform: translateY(calc(-2px * var(--compactProgress, 0)));
+}
+
+.titleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.titleIcon img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--greyBg);
+  background: var(--whiteBg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondaryText);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.backButton:hover {
+  background: var(--greyBg);
+  color: var(--blackText1);
+}
+
+.right {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: calc(80px - (80px * var(--compactProgress, 0)));
+  transition: transform 0.3s ease;
+}
+
+.compact .right {}
+
+.metricsRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-right: auto;
+  margin-top: 24px;
+}
+
+.compact .actions {
+  display: none;
+}
+
+.actionButton {
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: calc(1 - var(--compactProgress, 0));
+  transform: translateY(calc(-6px * var(--compactProgress, 0)));
+}
+
+.compact .breadcrumb {
+  pointer-events: none;
+}
+
+.metrics {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.metricCard {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.metricCard+.metricCard {
+  border-left: 1px solid var(--greyBg);
+  padding-left: 32px;
+  margin-left: 32px;
+}
+
+.metricLabel {
+  white-space: nowrap;
+}
+
+.metricValue {
+  color: #4100CF;
+}
+
+@media (max-width: 960px) {
+  .right {
+    align-items: flex-end;
+  }
+
+  .metricsRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .metrics {
+    max-width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .breadcrumb {
+    right: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .overviewBlock {
+    position: static;
+    top: inherit;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .overview {
+    padding: 48px 16px 16px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .breadcrumb {
+    position: absolute;
+    right: 20px;
+    top: 16px;
+  }
+
+  .metricCard+.metricCard {
+    padding-left: 8px;
+    margin-left: 8px;
+  }
+
+  .metricLabel {
+    font-size: 14px;
+  }
+
+  .metricValue {
+    font-size: 16px;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .metrics {
+    flex-direction: column;
+  }
+
+  .metricCard {
+    padding-left: 8px;
+    margin-left: 0 !important;
+    border-left: 1px solid var(--greyBg);
+  }
+
+  .metricCard+.metricCard {
+    margin-top: 8px;
+  }
+}

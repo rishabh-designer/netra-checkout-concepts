@@ -1,0 +1,30 @@
+.thankQuoteCol {
+  position: relative;
+  margin-top: 40px;
+}
+
+.thankQuoteTtl {
+  padding-bottom: 14px;
+  margin: 0 0 32px 0;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.otherQuoteSldrOuter {
+  position: relative;
+}
+
+.otherQuoteSldr {
+  position: relative;
+  z-index: 1;
+}
+
+.swiperNavigation {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  z-index: 1;
+}
+

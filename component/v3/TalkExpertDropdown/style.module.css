@@ -1,0 +1,125 @@
+.hdrDrpdwnBtn {
+  display: inline-block;
+}
+
+.hdrDrpdwnFullBtn.hdrDrpdwnBtn {
+  display: block;
+}
+
+.hdrDrpdwnToggle {
+  background-color: var(--primaryBg);
+  font-size: 14px;
+  color: var(--blackText);
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 120px;
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--primaryText);
+  border-radius: 10px;
+  transition: all 0.3s ease 0s
+}
+
+.hdrDrpdwnMblBtn .hdrDrpdwnToggle {
+  background-color: var(--muteExtraLightBg);
+  color: var(--blackText);
+  border: 1px solid #D6DBEA;
+  border-radius: 12px;
+  padding: 0;
+  min-width: auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hdrDrpdwnMblBtn .hdrDrpdwnToggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hdrDrpdwnFullBtn .hdrDrpdwnToggle {
+  display: flex;
+  width: 100%;
+}
+
+.hdrDrpdwnToggle i {
+  position: relative;
+  left: 0;
+  transition: all 0.4s ease 0s;
+}
+
+.hdrDrpdwnToggle:hover,
+.hdrDrpdwnToggle:focus {
+  background-color: var(--primaryBg);
+  color: var(--blackText);
+  border-color: var(--whiteText);
+  box-shadow: 0px 0px 20px 0px rgba(255, 180, 0, .6) !important;
+}
+
+.hdrDrpdwnToggle:hover i,
+.hdrDrpdwnToggle:focus i {
+  /*left: 4px;*/
+}
+
+.hdrDrpdwnToggle::after {
+  display: none;
+}
+
+.hdrDrpList {
+  background-color: var(--whiteBg);
+  padding: 24px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--grayExtraLightBorder);
+  width: 320px;
+  top: 10px !important;
+}
+
+.hdrDrpList[x-placement=top-start] {
+  transform: inherit !important;
+  inset: inherit !important;
+  bottom: 100% !important;
+  margin-bottom: 10px;
+}
+
+.hdrDrpList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hdrDrpList li+li {
+  margin-top: 32px;
+}
+
+.hdrDrpList li i {
+  color: var(--blackText);
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+}
+
+.hdrDrpList li span {
+  font-size: 16px;
+  color: var(--blackText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  display: block;
+}
+
+.hdrDrpList li a {
+  font-size: 18px;
+  color: var(--secondaryLightText);
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.36px;
+  display: inline-block;
+}

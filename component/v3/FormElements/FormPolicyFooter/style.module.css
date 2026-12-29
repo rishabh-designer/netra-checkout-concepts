@@ -1,0 +1,196 @@
+.frmPlcyFtr {
+  background: var(--muteExtraLightBg);
+  text-align: center;
+  padding: 8px 0 0 0;
+  margin: 24px -24px -24px -24px;
+  border-top: 1px solid var(--muteBorderNew3);
+  border-radius: 0 0 32px 32px;
+}
+
+.frmPlcyFtr p {
+  margin: 0;
+}
+
+.frmPlcyImgList {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 8px 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.frmPlcyImgList::before,
+.frmPlcyImgList::after {
+  position: absolute;
+  content: "";
+  width: 36px;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.frmPlcyImgList::before {
+  background: linear-gradient(-270deg, var(--muteExtraLightBg) 0%, rgba(247, 249, 255, 0.00) 100%);
+  left: 0;
+}
+
+.frmPlcyImgList::after {
+  background: linear-gradient(270deg, var(--muteExtraLightBg) 0%, rgba(247, 249, 255, 0.00) 100%);
+  right: 0;
+}
+
+.frmPlcyImgSldr {
+  position: relative;
+  margin: 16px 0;
+  width: 100%;
+  height: 32px;
+  z-index: 1;
+}
+
+.frmPlcyImgSldr::before,
+.frmPlcyImgSldr::after {
+  position: absolute;
+  content: "";
+  width: 36px;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.frmPlcyImgSldr::before {
+  background: linear-gradient(-270deg, var(--muteExtraLightBg) 0%, rgba(247, 249, 255, 0.00) 100%);
+  left: 0;
+}
+
+.frmPlcyImgSldr::after {
+  background: linear-gradient(270deg, var(--muteExtraLightBg) 0%, rgba(247, 249, 255, 0.00) 100%);
+  right: 0;
+}
+
+.insurerRow {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 0 12px;
+  width: 100%;
+  height: 32px;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.idle {
+  opacity: 1;
+}
+
+.fading-out {
+  animation: fadeOut 0.8s forwards;
+}
+
+.fading-in {
+  animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.insurerCol {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 32px;
+  top: 0;
+}
+
+.insurerCol:first-child {
+  right: calc(50% + 77px);
+}
+
+.insurerCol:nth-child(2) {
+  width: 74px;
+  min-width: 74px;
+  left: 50%;
+  margin-left: -37px;
+}
+
+.insurerCol:last-child {
+  left: calc(50% + 77px);
+}
+
+.insurerSldrImg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+
+.plcyMore {
+  position: relative;
+}
+
+.plcyMore i {
+  display: block;
+}
+
+.plcyMore span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+}
+
+@media (max-width: 767px) {
+  .frmPlcyFtr {
+    margin: 24px -16px -16px -16px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .insurerRow {
+    gap: 12px;
+    height: 27px;
+  }
+
+  .insurerCol {
+    height: 27px;
+  }
+
+  .insurerCol:first-child {
+    right: calc(50% + 50px);
+  }
+
+  .insurerCol:nth-child(2) {
+    width: 70px;
+    min-width: 70px;
+    margin-left: -35px;
+  }
+
+  .insurerCol:last-child {
+    left: calc(50% + 50px);
+  }
+}

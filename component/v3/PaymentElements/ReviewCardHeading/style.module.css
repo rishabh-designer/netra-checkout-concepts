@@ -1,0 +1,41 @@
+.reviewCardHdng.border {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--muteBorder);
+}
+
+.reviewCardHdng h2 {
+    font-size: 32px;
+    color: var(--blackText);
+    font-weight: 600;
+    line-height: 38px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.reviewCardHdng.medium h2 {
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.reviewCardHdng p {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .reviewCardHdng h2 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .reviewCardHdng.medium h2 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+}

@@ -1,0 +1,29 @@
+.badgeInfo {
+  background: #FAFAFA;
+  font-size: 12px;
+  color: #575757;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid #A3A3A3;
+  border-radius: 100px;
+}
+
+.badgeInfo i {
+  background-color: #575757;
+  width: 4px;
+  height: 4px;
+  border-radius: 20px;
+}
+
+@media (max-width: 767px) {
+  .badgeInfo {
+    right: -4px;
+  }
+}

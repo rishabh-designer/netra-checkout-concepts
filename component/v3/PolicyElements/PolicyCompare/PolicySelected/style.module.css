@@ -1,0 +1,61 @@
+.plcySlctd {
+    position: relative;
+    text-align: center;
+    transition: all 0.3s ease 0s;
+}
+
+.plcySlctd i {
+    background-color: var(--whiteBg);
+    display: block;
+    padding: 12px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 12px;
+    height: 64px;
+}
+
+.plcySlctd img {
+    width: auto;
+    height: 40px;
+}
+
+.plcySlctdClose {
+    background-color: var(--lightBg2);
+    position: absolute;
+    top: 16px;
+    right: -16px;
+    color: var(--grayLightText2);
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--greyBg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease 0s;
+}
+
+@media (max-width:767px) {
+    .plcySlctd i {
+        height: 40px;
+        padding: 6px;
+        border-radius: 12px;
+        margin-top: 0;
+    }
+
+    .plcySlctd img {
+        height: 28px;
+    }
+
+    .plcySlctdClose {
+        top: -10px;
+        right: -10px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .plcySlctdClose svg {
+        width: 8px;
+        height: 8px;
+    }
+}

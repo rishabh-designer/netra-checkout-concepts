@@ -1,0 +1,230 @@
+.plcyCompShow {
+    position: fixed;
+    right: 36px;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    transform: translateY(80px);
+    transition: all 1s ease 0s;
+    z-index: 9;
+}
+
+.plcyCompShow.active {
+    transform: translateY(0);
+}
+
+.plcyCompShow span {
+    background: var(--primaryBg);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.plcyCompShow span svg {
+    position: relative;
+    transform: rotate(180deg);
+}
+
+.plcyCompCol {
+    background: var(--whiteBg);
+    padding: 24px 0;
+    position: fixed;
+    left: 50%;
+    right: 36px;
+    bottom: -240px;
+    border-top: 1px solid var(--greyBg);
+    border-bottom: 0;
+    box-shadow: 0 -8px 24px 0 #A9ACB152;
+    width: 100%;
+    transform: translateX(-50%);
+    transition: all 0.4s ease 0s;
+    z-index: 99;
+}
+
+.plcyCompCol.show {
+    bottom: 0;
+}
+
+.plcyCompCol.hide {
+    bottom: -240px;
+}
+
+.plcyCompRow {
+    display: flex;
+    width: 100%;
+    gap: 100px;
+}
+
+.plcySlctdRow {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.plcySlctdRow>div {
+    width: 100%;
+}
+
+.plcyCompBtns {
+    position: relative;
+    text-align: center;
+    width: 320px;
+    min-width: 320px;
+    padding-left: 100px;
+    border-left: 1px solid var(--greyBg);
+}
+
+.plcyCompBtns>button {
+    min-width: auto !important;
+}
+
+.plcyCompBtns p {
+    font-size: 14px;
+    color: var(--redText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 6px 0 0 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.plcyCompClose {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+}
+
+.plcyCompClose span {
+    background-color: var(--whiteBg);
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+}
+
+/* .plcyCompClose span:hover {
+    background-color: var(--secondaryBg);
+    color: var(--whiteText);
+} */
+
+.plcyCompHideClose {
+    display: none;
+}
+
+.plcyCompCol.hide .plcyCompHideClose {
+    display: block;
+}
+
+.plcyCompHideClose span {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 1199px) {
+    .plcyCompCol {
+        padding: 20px 0;
+    }
+
+    .plcyCompRow {
+        gap: 24px;
+    }
+
+    .plcyCompBtns {
+        width: 260px;
+        min-width: 260px;
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .plcyCompCol {
+        padding: 16px 0;
+    }
+
+    .plcyCompBtns {
+        width: 220px;
+        min-width: 220px;
+        padding-left: 16px;
+    }
+}
+
+@media (max-width:767px) {
+    .plcyCompShow {
+        width: calc(100% - 32px);
+        right: 16px;
+    }
+
+    .plcyCompCol {
+        padding: 0;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: -240px;
+        border-top: 1px solid var(--greyBg);
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 4px 20px 0 #0E2B723D;
+        transform: inherit;
+    }
+
+    .plcyCompCol.show {
+        bottom: 0;
+    }
+
+    .plcyCompCol.hide {
+        bottom: -82px;
+    }
+
+    .plcyCompCol>div {
+        padding: 0;
+    }
+
+    .plcyCompRow {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .plcySlctdRow {
+        padding: 24px 16px;
+    }
+
+    .plcyCompBtns {
+        width: 100%;
+        padding: 16px;
+        border-left: 0;
+        border-top: 1px solid var(--greyBg);
+        box-shadow: 0 4px 24px 0 #A9ACB199;
+    }
+
+    .plcyCompBtns p {
+        font-size: 13px;
+        line-height: 16px;
+        margin: 4px 0 0 0;
+    }
+
+    .plcyCompClose {
+        top: 20px;
+        right: 16px;
+    }
+
+    .plcyCompClose span {
+        width: 40px;
+        height: 40px;
+        border-color: var(--whiteBorder);
+        color: #939393;
+    }
+}

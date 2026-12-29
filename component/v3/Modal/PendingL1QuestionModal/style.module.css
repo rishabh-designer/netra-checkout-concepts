@@ -1,0 +1,18 @@
+.rvwCnfrmMdlOuter>div>div {
+  background-color: transparent;
+  border: 0;
+}
+
+.rvwCnfrmMdlBody {
+  padding: 0;
+}
+
+.rvwCnfrmMdlBody>div {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .rvwCnfrmMdlOuter>div {
+    max-width: 504px;
+  }
+}

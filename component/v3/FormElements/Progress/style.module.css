@@ -1,0 +1,97 @@
+.progressDiv {
+  min-width: 180px;
+}
+
+.progressDiv.left {
+  margin: 0 auto 0 0;
+}
+
+.progressDiv.center {
+  margin: 0 auto;
+}
+
+.progressDiv.right {
+  margin: 0 0 0 auto;
+}
+
+.progressDiv > div {
+  background-color: var(--lightDarkBg);
+  position: relative;
+  margin-top: 40px;
+  overflow: visible;
+  height: 10px;
+  border-radius: 10px;
+}
+
+.smallProgress.progressDiv > div {
+  height: 4px;
+}
+
+.noLabel.progressDiv > div {
+  margin-top: 0;
+}
+
+.noRadiusProgress.progressDiv > div {
+  border-radius: 0;
+}
+
+.progressDiv > div > div {
+  background-color: var(--lightExtraDarkBg);
+  overflow: visible;
+  border-radius: 10px;
+  height: 10px;
+}
+
+.mediumProgress.progressDiv > div > div {
+  height: 10px;
+}
+
+.smallProgress.progressDiv > div > div {
+  height: 4px;
+}
+
+.noRadiusProgress.progressDiv > div > div {
+  border-radius: 0;
+}
+
+.progressDiv.warning > div {
+  background-color: rgba(255, 180, 0, 0.2);
+}
+
+.progressDiv.warning > div > div {
+  background-color: var(--primaryBg);
+}
+
+.progressDiv > div > div span {
+  font-size: 24px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 32px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  position: absolute;
+  top: -45px;
+  left: 0;
+  z-index: 2;
+}
+
+.progressDiv.warning > div > div span {
+  color: var(--primaryText);
+}
+
+.progressDiv p {
+  font-size: 16px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  margin: 16px 0 0 0;
+}
+
+@media (max-width:767px) {
+  .progressDiv > div > div span {
+    font-size: 22px;
+    line-height: 32px;
+  }
+}

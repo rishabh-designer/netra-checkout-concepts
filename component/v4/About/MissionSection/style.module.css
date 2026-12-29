@@ -1,0 +1,130 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 80px 0;
+}
+
+/* Kozam wrapper — stretches full section height, anchored left */
+.kozamWrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Kozam image — fills wrapper height, bleeds half off left edge */
+.kozam {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  opacity: 1;
+  transform: translateX(-50%);
+  display: block;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 38% 62%;
+  min-height: 430px;
+  align-items: center;
+}
+
+.leftCol {
+  /* decorative — kozam bleeds here */
+}
+
+/* ── Text column ── */
+.textCol {
+  position: relative;
+  padding: 0 40px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Inline pill images ── */
+.pill {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 36px;
+  border-radius: 300px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.pillImg {
+  object-fit: cover;
+}
+
+/* ── Body text ── */
+.body {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #bec2c6;
+  margin: 0;
+}
+
+.lead {
+  color: #bec2c6;
+}
+
+.muted {
+  color: #bec2c6;
+}
+
+/* Per-word spans created by the scroll reveal — start at the muted color,
+   GSAP scrubs each to #1C1D1F as the section scrolls into view */
+.word {
+  color: inherit;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .inner {
+    grid-template-columns: 28% 72%;
+  }
+}
+
+@media (max-width: 991px) {
+  .kozam {
+    display: none;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
+  }
+
+  .leftCol {
+    display: none;
+  }
+
+  .textCol {
+    padding: 0;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0;
+  }
+}

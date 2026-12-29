@@ -1,0 +1,55 @@
+.frmPrgrsCol {
+    background-color: #0E2B72;
+    padding: 12px 24px;
+    border-radius: 32px 32px 0 0;
+    margin: -24px -24px 24px -24px;
+}
+
+.frmPrgrsCol>p {
+    font-size: 16px;
+    color: #FFFFFF;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    font-stretch: 100%;
+    text-align: center;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.frmPrgrsCol>p span {
+    color: #FFB400;
+}
+
+.frmPrgrsCol>p span i {
+    color: var(--whiteText);
+    font-style: normal;
+}
+
+.frmPrgrsDiv {
+    background-color: var(--lightDarkBg);
+    display: flex;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.frmPrgrsDiv span {
+    width: 100%;
+    height: 4px;
+}
+
+.frmPrgrsDiv span.filled,
+.frmPrgrsDiv span.active {
+    background-color: #FFB400;
+}
+
+@media (max-width: 767px) {
+    .frmPrgrsCol {
+        padding: 12px 20px;
+        margin: -20px -20px 20px -20px;
+    }
+}

@@ -1,0 +1,260 @@
+/* ---------- Each SEO content section becomes a discrete white card (Figma 1044:40192) ---------- */
+.accrdnItem {
+  background-color: #ffffff;
+  border: 1px solid rgba(232, 226, 255, 0.8) !important;
+  border-radius: var(--border-radii-border-radii-12, 12px) !important;
+  box-shadow: 0 2px 12px rgba(169, 172, 177, 0.08) !important;
+  margin-bottom: 16px;
+  overflow: hidden;
+  padding: 12px;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.accrdnItem:has(button[aria-expanded="true"]),
+.accrdnItem:has(.expanded) {
+  border-color: #d1c6ff !important;
+  box-shadow: 0 4px 16px rgba(65, 0, 207, 0.06) !important;
+}
+
+/* Override Bootstrap accordion-item defaults */
+.accrdnItem:global(.accordion-item),
+.accrdnItem:global(.accordion-item:first-of-type),
+.accrdnItem:global(.accordion-item:last-of-type),
+.accrdnItem:global(.accordion-item:not(:first-of-type)) {
+  border: 1px solid rgba(232, 226, 255, 0.8) !important;
+  border-radius: var(--border-radii-border-radii-12, 12px) !important;
+  box-shadow: 0 2px 12px rgba(169, 172, 177, 0.08) !important;
+}
+
+.accrdnItem:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Header (Figma 1044:40192) ---------- */
+.accrdnHdr button {
+  background-color: transparent;
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 28px;
+  color: #4100cf;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-align: left;
+  font-stretch: 100%;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  justify-content: space-between;
+  transition: color 0.25s ease;
+}
+
+.accrdnHdr button span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.accrdnHdr button i {
+  position: relative;
+  background-color: #ffffff;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: 1px solid #dfe0e2;
+  border-radius: 8px;
+  color: #1c1c1c;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.3s ease;
+}
+
+.accrdnHdr button i svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.accrdnHdr.collapsed button {
+  color: #9082B3;
+}
+
+.accrdnHdr.expanded button {
+  background-color: transparent;
+  color: var(--violetAccentText);
+  border-color: var(--muteBorderNew2);
+}
+
+.accrdnHdr.expanded button i {
+  border-color: var(--violetSoftBorder);
+  color: var(--violetAccentText);
+  transform: rotate(180deg);
+}
+
+.accrdnHdr button::after {
+  display: none;
+}
+
+/* ---------- Content (Figma 1044:40192 — divider above, 20px gap) ---------- */
+.accrdnCntnt,
+.accrdnCntnt:global(.accordion-body) {
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  border-top: 0.5px solid rgba(28, 28, 28, 0.12);
+  margin: 20px 0 0;
+  transition: all 0.3s ease 0s;
+}
+
+.accrdnCntnt > *:first-child {
+  margin-top: 16px;
+}
+
+.accrdnCntnt ul {
+  list-style-type: disc;
+  margin-left: 20px;
+}
+
+.paragraphHeading {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- Tables (preserved) ---------- */
+.tableOuter {}
+
+.tableTabNav {
+  display: flex;
+  justify-content: center;
+}
+
+.tableTabButtons {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--muteBorderNew2);
+  border-radius: 24px;
+}
+
+.tableTabNav button {
+  background-color: transparent;
+  padding: 8px 16px;
+  border: 0;
+  min-width: 140px;
+  border-radius: 32px;
+}
+
+.tableTabNav button.activeTab {
+  background-color: var(--violetAccentText);
+}
+
+.tableTabCntnt {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--muteBorderNew3);
+}
+
+.tableTabCntnt table {
+  margin: 0;
+  border: 1px solid var(--muteBorderNew2);
+  border-radius: 12px;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+}
+
+.tableTabCntnt table tr th {
+  background-color: var(--muteExtraLightBg);
+  padding: 12px 24px;
+  border-bottom: 0 !important;
+}
+
+.tableTabCntnt table tr:first-child th:first-child {
+  border-radius: 12px 0 0 0;
+}
+
+.tableTabCntnt table tr:first-child th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+.tableTabCntnt table tr td {
+  padding: 24px;
+  border-right: 1px solid var(--muteBorderNew2);
+  border-bottom: 1px solid var(--muteBorderNew2);
+}
+
+.tableTabCntnt table tr td:last-child {
+  border-right: 0;
+}
+
+.tableTabCntnt table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 1199px) {
+  .accrdnHdr button {
+    font-size: clamp(18px, 5.5vw, 28px);
+    line-height: 1.1;
+    padding: 0;
+  }
+
+  .accrdnCntnt,
+  .accrdnCntnt:global(.accordion-body) {
+    padding: 0 !important;
+    margin: 20px 0 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .accrdnHdr button {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .accrdnItem {
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .accrdnHdr button {
+    font-size: 16px;
+    line-height: 24px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .accrdnCntnt {
+    font-size: 14px;
+    line-height: 22px;
+    padding: 0 16px 16px 16px;
+    margin: 0 16px;
+  }
+
+  .accrdnCntnt > *:first-child {
+    margin-top: 16px;
+  }
+
+  .tableOuter {
+    padding: 12px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .mblTblView h5 {
+    background-color: var(--muteExtraLightBg);
+    padding: 8px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .accrdnHdr button {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}

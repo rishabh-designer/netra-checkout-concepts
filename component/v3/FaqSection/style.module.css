@@ -1,0 +1,261 @@
+.sectionContainer {
+  padding: 80px 0;
+}
+
+.faqSrch>h4 {
+  font-size: 18px;
+  color: var(--secondaryBg);
+  font-weight: 600;
+  padding: 12px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.faqSrch>h4 i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 8px;
+  cursor: pointer;
+  transform: rotate(180deg);
+}
+
+.active .faqSrch>h4 i {
+  transform: rotate(0);
+}
+
+.faqSrchGrp {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.faqSrchGrp button {
+  position: absolute;
+  color: #A9ACB199;
+  padding: 0;
+  right: 12px;
+  top: 8px;
+}
+
+.faqSrchGrp button:hover,
+.faqSrchGrp button:focus {
+  color: #A9ACB199;
+  box-shadow: none;
+}
+
+.faqSrchGrp button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.faqSrchInpt {
+  background-color: var(--whiteBg);
+  font-size: 14px;
+  color: var(--secondaryBg);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0;
+  height: 45px;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid var(--greyBg);
+  border-radius: 12px;
+}
+
+.faqSrchInpt::placeholder {
+  color: #A9ACB199;
+}
+
+.faqSrchInpt:focus,
+.faqSrchInpt:not(:placeholder-shown) {
+  color: var(--secondaryBg);
+  border-color: var(--lightNewBg1);
+  box-shadow: 0 2px 16px 0px #A9ACB13D !important;
+}
+
+.lftBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 24px 16px;
+  height: auto;
+  position: sticky;
+  top: 100px;
+  border: 1px solid var(--greyBg);
+  border-radius: 16px;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.btnGroup+.btnGroup {
+  margin-top: 4px;
+}
+
+.btn {
+  background-color: var(--whiteBg);
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.btn:hover {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+}
+
+.btn.selected {
+  background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+  color: var(--secondaryBg);
+  border-color: var(--muteBorderNew3);
+}
+
+.btn i {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn.selected i svg {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+.faqTtl {
+  font-size: 28px;
+  color: var(--blackText1);
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0;
+  border-bottom: 1px solid var(--muteBorderNew3);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.faqAccordian {
+  min-height: 560px;
+}
+
+@media (max-width: 1399px) {
+  .faqAccordian {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 1699px) {
+  .sectionContainer {
+    padding: 70px 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .lftBoxAll.lftBox {
+    padding: 32px 24px 210px 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .lftBoxAll.lftBox {
+    padding: 24px 24px 210px 24px;
+    min-height: auto;
+  }
+
+  .faqTtl {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 991px) {
+  .faqSrch>h4 {
+    display: flex;
+  }
+
+  .faqSrchGrp {
+    margin-bottom: 0;
+  }
+
+  .lftBoxAll.lftBox {
+    display: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    max-height: 350px;
+    overflow: auto;
+    margin-top: 24px;
+  }
+
+  .active .lftBoxAll.lftBox {
+    display: block;
+  }
+
+  .faqPageMbl {
+    background-color: var(--whiteBg);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 16px;
+    border: 1px solid var(--greyBg);
+    border-radius: 36px 36px 0 0;
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+    opacity: 1;
+    transition: all 0.4s ease 0s;
+    z-index: 9;
+  }
+
+  .footerVisible .faqPageMbl {
+    opacity: 0;
+    bottom: -100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 48px 0;
+  }
+
+  .lftBox {
+    background-image: inherit;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .faqTtl {
+    font-size: 20px;
+    line-height: 24px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .faqAccordian {
+    min-height: auto;
+  }
+}

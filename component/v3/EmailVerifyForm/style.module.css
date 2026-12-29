@@ -1,0 +1,42 @@
+.emailVerifyForm {
+  min-height: 580px;
+  padding-top: 64px;
+}
+
+.emailVerifyText {
+  margin: 32px 0;
+}
+
+.emailVerifyText p {
+  font-size: 16px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.emailVerifyText p a {
+  color: var(--secondaryLightText);
+}
+
+.emailVerifyFrmFtr {
+  margin-top: 100px;
+}
+
+
+@media (max-width: 767px) {
+  .emailVerifyForm {
+    min-height: auto;
+    padding-top: 40px;
+  }
+  
+  .emailVerifyText {
+    margin: 24px 0;
+  }
+  
+  .emailVerifyFrmFtr {
+    margin-top: 40px;
+  }
+}

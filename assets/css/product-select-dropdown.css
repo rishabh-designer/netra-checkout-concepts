@@ -1,0 +1,42 @@
+.productSelect .selectDropDiv .select-search-input,
+.productSelect .selectDropDiv .select-search-input:hover {
+    color: var(--grayText) !important;
+    border-color: var(--grayExtraLightBorder) !important;
+    border-radius: 14px !important;
+}
+
+.productSelect .selectDropDiv .select-search-value::after {
+    width: 16px;
+    height: 14px;
+    right: 15px;
+    top: 18px;
+    transform: rotate(90deg);
+}
+
+.productSelect .selectDropDiv .select-search-has-focus .select-search-value::after {
+    top: 26px;
+    transform: rotate(180deg);
+}
+
+.productSelect .selectDropDiv label {
+    color: var(--grayLightText) !important;
+}
+
+.productSelect .selectDropDiv .select-search-has-focus .select-search-select {
+    border-color: var(--grayExtraLightBorder);
+    border-radius: 14px !important;
+}
+
+@media (max-width: 767px) {
+    .productSelect .selectDropDiv .select-search-input {
+        padding: 8px 35px 8px 20px;
+    }
+
+    .productSelect .selectDropDiv .select-search-has-focus .select-search-value::after {
+        top: 24px;
+    }
+
+    .productSelect .selectDropDiv label {
+        display: none;
+    }
+}

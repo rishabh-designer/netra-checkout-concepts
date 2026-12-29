@@ -1,0 +1,136 @@
+.greetingSection {
+  background-color: var(--dashboardBg);
+  /* position: sticky;
+  top: 160px; */
+  padding: 12px 0;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.greetingCard {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  background-image: url("/images/v4/dashboard/greeting_bg.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+  border-radius: 24px;
+  padding: 24px 32px;
+  min-height: 160px;
+  border: 1px solid #D1C6FF;
+  box-shadow: 0px -5px 16px 0px #A9ACB13D;
+  transition: all 0.3s ease 0s;
+}
+
+/* Figma 5109:83831 — Instrument Serif italic 56/120%, violet vertical gradient */
+.greetingHeader h1 {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  font-size: 56px;
+  line-height: 120%;
+  background: linear-gradient(180deg, #9082B3 12%, #4100CF 72%, #DBD7EA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+.greetingHeader p {
+  margin: 0;
+}
+
+.greetingActions {
+  margin-top: 24px;
+  max-width: fit-content;
+}
+
+/* .compact .greetingActions {
+  display: none;
+} */
+
+.actionTitle {
+  line-height: 150%;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 16px;
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid var(--primaryLightBorder);
+}
+
+.actionBtn {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.actionBtn:hover {
+  transform: translateY(-1px);
+}
+
+.actionBtnIcon {
+  background-color: var(--secondaryBg);
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.actionBtnContent {
+  text-align: left;
+}
+
+.actionBtnTitle {
+  line-height: 150%;
+  margin: 0;
+}
+
+.actionBtnSubtitle {
+  line-height: 150%;
+  letter-spacing: 1%;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .greetingSection {
+    position: static;
+    top: inherit;
+  }
+
+  .greetingCard {
+    padding: 16px;
+  }
+
+  .greetingHeader h1 {
+    font-size: 36px;
+  }
+
+  .actionButtons {
+    flex-direction: column;
+  }
+
+  .actionBtn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

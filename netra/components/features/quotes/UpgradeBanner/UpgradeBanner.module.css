@@ -1,0 +1,307 @@
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-16);
+  background: linear-gradient(to bottom, var(--color-card), var(--color-brand-primary-subtle));
+}
+
+.title {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  /* The serif font keeps its own letter spacing. */
+  letter-spacing: 0;
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-size: var(--font-size-heading-md);
+  line-height: 1;
+  color: var(--color-brand-primary-muted);
+}
+
+.body {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.4;
+  color: var(--color-brand-primary-muted);
+}
+
+.meterRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-4);
+}
+
+.percent {
+  min-width: 3ch;
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  color: var(--color-brand-primary);
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 1000px;
+  corner-shape: round;
+  background: var(--color-brand-primary-faint);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.fill {
+  position: relative;
+  height: 100%;
+  border-radius: 1000px;
+  corner-shape: round;
+  background: var(--color-brand-primary);
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* While verifying, a sheen travels along the fill. */
+.banner[data-verifying] .fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: translateX(-100%);
+  animation: fill-sheen 0.9s linear infinite;
+}
+
+@keyframes fill-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* At 100% the bar flashes gold before the banner changes. */
+.track[data-full] {
+  box-shadow: 0 0 12px var(--color-gold);
+}
+
+.track[data-full] .fill {
+  background: var(--color-brand-secondary);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeWrap {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.timeLeft {
+  display: inline-block;
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+/* Same size as the Profile tab's Edit Details button. */
+.cta {
+  padding: var(--spacing-8) var(--spacing-10);
+  line-height: 1;
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+a.cta {
+  text-decoration: none;
+}
+
+.ctaNeutral {
+  color: var(--color-label-primary);
+}
+
+.cta:hover {
+  background: var(--color-card-sunken);
+}
+
+.upgradedBanner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-card);
+  border-radius: var(--radius-12);
+  background: linear-gradient(to bottom, var(--color-card), var(--color-brand-secondary-subtle));
+  line-height: 1.2;
+  color: var(--color-label-warm);
+  overflow: hidden;
+}
+
+.upgradedTitle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  /* The serif font keeps its own letter spacing. */
+  letter-spacing: 0;
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-size: var(--font-size-heading-md);
+  white-space: nowrap;
+}
+
+.upgradedBody {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+/* Each title letter rises out of its own mask. */
+.charMask {
+  display: inline-block;
+  overflow: hidden;
+  /* Padding so italic slants and descenders aren't clipped by the mask;
+     the negative margin keeps the letter spacing unchanged. */
+  padding: 0.2em 0.16em 0.28em;
+  margin: -0.2em -0.16em -0.28em;
+}
+
+.char {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+.upgradedBody {
+  position: relative;
+  z-index: 1;
+}
+
+/* The company the quotes are for, shown at the top of every banner. */
+.company {
+  position: relative;
+  z-index: 1;
+  margin: 0 calc(9px - var(--spacing-16)) calc(var(--spacing-24) - var(--spacing-8));
+  cursor: default;
+}
+
+.upgradedBanner .company {
+  margin-inline: 1px;
+  margin-bottom: calc(var(--spacing-24) - var(--spacing-12));
+}
+
+/* In the Score tab the banner fills the tab. */
+.upgradedBanner[data-fill] {
+  flex: 1;
+  min-height: 0;
+  gap: var(--spacing-24);
+  /* No card styling here (like Chat and Profile): it sits on the panel. */
+  border-color: transparent;
+  background: none;
+  overflow-y: auto;
+}
+
+.upgradedBanner[data-fill] .upgradedBody {
+  margin-top: calc(var(--spacing-12) - var(--spacing-24));
+}
+
+.banner[data-fill] {
+  flex: 1;
+  min-height: 0;
+  padding: var(--spacing-8);
+  background: none;
+}
+
+.extra {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  cursor: default;
+}
+
+/* Rule between the badge and the list. */
+.extra > * + * {
+  padding-top: var(--spacing-24);
+  border-top: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.banner .extra {
+  padding-block: var(--spacing-8);
+}
+
+.upgradedBanner[data-fill] .extra {
+  margin-top: calc(var(--spacing-16) - var(--spacing-24));
+}
+
+.extra > :first-child {
+  margin-bottom: calc(var(--spacing-16) - var(--spacing-24));
+}
+
+.upgradedBanner[data-fill] .company {
+  margin-bottom: 0;
+}
+
+.titleRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  /* The button sits on the title's last line, not its middle. */
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+/* Keep each word's letters together so the title wraps only between words. */
+.word {
+  display: inline-flex;
+}
+
+.upgradedTitle {
+  column-gap: 0.25em;
+}
+
+.upgradedTitle[data-wrap] {
+  flex-wrap: wrap;
+  min-width: 0;
+  white-space: normal;
+}
+
+.titleCta {
+  flex-shrink: 0;
+}
+
+/* Reduced motion: no sweep; the fill pulses instead so it still looks in progress. */
+@media (prefers-reduced-motion: reduce) {
+  .banner[data-verifying] .fill::after {
+    transform: none;
+    animation: fill-breathe 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes fill-breathe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,53 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.row h1 {
+  margin: 0;
+}
+
+.metrics {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 1px solid #0e2b721f;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    var(--muteExtraLightBg) 0%,
+    var(--whiteBg) 100%
+  );
+  box-shadow: 0 10px 24px 0 rgba(14, 43, 114, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.metricCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px 0 rgba(14, 43, 114, 0.1);
+}
+
+.metricLabel {
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.metricValue {
+  line-height: 1.1;
+}
+

@@ -1,0 +1,227 @@
+.sectionContainer {
+  background-color: #ffffff;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  background-image: url('/images/v4/lp/why-container.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 70px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin: 20px 30px;
+}
+
+/* ── Title ── */
+.title {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1em;
+  color: #1c1c1c;
+  text-align: center;
+  margin: 0;
+}
+
+.titleItalic {
+  font-style: italic;
+  color: #4100cf;
+}
+
+/* ── Decorative divider ── */
+.decorRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.decorLine {
+  flex: 1;
+  height: 0;
+  border-top: 0.5px solid rgba(169, 172, 177, 0.4);
+}
+
+.decorDot {
+  width: 10px;
+  height: 4px;
+  background: #ff7700;
+  border-radius: 175px;
+  flex-shrink: 0;
+}
+
+/* ── Table — row-wise grid ── */
+.tableWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+/* ── Cells ── */
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  min-height: 44px;
+}
+
+/* Header cells */
+.colHdrGrey   { background: #f4f5f6; }
+.colHdrPurple { background: #f4f1ff; }
+.colHdrRed    { background: #ffecec; }
+
+.colHdrText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2em;
+  color: #1c1d1f;
+}
+
+.colHdrIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.colHdrIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Data cells */
+.useCaseCell {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  gap: 10px;
+  min-height: 52px;
+}
+
+.withCell {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 52px;
+}
+
+.withoutCell {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 52px;
+}
+
+/* Icon box */
+.iconBox {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  border: 0.22px solid #d1c6ff;
+  box-shadow: inset 0px 0px 1.78px 0px rgba(14, 43, 114, 0.24);
+  border-radius: 9px;
+}
+
+.iconBox img{
+  filter: brightness(0) saturate(100%) invert(12%) sepia(99%) saturate(7495%) hue-rotate(256deg) brightness(86%) contrast(132%);
+}
+
+.itemText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2em;
+  color: #1c1d1f;
+}
+
+/* Colour variants */
+.textPurple { color: #4100cf; }
+.textRed    { color: #cf0000; }
+.iconPurple { color: #4100cf; }
+.iconRed    { color: #cf0000; }
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .sectionContainer { padding: 60px 0; }
+  .title { font-size: 44px; }
+  .itemText { font-size: 18px; }
+  .colHdrText { font-size: 17px; }
+  .card { padding: 50px 40px; }
+}
+
+@media (max-width: 991px) {
+  .sectionContainer { padding: 50px 0; }
+  .title { font-size: 36px; }
+  .card { padding: 40px 28px; }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer { padding: 40px 0; }
+
+  .card {
+    background-image: url('/images/v4/lp/why-container-mobile.png');
+    padding: 70px 30px;
+    gap: 20px;
+    border-radius: 16px;
+    margin: 0px;
+  }
+
+  .title { font-size: 38px; }
+  .colHdrText { font-size: 13px; }
+  .itemText { font-size: 13px; }
+  .iconBox { width: 26px; height: 26px; border-radius: 7px; }
+
+  /* Horizontal scroll — keep 3-col row layout like desktop */
+  .tableWrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #E6E8EA #F4F5F6;
+  }
+
+  .tableWrap::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .tableWrap::-webkit-scrollbar-track {
+    background: #F4F5F6;
+    border-radius: 1000px;
+  }
+
+  .tableWrap::-webkit-scrollbar-thumb {
+    background: #E6E8EA;
+    border-radius: 1000px;
+  }
+
+  .tableRow {
+    grid-template-columns: 1fr 1fr 1fr;
+    min-width: 520px;
+  }
+
+  /* First column (Use Case) stays fixed while other cols scroll */
+  .colHdrGrey,
+  .useCaseCell {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+}

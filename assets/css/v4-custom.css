@@ -1,0 +1,357 @@
+body::-webkit-scrollbar {
+    width: 0;
+}
+
+* {
+    touch-action: manipulation !important;
+}
+
+input,
+select,
+textarea,
+button {
+    touch-action: manipulation !important;
+}
+
+hr {
+    background-color: var(--muteBorderNew2);
+    opacity: 1;
+}
+
+/***Marquee Slider Css Start***/
+.marquee {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.marqueeContent {
+    display: flex;
+    animation: scroll-marquee var(--marquee-speed, 80s) linear infinite;
+    width: fit-content;
+}
+
+.reverse .marqueeContent {
+    animation: scroll-marquee-reverse var(--marquee-speed, 80s) linear infinite;
+}
+
+.speed10 {
+    --marquee-speed: 10s;
+}
+
+.speed20 {
+    --marquee-speed: 20s;
+}
+
+.speed30 {
+    --marquee-speed: 30s;
+}
+
+.speed40 {
+    --marquee-speed: 40s;
+}
+
+.speed50 {
+    --marquee-speed: 50s;
+}
+
+.speed60 {
+    --marquee-speed: 60s;
+}
+
+.speed70 {
+    --marquee-speed: 70s;
+}
+
+.speed80 {
+    --marquee-speed: 80s;
+}
+
+.marqueePause .marqueeContent {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-marquee {
+    from {
+        transform: translateX(0%);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scroll-marquee-reverse {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+/***Marquee Slider Css End***/
+
+/***Section Swiper Slider Navigation Css Start***/
+.swiperNavigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 12px 0;
+    margin-top: 40px;
+    border-top: 1px solid var(--muteBorderNew2);
+}
+
+.swiperNavigation button {
+    background-color: var(--whiteBg);
+    color: var(--blackText2);
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--muteBorderNew2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/***Section Swiper Slider Navigation Css End***/
+
+/***Swiper Slider Pagination Css Start***/
+.swiperPagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+.swiperPagination .swiper-pagination-bullet {
+    background-color: var(--secondaryBg);
+    width: 7px;
+    height: 7px;
+    border-radius: 7px;
+    margin: 0 !important;
+}
+
+/***Swiper Slider Pagination Css End***/
+
+/***Swiper Slider Pagination Css Start***/
+.swiperPagination2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+.swiperPagination2 .swiper-pagination-bullet {
+    background-color: var(--secondaryBg);
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    margin: 0 !important;
+}
+
+.swiperPagination2 .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    width: 34px;
+}
+
+/***Swiper Slider Pagination Css End***/
+
+/***Login Swiper Slider Pagination Css Start***/
+.authSldr .swiper-pagination {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.authSldr .swiper-pagination-bullet {
+    background-color: #A9ACB199;
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    margin: 0 !important;
+    opacity: 1 !important;
+}
+
+.authSldr .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    background-color: var(--whiteBg);
+    width: 34px;
+}
+
+/***Login Swiper Slider Pagination Css End***/
+
+/***Toast Alert Css Start***/
+.Toastify__toast-container--top-left,
+.Toastify__toast-container--top-right {
+    top: 5px !important;
+}
+
+.Toastify__toast {
+    font-size: 14px;
+    font-family: "Anek Latin", sans-serif !important;
+    color: var(--blackText1) !important;
+    font-weight: 500;
+    box-shadow: none !important;
+    padding: 10px 16px 10px 10px !important;
+    border: 1px solid var(--formBorder);
+    border-radius: 8px !important;
+}
+
+.Toastify__toast.Toastify__toast--success {
+    background-color: var(--successExtraLight) !important;
+    border-color: var(--successLight);
+}
+
+.Toastify__toast.Toastify__toast--error {
+    background-color: var(--errorExtraLight) !important;
+    border-color: var(--errorLight);
+}
+
+.Toastify__toast.Toastify__toast--info {
+    background-color: var(--lightNewBg) !important;
+    border-color: #ACC9FB;
+}
+
+.Toastify__toast.Toastify__toast--info .Toastify__progress-bar {
+    opacity: 1 !important;
+}
+
+.Toastify__toast.Toastify__toast--info .Toastify__close-button {
+    opacity: 0 !important;
+}
+
+.Toastify__close-button--light {
+    color: var(--grayText2) !important;
+    opacity: 1 !important;
+}
+
+.Toastify__close-button--light:hover {
+    color: var(--blackText1) !important;
+}
+
+.Toastify__progress-bar {
+    opacity: 0 !important;
+}
+
+/***Toast Alert Css End***/
+
+.lpPrdctFrmHdrTtl~h3 {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .Toastify__toast-container--top-left {
+        left: calc((100% - 702px)/2) !important;
+    }
+
+    .Toastify__toast-container--top-right {
+        right: calc((100% - 702px)/2) !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .Toastify__toast-container--top-left {
+        left: calc((100% - 944px)/2) !important;
+    }
+
+    .Toastify__toast-container--top-right {
+        right: calc((100% - 944px)/2) !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .Toastify__toast-container--top-left {
+        left: calc((100% - 1124px)/2) !important;
+    }
+
+    .Toastify__toast-container--top-right {
+        right: calc((100% - 1124px)/2) !important;
+    }
+}
+
+@media (min-width: 1300px) {
+    .Toastify__toast-container--top-left {
+        left: calc((100% - 1208px)/2) !important;
+    }
+
+    .Toastify__toast-container--top-right {
+        right: calc((100% - 1208px)/2) !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .Toastify__toast-container--top-left {
+        left: calc((100% - 1304px)/2) !important;
+    }
+
+    .Toastify__toast-container--top-right {
+        right: calc((100% - 1304px)/2) !important;
+    }
+}
+
+
+@media (max-width: 991px) {
+    .authSldr .swiper-pagination {
+        margin-top: 24px;
+    }
+
+    .lpPrdctFrmHdrTtl {
+        font-size: 28px !important;
+        /* display: none; */
+    }
+
+    /* .lpPrdctFrmHdrTtl~h3 {
+        display: block;
+    } */
+}
+
+
+@media (max-width: 767px) {
+    .swiperNavigation {
+        margin-top: 24px;
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transition-delay: var(--delay, 0s);
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Default: mobile - don't animate */
+.fade-in-desktop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.MuiPopper-root.MuiPickersPopper-root {
+    z-index: 9999999;
+}
+
+/* Desktop only: enable fade-in effect */
+@media (min-width: 768px) {
+    .fade-in-desktop {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        transition-delay: var(--delay, 0s);
+    }
+
+    .fade-in-desktop.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,126 @@
+.ftrBlock {
+    position: relative;
+    margin-bottom: -22px;
+    background-color: var(--ftrBg);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ftrVideoBg {
+    width: 100%;
+    min-height: 1px;
+    overflow: hidden;
+    position: relative;
+    pointer-events: none;
+}
+
+.ftrVideo {
+    width: 100%;
+    display: block;
+    mix-blend-mode: screen;
+}
+
+.ftrGlow {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 200px;
+    background: #D1C6FF;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ftrContent {
+    position: relative;
+    z-index: 1;
+}
+
+.ftrAccItem {
+    background-color: transparent;
+    border: 0;
+    border-radius: 0 !important;
+}
+
+.ftrAccHdr button {
+    background-color: transparent !important;
+    font-size: 16px;
+    color: #BEC2C6 !important;
+    font-weight: 600;
+    line-height: 120%;
+    padding: 12px 0;
+    margin: 12px 0;
+    border-width: 0 0 1px 0;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 0 !important;
+}
+
+.ftrAccHdr button:hover,
+.ftrAccHdr button:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none !important;
+}
+
+.ftrAccHdr button::after {
+    display: none;
+}
+
+.ftrAccHdr button i {
+    color: #ffffff;
+    background: #4100CF;
+    border: 1px solid #CDD8F0;
+    border-radius: 8px;
+    padding: 8px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform: rotate(180deg);
+}
+
+.ftrAcc.open .ftrAccHdr button i {
+    transform: rotate(180deg);
+}
+
+.ftrAcc.closed .ftrAccHdr button i {
+    transform: rotate(0deg);
+}
+
+.ftrAccBdy {
+    padding: 24px 0 0 0;
+}
+
+.ftrCntnt p {
+    margin: 0;
+    color: #A9ACB1 !important;
+}
+
+.ftrCntnt p:first-child {
+    color: #ffffff !important;
+}
+
+.ftrCntnt p + p {
+    margin-top: 16px;
+}
+
+.ftrCntnt a {
+    color: #A9ACB1 !important;
+}
+
+.ftrCntnt p:first-child a {
+    color: rgba(255, 255, 255, 0.8) !important;
+}

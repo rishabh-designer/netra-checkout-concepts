@@ -1,0 +1,143 @@
+.field {
+  margin-bottom: 12px;
+}
+
+.container {
+   border: 1px solid var(--surface-border-neutral-300, #DFE0E2);
+    border-radius: 20px;
+    box-shadow: 0 2px 16px #A9ACB13D;
+    padding: 16px;
+}
+
+.label {
+  margin-bottom: 8px;
+  color: var(--grayText);
+  font-size: 12px;
+}
+
+.colorOptions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.colorOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--lightBorder);
+  background: var(--whiteBg);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.colorOptionActive {
+  border-color: var(--vt-c-blue);
+  color: var(--vt-c-blue);
+}
+
+.colorSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.canvasWrap {
+  border: 1px solid var(--lightBorder);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.actionsRowSplit {
+  display: flex;
+  gap: 8px;
+}
+
+.actionsRowSplit > button {
+  flex: 1 1 0;
+  width: 50%;
+}
+
+.previewBox {
+  border: 1px solid var(--lightBorder);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--muteExtraLightBg);
+  text-align: center;
+}
+
+.textInput {
+  width: 100%;
+  border: 1px solid var(--lightBorder);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.fontList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fontOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--lightBorder);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  background: var(--whiteBg);
+}
+
+.fontOptionActive {
+  border-color: var(--vt-c-blue);
+  background: var(--vt-c-blueExtraLight1);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--secondaryText);
+}
+
+.savePreference {
+  margin-bottom: 12px;
+}
+
+.savePreferenceRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--grayDarkText);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.savePreferenceDescription {
+  margin: 4px 0 0 24px;
+  color: var(--grayLightText2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: 100px;
+  background: repeating-conic-gradient(#f0f0f0 0% 25%, white 0% 50%) 50% / 16px 16px;
+}

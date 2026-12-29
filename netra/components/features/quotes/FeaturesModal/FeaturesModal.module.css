@@ -1,0 +1,546 @@
+/* Higher specificity than the drawer's default radius, so the rounded corners aren't clipped. */
+.shell,
+.shell.shell[data-bare] {
+  max-width: 100%;
+  border-radius: var(--radius-24);
+  overflow: hidden;
+}
+
+.modal {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-24);
+  height: min(720px, calc(100vh - 64px));
+  height: min(720px, calc(100dvh - 64px));
+  padding: var(--spacing-32) var(--spacing-24);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: var(--color-card);
+}
+
+/* Desktop: just the close button. Mobile: pager on the left, close on the right. */
+.topBar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+}
+
+.pagerTop {
+  display: none;
+}
+
+.pagerInCard {
+  display: contents;
+}
+
+.close {
+  z-index: 1;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+  flex: 0 0 400px;
+  min-height: 0;
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: var(--color-card);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.summaryTop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.tagRow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-8);
+  /* Fixed height (some insurers have no tags) so the content below doesn't jump when paging. */
+  height: 31px;
+  flex-shrink: 0;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-right: auto;
+}
+.pagerBtn + .pagerBtn {
+  margin-left: var(--spacing-4);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-success-border);
+  border-radius: var(--radius-12);
+  background: linear-gradient(to bottom, var(--color-card), var(--color-success-subtle));
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: var(--track-500);
+  white-space: nowrap;
+  color: var(--color-success-text);
+}
+
+.tagIcon {
+  width: 10px;
+  height: 10px;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.insurer {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: var(--track-600);
+  color: var(--color-label-primary);
+}
+
+.coverages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: var(--spacing-12);
+  border-radius: var(--radius-12);
+  background: linear-gradient(to bottom, var(--color-info-subtle), var(--color-card));
+}
+
+.coveragesTitle {
+  font-size: var(--font-size-400);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.2;
+  color: var(--color-info);
+}
+
+.coverageList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  list-style: none;
+}
+
+.coverage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-6);
+  background: var(--color-card);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: 0 var(--spacing-12);
+}
+
+.productRule {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-brand-primary-border);
+}
+
+.productIcon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.productName {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-sm);
+  font-style: italic;
+  font-weight: 400;
+  /* Instrument Serif uses its own letter spacing. */
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--color-label-basic);
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.tabs {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: var(--border-hairline) solid var(--color-brand-primary-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex-shrink: 0;
+  margin-bottom: calc(-1 * var(--border-hairline));
+  padding: 8.25px var(--spacing-12);
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-brand-primary-muted);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  font-feature-settings: "zero" 1, "dlig" 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--color-brand-primary);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-brand-primary-tint);
+  border-bottom-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+}
+
+.content:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-brand-primary);
+  border-radius: var(--radius-8);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 0 var(--spacing-16);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+/* Shown when a quote's details can't be loaded. */
+.unavailable {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-24);
+  padding: var(--spacing-24);
+  border-radius: var(--radius-12);
+  background: var(--color-card-sunken);
+  text-align: center;
+}
+
+.unavailableNote {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-secondary);
+}
+
+.skeletonTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-height: 24px;
+  padding: 0 var(--spacing-2);
+}
+
+.itemTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-height: 24px;
+  padding: 0 var(--spacing-2);
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.itemTitle[data-tone="excluded"] {
+  color: var(--color-error);
+}
+
+.itemTitle[data-tone="info"] {
+  color: var(--color-brand-primary);
+}
+
+.marker {
+  flex-shrink: 0;
+}
+
+.topPill {
+  margin-left: var(--spacing-8);
+  padding: var(--spacing-2) var(--spacing-6);
+  border: var(--border-hairline) solid var(--color-info-border);
+  border-radius: var(--radius-8);
+  background: var(--color-info-subtle);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.3;
+  color: var(--color-info);
+  white-space: nowrap;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--color-brand-primary);
+}
+
+.itemBody {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.2;
+  color: var(--color-label-primary);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  flex-shrink: 0;
+  margin-top: var(--spacing-12);
+  padding: var(--spacing-12);
+  border: 0;
+  /* Inner radius + padding, so the corners line up with the button inside. */
+  border-radius: calc(var(--radius-24) + var(--spacing-12));
+  background: var(--color-brand-primary-subtle);
+}
+
+/* Same fill as the card's price bar (QuoteCard --bar-fill). */
+.modal[data-tone="quote"] .footer {
+  background: var(--color-card-sunken);
+}
+
+.sum {
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--spacing-12);
+  gap: var(--spacing-2);
+  white-space: nowrap;
+}
+
+.sumLabel {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-subtle-primary);
+}
+
+.sumValue {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+
+/* Price without a button (D&O assisted: an agent completes the purchase). */
+.priceOnly {
+  flex-shrink: 0;
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-label-basic);
+}
+
+.arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+
+/* Narrow screens: the summary stacks above the details. */
+@media (max-width: 900px) {
+  .logo {
+    height: 32px;
+  }
+  .productName {
+    font-size: var(--font-size-400);
+  }
+  .itemTitle {
+    font-size: var(--font-size-100);
+  }
+  .itemBody {
+    font-size: var(--font-size-75);
+  }
+  .product {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .productRule {
+    flex-basis: 100%;
+  }
+  .productIcon {
+    width: 32px;
+    height: 32px;
+  }
+  .list {
+    gap: var(--spacing-16);
+  }
+  .coverageList {
+    gap: var(--spacing-8);
+  }
+  .coveragesTitle {
+    font-size: var(--font-size-300);
+  }
+  .tag {
+    padding: var(--spacing-4) var(--spacing-6);
+  }
+  /* Mobile: a full-height bottom sheet that scrolls as one, with the price footer pinned to the bottom. */
+  .shell,
+  .shell.shell[data-bare] {
+    width: 100%;
+    border-radius: var(--radius-24) var(--radius-24) 0 0;
+  }
+  .modal {
+    flex-direction: column;
+    height: calc(100dvh - var(--spacing-40));
+    max-height: calc(100dvh - var(--spacing-40));
+    overflow-y: auto;
+    /* Clear the iPhone home bar. */
+    padding: var(--spacing-12) var(--spacing-16) calc(var(--spacing-16) + env(safe-area-inset-bottom));
+    border-radius: var(--radius-24) var(--radius-24) 0 0;
+  }
+  .content {
+    flex: none;
+    overflow: visible;
+  }
+  .unavailable {
+    min-height: 280px;
+  }
+  .unavailableNote {
+    line-height: 1.3;
+  }
+  .footer {
+    position: sticky;
+    bottom: env(safe-area-inset-bottom);
+    z-index: 2;
+    /* Paint the sheet's background around the footer so the list doesn't show beside or under it. */
+    box-shadow: 0 0 0 var(--spacing-16) var(--color-card), 0 calc(var(--spacing-16) + env(safe-area-inset-bottom)) 0 var(--spacing-16) var(--color-card);
+  }
+  /* Sticky with a background, so content scrolls under it instead of into the buttons. */
+  .topBar {
+    position: sticky;
+    top: calc(-1 * var(--spacing-12));
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin: calc(-1 * var(--spacing-12)) calc(-1 * var(--spacing-16)) 0;
+    padding: var(--spacing-12) var(--spacing-16);
+    background: var(--color-card);
+  }
+  .pagerTop {
+    display: contents;
+  }
+  .pagerInCard {
+    display: none;
+  }
+  .summary {
+    flex: none;
+    overflow: visible;
+  }
+  .panel {
+    flex: none;
+    min-height: 0;
+  }
+}
+
+/* Scored quotes show all eleven key lines; unmet ones are muted. */
+.coverageList[data-fit] {
+  gap: var(--spacing-6);
+}
+
+.coverageList[data-fit] .coverage {
+  padding: var(--spacing-4) var(--spacing-6);
+  font-size: var(--font-size-75);
+}
+
+.coverageList[data-fit] .coverage:not([data-met]) {
+  color: var(--color-label-tertiary);
+}
+
+.summary:has([data-fit]) .summaryTop {
+  gap: var(--spacing-16);
+}
+
+.coverages:has([data-fit]) {
+  gap: var(--spacing-12);
+}
+
+.summary:has([data-fit]) .productIcon {
+  width: 48px;
+  height: 48px;
+}

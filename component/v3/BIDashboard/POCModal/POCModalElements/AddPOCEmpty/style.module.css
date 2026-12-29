@@ -1,0 +1,23 @@
+.addPOCEmptyCard {
+  background-image: url("https://images.bimakavach.com/v3/POCModal/POCMdlBg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 96px 60px;
+}
+
+@media (max-width: 1199px) {}
+
+@media (max-width: 991px) {}
+
+@media (max-width: 767px) {
+  .addPOCEmptyCard {
+    background-color: var(--whiteBg);
+    background-image: inherit;
+    padding: 56px 24px 0 24px;
+    justify-content: flex-end;
+  }
+}

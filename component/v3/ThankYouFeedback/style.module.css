@@ -1,0 +1,242 @@
+.feedThankBlock {
+    position: relative;
+    background-color: var(--lightBg);
+    height: 100%;
+}
+
+.feedThankHdr {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 20px 0;
+    height: 84px;
+    border-bottom: 1px solid var(--grayExtraLightBorder);
+}
+
+.feedThankHdrMblBtns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feedThankHdrMblBtns a {
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 12px;
+}
+
+.feedThankBody {
+    position: relative;
+    padding: 80px 0;
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 84px);
+}
+
+.feedThankContent {
+    background-color: var(--muteExtraLightBg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--secondaryBorder);
+    border-radius: 24px;
+    max-width: 1036px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.feedThankMedia {
+    position: relative;
+    min-width: 50%;
+    width: 50%;
+    border-right: 1px solid var(--secondaryBorder);
+}
+
+.feedThankIcon {
+    position: relative;
+    width: 80px;
+    min-width: 80px;
+    height: 80px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    top: 80px;
+    margin-left: -40px;
+    transition: all .4s ease 0s;
+    z-index: 1;
+}
+
+.feedThankIcon:before {
+    background-image: url("https://images.bimakavach.com/v3/Feedback/feedbackIconNewBg.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transition: all 5s ease 0s;
+    animation: rotate 15s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg)
+    }
+
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+.feedThankIcon i {
+    color: var(--whiteText);
+}
+
+.feedThankImg {
+    width: 100%;
+    height: auto;
+}
+
+.feedThankInfo {
+    padding: 24px;
+    min-width: 50%;
+    width: 50%;
+    height: 100%;
+}
+
+.feedThankInfo span {
+    background-color: var(--whiteBg);
+    font-size: 14px;
+    color: var(--grayDarkText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    font-stretch: 100%;
+    padding: 4px 12px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.feedThankInfo h1 {
+    font-size: 32px;
+    color: var(--blackText);
+    font-weight: 600;
+    line-height: 38px;
+    letter-spacing: -0.02em;
+    font-stretch: 100%;
+    margin: 12px 0;
+}
+
+.feedThankInfo p {
+    font-size: 16px;
+    color: var(--grayDarkText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.feedThankInfo p+p {
+    margin-top: 24px;
+}
+
+.feedThankInfoBtn {
+    margin-top: 60px;
+}
+
+@media (max-width: 1119px) {
+    .feedThankBody {
+        padding: 70px 0;
+        min-height: calc(100vh - 84px);
+    }
+}
+
+@media (max-width: 991px) {
+    .feedThankBody {
+        padding: 60px 0;
+        min-height: calc(100vh - 84px);
+    }
+
+    .feedThankIcon {
+        top: 40px;
+    }
+
+    .feedThankInfo h1 {
+        font-size: 24px;
+        line-height: 30px;
+        margin: 12px 0;
+    }
+
+    .feedThankInfo p {
+        font-size: 14px;
+    }
+
+    .feedThankInfo p+p {
+        margin-top: 8px;
+    }
+
+    .feedThankInfoBtn {
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .feedThankHdr {
+        padding: 16px 0;
+        height: auto;
+    }
+
+    .feedThankBody {
+        padding: 48px 0;
+        min-height: auto;
+    }
+
+    .feedThankContent {
+        flex-direction: column;
+    }
+
+    .feedThankMedia {
+        min-width: 100%;
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--secondaryBorder);
+    }
+
+    .feedThankIcon {
+        top: 8px;
+    }
+
+    .feedThankInfo {
+        padding: 24px;
+        min-width: 100%;
+        width: 100%;
+        height: auto;
+    }
+
+    .feedThankInfo p+p {
+        margin-top: 8px;
+    }
+
+    .feedThankInfoBtn {
+        margin-top: 24px;
+    }
+
+    .feedThankInfoBtn button {
+        width: 100%;
+    }
+}

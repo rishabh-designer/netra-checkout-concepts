@@ -1,0 +1,34 @@
+.addPOCBadge span {
+  font-size: 14px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  padding: 4px 12px;
+  border: 1px solid var(--grayExtraLightBorder);
+  border-radius: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.whiteBg.addPOCBadge span {
+  background-color: var(--whiteBg);
+}
+
+.addPOCBadge.error span {
+  color: var(--redText);
+  border-color: var(--redLightBorder1);
+}
+
+.addPOCBadge i {
+  display: inline-flex;
+  align-items: center;
+  color: var(--blackText);
+}
+
+.addPOCBadgeErrorCol i,
+.addPOCBadgeErrorCol span {
+  color: var(--redText);
+}

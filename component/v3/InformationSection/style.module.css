@@ -1,0 +1,199 @@
+.infrmtnPage {
+  position: relative;
+  padding: 140px 0 80px 0;
+  z-index: 1;
+}
+
+.infrmtnPage::before {
+  background-color: var(--whiteBg);
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70%;
+  box-shadow: inset 84px 0 84px -84px #0E2B7214, inset -84px 0 84px -84px #0E2B7214;
+  z-index: -1;
+}
+
+.infrmtnFldrBg {
+  position: absolute;
+  top: 84px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.infrmtnFldrBg svg {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  right: -3px;
+}
+
+.infrmtnHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.infrmtnHdr h1 {
+  margin: 12px 0 0 0;
+}
+
+.infrmtnHdr h4 {
+  margin: 8px 0 0 0;
+}
+
+.infrmtnHdr>div>span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 12px;
+  margin: 16px 0 0 0;
+  border: 1px solid var(--greyBg);
+  border-radius: 50px;
+}
+
+.infrmtnHdr>div>span i svg {
+  width: 16px;
+  height: 16px;
+}
+
+.shieldIcon {
+  position: relative;
+  float: right;
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  padding: 10px;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.shieldIcon {
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  transition: all .4s ease 0s;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.shieldIcon:before {
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSpeedServiceSavingsText.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+.shieldIcon::after {
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSpeedServiceSavingsShadow.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 15px;
+  top: 15px;
+  width: 70px;
+  height: 70px;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  to {
+    transform: rotate(1turn)
+  }
+}
+
+.shieldIcon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 37px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: all .8s ease 0s;
+}
+
+.infrmtnBody {
+  margin-top: 48px;
+}
+
+@media (max-width: 1699px) {
+  .infrmtnPage {
+    padding: 140px 0 70px 0;
+  }
+}
+
+@media (max-width: 1199px) {
+  .infrmtnPage {
+    padding: 120px 0 60px 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .infrmtnPage {
+    padding: 110px 0 50px 0;
+  }
+
+  .infrmtnPage::before {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .infrmtnPage {
+    padding: 100px 0 40px 0;
+  }
+
+  .infrmtnFldrBg {
+    display: none;
+  }
+
+  .infrmtnHdr {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .infrmtnHdr>div:first-child>div:first-child {
+    justify-content: center;
+  }
+
+  .infrmtnHdr>div>span {
+    font-size: 12px !important;
+    padding: 0 10px;
+  }
+
+  .infrmtnHdr>div>span i svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .shieldIcon {
+    display: none;
+  }
+
+  .infrmtnBody {
+    margin-top: 40px;
+  }
+}

@@ -1,0 +1,48 @@
+.mngPrmsnBlock {
+  position: relative;
+}
+
+.mngPrmsnHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mngPrmsnHdr>button {
+  min-height: 44px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+}
+
+.mngPrmsnFrm {
+  display: grid;
+  gap: 16px;
+}
+
+.mngPrmsnList {
+  margin-top: 24px;
+}
+
+.mngPrmsnBtn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--greyBg);
+}
+
+@media (max-width: 767px) {
+  .mngPrmsnHdr {
+    gap: 12px;
+  }
+
+  .mngPrmsnHdr button {
+    padding: 0 16px !important;
+  }
+
+  .mngPrmsnBtn {
+    margin-top: 24px;
+  }
+}

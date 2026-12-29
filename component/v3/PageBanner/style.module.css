@@ -1,0 +1,60 @@
+.mainBannerBlock {
+  position: relative;
+  padding-top: 60px;
+}
+
+.bnrImg {
+  width: 100%;
+  height: auto;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.bnrMblImg {
+  display: none;
+}
+
+.bnrTxtSldrDiv {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  text-align: center;
+  z-index: 2;
+}
+
+.bnrTxtSldrDiv i {
+  color: var(--whiteText);
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.bnrTxtSldrDiv i svg {
+  backdrop-filter: blur(2.4724440574645996px);
+}
+
+
+@media (min-width: 992px) and (max-width: 1199px) {}
+
+@media (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+  .bnrImgDiv {
+    border-radius: 0;
+  }
+
+  .bnrImg {
+    display: none;
+  }
+
+  .bnrMblImg {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .bnrTxtSldrDiv {
+    display: block;
+  }
+}

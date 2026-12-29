@@ -1,0 +1,62 @@
+.ticker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-8) var(--spacing-6);
+  /* Transparent border so the chip keeps the same size as bordered chips. */
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+}
+
+.check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Width animates to the current label. The 0.1em padding (cancelled by the
+   margins) stops descenders from being clipped. */
+.window {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  margin: -0.1em 0;
+  font-size: var(--font-size-100);
+  overflow: hidden;
+  transition: width 0.35s var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    transition: none;
+  }
+}
+
+.label {
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-label-primary);
+}
+
+/* Hidden copy used to measure label widths. */
+.sizer {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.sizer .label {
+  position: static;
+  display: block;
+  width: max-content;
+}

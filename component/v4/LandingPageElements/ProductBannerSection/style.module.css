@@ -1,0 +1,141 @@
+.lpPrdctBnrBlock {
+    background: linear-gradient(180deg, var(--muteExtraLightBg) 0%, var(--whiteBg) 89.34%);
+    padding: 44px 0 80px 0;
+    border-top: 1px solid var(--muteBorderNew3);
+    margin-top: 60px;
+}
+
+.lpPrdctBnrFrm {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.lpPrdctBnrFrm>div {
+    max-width: 100%;
+}
+
+.lpPrdctBnrBtm {
+    background: linear-gradient(180deg, var(--whiteBg) 20%, var(--muteExtraLightBg) 100%);
+    position: fixed;
+    left: 0;
+    right: 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--muteBorderNew2);
+    border-radius: 0;
+    box-shadow: 0px -4px 20px 0px rgba(217, 217, 217, 0.60);
+    transition: all 0.3s ease 0s;
+    z-index: 992;
+}
+
+.lpPrdctBnrBtm.bottomUp {
+    bottom: 0;
+}
+
+.lpPrdctBnrBtm.bottomDown {
+    bottom: -140px;
+}
+
+.lpPrdctBnrRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.lpPrdctBnrInfo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    text-align: left;
+}
+
+.lpPrdctBnrInfo h3 {
+    line-height: 24px;
+}
+
+.lpPrdctBnrTtl {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 24px;
+    border-left: 1px solid var(--muteBorderNew3);
+}
+
+.lpPrdctBnrTtl i {
+    width: 56px;
+    min-width: 56px;
+    height: 56px;
+}
+
+.lpPrdctBnrTtl h4 br {
+    display: none;
+}
+
+@media (max-width: 1699px) {
+    .lpPrdctBnrBlock {
+        padding: 44px 0 70px 0;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .lpPrdctBnrBlock {
+        padding: 44px 0 60px 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .lpPrdctBnrBlock {
+        padding: 40px 0 50px 0;
+    }
+
+    .lpPrdctBnrRow {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .lpPrdctBnrBtm {
+        background-color: var(--whiteBg);
+        padding: 20px 4px 16px 4px;
+        border-top: 0;
+        border-radius: 36px 36px 0 0;
+    }
+
+    .lpPrdctBnrInfo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .lpPrdctBnrInfo h3 br {
+        display: none;
+    }
+
+    .lpPrdctBnrTtl {
+        display: none;
+    }
+
+    .lpPrdctBnrBtn button {
+        width: 350px;
+    }
+
+    .lpPrdctBnrFrm {
+        justify-content: center;
+        margin-top: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .lpPrdctBnrBlock {
+        padding: 24px 0 40px 0;
+        margin-top: 64px;
+
+        padding: 20px 0 40px 0;
+    }
+
+    .lpPrdctBnrBtn button {
+        width: 100% !important;
+    }
+
+    .lpPrdctBnrFrm {
+        padding: 0 8px;
+        margin-top: 16px;
+    }
+}

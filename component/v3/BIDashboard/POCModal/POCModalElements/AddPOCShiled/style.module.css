@@ -1,0 +1,46 @@
+.addPOCShield {
+  position: relative;
+  width: 124px;
+  min-width: 124px;
+  height: 124px;
+  padding: 30px;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.addPOCShield:before {
+  background-image: url("https://images.bimakavach.com/v3/thankYou/thankYou_shieldBg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+      transform: rotate(0deg)
+  }
+
+  to {
+      transform: rotate(1turn)
+  }
+}
+
+.addPOCShieldImg {
+  position: absolute;
+  left: 35px;
+  top: 30px;
+  right: 0;
+  bottom: 0;
+  width: 55px;
+  height: 65px;
+  transition: all .8s ease 0s;
+}

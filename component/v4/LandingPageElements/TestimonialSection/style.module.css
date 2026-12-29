@@ -1,0 +1,197 @@
+.sectionContainer {
+    background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+    padding: 40px 0 80px 0;
+}
+
+.lpTestiRow,
+.lpTestiSldr {
+    margin-top: 48px;
+}
+
+.lpTestiSldr>div {
+    touch-action: pan-y !important;
+}
+
+.lpTestiCol {
+    position: relative;
+    background-color: transparent;
+    padding: 24px 16px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 32px;
+    transition: all 0.3s ease 0s;
+}
+
+.lpTestiCol:hover {
+    background-color: var(--whiteBg);
+    border-color: #0E2B7229;
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+}
+
+.lpTestiText i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muteExtraLightBg2);
+    width: 54px;
+    height: 54px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 54px;
+}
+
+.lpTestiText p {
+    line-height: 150%;
+    min-height: 200px;
+    margin: 32px 0 0 0;
+}
+
+.lpTestiInfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 32px 8px 8px 8px;
+    margin-top: 24px;
+    border-top: 1px solid var(--muteBorderNew3);
+}
+
+.lpTestiInfo p {
+    line-height: 150%;
+    margin: 0;
+}
+
+.lpTestiTags {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.lpTestiTags span {
+    background-color: var(--whiteBg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 130%;
+    padding: 3px 6px;
+    border: 1px solid var(--greyBg);
+    border-radius: 8px;
+}
+
+.lpTestiInfo i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 48px;
+}
+
+.lpTestiInfo i img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+@media (max-width: 1699px) {
+    .sectionContainer {
+        padding: 30px 0 70px 0;
+    }
+}
+
+@media (max-width: 1399px) {
+    .lpTestiText p {
+        min-height: 220px;
+    }
+
+    .lpTestiInfo {
+        padding: 24px 0 8px 0;
+    }
+}
+
+@media (max-width: 1199px) {
+    .sectionContainer {
+        padding: 60px 0;
+    }
+
+    .lpTestiText i {
+        width: 48px;
+        height: 48px;
+        border-radius: 48px;
+    }
+
+    .lpTestiText i svg {
+        width: 30px;
+        height: auto;
+    }
+
+    .lpTestiInfo {
+        padding: 20px 8px 8px 8px;
+    }
+}
+
+@media (max-width: 991px) {
+    .sectionContainer {
+        padding: 20px 0 50px 0;
+    }
+
+    .lpTestiText i {
+        width: 40px;
+        height: 40px;
+        border-radius: 40px;
+    }
+
+    .lpTestiText i svg {
+        width: 24px;
+    }
+
+    .lpTestiInfo {
+        padding: 20px 0 8px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .sectionContainer {
+        padding: 20px 0 48px 0;
+    }
+
+    .lpTestiRow,
+    .lpTestiSldr {
+        margin-top: 40px;
+    }
+
+    .lpTestiText i {
+        width: 32px;
+        height: 32px;
+        border-radius: 32px;
+    }
+
+    .lpTestiText i svg {
+        width: 20px;
+    }
+
+    .lpTestiText p {
+        font-size: 14px;
+        min-height: 200px;
+    }
+
+    .lpTestiInfo {
+        gap: 8px;
+    }
+
+    .lpTestiTags span {
+        font-size: 10px;
+        padding: 3px 4px;
+        border-radius: 6px;
+    }
+
+    .lpTestiInfo i {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        padding: 4px;
+    }
+}

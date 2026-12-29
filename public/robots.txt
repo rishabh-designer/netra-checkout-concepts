@@ -1,0 +1,10 @@
+User-agent: *
+# WordPress admin
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+# Internal search pages
+Disallow: /blog/?s=
+Disallow: /blog/search/
+# Sitemaps
+Sitemap: https://www.bimakavach.com/sitemap.xml
+Sitemap: https://www.bimakavach.com/blog/sitemap_index.xml

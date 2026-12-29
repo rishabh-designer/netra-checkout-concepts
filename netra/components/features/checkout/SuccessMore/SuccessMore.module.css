@@ -1,0 +1,297 @@
+.rm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  /* Its own card under the summary: the summary's r24, hairline and 20/16 padding. */
+  padding: var(--spacing-20) var(--spacing-16);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: var(--color-card);
+  /* Positions the hover dither light (DitherWash) under the content. */
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rm:hover .rmBody,
+.rm:focus-within .rmBody {
+  color: var(--color-label-primary);
+}
+
+.rmTop,
+.rmBody,
+.phone {
+  position: relative;
+  z-index: 1;
+}
+
+.rmTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  width: 100%;
+}
+
+.rmText {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.eyebrow {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-warm);
+}
+
+.rmName {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-sm);
+  font-style: italic;
+  font-weight: 400;
+  /* Reset: the serif font uses its own letter spacing. */
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--color-label-primary);
+}
+
+.photo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: var(--border-hairline) solid var(--color-brand-secondary-border);
+  border-radius: 50%;
+  corner-shape: round;
+  object-fit: cover;
+}
+
+.rmBody {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.6;
+  color: var(--color-label-secondary);
+  transition: color 0.2s ease;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  align-self: flex-end;
+  margin-top: var(--spacing-4);
+  padding: var(--spacing-10) 14px;
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.phoneIcon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.phone:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary-subtle);
+}
+
+.suggest {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: 0;
+}
+
+.suggestHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-12);
+}
+
+.suggestTitle {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-20);
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: var(--color-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--color-brand-primary-border);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card:hover .mark {
+  transform: translateY(-4px);
+}
+
+.card:hover .find {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary-subtle);
+}
+
+.cardHead {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 var(--spacing-8);
+}
+
+.cardText {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding-bottom: var(--spacing-40);
+}
+
+.cardName {
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.2;
+  color: var(--color-label-primary);
+}
+
+.cardBody {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-secondary);
+}
+
+/* Cropped to the icon's top half so it rests on the card's foot. */
+.mark {
+  position: absolute;
+  right: var(--spacing-8);
+  bottom: 0;
+  width: 96px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.cardFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tag {
+  align-self: flex-start;
+  margin-top: var(--spacing-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border: var(--border-hairline) solid var(--color-success-border);
+  border-radius: var(--radius-8);
+  background: var(--color-card);
+  color: var(--color-success-text);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tagIcon {
+  width: 10px;
+  height: 10px;
+}
+
+.find {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-20);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.find:hover,
+.find:focus-visible {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary-subtle);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+
+
+.card {
+  container-type: inline-size;
+}
+
+@container (max-width: 320px) {
+  .cardName {
+    font-size: var(--font-size-200);
+  }
+}
+
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+

@@ -1,0 +1,44 @@
+.pymntInfoSkeletonCol {
+  background-color: var(--whiteBg);
+  padding: 20px;
+  border: 1px solid var(--greyBg);
+  border-radius: 16px;
+  height: 100%;
+}
+
+.pymntInfoSkeletonList {
+  margin-top: 14px;
+}
+
+.pymntInfoSkeletonItem {
+  position: relative;
+  background-color: var(--whiteBg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 12px;
+  height: 72px;
+  border: 1px solid var(--muteExtraLightBg2);
+  border-radius: 16px;
+}
+
+.pymntInfoSkeletonItem+.pymntInfoSkeletonItem {
+  margin-top: 14px;
+}
+
+.pymntInfoSkeletonItem>div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pymntInfoSkeletonItem i {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+}
+
+.pymntInfoSkeletonItem i svg {
+  width: 16px;
+  height: 16px;
+}

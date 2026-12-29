@@ -1,0 +1,20 @@
+.cnsltnMdlOuter > div > div {
+  background-color: transparent;
+  border: 0;
+}
+
+.cnsltnMdlBody {
+  padding: 0;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  
+}
+
+@media screen and (max-width: 768px) {
+  
+}

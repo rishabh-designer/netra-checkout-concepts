@@ -1,0 +1,378 @@
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2, 2px);
+  padding: var(--spacing-12) var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-basic);
+}
+
+.req {
+  color: var(--color-error);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-bottom: 1px solid var(--color-input-stroke);
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
+  background: var(--color-card);
+  --field-ink: var(--color-label-basic);
+  --check-ink: var(--color-input-stroke);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  /* Anchors the SelectMenu option list under the field. */
+  position: relative;
+}
+
+.chevron {
+  display: inline-flex;
+  transition: transform var(--duration-flip) var(--ease-out);
+}
+
+.wrapper[data-open] .chevron {
+  transform: rotate(180deg);
+}
+
+.searchMark {
+  display: inline-flex;
+}
+
+/* The trigger fills the field so the chevron opens the list too. Doubled class
+   so it beats SelectMenu's own reset, whatever order the CSS loads in. */
+.wrapper .selectTrigger.selectTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+/* A searchable select hides its trigger while the field takes the typing. */
+.wrapper .selectTrigger.selectTrigger[hidden] {
+  display: none;
+}
+
+/* Keyboard focus on a select uses the field's focus style, not a ring round the text. */
+.wrapper:has(.selectTrigger:focus-visible) {
+  border-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+}
+
+.wrapper .selectTrigger.selectTrigger:focus-visible {
+  outline: none;
+}
+
+/* Hover/focus styles apply only to empty fields, so they never override a
+   success/fuzzy/error status. */
+.wrapper[data-status="empty"]:hover {
+  border-bottom-color: var(--color-label-secondary);
+  --check-ink: var(--color-label-secondary);
+}
+/* Idle: thinner border so it doesn't look like a divider. The extra 0.5px
+   padding keeps the height the same when the 1px border comes back. */
+.wrapper[data-status="empty"]:not(:focus-within):not([data-active="true"]) {
+  border-bottom-width: var(--border-hairline);
+  padding-bottom: calc(var(--spacing-12) + 0.5px);
+}
+.wrapper[data-status="empty"]:focus-within {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+  --field-ink: var(--color-brand-primary);
+}
+
+/* Always show the focused look, for a field the user should type into right away (e.g. the hero lead field). */
+.wrapper[data-active="true"][data-status="empty"] {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+  --field-ink: var(--color-brand-primary);
+}
+
+.wrapper[data-status="verified"],
+.wrapper[data-status="success"] {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+  --field-ink: var(--color-brand-primary);
+}
+.wrapper[data-status="userFilled"] {
+  background: var(--color-input-fill);
+}
+/* Fuzzy: caution yellow, not the Gold Quote's orange. */
+.wrapper[data-status="fuzzy"] {
+  border-bottom-color: var(--color-caution-border);
+  background: rgba(255, 207, 14, 0.04);
+  --field-ink: var(--color-caution-label);
+}
+.wrapper[data-status="error"] {
+  border-bottom-color: var(--color-error);
+  background: var(--color-error-subtle);
+  --field-ink: var(--color-error);
+}
+.wrapper[data-status="loading"] {
+  background: var(--color-card-recessed);
+}
+
+/* A parent may set --field-prefix-ink (e.g. the login popup's lighter +91). */
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: var(--spacing-8);
+  border-right: 1px solid var(--color-input-stroke);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--field-prefix-ink, var(--color-label-tertiary));
+}
+
+.value,
+.input {
+  flex: 1;
+  min-width: 0;
+  /* The hero field uses 18px via size="lg". */
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--field-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.input {
+  border: 0;
+  background: none;
+  outline: none;
+  cursor: text;
+}
+
+.field[data-size="lg"] .prefix,
+.field[data-size="lg"] .value,
+.field[data-size="lg"] .input {
+  font-size: var(--font-size-300);
+}
+
+.field[data-size="sm"] .prefix,
+.field[data-size="sm"] .value,
+.field[data-size="sm"] .input {
+  font-size: var(--font-size-100);
+}
+
+.field[data-size="lg"] .label {
+  font-size: var(--font-size-100);
+}
+
+/* Boxed variant (used in checkout Billing). */
+.field[data-variant="boxed"] .wrapper {
+  border: var(--border-hairline) solid var(--color-divider);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+}
+
+.field[data-variant="boxed"] .wrapper[data-status="verified"],
+.field[data-variant="boxed"] .wrapper[data-status="success"] {
+  border-color: var(--color-divider);
+  background: var(--color-card);
+  --field-ink: var(--color-label-primary);
+}
+
+.field[data-variant="boxed"] .wrapper:focus-within {
+  border-color: var(--color-brand-primary);
+}
+
+/* Multi-line (address): the box grows with its text (sized in the TSX), so it never scrolls. */
+.wrapper[data-multiline] {
+  align-items: flex-start;
+}
+
+.wrapper[data-multiline] .suffix {
+  padding-top: 3px;
+}
+
+.textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--field-ink);
+}
+
+.field[data-size="lg"] .textarea {
+  font-size: var(--font-size-300);
+}
+
+.textarea::placeholder {
+  color: var(--color-label-placeholder);
+  opacity: 1;
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+.value[data-empty],
+.input[data-empty] {
+  color: var(--color-label-placeholder);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+.input::placeholder {
+  color: var(--color-label-placeholder);
+  opacity: 1; /* Firefox lowers placeholder opacity by default */
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+.suffix {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.clearBtn {
+  display: inline-flex;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  background: var(--color-input-stroke);
+}
+
+.infoBtn {
+  display: inline-flex;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: help;
+}
+
+/* Fixed height so showing or hiding the help text doesn't shift the fields below. */
+.help {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--spacing-8);
+}
+
+.help[data-align="end"] {
+  justify-content: flex-end;
+}
+
+.helpText {
+  min-width: 0;
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+.helpAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-info);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+
+.help[data-tone="error"] .helpText {
+  color: var(--color-error);
+}
+
+.help[data-tone="success"] .helpText {
+  color: var(--color-success-text);
+}
+
+/* Dark help text on a resolved field (e.g. the suggested sum insured). */
+.help[data-tone="basic"] .helpText {
+  color: var(--color-label-basic);
+}
+
+/* Locked (disabled) field: greyed out, no hover or focus styles. */
+.wrapper[data-locked] {
+  --field-ink: var(--color-label-disabled);
+  --check-ink: var(--color-input-stroke);
+  border-bottom-color: var(--color-input-stroke);
+  background: var(--color-fill-disabled);
+}
+
+/* Ghost completion: a hidden mirror of the typed text sits in the same box, so the
+   suggested rest appears right after the caret. The ghost can be clicked or tapped. */
+.control {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.control > .input,
+.control > .textarea {
+  width: 100%;
+}
+
+.ghostMirror {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  white-space: pre;
+  pointer-events: none;
+}
+
+.wrapper[data-multiline] .ghostMirror {
+  display: block;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.field[data-size="lg"] .ghostMirror {
+  font-size: var(--font-size-300);
+}
+
+.field[data-size="sm"] .ghostMirror {
+  font-size: var(--font-size-100);
+}
+
+.ghostTyped {
+  visibility: hidden;
+}
+
+.ghost {
+  color: var(--color-brand-primary-muted);
+  pointer-events: auto;
+  cursor: pointer;
+}

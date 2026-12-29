@@ -1,0 +1,58 @@
+.policyTalkCard {
+    background-color: var(--primaryMuteBg);
+    padding: 20px;
+    border: 1px solid var(--primaryBorder);
+    border-radius: 14px;
+}
+
+.policyTalkHdr {
+    text-align: center;
+}
+
+.policyTalkHdr h4 {
+    font-size: 24px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyTalkInfo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.policyTalkInfo i {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border: 2px solid var(--greenBorder);
+    border-radius: 44px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.policyTalkInfo p {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyTalkBtn {}
+
+@media (max-width:1399px) {}
+
+@media (max-width:1199px) {}
+
+@media (max-width:991px) {}
+
+@media (max-width:767px) {}

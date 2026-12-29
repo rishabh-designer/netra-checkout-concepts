@@ -1,0 +1,171 @@
+/* ── Section ── */
+.section {
+  padding: 72px 0 80px;
+  background: linear-gradient(0deg, #ffffff 0%, #ffe9d3 60%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* ── Heading ── */
+.heading {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.headingText {
+  font-family: 'Instrument Serif', serif !important;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  color: #1c1c1c;
+  margin: 0;
+  font-style: normal;
+  text-align: center;
+}
+
+.accent {
+  font-style: italic;
+  color: #4100CF;
+}
+
+/* ── Client logo pill ── */
+.clientPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 0;
+  background: transparent;
+  border: 1px solid rgba(65, 0, 207, 0.12);
+  border-radius: 32px;
+  box-shadow: 0 0 12px 0 rgba(232, 226, 255, 0.8) inset;
+  overflow: hidden;
+}
+
+/* ── Each cell — two logos swap ── */
+.clientCell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.logo {
+  position: absolute;
+  width: auto;
+  max-height: 55px;
+  object-fit: contain;
+  opacity: 0;
+  animation: logoSwap 6s ease-in-out infinite;
+  will-change: opacity, transform, filter;
+}
+
+.firstItem  { animation-delay: calc(var(--i, 0) * 0.12s); }
+.secondItem { animation-delay: calc(var(--i, 0) * 0.12s - 2s); }
+.thirdItem  { animation-delay: calc(var(--i, 0) * 0.12s - 4s); }
+.fourthItem { animation-delay: calc(var(--i, 0) * 0.12s - 6s); }
+.fifthItem  { animation-delay: calc(var(--i, 0) * 0.12s - 8s); }
+
+/* Mobile pill hidden by default */
+.clientPillMobile { display: none; }
+
+/* 5-set keyframe: each logo visible for 20% of a 10s cycle */
+@keyframes logoSwap5 {
+  0%           { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+  3%           { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  17%          { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  20%, 100%    { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+}
+
+@keyframes logoSwap {
+  0%           { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+  5%           { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  28%          { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  33%, 100%    { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo                  { animation: none; }
+  .firstItem             { opacity: 1; }
+  .secondItem, .thirdItem { opacity: 0; }
+}
+
+/* Show only 5 cells at all sizes (cell + divider = 2 children per pair, first has no divider → 9 total) */
+.clientPill > :nth-child(n + 10) {
+  display: none;
+}
+
+/* White pill-shaped divider between cells */
+.dividerSvg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 6px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .clientCell {
+    height: 80px;
+  }
+}
+
+@media (max-width: 991px) {
+  .section {
+    padding: 56px 0 64px;
+  }
+
+  .headingText {
+    font-size: 32px;
+  }
+
+  .clientCell {
+    height: 64px;
+  }
+
+  /* Show only first 5 cells on tablet */
+  .clientPill > :nth-child(n + 10) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 40px 0 48px;
+  }
+
+  .headingText {
+    font-size: 28px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  /* Swap pills: hide desktop, show mobile */
+  .clientPillDesktop { display: none; }
+  .clientPillMobile {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .clientCell {
+    flex: 1;
+    height: 56px;
+  }
+
+  .dividerSvg {
+    width: 10px;
+    height: 4px;
+  }
+
+  /* 5-set animation for mobile pill — override name+duration only, preserve per-item delays */
+  .clientPillMobile .logo {
+    animation-name: logoSwap5;
+    animation-duration: 10s;
+  }
+}

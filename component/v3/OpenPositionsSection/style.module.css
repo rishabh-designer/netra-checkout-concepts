@@ -1,0 +1,188 @@
+.sectionContainer {
+  padding: 80px 0;
+}
+
+.opnPstnHdng p {
+  max-width: 100%;
+}
+
+.lftBox {
+  background-image: url("https://images.bimakavach.com/v3/faqBg.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 202px;
+  padding: 40px 70px 40px 30px;
+  border-radius: 10px;
+  border: 1px solid var(--muteLightBorder);
+  min-height: 392px;
+}
+
+.lftColHdng {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayLightText);
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 23.8px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayLightText);
+  border: 1px solid var(--grayExtraLightBorder);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn.selected {
+  color: var(--secondaryText);
+  border: 1px solid var(--secondaryBorder);
+}
+
+.opnPstnInfo {
+  background-color: var(--lightBg);
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid var(--grayLightBorder);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  transition: all 0.3s ease 0s;
+}
+
+.opnPstnInfo:hover {
+  background-color: var(--primaryLightBg);
+  border-color: var(--primaryBorder);
+}
+
+.opnPstnInfo h5 {
+  font-size: 16px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.opnPstnInfo p {
+  font-size: 14px;
+  color: var(--secondaryExtraLightText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.opnPstnInfoBtn {
+  visibility: hidden;
+  transition: all 0.4s ease 0s;
+}
+
+.opnPstnInfo:hover .opnPstnInfoBtn {
+  visibility: visible;
+}
+
+.opnPstnMainHdng {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--grayText);
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .lftBox {
+    padding: 32px;
+  }
+
+  .opnPstnMainHdng {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 50px 0;
+  }
+
+  .lftBox {
+    padding: 24px;
+    min-height: auto;
+  }
+
+  .opnPstnMainHdng {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+
+  .opnPstnHdng h2,
+  .opnPstnHdng p {
+    text-align: center;
+  }
+
+  .lftBox {
+    background-image: inherit;
+    min-height: auto;
+    padding: 24px;
+    margin: 0 -16px;
+    border-radius: 0;
+  }
+
+  .btnGroup {
+    overflow: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+
+  .btnGroup::-webkit-scrollbar {
+    height: 0;
+  }
+
+  .opnPstnInfo {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .opnPstnMainHdng {
+    font-size: 26px;
+    color: var(--secondaryText);
+    line-height: 30px;
+  }
+
+  .opnPstnInfoBtn {
+    visibility: visible;
+  }
+}
+

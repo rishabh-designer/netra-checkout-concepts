@@ -1,0 +1,118 @@
+.alrtCol {
+    background-color: var(--mute1);
+    padding: 20px;
+    border: 1px solid var(--mute2);
+}
+
+.alrtWarningCol.alrtCol {
+    background-color: var(--mute1);
+    border-color: var(--warning);
+}
+
+.alrtErrorCol.alrtCol {
+    background-color: var(--errorBg);
+    border-color: var(--error);
+}
+
+.alrtSucessCol.alrtCol {
+    background-color: var(--successBg);
+    border-color: var(--successBorder);
+}
+  
+.alrtCol h3 {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--warning);
+    line-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.alrtWarningCol.alrtCol h3 {
+    color: var(--warning);
+}
+
+.alrtErrorCol.alrtCol h3 {
+    color: var(--error);
+}
+
+.alrtSucessCol.alrtCol h3 {
+    color: var(--success);
+}
+
+.alrtCol h3 i {
+    display: flex;
+    height: 32px;
+}
+  
+.alrtCol p {
+    font-size: 16px;
+    color: var(--black);
+    margin: 20px 0 0 0;
+}
+
+.alrtRadio {
+    margin-top: 20px;
+}
+
+.alrtRadio .alrtRadioInput {
+    display: none;
+}
+
+.alrtRadioLabel {
+    color: var(--gray);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.alrtRadioLabel span {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.alrtWarningCol .alrtRadioLabel span {
+    border: 1px solid var(--gray);
+    border-radius: 20px;
+}
+
+.alrtRadioLabel span svg {
+    width: 20px;
+    height: 20px;
+}
+
+.alrtWarningCol.alrtCol h3 i {
+    color: var(--warning);
+}
+
+.alrtErrorCol.alrtCol h3 i,
+.alrtErrorCol .alrtRadioLabel,
+.alrtErrorCol .alrtRadioLabel span svg path {
+    color: var(--error);
+}
+
+.alrtSucessCol.alrtCol h3 i,
+.alrtSucessCol .alrtRadioLabel,
+.alrtSucessCol .alrtRadioLabel span svg path {
+    color: var(--success);
+}
+
+@media (max-width: 1440px) {
+    .alrtCol h3 {
+        font-size: 24px;
+        line-height: 30px;
+        gap: 16px;
+    } 
+    .alrtCol h3 i {
+        height: 24px;
+    }
+    .alrtCol h3 i svg {
+        width: 24px;
+        height: 24px;
+    }
+}

@@ -1,0 +1,165 @@
+.fieldGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.fieldLabel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+}
+
+.labelText {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: #1c1c1c;
+}
+
+.required {
+    color: #f10000;
+}
+
+.pickerWrapper {
+    border-bottom: 0.5px solid rgba(169, 172, 177, 0.6);
+    transition: border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.pickerWrapper:focus-within {
+    border-bottom-color: #4100cf;
+}
+
+.pickerWrapperError {
+    border-bottom-color: #f10000 !important;
+}
+
+.pickerWrapperDisabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Strip all MUI default borders/bg from the input */
+.pickerWrapper :global(.MuiInputBase-root) {
+    font-family: "Anek Latin", sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    color: #1c1c1c !important;
+    background: transparent !important;
+    padding: 12px !important;
+    width: 100%;
+}
+
+.pickerWrapper :global(.MuiInputBase-root)::before,
+.pickerWrapper :global(.MuiInputBase-root)::after {
+    display: none !important;
+}
+
+.pickerWrapper :global(.MuiInputBase-input) {
+    padding: 0 !important;
+    font-family: "Anek Latin", sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    color: #1c1c1c !important;
+}
+
+.pickerWrapper :global(.MuiInputAdornment-root) button {
+    color: rgba(169, 172, 177, 0.8);
+    padding: 0;
+}
+
+.pickerWrapper :global(.MuiInputAdornment-root) button:hover {
+    background: transparent;
+    color: #4100cf;
+}
+
+.pickerWrapper :global(.MuiFormControl-root) {
+    width: 100%;
+}
+
+.errorText {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #f10000;
+    line-height: 150%;
+    margin-top: 4px;
+    padding: 0 8px;
+}
+
+/* ── Legacy variant — outlined rounded input with floating label
+    (matches SelectDropdown / FloatInput legacyFloat) ── */
+.legacyFloat {
+    position: relative;
+    padding-top: 6px;
+}
+
+.legacyFloat .fieldLabel {
+    position: absolute;
+    left: 12px;
+    top: 0;
+    padding: 0 4px;
+    background: #ffffff;
+    pointer-events: none;
+    z-index: 2;
+    margin: 0;
+    line-height: 1;
+}
+
+.legacyFloat .labelText {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1c1c1c;
+    line-height: 1;
+}
+
+.legacyFloat .required {
+    color: #f10000;
+}
+
+.legacyFloat .pickerWrapper {
+    border: 1px solid #A9ACB199;
+    border-radius: 12px;
+    height: 60px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: #ffffff;
+}
+
+.legacyFloat .pickerWrapper:hover,
+.legacyFloat .pickerWrapper:focus-within {
+    border-color: #0E2B72;
+}
+
+.legacyFloat .pickerWrapper :global(.MuiInputBase-root) {
+    padding: 0 !important;
+    height: 100%;
+}
+
+.legacyFloat .pickerWrapper :global(.MuiInputBase-input) {
+    padding: 0 !important;
+    height: 100% !important;
+    box-sizing: border-box;
+}
+
+.legacyFloat .pickerWrapperError {
+    border-color: #f10000 !important;
+}
+
+@media (max-width: 767px) {
+    .fieldLabel { padding: 10px 8px; }
+    .labelText  { font-size: 13px; }
+
+    .pickerWrapper :global(.MuiInputBase-root) {
+        font-size: 16px !important;
+        padding: 10px 12px !important;
+    }
+
+    .pickerWrapper :global(.MuiInputBase-input) {
+        font-size: 16px !important;
+    }
+}

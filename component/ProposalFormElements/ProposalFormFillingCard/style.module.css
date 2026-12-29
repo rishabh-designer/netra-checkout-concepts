@@ -1,0 +1,109 @@
+.prpslFrmFlngCol {
+  background-color: var(--whiteBg);
+  border: 1px solid #d9dde6;
+  border-radius: 32px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  color: #14357f;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #c6c8cf;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stepPill {
+  background: #f0f3f8;
+  border: 1px solid #cfd5e1;
+  border-radius: 14px;
+  color: #2f3644;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.divider {
+  border-top: 1px solid #dfe3eb;
+  margin: 20px 0 24px;
+}
+
+.description {
+  color: #2d2f34;
+  margin: 0;
+}
+
+.knowMoreBtn {
+  background: transparent;
+  border: 0;
+  color: #1f66e5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+@media (max-width: 1699px) {
+  .stepPill {
+    min-width: 92px;
+    padding: 4px 14px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .prpslFrmFlngCol {
+    border-radius: 24px;
+    padding: 20px;
+  }
+
+  .titleIcon {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .stepPill {
+    min-width: 70px;
+  }
+}
+
+@media (max-width: 767px) {
+  .headerRow {
+    align-items: flex-start;
+  }
+
+  .actionRow {
+    justify-content: stretch;
+  }
+
+  .actionRow :global(button) {
+    width: 100%;
+  }
+}

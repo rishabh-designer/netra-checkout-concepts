@@ -1,0 +1,148 @@
+.addPOCDetailCol {
+  background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+  padding: 24px;
+  /* height: 100%; */
+  border-radius: 32px;
+}
+
+.addPOCDetailErrorCol {
+  background: linear-gradient(180deg, var(--whiteBg) 0%, var(--redLightBg) 100%);
+}
+
+.addPOCDetailItem+.addPOCDetailItem {
+  margin-top: 20px;
+}
+
+.addPOCDetailHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 20px;
+}
+
+.addPOCDetailBadge {
+  display: flex;
+  align-items: center;
+  /* justify-content: flex-end; */
+}
+
+.addPOCDetailBadge i {
+  width: 124px;
+  height: 124px;
+}
+
+.addPOCDetailCol>p {
+  font-size: 16px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  margin: 20px 0 0 0;
+}
+
+.addPOCDetailCol h3 {
+  line-height: 150%;
+  margin: 16px 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addPOCDetailErrorCol.addPOCDetailCol h3 {
+  color: var(--redText);
+}
+
+.addPOCDetailCol h3 i {
+  color: var(--grayText);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--secondaryBorder);
+  border-radius: 20px;
+}
+
+.addPOCDetailErrorCol.addPOCDetailCol h3 i {
+  background-color: var(--redBg);
+  color: var(--whiteText);
+  border-color: var(--redBorder);
+}
+
+.addPOCDetailCol p {
+  margin: 8px 0 0 0;
+}
+
+.addPOCDetailList {
+  margin-top: 24px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.addPOCDetailItem span {
+  color: #A9ACB199;
+  line-height: 150%;
+  display: block;
+}
+
+.addPOCDetailItem p {
+  line-height: 150%;
+  margin: 0;
+}
+
+.addPOCDetailBtn {
+  margin-top: 24px;
+}
+
+@media (max-width: 1199px) {
+  .addPOCDetailCol {
+    padding: 32px;
+  }
+
+  .addPOCDetailCol h3 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 991px) {
+  .addPOCDetailCol {
+    padding: 32px;
+  }
+
+  .addPOCDetailCol h3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .addPOCDetailNoBadge {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .addPOCDetailCol {
+    background: var(--whiteBg);
+    padding: 24px;
+  }
+
+  .addPOCDetailErrorCol {
+    background: var(--whiteBg);
+  }
+
+  .addPOCDetailCol h3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .addPOCDetailList {
+    margin-top: 16px;
+  }
+
+  .addPOCDetailItem+.addPOCDetailItem {
+    margin-top: 16px;
+  }
+}

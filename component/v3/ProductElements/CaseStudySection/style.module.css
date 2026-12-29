@@ -1,0 +1,38 @@
+.sectionContainer {
+  background-color: var(--primaryLightBg);
+  padding: 80px 0;
+}
+
+.sectionInner {
+  margin-top: 60px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .sectionInner {
+    margin-top: 50px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 50px 0;
+  }
+
+  .sectionInner {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+  
+  .sectionInner {
+    margin-top: 32px;
+  }
+}

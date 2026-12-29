@@ -1,0 +1,59 @@
+.pymntInfoCol h4 {
+    font-size: 20px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntInfoList {
+    margin-top: 12px;
+}
+
+.pymntInfoList ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pymntInfoList ul li+li {
+    margin-top: 8px;
+}
+
+.pymntInfoList ul li.total {
+    padding-top: 8px;
+    border-top: 1px solid var(--muteBorder);
+}
+
+.pymntInfoList ul li span {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntInfoList ul li p {
+    font-size: 20px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+
+@media (max-width: 767px) {
+    .pymntInfoList {
+        padding-top: 0;
+        padding-bottom: 8px;
+        border-top: 0;
+        border-bottom: 1px solid var(--muteBorder);
+    }
+}

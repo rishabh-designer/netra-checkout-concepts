@@ -1,0 +1,123 @@
+.thnkExprncCol {
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+}
+
+.thnkExprncTtl h3 {
+    font-size: 24px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.thnkExprncTtl p {
+    font-size: 13px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 4px 0 0 0;
+}
+
+.thnkExprncForm {
+    margin-top: 16px;
+}
+
+.thnkExprncRadio {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.thnkExprncRadio input {
+    display: none;
+}
+
+.thnkExprncRadio span {
+    font-size: 14px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.thnkExprncRadio input:checked~span {
+    color: var(--secondaryText);
+    border-color: var(--secondaryBorder);
+}
+
+.thnkExprncRadio.error span {
+    border-color: var(--redBorder);
+}
+
+.thnkExprncRadio span i {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-top: -2px;
+}
+
+.thnkExprncTextarea {
+    margin-top: 16px;
+}
+
+.thnkExprncTextarea label {
+    font-size: 14px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.thnkExprncTextarea textarea {
+    font-size: 14px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    width: 100%;
+    height: 80px;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+    resize: none;
+}
+
+.thnkExprncTextarea textarea::placeholder {
+    color: var(--grayText);
+}
+
+.thnkExprncTextarea.error textarea {
+    border-color: var(--redBorder);
+}
+
+.thnkExprncBtn {
+    margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+    .thnkExprncCol {
+        padding: 24px 16px;
+    }
+
+    .thnkExprncRadio {
+        gap: 12px;
+    }
+}

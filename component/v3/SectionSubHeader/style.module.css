@@ -1,0 +1,42 @@
+.heading {
+  /* font-family: Anek Latin; */
+  /* font-family: Anek Latin; */
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 38.4px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  margin-bottom: 4px;
+  color: var(--secondaryText);
+}
+
+.heading span {
+  color: var(--primaryText);
+}
+
+.description {
+  /* font-family: Anek Latin; */
+  /* font-family: Anek Latin; */
+  max-width: 574px;
+  margin: auto;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  margin: 0px;
+}
+
+
+@media (max-width: 767px) {
+  .heading {
+    font-size: 30px;
+  }
+
+  .heading,
+  .description {
+    text-align: center;
+  }
+}

@@ -1,0 +1,173 @@
+/* ── Hero shell (Figma 558:30517 — 1440×840) ── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+  padding: 140px 0 80px;
+  overflow: hidden;
+}
+
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+/* ── Left column (Figma 559:31668 — column gap 68px, width 560) ── */
+.leftCol {
+  width: 560px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 68px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbLink {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #bec2c6;
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: #4100cf;
+}
+
+.breadcrumbSep {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(169, 172, 177, 0.48);
+}
+
+.breadcrumbCurrent {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 700 !important;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #6f7378 !important;
+}
+
+/* Heading block (gap 24px) */
+.headingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.headingItalic {
+  font-style: italic;
+  color: #4100cf;
+}
+
+.body {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1c1c1c;
+  margin: 0;
+  max-width: 576px;
+}
+
+/* CTA row */
+.ctaRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* ── Right column (Figma 559:31720 — 704×549, radius 32, 2px border) ── */
+.rightCol {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.imageCard {
+  position: relative;
+  width: 704px;
+  height: 549px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: 90% 65%;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .inner    { gap: 48px; }
+  .leftCol  { width: 480px; gap: 48px; }
+  .imageCard { width: 100%; max-width: 600px; height: 480px; }
+}
+
+@media (max-width: 991px) {
+  .hero    { padding: 100px 0 60px; }
+  .inner {
+    flex-direction: column;
+    gap: 48px;
+  }
+  .leftCol  { width: 100%; gap: 40px; }
+  .rightCol { width: 100%; justify-content: center; }
+  .imageCard { width: 100%; max-width: 704px; height: 460px; }
+}
+
+@media (max-width: 767px) {
+  .hero      { padding: 80px 0 40px; }
+  .inner     { padding: 0 20px; gap: 32px; align-items: stretch; }
+
+  /* Flatten left column so its children + image share one stacking order */
+  .leftCol   { display: contents; }
+  .breadcrumb   { order: 1; }
+  .headingBlock { order: 2; gap: 16px; text-align: center; }
+  .rightCol     { order: 3; }
+  .ctaRow       { order: 4; justify-content: center; }
+
+  .heading { text-align: center; }
+
+  .body {
+    font-size: 16px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .imageCard {
+    height: 360px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imageCard { height: 300px; }
+}

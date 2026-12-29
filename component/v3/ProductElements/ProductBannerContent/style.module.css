@@ -1,0 +1,331 @@
+/* ── Outer wrapper ── */
+.contentWrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 580px;
+}
+
+.breadcrumbRow {
+  align-items: center;
+}
+
+/* ── Top block ── */
+.topBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Green product chip */
+.productChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfbea 100%);
+  border: 0.5px solid #a9eaa2;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.chipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #00b200;
+}
+
+.chipIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.chipText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #00b200;
+}
+
+/* Product title */
+.productTitle {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+/* Product description (Figma 561-33460) */
+.productDescription {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 170%;
+  color: #9082b3;
+  margin: 0;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid rgba(169, 172, 177, 0.3);
+  margin: 0;
+}
+
+/* Price */
+.priceSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coverText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.priceText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #4100cf;
+  margin: 0;
+}
+
+/* ── Stats + Insurer card ── */
+.statsCard {
+  position: relative;
+}
+
+.statsCardBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.statsCardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 44px 45px;
+}
+
+/* Stats row */
+.statsRow {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto;
+  grid-template-rows: auto auto;
+  justify-content: space-between;
+  align-items: start;
+  row-gap: 4px;
+}
+
+.statItem {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  justify-items: center;
+  text-align: center;
+}
+
+.statValue {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1;
+  color: #4100cf;
+}
+
+.statLabel {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #9082b3;
+  text-align: center;
+}
+
+/* SVG divider between stats — centered against the full stat block (Figma 633-186836) */
+.statDivider {
+  display: block;
+  flex-shrink: 0;
+  grid-row: span 2;
+  align-self: center;
+  justify-self: center;
+}
+
+/* Policy Provided By sub-section */
+.insurerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insurerLabel {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+/* ── Right col ── */
+.formWrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Mobile header ── */
+.mobileHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mobileBreadcrumb {
+  align-self: stretch;
+  text-align: left;
+}
+
+.mobilePriceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .contentWrap {
+    min-height: auto;
+    gap: 24px;
+  }
+
+  /* Hide desktop topBlock on mobile — mobileHeader already shows this content */
+  .topBlock {
+    display: none;
+  }
+
+  .formWrap {
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  .statsCardContent {
+    padding: 32px 28px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contentWrap {
+    gap: 20px;
+  }
+
+  /* Center align mobile hero per Figma 1009:30001 + 1009:29823 */
+  .mobileHeader {
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  /* Extra breathing room between title and price block */
+  .mobilePriceRow {
+    margin-top: 14px;
+  }
+
+  .productChip {
+    align-self: center;
+    padding: 6px 8px;
+  }
+
+  .chipText {
+    font-size: clamp(11px, 3.2vw, 12px);
+  }
+
+  /* Fluid responsive sizing — Figma values become the upper bound */
+  .productTitle {
+    font-size: clamp(28px, 7vw, 38px) !important;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .mobilePriceRow {
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .coverText {
+    font-size: clamp(16px, 5.2vw, 20px);
+    line-height: 1.2;
+  }
+
+  .priceText {
+    font-size: clamp(20px, 6.4vw, 24px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Stats per Figma 1009:30497 — 36px number, 14px label, 12×5 divider */
+  .statItem {
+    justify-self: center;
+    min-width: 50px;
+    max-width: 95px;
+  }
+
+  .statValue {
+    font-size: 36px;
+  }
+
+  .statLabel {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .statDivider {
+    width: 12px;
+    height: 5px;
+  }
+
+  .statsCardContent {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  /* Mobile stats card — Figma 1682:25872 Subtract shape used as bg image */
+  .statsCard {
+    background: none;
+  }
+
+  .formWrap {
+    justify-content: center;
+    margin-top: 16px;
+  }
+}

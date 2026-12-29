@@ -1,0 +1,238 @@
+.sectionContainer {
+  padding: 80px 0 0 0;
+}
+
+.teamSldr {
+  background: var(--whiteBg);
+  background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+  margin-top: 80px;
+}
+
+.teamCol {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.teamName {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -20px;
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: 24px;
+}
+
+.teamName span {
+  font-size: 96px;
+  color: var(--muteDarkText);
+  font-weight: 500;
+  line-height: 100px;
+  letter-spacing: -0.48px;
+  display: inline-block;
+  animation-duration: 6s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Slide left to right */
+.slideRight span {
+  animation-name: slideRight;
+}
+
+@keyframes slideRight {
+  0% {
+    transform: translateX(-100%);
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(100%);
+    transform: translateX(-50%);
+  }
+}
+
+/* Slide right to left */
+.slideLeft span {
+  animation-name: slideLeft;
+}
+
+@keyframes slideLeft {
+  0% {
+    transform: translateX(100%);
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+    transform: translateX(-50%);
+  }
+}
+
+.teamTtl {
+  width: 360px;
+  margin-top: 50px;
+}
+
+.teamTtl h6 {
+  font-size: 24px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.28px;
+  margin: 0;
+}
+
+.teamTtl p {
+  font-size: 14px;
+  color: var(--blackText);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: all 0.3s ease 0s;
+}
+
+.teamTtl p span {
+  background-color: var(--primaryBg);
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.teamMedia {
+  width: 320px;
+  min-width: 320px;
+  height: 320px;
+  border: 2.29px solid var(--muteBorder);
+  border-radius: 28px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.teamInfo {
+  width: 360px;
+  margin-top: 50px;
+}
+
+.teamInfo p {
+  font-size: 16px;
+  color: var(--blackText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.28px;
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .sectionContainer {
+    padding: 70px 0 0 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .sectionContainer {
+    padding: 60px 0 0 0;
+  }
+
+  .teamCol {
+    max-width: 696px;
+  }
+
+  .teamTtl {
+    width: 220px;
+  }
+
+  .teamMedia {
+    width: 220px;
+    min-width: 220px;
+    height: 220px;
+  }
+
+  .teamMedia i img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .teamInfo {
+    width: 220px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 38px 0 0 0;
+  }
+
+  .teamSldr {
+    margin-top: 32px;
+  }
+
+  .teamCol {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 1rem;
+  }
+
+  .teamTtl {
+    width: 100%;
+    text-align: center;
+    margin-top: 0;
+    order: 2;
+  }
+
+  .teamTtl h6 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .teamTtl p {
+    justify-content: center;
+  }
+
+  .teamMedia {
+    width: 160px;
+    min-width: 160px;
+    height: 160px;
+    border-radius: 14px;
+    order: 1;
+  }
+
+  .teamMedia i img {
+    width: 100%;
+    height: auto;
+  }
+
+  .teamInfo {
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+    order: 3;
+  }
+
+  .teamInfo p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 575px) {
+  .teamSldr {
+    margin-top: 24px;
+  }
+
+  .teamTtl h6 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+

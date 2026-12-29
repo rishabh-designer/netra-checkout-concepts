@@ -1,0 +1,66 @@
+.alertPOCMdlOuter>div>div {
+  background-color: transparent;
+  border: 0;
+}
+
+.alertPOCMdlBody {
+  background-color: var(--whiteBg);
+  padding: 80px;
+  border: 1px solid var(--primaryBorder);
+  border-radius: 28px;
+}
+
+.alertPOCMdlCloseBtn {
+  color: var(--grayLightText);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.alertPOCMdlInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.alertPOCMdlInfo h4 {
+  font-size: 16px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .removePOCMdlOuter>div {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .alertPOCMdlBody {
+    padding: 60px;
+  }
+}
+
+@media (max-width: 991px) {
+  .alertPOCMdlBody {
+    padding: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .alertPOCMdlBody {
+    padding: 40px;
+  }
+}

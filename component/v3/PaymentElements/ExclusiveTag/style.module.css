@@ -1,0 +1,25 @@
+.exclusiveTag span {
+    background-color: var(--muteExtraLightBg);
+    font-size: 12px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 12px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 32px;
+}
+
+.exclusiveTag span i {
+    color: var(--secondaryText);
+    margin-top: -3px;
+}
+
+.exclusiveTag span i svg {
+    width: 12px;
+    height: 12px;
+}

@@ -1,0 +1,119 @@
+/* Pinned to the bottom of the screen; when open it grows to just under the top and the summary scrolls. */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  max-height: calc(100dvh - var(--spacing-24));
+  padding: var(--spacing-24) var(--spacing-12) max(var(--spacing-24), env(safe-area-inset-bottom));
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-bottom: 0;
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+  background: var(--color-card);
+  box-shadow: var(--shadow-footer);
+}
+
+/* The clock row toggles the summary. */
+.toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-8) 0 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-brand-primary); /* brand colour for 3:1 contrast on white */
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.preparing {
+  height: 24px;
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+}
+
+.preparingLabel {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-secondary);
+}
+
+.rule {
+  flex-shrink: 0;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-divider);
+}
+
+/* Extends 12px past the card on each side so the beam's glow isn't clipped. */
+.summary {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: calc(-1 * var(--spacing-12)) calc(-1 * var(--spacing-12)) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.summaryInner {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-12);
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sticky) - 1);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.totalLabel {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.price {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-md);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--color-brand-primary);
+  white-space: nowrap;
+}
+
+.cta {
+  flex: 1;
+  min-width: 0;
+}

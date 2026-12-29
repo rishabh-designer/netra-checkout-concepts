@@ -1,0 +1,143 @@
+.imgUploadWrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.imgUploadLabel {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 8px;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 100%;
+    color: #6F7378;
+}
+
+.imgUploadLabel span {
+    color: #F10000;
+}
+
+.imgUploadBox {
+    position: relative;
+    border-radius: 24px;
+    padding: 12px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 210px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.imgUploadDefault {
+    background: linear-gradient(180deg, #ffffff 0%, #EEF4FF 100%);
+    border: 1px dashed #1869F4;
+}
+
+.imgUploadSuccess {
+    background: linear-gradient(180deg, #ffffff 0%, #ECFBEA 100%);
+    border: 1px solid #00B200;
+    cursor: default;
+}
+
+.imgUploadError {
+    background: linear-gradient(180deg, #ffffff 0%, #FFECEC 100%);
+    border: 1px solid #F10000;
+    cursor: default;
+}
+
+.imgUploadBox > input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.imgUploadIllustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.imgUploadTitleRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.imgUploadTitleIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: #1869F4;
+}
+
+.imgUploadTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 150%;
+    margin: 0;
+}
+
+.imgUploadTitleDefault {
+    color: #1869F4;
+}
+
+.imgUploadTitleSuccess {
+    color: #007B00;
+}
+
+.imgUploadTitleError {
+    color: #CF0000;
+}
+
+.imgUploadSubtitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    color: #1C1D1F;
+    margin: 0;
+}
+
+.imgUploadFilenamePrimary {
+    color: #4100CF;
+}
+
+.imgUploadBtn {
+    position: relative;
+    z-index: 1;
+    background-color: #ffffff;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    color: #1C1C1C;
+    padding: 12px 16px;
+    border: 1px solid #DFE0E2;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-top: 4px;
+}
+
+.imgUploadBtn:hover {
+    background-color: #f5f5f5;
+}

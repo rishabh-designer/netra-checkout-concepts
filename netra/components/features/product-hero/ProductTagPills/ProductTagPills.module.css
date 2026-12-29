@@ -1,0 +1,13 @@
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+}
+
+/* Tighter tags below desktop. The doubled class outranks TagPill's own .pill. */
+@media (max-width: 999px) {
+  .pills.pills > * {
+    padding: var(--spacing-4) var(--spacing-6);
+  }
+}

@@ -1,0 +1,157 @@
+.pageBannerTextBlock {
+  padding: 80px 0;
+}
+
+.bnrCntntDiv {
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bnrLogo {
+  background-image: url("https://images.bimakavach.com/v3/badgeShadowYellow.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: relative;
+  width: 102px;
+  min-width: 102px;
+  height: 102px;
+  padding: 18px;
+  margin: 0 auto 12px auto;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.bnrLogo:before {
+  background-image: url("https://images.bimakavach.com/v3/badgeTextDark.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg)
+  }
+  
+  to {
+    transform: rotate(1turn)
+  }
+}
+
+.bnrImg {
+  position: absolute;
+  left: 25px;
+  top: 30px;
+  right: 0;
+  bottom: 0;
+  width: 51px;
+  transition: all .8s ease 0s;
+}
+
+.bnrText h1 {
+  font-size: 64px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 64px;
+  letter-spacing: -2.56px;
+  font-stretch: 100%;
+  margin: 12px 0;
+}
+
+.bnrText h1 span {
+  color: var(--primaryText);
+}
+
+.bnrText p {
+  font-size: 16px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.bnrText p b {
+  color: var(--blackText);
+  font-weight: 600;
+}
+
+.bnrBtns {
+  margin-top: 44px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .pageBannerTextBlock {
+    padding: 60px 0;
+  }
+
+  .bnrText h1 {
+    font-size: 56px;
+    line-height: 60px;
+    letter-spacing: -1.56px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .pageBannerTextBlock {
+    padding: 50px 0;
+  }
+  
+  .bnrText h1 {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -1.56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pageBannerTextBlock {
+    padding: 40px 0;
+  }
+ 
+  .bnrInfoDiv {
+    margin: 0;
+  }
+
+  .bnrText h1 {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.64px;
+  }
+
+  .bnrText p {
+    font-size: 14px;
+    line-height: 24px;
+    margin: 12px 0 0 0;
+  }
+
+  .bnrText p br {
+    display: none;
+  }
+
+  .bnrBtns {
+    margin-top: 32px;
+    margin-bottom: 0;
+  }
+
+  .bnrBtns button {
+    width: 100%;
+    max-width: 340px;
+    text-align: center !important;
+  }
+}

@@ -1,0 +1,16 @@
+.claimPrcsSelect {
+  position: relative;
+  max-width: 264px;
+  margin-bottom: 24px;
+}
+
+.claimPrcsSelect input {
+  border-radius: 14px !important;
+}
+
+@media (max-width: 767px) {
+  .claimPrcsSelect {
+    max-width: 280px;
+    margin: auto;
+  }
+}

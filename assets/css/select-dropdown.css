@@ -1,0 +1,1143 @@
+.searchDropDiv .select-search-value::before,
+.selectDropDiv .select-search-value::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+    background-size: contain;
+    background-repeat: no-repeat
+}
+
+.selectDropDiv {
+    position: relative;
+    transition: all 0.3s ease 0s;
+    padding-top: 6px;
+}
+
+.filterDropDiv.selectDropDiv {
+    padding-top: 0;
+}
+
+.searchDropDiv .select-search-has-focus .select-search-value::before,
+.searchDropDiv.selectedDropDiv .select-search-has-focus .select-search-value::before,
+.selectDropFilterDiv.selectDropDiv,
+.filterDropDiv.selectDropDiv {
+    display: inline-block
+}
+
+.selectDropDiv label {
+    background: var(--whiteBg);
+    position: absolute;
+    color: var(--formBorder);
+    left: 16px;
+    top: 26px;
+    padding: 0 4px;
+    pointer-events: none;
+    transition: opacity .1s ease-in-out, transform .1s ease-in-out;
+    min-width: 70%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 70%;
+    z-index: 1;
+}
+
+.selectDropDiv.selectFloatDiv label {
+    left: 24px;
+}
+
+.filterDropdown.selectDropDiv label {
+    font-size: 12px;
+    top: 18px;
+    min-width: 60%;
+    max-width: 60%;
+}
+
+.proposalForm .selectDropDiv label {
+    background: var(--mute6);
+    color: var(--gray)
+}
+
+.selectDropDivSmall.selectDropDiv label {
+    top: 18px
+}
+
+.selectDropFilterDiv.selectDropDiv label {
+    background: var(--mute3);
+    font-size: 15px;
+    top: 10px;
+    padding: 0 6px
+}
+
+.filterDropDiv.selectDropDiv label {
+    background: var(--whiteBg);
+    top: 12px;
+    padding: 0 4px;
+    max-width: calc(100% - 40px);
+    min-width: auto;
+}
+
+.filterDropDiv.selectDropDiv label::before {
+    background-color: var(--muteExtraLightBg);
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 12px;
+    opacity: 0;
+    z-index: -1;
+}
+
+.selectBusinessDropDiv.selectDropDiv {
+    padding-top: 0;
+}
+
+.selectBusinessDropDiv.selectDropDiv label {
+    background: var(--whiteBg);
+    font-size: 16px;
+    color: var(--secondaryBg);
+    font-weight: 500;
+    padding: 0 0 0 44px;
+    line-height: 54px;
+    opacity: 1;
+    min-width: calc(100% - 44px);
+    max-width: calc(100% - 44px);
+    left: 1px;
+    top: 1px;
+    border-radius: 16px;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    z-index: 1;
+}
+
+.selectBusinessDropDiv.selectDropDiv i {
+    background-color: var(--whiteBg);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    color: var(--secondaryBg);
+    z-index: 2;
+    pointer-events: none
+}
+
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv i {
+    color: var(--secondaryBg)
+}
+
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus~i {
+    color: var(--secondaryBg)
+}
+
+.selectDropDiv .select-search-has-focus~label,
+.selectDropDiv.selectedDropDiv label,
+.selectDropDiv.selectFloatDiv label {
+    color: var(--textBlack1);
+    transform: translateY(-30px);
+    min-width: auto
+}
+
+.filterDropdown.selectDropDiv .select-search-has-focus~label,
+.filterDropdown.selectDropDiv.selectedDropDiv label,
+.filterDropdown.selectDropDiv.selectFloatDiv label {
+    transform: translateY(-24px);
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-has-focus~label,
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv label {
+    transform: translateY(0)
+}
+
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv label {
+    opacity: 0
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-has-focus~label,
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus~label {
+    opacity: 0
+}
+
+.selectDropDivSmall.selectDropDiv .select-search-has-focus~label,
+.selectDropDivSmall.selectDropDiv.selectedDropDiv label {
+    transform: translateY(-27px)
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-has-focus~label,
+.selectDropFilterDiv.selectDropDiv.selectedDropDiv label {
+    transform: translateY(-21px)
+}
+
+.filterDropDiv.selectDropDiv .select-search-has-focus~label,
+.filterDropDiv.selectDropDiv.selectedDropDiv label {
+    transform: translateY(-24px);
+    color: var(--grayText);
+    min-width: auto
+}
+
+.filterDropDiv.selectDropDiv .select-search-has-focus~label::before,
+.filterDropDiv.selectDropDiv.selectedDropDiv label::before {
+    opacity: 1;
+}
+
+.selectDropDiv label span {
+    color: var(--redText);
+}
+
+.selectDropDiv .select-search-container {
+    width: 100%
+}
+
+.selectDropDiv .select-search-value {
+    position: relative;
+    z-index: 1
+}
+
+.searchDropDiv .select-search-value::before {
+    background-image: url('https://images.bimakavach.com/v4/icons/searchIcon.svg');
+    width: 16px;
+    height: 16px;
+    top: 23px;
+    left: 16px;
+    z-index: 2
+}
+
+.selectDropDivSmall.searchDropDiv .select-search-value::before,
+.selectDropFilterDiv.searchDropDiv .select-search-value::before {
+    top: 20px;
+    left: 14px
+}
+
+.searchDropDiv.selectedDropDiv .select-search-value::before {
+    display: none
+}
+
+.selectDropDiv .select-search-value::after {
+    background-image: url('https://images.bimakavach.com/v4/icons/selectArrowDownIcon.svg');
+    width: 16px;
+    height: 16px;
+    top: 23px;
+    right: 16px;
+    z-index: 2
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-value::after {
+    top: 20px;
+    right: 16px !important;
+}
+
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-value::after {
+    top: 20px;
+    right: 8px;
+}
+
+.filterDropdown.selectDropDiv .select-search-value::after {
+    top: 15px;
+    right: 16px;
+}
+
+.filterDropDiv.selectDropDiv .select-search-value::after {
+    top: 12px;
+    right: 12px;
+}
+
+.selectDropDiv .select-search-has-focus .select-search-value::after {
+    background-image: url('https://images.bimakavach.com/v4/icons/selectArrowUpIcon.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: 22px;
+    right: 16px;
+}
+
+.filterDropdown.selectDropDiv .select-search-has-focus .select-search-value::after {
+    top: 15px;
+}
+
+.filterDropDiv .select-search-has-focus .select-search-value::after {
+    top: 18px;
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-has-focus .select-search-value::after {
+    top: 20px;
+    right: 16px;
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-has-focus .select-search-value::after,
+.selectDropFilterDiv.selectDropDiv.selectedDropDiv .select-search-value::after {
+    background-image: url('https://images.bimakavach.com/icons/selectedFilterArrowIcon.svg')
+}
+
+.selectDropDivSmall.selectDropDiv .select-search-value::after {
+    top: 20px;
+    right: 15px
+}
+
+.selectDropDivSmall.selectDropDiv .select-search-has-focus .select-search-value::after {
+    top: 15px;
+    right: 12px
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-value::after {
+    background-image: url('https://images.bimakavach.com/icons/selectFilterArrowIcon.svg');
+    top: 16px;
+    right: 10px;
+    width: 10px;
+    height: 10px
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-has-focus .select-search-value::after {
+    right: 10px;
+    transform: rotate(30deg)
+}
+
+.selectDropDiv .select-search-input {
+    background-color: var(--whiteBg);
+    font-size: 18px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    font-stretch: 100%;
+    font-family: "Anek Latin", sans-serif;
+    height: 60px;
+    padding: 16px;
+    border-width: 1px;
+    border-color: var(--formBorder);
+    border-radius: 12px !important;
+    cursor: pointer;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    transition: inherit;
+}
+
+.filterDropdown.selectDropDiv .select-search-input {
+    font-size: 14px;
+    font-weight: 500;
+    height: 45px;
+    padding: 12px;
+    border-color: var(--formBorder);
+}
+
+.errorDropDiv.selectDropDiv .select-search-input {
+    border-color: var(--redBorder);
+}
+
+.proposalForm .selectDropDiv .select-search-input {
+    background-color: var(--mute6);
+    border-color: var(--gray)
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-input {
+    background-color: var(--whiteBg);
+    font-size: 15px;
+    height: 56px;
+    padding: 20px 44px !important;
+    border: 1px solid #0E2B7229 !important;
+    border-radius: 16px;
+    width: 100%
+}
+
+.selectDropDivSmall.selectDropDiv .select-search-input {
+    height: 58px
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-input {
+    background-color: transparent;
+    font-size: 15px;
+    height: 40px;
+    max-width: 130px;
+    padding: 10px 24px 10px 10px
+}
+
+.selectDropFilterDiv.selectDropFilterMediumDiv.selectDropDiv .select-search-input {
+    max-width: 170px
+}
+
+.selectDropFilterDiv.selectDropFilterLargeDiv.selectDropDiv .select-search-input {
+    max-width: 200px
+}
+
+.filterDropDiv.selectDropDiv .select-search-input {
+    background-color: var(--whiteBg);
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    height: 44px;
+    max-width: 130px;
+    padding: 12px 36px 12px 16px;
+    border-color: var(--grayBorder);
+    border-radius: 6px !important;
+}
+
+.filterDropDiv.filterDropMediumDiv.selectDropDiv .select-search-input {
+    min-width: 200px;
+    max-width: 200px;
+}
+
+.filterDropDiv.filterDropLargeDiv.selectDropDiv .select-search-input {
+    min-width: 240px;
+    max-width: 240px;
+}
+
+.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-input,
+.selectDropDivSmall.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-input,
+.selectDropFilterDiv.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-input {
+    padding-left: 16px
+}
+
+.searchDropDiv.selectDropDiv .select-search-input,
+.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input,
+.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input {
+    padding-left: 36px
+}
+
+.selectDropDivSmall.searchDropDiv.selectDropDiv .select-search-input,
+.selectDropDivSmall.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input,
+.selectDropFilterDiv.searchDropDiv.selectDropDiv .select-search-input,
+.selectDropFilterDiv.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input {
+    padding-left: 36px
+}
+
+.selectValidateDiv.selectDropDiv .select-search-input,
+.selectTooltipDiv.selectDropDiv .select-search-input {
+    padding-right: 90px
+}
+
+.selectValidateDiv.selectTooltipDiv.selectDropDiv .select-search-input {
+    padding-right: 112px
+}
+
+.selectValidateDiv.selectDropDiv .select-search-value::after,
+.selectTooltipDiv.selectDropDiv .select-search-value::after {
+    right: 56px;
+}
+
+.selectValidateDiv.selectTooltipDiv.selectDropDiv .select-search-value::after {
+    right: 85px;
+}
+
+.selectActionDiv {
+    position: absolute;
+    top: 28px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 12px;
+    border-left: 1px solid var(--formBorder);
+    z-index: 2;
+}
+
+.selectDropDivSmall .selectActionDiv {
+    top: 24px;
+}
+
+.selectBusinessDropDiv .selectActionDiv {
+    display: none;
+}
+
+.filterDropdown .selectActionDiv {
+    top: 22px;
+}
+
+.selectFilterIcon {
+    width: 12px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.selectStatusIcon {
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.selectStatusIcon svg path {
+    opacity: 0.6;
+    transition: all 0.3s ease 0s;
+}
+
+.selectDropDiv:hover .selectStatusIcon svg path,
+.selectDropDiv .select-search-has-focus~.selectActionDiv .selectStatusIcon svg path,
+.selectDropDiv.selectedDropDiv .selectStatusIcon svg path,
+.selectDropDiv.is-invalid .selectStatusIcon svg path {
+    opacity: 1;
+}
+
+.selectedDropDiv .selectStatusIcon svg path {
+    fill: var(--greenText);
+}
+
+.selectDropDiv .select-search-input::placeholder {
+    color: var(--whiteText);
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-input::placeholder {
+    color: var(--formBorder);
+}
+
+.selectDropDiv .select-search-has-focus .select-search-input::placeholder,
+.selectDropDiv.selectedDropDiv .select-search-input::placeholder,
+.selectDropDiv.selectFloatDiv .select-search-input::placeholder {
+    color: var(--formBorder);
+}
+
+.selectDropDiv .select-search-has-focus .select-search-input.is-invalid,
+.selectDropDiv .select-search-has-focus .select-search-input.is-invalid:hover,
+.selectDropDiv .select-search-input.is-invalid:hover,
+.selectDropDiv.selectedDropDiv .select-search-input.is-invalid,
+.selectDropDiv .select-search-input.is-invalid,
+.selectDropDiv.is-invalid .select-search-has-focus .select-search-input,
+.selectDropDiv.is-invalid .select-search-has-focus .select-search-input:hover,
+.selectDropDiv.is-invalid .select-search-input:hover,
+.selectDropDiv.selectedDropDiv.is-invalid .select-search-input,
+.selectDropDiv.is-invalid .select-search-input {
+    border-color: var(--redBorder) !important
+}
+
+.selectDropDiv .select-search-input:hover {
+    border-color: var(--formBorder) !important;
+}
+
+.selectDropDiv .select-search-has-focus .select-search-input,
+.selectDropDiv .select-search-has-focus .select-search-input:hover,
+.selectDropDiv.selectedDropDiv .select-search-input {
+    border-color: var(--secondaryBorder) !important;
+}
+
+.selectDropDiv .select-search-has-focus .select-search-input,
+.selectDropDiv .select-search-has-focus .select-search-input:hover {
+    border-radius: 12px 12px 0 0 !important;
+    border-bottom: 0 !important;
+}
+
+.errorDropDiv.selectDropDiv .select-search-input:hover {
+    border-color: var(--redBorder) !important;
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-has-focus .select-search-input,
+.selectBusinessDropDiv.selectDropDiv .select-search-has-focus .select-search-input:hover,
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input {
+    background-color: var(--whiteBg)
+}
+
+.selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-input {
+    background-color: var(--whiteBg);
+}
+
+.selectDropDiv .select-search-is-disabled .select-search-input:hover {
+    border-color: var(--formBorderColor) !important
+}
+
+.selectDropDiv .select-search-select {
+    box-shadow: none;
+    border: 1px solid var(--formBorder) !important;
+    border-top: 0 !important;
+    max-height: inherit;
+    z-index: 3 !important;
+}
+
+.selectDropDiv .select-search-select>.select-search-options {
+    padding-right: 8px;
+    max-height: 216px;
+    overflow: auto;
+}
+
+.selectDropDiv .select-search-select>.select-search-options::-webkit-scrollbar {
+    width: 4px;
+    border-radius: 8px;
+}
+
+.selectDropDiv .select-search-select>.select-search-options::-webkit-scrollbar-track {
+    background: var(--lightBg2);
+    border-radius: 8px;
+}
+
+.selectDropDiv .select-search-select>.select-search-options::-webkit-scrollbar-thumb {
+    background: var(--greyBg);
+    border-radius: 8px;
+}
+
+.selectDropDiv .select-search-select>.select-search-options::-webkit-scrollbar-thumb:hover {
+    background: var(--grayBg)
+}
+
+.selectDropDiv .select-search-select>.select-search-options .select-search-row+.select-search-row {
+    margin-top: 4px !important;
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-select {
+    border: 0
+}
+
+.selectDropDiv .select-search-has-focus .select-search-select {
+    border-color: var(--secondaryBorder) !important;
+}
+
+.selectDropDiv .select-search-has-focus .select-search-select.is-invalid {
+    border-color: var(--redBorder) !important
+}
+
+.selectDropDiv .select-search-container .select-search-select {
+    background-color: var(--whiteBg);
+    border-radius: 0 0 12px 12px !important;
+    padding: 16px;
+    top: 100% !important;
+    margin-top: -1px;
+}
+
+/* Legacy SelectDropdown — keep total height fixed at 60px (matches legacy FloatInput)
+   NOTE: excluded for .selectBusinessDropDiv which has its own sizing (56px input, line-height label). */
+.selectValidateDiv.selectDropDiv:not(.selectBusinessDropDiv) {
+    padding-top: 0;
+    height: 60px;
+}
+
+.selectValidateDiv.selectDropDiv:not(.selectBusinessDropDiv) .select-search-input {
+    height: 60px;
+}
+
+.selectValidateDiv.selectDropDiv:not(.selectBusinessDropDiv) label {
+    top: 20px;
+}
+
+.selectDropDiv .select-search-container .select-search-select::before {
+    background-color: var(--formBorder) !important;
+    position: absolute;
+    content: "";
+    left: 16px;
+    right: 16px;
+    top: 0;
+    height: 1px;
+}
+
+.filterDropdown.selectDropDiv .select-search-container .select-search-select {
+    top: 45px !important;
+}
+
+
+.selectDropDivTop.selectDropDiv .select-search-container .select-search-select {
+    top: inherit !important;
+    bottom: calc(100% + 16px) !important;
+}
+
+.selectDropDivSmall.selectDropDiv .select-search-container .select-search-select {
+    top: 52px !important
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-container .select-search-select {
+    top: 39px !important
+}
+
+.filterDropDiv .select-search-container .select-search-select {
+    border-radius: 0 0 6px 6px !important;
+    top: 44px !important;
+    margin-top: -1px;
+}
+
+.filterDropDiv .select-search-has-focus .select-search-input,
+.filterDropDiv .select-search-has-focus .select-search-input:hover {
+    border-radius: 6px 6px 0 0 !important;
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-container .select-search-select {
+    top: 100% !important;
+}
+
+.select-search-container.select-search-has-focus .select-search-select {
+    display: block !important
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-row {
+    border-bottom: 1px solid var(--formBorder);
+    border-bottom: 0;
+}
+
+.selectDropDiv .select-search-not-found,
+.selectDropDiv .select-search-option {
+    position: relative;
+    background-color: var(--whiteBg);
+    height: auto;
+    padding: 8px 32px 8px 8px;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 150%;
+    letter-spacing: 0;
+    color: var(--grayText2);
+    word-wrap: break-word;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease 0s;
+}
+
+.selectDropDiv .select-search-option::after {
+    background-image: url('https://images.bimakavach.com/v4/icons/defaultCheck.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    content: "";
+    width: 17px;
+    height: 17px;
+    right: 8px;
+    top: 12px;
+    transition: all 0.3s ease 0s;
+}
+
+.selectDropDiv .select-search-option:hover::after {
+    background-image: url('https://images.bimakavach.com/v4/icons/secondaryCheck.svg');
+}
+
+.selectDropDiv .select-search-option.select-search-is-selected::after {
+    background-image: url('https://images.bimakavach.com/v4/icons/successCheck.svg');
+}
+
+.selectDropFilterDiv.selectDropDiv .select-search-not-found,
+.selectDropFilterDiv.selectDropDiv .select-search-option {
+    font-size: 15px;
+    padding: 8.8px 10px
+}
+
+.filterDropDiv.selectDropDiv .select-search-not-found,
+.filterDropDiv.selectDropDiv .select-search-option {
+    font-size: 14px;
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-not-found,
+.selectBusinessDropDiv.selectDropDiv .select-search-option {
+    font-size: 14px;
+    transition: .3s
+}
+
+.selectDropDiv .select-search-is-highlighted,
+.selectDropDiv .select-search-option:not(.select-search-is-selected):hover {
+    background-color: var(--whiteBg);
+    color: var(--secondaryText);
+    border-color: var(--formBorderHover);
+}
+
+.selectBusinessDropDiv.selectDropDiv .select-search-is-highlighted,
+.selectBusinessDropDiv.selectDropDiv .select-search-option:not(.select-search-is-selected):hover {
+    background-color: var(--whiteBg);
+    color: var(--vt-c-yellow)
+}
+
+.selectDropDiv .select-search-is-selected {
+    position: relative;
+    background-color: var(--muteExtraLightBg) !important;
+    font-weight: 500;
+    color: var(--secondaryText) !important;
+    border-color: var(--muteBorderNew3);
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+    z-index: 1;
+}
+
+/***Select Group Css Start***/
+.select-search-options .select-search-row:nth-child(2) .select-search-group {
+    border-top: 1px solid var(--formBorder);
+    padding-top: 4px;
+}
+
+.select-search-options .select-search-row .select-search-group .select-search-group-header {
+    position: relative;
+    background-color: transparent !important;
+    font-size: 14px !important;
+    color: var(--grayText) !important;
+    font-weight: 500 !important;
+    text-transform: capitalize !important;
+    letter-spacing: -0.28px !important;
+    text-align: center;
+    padding: 10px 20px !important;
+    margin: 0 !important;
+    display: none;
+}
+
+.select-search-options .select-search-row .select-search-group .select-search-group-header::before,
+.select-search-options .select-search-row .select-search-group .select-search-group-header::after {
+    background-color: var(--formBorder);
+    position: absolute;
+    content: "";
+    width: 28%;
+    top: 50%;
+    height: 0.5px;
+}
+
+.select-search-options .select-search-row .select-search-group .select-search-group-header::before {
+    left: 0;
+}
+
+.select-search-options .select-search-row .select-search-group .select-search-group-header::after {
+    right: 0;
+}
+
+.select-search-options .select-search-row:last-child .select-search-group .select-search-group-header {
+    display: none;
+}
+
+/***Select Group Css End***/
+
+@media (max-width:1699px) {
+    .selectDropDivSmall.selectDropDiv .select-search-input {
+        font-size: 15px;
+        height: 52px
+    }
+
+    .selectDropFilterDiv.selectDropDiv .select-search-input {
+        font-size: 14px;
+        height: 36px
+    }
+
+    .selectDropDivSmall.selectDropDiv .select-search-value::after {
+        top: 19px
+    }
+
+    .selectDropDivSmall.selectDropDiv .select-search-has-focus .select-search-value::after {
+        top: 14px
+    }
+
+    .selectDropDivSmall.selectDropDiv label {
+        top: 22px
+    }
+
+    .selectDropFilterDiv.selectDropDiv label {
+        font-size: 14px;
+        top: 8px
+    }
+
+    .selectDropFilterDiv.selectDropDiv .select-search-has-focus .select-search-value::after,
+    .selectDropFilterDiv.selectDropDiv .select-search-value::after {
+        top: 13px
+    }
+
+    .selectDropFilterDiv.selectDropDiv .select-search-container .select-search-select {
+        top: 35px !important
+    }
+
+    .selectDropFilterDiv.selectDropDiv .select-search-not-found,
+    .selectDropFilterDiv.selectDropDiv .select-search-option {
+        font-size: 14px;
+        padding: 6.8px 10px
+    }
+}
+
+@media (max-width: 1199px) {
+    .filterDropDiv.filterDropMediumDiv.selectDropDiv .select-search-input {
+        min-width: 140px;
+        max-width: 140px;
+    }
+
+    .filterDropDiv.filterDropLargeDiv.selectDropDiv .select-search-input {
+        min-width: 220px;
+        max-width: 220px;
+    }
+}
+
+@media (max-width:767px) {
+
+    .selectBusinessDropDiv.selectDropDiv,
+    .selectDropFilterDiv.selectDropDiv {
+        display: block
+    }
+
+    .selectDropDiv .select-search-container {
+        order: 2
+    }
+
+    .selectDropDiv .small.text-danger {
+        order: 3
+    }
+
+    .selectDropDiv .select-search-container::before {
+        background: var(--whiteBg);
+        position: absolute;
+        content: "Select";
+        font-size: 16px;
+        color: var(--vt-c-grayLight3);
+        font-family: "Anek Latin", sans-serif !important;
+        font-weight: 500;
+        top: 18px;
+        left: 16px;
+        width: 80%;
+        pointer-events: none;
+        display: none;
+        z-index: 2
+    }
+
+    .filterDropDiv.selectDropDiv .select-search-container::before {
+        display: block;
+    }
+
+    .selectDropDiv .select-search-container::before {
+        width: 60%;
+    }
+
+    .sortLable.selectDropDiv .select-search-container::before {
+        font-size: 16px;
+        content: "Sort by";
+    }
+
+    .filterLable.selectDropDiv .select-search-container::before {
+        font-size: 16px;
+        content: "Select Policy";
+        width: 70% !important;
+    }
+
+    .selectDropDivSmall.selectDropDiv .select-search-container::before {
+        font-size: 14px;
+        top: 14px;
+    }
+
+    .selectDropDiv .select-search-container.select-search-has-focus::before,
+    .selectDropDiv.selectDropFilterDiv .select-search-container::before,
+    .selectDropDiv.selectedDropDiv .select-search-container::before {
+        display: none
+    }
+
+    .filterDropDiv.selectDropDiv .select-search-container::before {
+        font-size: 14px;
+        top: 13px;
+        left: 16px;
+        width: 50%;
+    }
+
+    .selectDropDiv label {
+        font-size: 12px;
+        top: 18px;
+        left: 12px;
+    }
+
+    .selectDropDiv .select-search-has-focus~label,
+    .selectDropDiv.selectedDropDiv label,
+    .selectDropDiv.selectFloatDiv label {
+        transform: translateY(-24px);
+    }
+
+    .filterDropDiv.selectDropDiv label {
+        display: none;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv label {
+        position: absolute;
+        margin: 0;
+        display: none;
+    }
+
+    .searchDropDiv .select-search-value::before {
+        width: 14px;
+        height: 14px;
+        top: 17px;
+        left: 12px;
+    }
+
+    .selectDropDivSmall.searchDropDiv .select-search-value::before {
+        top: 17px
+    }
+
+    .selectDropDiv .select-search-value::after {
+        top: 17px;
+        right: 12px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .selectDropDiv .select-search-has-focus .select-search-value::after {
+        top: 16px;
+        right: 12px
+    }
+
+    .selectValidateDiv.selectDropDiv .select-search-value::after,
+    .selectTooltipDiv.selectDropDiv .select-search-value::after {
+        right: 42px;
+    }
+
+    .selectValidateDiv.selectTooltipDiv.selectDropDiv .select-search-value::after {
+        right: 66px;
+    }
+
+    .filterDropDiv.selectDropDiv .select-search-value::after {
+        right: 10px;
+    }
+
+    .filterDropDiv.selectDropDiv .select-search-has-focus .select-search-value::after {
+        top: 16px;
+        right: 10px;
+    }
+
+    .selectDropDivSmall.selectDropDiv .select-search-has-focus .select-search-value::after,
+    .selectDropDivSmall.selectDropDiv .select-search-value::after {
+        top: 18px;
+    }
+
+    .selectDropDiv .select-search-input {
+        font-size: 14px;
+        padding: 12px;
+        height: 46px
+    }
+
+    .selectValidateDiv.selectDropDiv .select-search-input,
+    .selectTooltipDiv.selectDropDiv .select-search-input {
+        padding-right: 68px;
+    }
+
+    .selectValidateDiv.selectTooltipDiv.selectDropDiv .select-search-input {
+        padding-right: 92px;
+    }
+
+    .selectDropDivSmall.selectDropDiv .select-search-input {
+        height: 48px;
+    }
+
+    .selectDropFilterDiv.selectDropDiv .select-search-input {
+        font-size: 14px;
+        max-width: 100%
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-input {
+        color: var(--whiteBg);
+        width: 76px;
+        height: 40px;
+        padding: 10px 32px 10px 0 !important;
+        border-radius: 12px !important;
+        border-bottom: 1px solid var(--formBorder) !important;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-input::placeholder {
+        color: transparent !important;
+        opacity: 0;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-input {
+        border-color: var(--secondaryBg) !important;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-has-focus .select-search-input,
+    .selectBusinessDropDiv.selectDropDiv .select-search-has-focus .select-search-input:hover,
+    .selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input {
+        border-bottom: 1px solid var(--secondaryBg) !important;
+        border-radius: 12px !important;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv.selectedDropDiv .select-search-value::after {
+        right: 4px;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-value::after {
+        top: 14px !important;
+        right: 14px !important;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-has-focus .select-search-value::after {
+        right: 4px;
+        top: 14px;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv i {
+        left: 14px;
+        top: 7px;
+    }
+
+    .selectDropFilterDiv.selectDropFilterLargeDiv.selectDropDiv .select-search-input,
+    .selectDropFilterDiv.selectDropFilterMediumDiv.selectDropDiv .select-search-input {
+        max-width: 100%
+    }
+
+    .searchDropDiv.selectDropDiv .select-search-input,
+    .searchDropDiv.selectDropDiv.selectedDropDiv .select-search-has-focus .select-search-input {
+        padding-left: 32px
+    }
+
+    .searchDropDiv.selectDropDiv.selectedDropDiv .select-search-input {
+        padding-left: 12px;
+    }
+
+    .selectDropDivSmall.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-input,
+    .selectDropFilterDiv.searchDropDiv.selectDropDiv.selectedDropDiv .select-search-input {
+        padding-left: 12px
+    }
+
+    .selectDropDiv .select-search-container:not(.select-search-is-multiple) .select-search-select {
+        padding: 12px;
+        top: 46px !important;
+        z-index: 3
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-container .select-search-select {
+        width: 200px;
+        left: inherit;
+        right: 0;
+        border-top: 1px solid var(--secondaryBg) !important;
+        border-radius: 12px !important;
+    }
+
+    .selectBusinessDropDiv.selectDropDiv .select-search-container .select-search-select::before {
+        display: none;
+    }
+
+    .selectDropDivTop.selectDropDiv .select-search-container .select-search-select {
+        top: inherit !important;
+        bottom: calc(100% + 12px) !important;
+    }
+
+    .selectDropDivSmall.selectDropDiv .select-search-container .select-search-select {
+        top: 47px !important
+    }
+
+    .selectDropDiv .select-search-select {
+        max-height: inherit
+    }
+
+    .selectDropDiv .select-search-select>.select-search-options {
+        max-height: 180px;
+    }
+
+    .selectDropDiv .select-search-not-found,
+    .selectDropDiv .select-search-option {
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .selectDropDiv .select-search-option::after {
+        width: 14px;
+        height: 14px;
+    }
+
+    .selectDropDivSmall.selectDropDiv label {
+        top: 22px;
+    }
+
+    .selectActionDiv {
+        top: 22px;
+        right: 12px;
+        gap: 8px;
+        padding-left: 8px;
+    }
+
+    .selectStatusIcon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .selectStatusIcon svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* .userCompanyDiv::before {
+    content: "User Company";
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--grayText);
+    display: block;
+    margin-top: 8px;
+} */
+
+.select-search-options {
+    margin-top: 0px !important;
+}
+
+.select-search-row {
+    margin-top: 0px !important;
+    width: 100% !important;
+}

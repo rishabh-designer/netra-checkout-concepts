@@ -1,0 +1,84 @@
+.bimaNetraCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+  background: linear-gradient(225deg, #FFE9D3 0%, #FFF6ED 15%, #FFFFFF 35%, #FFFFFF 65%, #FFF6ED 85%, #FFE9D3 100%);
+  border: 1px solid #D1C6FF;
+  border-radius: 24px;
+  box-shadow: 0px 0.2px 0.5px 0px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: all 0.3s ease 0s;
+}
+
+.bimaNetraCard:hover {
+  border-color: #B6A5FF;
+  box-shadow: 0 8px 24px 0 #A9ACB199;
+}
+
+.heroImage {
+  position: relative;
+  width: 80%;
+  height: 220px;
+  margin-top: 24px;
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.heroImgIcon{
+  width: 96%;
+  margin-bottom: 16px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 24px;
+  text-align: center;
+}
+
+.tagline {
+  color: #1C1D1F;
+  margin: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  margin: 0 2px;
+  background: #FF7700;
+  color: #1C1D1F;
+  border-radius: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #4100CF !important;
+  margin: 0;
+  line-height: 1em;
+}
+
+.logoMark {
+  border-radius: 6px;
+}
+
+@media (max-width: 1200px) {
+  .bimaNetraCard {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroImage {
+    height: 180px;
+  }
+}

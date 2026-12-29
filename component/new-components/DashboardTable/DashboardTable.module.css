@@ -1,0 +1,383 @@
+.tableContainer {
+  background-color: var(--whiteBg);
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 0;
+}
+
+.tableContainer::-webkit-scrollbar {
+  height: 6px;
+  /* horizontal scrollbar height */
+}
+
+/* .tableContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #FFC436, #FFB400);
+  border-radius: 10px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #FFB400, #E19F00);
+} */
+
+.table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: inherit;
+}
+
+.policyTable .table {
+  table-layout: fixed;
+}
+
+.policyColNumber {
+  width: 190px;
+}
+
+.policyColName {
+  width: 150px;
+}
+
+.policyColInsurer {
+  width: 150px;
+}
+
+.policyColCompany {
+  width: 150px;
+}
+
+.policyColStart {
+  width: 130px;
+}
+
+.policyColEnd {
+  width: 140px;
+}
+
+.policyColSumInsured {
+  width: 140px;
+}
+
+.policyColPremium {
+  width: 120px;
+}
+
+.policyColStatus {
+  width: 120px;
+}
+
+.policyColAction {
+  width: 150px;
+}
+
+.table thead {
+  background: #F4F5F6;
+  border-radius: 12px;
+  border-bottom: 0;
+}
+
+.table thead th {
+  font-size: 16px;
+  color: var(--blackText1);
+  font-weight: 600;
+  line-height: 100%;
+  text-align: left;
+  vertical-align: middle;
+  background: #F4F5F6;
+  padding: 16px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.table thead th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table thead th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease 0s;
+}
+
+/* .table tbody tr.contentRow {
+  background-color: var(--whiteBg);
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.table tbody tr.contentRow:hover {
+  background-color: var(--muteExtraLightBg);
+  border: 1px solid var(--muteBorderNew3);
+} */
+
+.table tbody tr td {
+  position: relative;
+  background-color: var(--whiteBg);
+  font-size: 15px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 150%;
+  padding: 12px 16px;
+  vertical-align: middle;
+  /* border-top: 1px solid var(--muteBorderNew3);
+  border-bottom: 1px solid var(--muteBorderNew3); */
+  border: 0;
+  transition: all 0.3s ease 0s;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.table tbody tr.separatorRow td {
+  padding: 12px 0;
+}
+
+.table tbody tr.separatorRow .separatorRowBorder {
+  border-bottom: 1px solid #A9ACB199;
+}
+
+.table tbody tr.contentRow td:first-child {
+  /* border-left: 1px solid var(--muteBorderNew3); */
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table tbody tr.contentRow td:last-child {
+  /* border-right: 1px solid var(--muteBorderNew3); */
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.table tbody tr.contentRow:hover td {
+  background-color: var(--muteExtraLightBg);
+  /* border-color: var(--muteBorderNew3); */
+}
+
+.tableCellBorder {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
+}
+
+.table tbody tr.contentRow td:first-child .tableCellBorder {
+  border-left: 1px solid transparent;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table tbody tr.contentRow td:last-child .tableCellBorder {
+  border-right: 1px solid transparent;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.table tbody tr.contentRow:hover td .tableCellBorder {
+  border-color: var(--muteBorderNew3);
+}
+
+
+.table tr td.emptyCell {
+  color: #64748b;
+  font-weight: 600;
+  padding: 24px;
+  text-align: center;
+}
+
+.statusBadge {
+  font-size: 13px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 150%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--formBorder);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.statusInProgress {
+  background-color: #1869F41F;
+  border-color: var(--BlueLight);
+}
+
+.statusInProgress .statusDot {
+  background-color: var(--Blue);
+}
+
+.statusSettled {
+  background-color: #00AB821F;
+  border-color: var(--successLight);
+}
+
+.statusSettled .statusDot {
+  background-color: var(--success);
+}
+
+.statusPaymentProcessing {
+  background: #f9f0ff;
+  border-color: #d3adf7;
+}
+
+.statusPaymentProcessing .statusDot {
+  background-color: #531dab;
+}
+
+.statusDraft {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.statusDraft .statusDot {
+  background-color: #94a3b8;
+}
+
+.statusRejected {
+  background-color: #FE5F551F;
+  border-color: var(--errorLight);
+}
+
+.statusRejected .statusDot {
+  background-color: var(--error);
+}
+
+.statusFiled {
+  background-color: #FFB4001F;
+  border-color: var(--primaryLightBorder);
+}
+
+.statusFiled .statusDot {
+  background-color: var(--primaryBg);
+}
+
+.statusActive {
+  background-color: #00AB821F;
+  border-color: var(--successLight);
+}
+
+.statusActive .statusDot {
+  background-color: var(--success);
+}
+
+.statusInactive {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.statusInactive .statusDot {
+  background-color: #94a3b8;
+}
+
+.statusExpiring {
+  background-color: #FE5F551F;
+  border-color: var(--errorLight);
+}
+
+.statusExpiring .statusDot {
+  background-color: var(--error);
+}
+
+.statusPending {
+  background-color: #FFB4001F;
+  border-color: var(--primaryLightBorder);
+}
+
+.statusPending .statusDot {
+  background-color: var(--primaryBg);
+}
+
+.actionButton {
+  white-space: nowrap;
+}
+
+.actionControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.downloadIconButton {
+  color: var(--Blue);
+  background-color: var(--whiteBg);
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 8px;
+  transition: all 0.3s ease 0s;
+}
+
+.downloadIconButton:hover:not(:disabled) {
+  background-color: var(--muteExtraLightBg);
+  border-color: var(--BlueLight);
+}
+
+.downloadIconButton:disabled {
+  color: var(--grayLightText2);
+  background-color: var(--muteExtraLightBg);
+  cursor: not-allowed;
+}
+
+@media (max-width: 1399px) {
+  .policyColAction {
+    width: 180px;
+  }
+}
+
+@media (max-width: 991px) {
+  .policyColAction {
+    width: 180px;
+  }
+}
+
+@media (max-width: 767px) {
+  .table {
+    min-width: 880px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 14px;
+  }
+
+  .actionButton {
+    width: auto !important;
+  }
+}
+
+.tableCell {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}

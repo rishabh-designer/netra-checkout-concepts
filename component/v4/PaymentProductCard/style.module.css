@@ -1,0 +1,86 @@
+.pymntProCol {
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 20px;
+  border: 1px solid #DFE0E2;
+  border-radius: 16px;
+  height: 100%;
+}
+
+.pymntProTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.01em;
+  color: #1C1D1F;
+  margin: 0;
+}
+
+.pymntProList {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 12px;
+}
+
+.pymntProItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F5F6 100%);
+  border: 1px solid #E6E8EA;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.pymntProItem:hover {
+  box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.08);
+}
+
+.pymntProItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.pymntProItemName {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #6F7378;
+  margin: 0;
+}
+
+.pymntProItemDesc {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #A9ACB1;
+  margin: 0;
+}
+
+.pymntProItemArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  color: #4100CF;
+  font-style: normal;
+}
+
+.pymntProItemArrow svg {
+  width: 16px;
+  height: 16px;
+}

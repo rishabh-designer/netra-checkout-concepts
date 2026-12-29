@@ -1,0 +1,51 @@
+.brdcmbCol {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.brdcmbCol.center {
+    justify-content: center;
+}
+
+.brdcmbCol a {
+    color: var(--grayLightText);
+    text-transform: uppercase;
+}
+
+.brdcmbCol span {
+    text-transform: uppercase;
+}
+
+.brdcmbCol i {
+    color: var(--grayLightText);
+    font-style: normal;
+}
+
+/* On-white breadcrumb colors (Figma 1334-11353) */
+.brdcmbCol:not(.dark) a {
+    color: #bec2c6;
+}
+
+.brdcmbCol:not(.dark) span {
+    color: #1c1c1c;
+}
+
+.brdcmbCol:not(.dark) i {
+    color: rgba(169, 172, 177, 0.48);
+}
+
+@media (max-width: 575px) {
+    .brdcmbCol {
+        flex-wrap: wrap;
+        row-gap: 2px;
+    }
+
+    .brdcmbCol a,
+    .brdcmbCol span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

@@ -1,0 +1,229 @@
+[
+  {
+    "id": 101,
+    "sequence": 2,
+    "questionLabel": "Salutation",
+    "questionType": "drop-down",
+    "leadSchemaName": "mx_salutation",
+    "options": [
+      {
+        "id": 151,
+        "sequence": 1,
+        "value": "Mr"
+      },
+      {
+        "id": 152,
+        "sequence": 2,
+        "value": "Ms"
+      },
+      {
+        "id": 153,
+        "sequence": 3,
+        "value": "Mrs"
+      },
+      {
+        "id": 160,
+        "sequence": 4,
+        "value": "Miss"
+      },
+      {
+        "id": 161,
+        "sequence": 5,
+        "value": "Dr"
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "sequence": 3,
+    "questionLabel": "Gender",
+    "questionType": "drop-down",
+    "leadSchemaName": "mx_gender",
+    "options": [
+      {
+        "id": 155,
+        "sequence": 2,
+        "value": "Female"
+      },
+      {
+        "id": 159,
+        "sequence": 3,
+        "value": "Transgender"
+      },
+      {
+        "id": 154,
+        "sequence": 1,
+        "value": "MALE"
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "sequence": 4,
+    "questionLabel": "Marital Status",
+    "questionType": "drop-down",
+    "leadSchemaName": "mx_marital_status",
+    "options": [
+      {
+        "id": 156,
+        "sequence": 1,
+        "value": "Married"
+      },
+      {
+        "id": 157,
+        "sequence": 2,
+        "value": "Single"
+      },
+      {
+        "id": 162,
+        "sequence": 3,
+        "value": "Divorced"
+      },
+      {
+        "id": 163,
+        "sequence": 4,
+        "value": "Separated"
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "sequence": 5,
+    "questionLabel": "Occupation",
+    "questionType": "drop-down",
+    "leadSchemaName": "mx_occupation",
+    "options": [
+      {
+        "id": 158,
+        "sequence": 1,
+        "value": "Executive - Senior Level"
+      },
+      {
+        "id": 164,
+        "sequence": 2,
+        "value": "Executive - Middle Level"
+      },
+      {
+        "id": 165,
+        "sequence": 3,
+        "value": "Executive Junior Level"
+      },
+      {
+        "id": 166,
+        "sequence": 4,
+        "value": "Software Professional"
+      },
+      {
+        "id": 167,
+        "sequence": 5,
+        "value": "Supervisor"
+      },
+      {
+        "id": 168,
+        "sequence": 6,
+        "value": "Clerical"
+      },
+      {
+        "id": 169,
+        "sequence": 7,
+        "value": "Salesperson"
+      },
+      {
+        "id": 170,
+        "sequence": 8,
+        "value": "Self employed Professional"
+      },
+      {
+        "id": 171,
+        "sequence": 9,
+        "value": "Businessman/Industrialist Large Scale"
+      },
+      {
+        "id": 172,
+        "sequence": 10,
+        "value": "Businessman/Industrialist Medium Scale"
+      },
+      {
+        "id": 173,
+        "sequence": 11,
+        "value": "Businessman/Industrialist Small Scale"
+      },
+      {
+        "id": 174,
+        "sequence": 12,
+        "value": "Shop owner"
+      },
+      {
+        "id": 175,
+        "sequence": 13,
+        "value": "Student"
+      },
+      {
+        "id": 176,
+        "sequence": 14,
+        "value": "Not working"
+      },
+      {
+        "id": 177,
+        "sequence": 15,
+        "value": "Housewife"
+      },
+      {
+        "id": 178,
+        "sequence": 16,
+        "value": "Advocate / Lawyer"
+      },
+      {
+        "id": 179,
+        "sequence": 17,
+        "value": "Chartered Accountants"
+      },
+      {
+        "id": 180,
+        "sequence": 18,
+        "value": "Labourer"
+      },
+      {
+        "id": 181,
+        "sequence": 19,
+        "value": "Others"
+      },
+      {
+        "id": 182,
+        "sequence": 20,
+        "value": "Retired"
+      },
+      {
+        "id": 183,
+        "sequence": 21,
+        "value": "Farming"
+      },
+      {
+        "id": 184,
+        "sequence": 22,
+        "value": "Service"
+      },
+      {
+        "id": 185,
+        "sequence": 23,
+        "value": "Politically Exposed Person"
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "sequence": 7,
+    "questionLabel": "Pan card Number",
+    "questionType": "text",
+    "leadSchemaName": "mx_pan_card_number",
+    "options": []
+  },
+  {
+    "id": 105,
+    "sequence": 6,
+    "questionLabel": "Date of birth",
+    "questionType": "date",
+    "leadSchemaName": "mx_date_of_birth",
+    "options": []
+  }
+]

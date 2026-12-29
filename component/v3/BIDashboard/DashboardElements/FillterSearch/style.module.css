@@ -1,0 +1,88 @@
+.fltrSrchDiv {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.fltrSrchDiv input {
+  background-color: var(--whiteBg);
+  color: var(--blackText1);
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid #0e2b7229;
+  border-radius: 12px;
+  transition: all 0.3s ease 0s;
+}
+
+.fltrSrchDiv.disable input {
+  color: #a9acb199;
+  border-color: var(--greyBg);
+  cursor: no-drop;
+}
+
+.fltrSrchDiv input:hover {
+  background-color: var(--greyBg);
+  color: var(--blackText1);
+  border-color: var(--greyBg);
+  box-shadow: none;
+  outline: none;
+}
+
+.fltrSrchDiv input:focus {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+}
+
+.fltrSrchDiv.disable input:hover,
+.fltrSrchDiv.disable input:focus {
+  background-color: var(--whiteBg);
+  color: #a9acb199;
+}
+
+.fltrSrchDiv input::placeholder {
+  color: var(--blackText1);
+  transition: all 0.3s ease 0s;
+}
+
+.fltrSrchDiv.disable input::placeholder {
+  color: #a9acb199;
+}
+
+.fltrSrchDiv input:hover::placeholder {
+  color: var(--blackText1);
+}
+
+.fltrSrchDiv input:focus::placeholder {
+  color: var(--grayLightText2);
+}
+
+.fltrSrchDiv.disable input:hover::placeholder,
+.fltrSrchDiv.disable input:focus::placeholder {
+  color: #a9acb199;
+}
+
+.fltrSrchDiv i {
+  position: absolute;
+  color: var(--grayLightText2);
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s ease 0s;
+}
+
+.fltrSrchDiv.disable i {
+  color: #a9acb199;
+}
+
+.fltrSrchDiv input:hover~i {
+  color: var(--blackText1);
+}
+
+.fltrSrchDiv input:focus~i {
+  color: var(--grayLightText2);
+}
+
+.fltrSrchDiv.disable input:hover~i,
+.fltrSrchDiv.disable input:focus~i {
+  color: #a9acb199;
+}

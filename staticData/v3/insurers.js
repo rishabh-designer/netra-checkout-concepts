@@ -1,0 +1,142 @@
+import { NEXT_IMAGE_BASE_URL } from "@/utils";
+
+export const bkInsurers = [
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/digit.webp`,
+    width: 77,
+    height: 55,
+    alt: "Digit Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/acko.webp`,
+    width: 127,
+    height: 55,
+    alt: "ACKO General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/bajaj.webp`,
+    width: 120,
+    height: 55,
+    alt: "Bajaj General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/navi.webp`,
+    width: 104,
+    height: 55,
+    alt: "Navi General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/future.webp`,
+    width: 82,
+    height: 55,
+    alt: "Generali Central Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/icici.webp`,
+    width: 168,
+    height: 55,
+    alt: "ICICI Lombard General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/aditya.birla.webp`,
+    width: 96,
+    height: 55,
+    alt: "Aditya Birla Capital Health Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/magma.webp`,
+    width: 204,
+    height: 55,
+    alt: "Magma HDI General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/new.india.webp`,
+    width: 276,
+    height: 55,
+    alt: "New India Assurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/national.webp`,
+    width: 111,
+    height: 55,
+    alt: "National Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/oriental.webp`,
+    width: 157,
+    height: 55,
+    alt: "Oriental Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/hdfc.webp`,
+    width: 60,
+    height: 55,
+    alt: "HDFC ERGO",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/iffco.webp`,
+    width: 85,
+    height: 55,
+    alt: "IFFCO-TOKIO General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/psu.webp`,
+    width: 165,
+    height: 55,
+    alt: "PSU Public Sector Insurance Company",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/chola.webp`,
+    width: 169,
+    height: 55,
+    alt: "Chola MS General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/raheja.webp`,
+    width: 228,
+    height: 55,
+    alt: "Raheja QBE",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/reliance.webp`,
+    width: 156,
+    height: 55,
+    alt: "Reliance General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/zuno.webp`,
+    width: 101,
+    height: 55,
+    alt: "Zuno General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/tata.webp`,
+    width: 48,
+    height: 55,
+    alt: "TATA AIG Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/royal.webp`,
+    width: 150,
+    height: 55,
+    alt: "Royal Sundaram General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/shriram.webp`,
+    width: 114,
+    height: 55,
+    alt: "Shriram General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/sbi.webp`,
+    width: 188,
+    height: 55,
+    alt: "SBI General Insurance",
+  },
+  {
+    img: `https://${NEXT_IMAGE_BASE_URL}/2026/common/insurer/united.webp`,
+    width: 236,
+    height: 55,
+    alt: "United India Insurance",
+  },
+];

@@ -1,0 +1,7 @@
+/* The questions scroll under the pinned Continue button (as Edit Details). */
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--spacing-4);
+}

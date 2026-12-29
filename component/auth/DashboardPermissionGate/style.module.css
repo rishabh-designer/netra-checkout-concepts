@@ -1,0 +1,20 @@
+.outer {
+  width: 100%;
+  padding: 12px;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+}
+
+@media (max-width: 767px) {
+  .outer {
+    padding: 8px 12px 0;
+  }
+
+  .inner {
+    padding-top: 16px;
+  }
+}

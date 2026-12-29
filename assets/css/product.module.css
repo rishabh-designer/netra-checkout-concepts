@@ -1,0 +1,633 @@
+.ProdMain {
+    margin-top: 70px;
+}
+.ProductNavbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.ProductNavbar .navbar {
+    border-bottom: 1px solid var(--vt-c-yellow);
+    padding: 0;
+}
+.ProductList {
+    justify-content: space-between;
+    width: 100%;
+}
+.ProductList li {
+    margin-right: 16px;
+    margin-bottom: 10px;
+    position: relative;
+}
+.ProductList li:last-child {
+    margin-right: 0;
+}
+.ProductList li a {
+    display: flex;
+    align-items: center;
+}
+.ProductList li a img.svgActive {
+    display: none;
+}
+.ProductList li a:hover img.svgActive,
+.ProductList li a.active img.svgActive {
+    display: inline;
+}
+.ProductList li a:hover img.svg,
+.ProductList li a.active img.svg {
+    display: none;
+}
+
+.ProductNavbarContent {
+    margin-top: 60px;           
+}
+
+.tabChecklistCard {
+    margin-top: 32px;
+}
+.tabChecklistCard img {
+    width: 26px;
+}
+.tabChecklistCardTitle {
+    font-size: 20px;
+    line-height: 26px;
+    width: 80%;
+}
+
+.productInfoCard {
+    border: 1px solid #E7EAF1;
+    padding: 32px;
+    box-shadow: -1px 2px 10px 0px rgba(180, 189, 211, 0.10);
+    min-height: 100%;
+    transition: all 0.3s ease 0s;
+}
+.productInfoCard:hover {
+    border: 1px solid var(--vt-c-blue);
+    box-shadow: 1px 1px 10px 0px #B4BDD3, 0px 0px 10px 0px #E7EAF1 inset;
+    transform: scale3d(1.03, 1.03, 1.03);
+}
+.productInfoCard img {
+    width: 100px;
+}
+.productInfoCardTitle {
+    font-size: 20px;
+    line-height: 26px;
+    width: 80%;
+}
+
+.lightYellowSec {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    margin-top: 80px;
+    overflow: hidden;
+}
+.lightYellowSecImg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-width: 450px;
+    display: none !important;
+}
+
+.lightYellowSecCards {
+    margin-top: 50px;
+}
+.lightYellowSecCardCol {
+    border-right: 0;
+    padding-bottom: 0;
+    height: 100%;
+}
+.lightYellowSecCardCol.lightYellowSecCardColNew {
+    border-right: 1px dashed 0;
+}
+.lightYellowSecCardCol {
+    padding-bottom: 0 !important;
+}
+.lightYellowSecCardBox {
+    padding-right: 24px;
+}
+
+.listData li,
+.listData_One li,
+.listData_ABC li,
+.listData_Dot li {
+    position: relative;
+    padding-left: 20px; 
+}
+.listData li + li,
+.listData_One li + li,
+.listData_ABC li + li,
+.listData_Dot li + li {
+    margin-top: 12px;
+}
+.listData li::before,
+.listData_Dot li::before {
+    background-color: var(--black);
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+}
+.listData_One li,
+.listData_ABC li {
+    counter-increment: item;
+}
+.listData_One li::before,
+.listData_ABC li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.listData_One li::before {
+    content: counter(item);
+}
+.listData_ABC li::before {
+    content: counter(item, upper-alpha);
+}
+
+.listOrderData {
+    position: relative;
+    z-index: 1;
+}
+.listOrderData::before {
+    position: absolute;
+    content: "";
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    border: 1px dashed var(--vt-c-blue);
+    z-index: -1;
+}
+.listOrderData li {
+    position: relative;
+    padding-left: 45px;
+    counter-increment: item;
+    min-height: 30px;
+}
+.listOrderData li + li {
+    margin-top: 16px;
+}
+.listOrderData li::before {
+    background-color: var(--vt-c-blue);
+    position: absolute;
+    content: counter(item);
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    color: var(--whiteText);
+    text-align: center;
+    line-height: 30px;
+    font-size: 15px;
+}
+.listOrderData li:last-child::before {
+    background-color: var(--vt-c-blue);
+}
+
+.whoNeed {
+    margin-top: 80px;
+}
+
+.whyGet {
+    margin-top: 80px;
+}
+.whyGetImg {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    max-width: 450px;
+    display: none;
+}
+.coverage {
+    margin-top: 80px;
+}
+
+.mostPopular {
+    margin-top: 80px;
+}
+
+.claimSec {
+    margin-top: 80px;
+}
+
+.ProductSecLeft {
+    padding-right: 10px;
+}
+
+.inciTabPanelBoxLeft {
+    max-width: 80%;
+}
+
+.inciTabPanelBoxRight img {
+    width: auto;
+    height: auto;
+}
+
+.ProdFAQ {
+    margin-top: 80px;
+}
+
+.productStartup {
+    margin-top: 80px;
+    overflow: hidden;
+    padding-bottom: 90px;
+}
+
+.productStartupCard {
+    margin-bottom: 30px;
+    padding: 0;
+}
+.productStartupCard img {
+    width: 80px;
+    display: block;
+}
+.productStartupCard p {
+    font-weight: 500;
+}
+
+.productStartupListSec {
+    position: relative;
+}
+.productStartupIcon {
+    position: absolute;
+    right: -62px;
+    bottom: -90px;
+    width: 180px;
+}
+
+.productStartupBottom {
+    margin-bottom: 80px;
+}
+.productStartupBottom .yellowBtn {
+    padding-left: 48px;
+    padding-right: 48px;
+    line-height: 25px;
+}
+
+
+.productRateCard {
+    position: relative;
+    z-index: 1;
+}
+.productRateHdr {
+    background-color: var(--vt-c-blue);
+    padding: 16px 20px;
+}
+.productRateHdr p {
+    font-size: 20px;
+    color: var(--whiteText);
+    line-height: 26px;
+    font-weight: 500;
+    margin: 0;
+    max-width: 220px;
+}
+.productRateBody {
+    border: 2px dashed var(--vt-c-blue);
+    padding: 20px;
+    position: relative;
+    top: -2px;
+}
+.productRateBody p {
+    font-size: 16px;
+    color: var(--vt-c-blueGray);
+    font-weight: 500;
+    border-bottom: 1px solid var(--vt-c-gray);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+.productRateBody h3 {
+    font-size: 28px;
+    color: var(--vt-c-blue);
+    font-weight: 600;
+    line-height: 34px;
+    margin: 0;
+}
+
+.productPageNew .whyGet,
+.productPageNew .coverage,
+.productPageNew .mostPopular,
+.productPageNew .claimSec,
+.productPageNew .ProdFAQ,
+.productPageNew .benefits {
+    border-top: 1px solid var(--darkText);
+    padding-top: 80px;
+}
+
+.borderOuter {
+    border: 1px solid var(--darkText);
+    border-radius: 40px;
+    padding: 80px;
+    border: 1px solid var(--darkText);
+    border-radius: 40px;
+    padding: 80px;
+    margin-left: auto;
+    margin-right: auto;
+    width: calc(1376px + 160px);
+}
+
+.benefits {
+    margin-top: 80px;
+}
+.bnftCard {
+    border-left: 1px solid var(--darkText);
+    border-top: 1px solid var(--darkText);
+    border-bottom: 1px solid var(--darkText);
+    height: 100%;
+}
+.bnftRow > div > div:first-child .bnftCard {
+    border-radius: 40px 0 0 40px;
+}
+.bnftRow > div > div:last-child .bnftCard {
+    border-radius: 0 40px 40px 0;
+    border-right: 1px solid var(--darkText);
+}
+.bnftCardImg {
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--darkText);
+}
+.bnftCardInfo {
+    padding: 32px;
+}
+
+@media (min-width: 1900px) {
+    .borderOuter {
+        width: calc(1600px + 160px);
+    }
+}
+
+
+@media (max-width: 1699px) {
+    .lightYellowSecCardBox {
+        padding-right: 16px;
+    }
+    .lightYellowSecCardBox h3 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+    .productStartupBottom .yellowBtn {
+        padding: 18px 34px;
+        line-height: 21px;
+        width: 100%;
+    }
+    .borderOuter {
+        width: calc(1320px + 160px);
+    }
+}
+@media (max-width:1499px) {
+    .prodContainer {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .borderOuter {
+        width: calc(1200px + 160px);
+    }
+}
+@media (max-width:1450px) {
+    .productStartupBottom .yellowBtn {
+        font-size: 17px;
+        padding: 16px 40px;
+    }
+}
+@media (max-width:1399px) {
+    .productStartupBottom .yellowBtn {
+        padding: 16px 35px;
+    }
+    .borderOuter {
+        width: calc(1050px + 160px);
+    }
+}
+@media (max-width:1299px) {
+    .productStartupIcon {
+        right: 0;
+    }
+    .borderOuter {
+        width: calc(1096px + 20px);
+        padding: 80px 50px;
+    }
+}
+
+@media (max-width:1199px) {
+    .borderOuter {
+        width: calc(916px + 20px);
+        padding: 60px 50px;
+    }
+}
+
+@media (max-width: 991px) {
+    .ProdMain {
+        margin-top: 40px;
+    }
+    .ProductList {
+        justify-content: space-between;
+        width: 100%;
+    }
+    .ProductList li:last-child {
+        margin-right: 0;
+    }
+    .ProductList li {
+        padding: 0 5px;
+        font-size: 50px;
+        margin-right: 10px;
+        margin-top: 4px;
+        margin-bottom: 6px;
+    }
+    .ProductList li a.active::after {
+        bottom: -8px;
+    }
+    .ProductNavbarContent {
+        padding-left: 0;
+        margin-top: 30px;
+    }
+    .prodContainer {
+        padding: 0;
+    }
+    .tabChecklistCard {
+        margin-top: 15px;
+    }
+    .tabChecklistCard img {
+        width: 16px;
+    }
+    .tabChecklistCardTitle {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 500;
+        width: 100%;
+    }
+    .productInfoCard {
+        padding: 24px;
+    }
+    .productInfoCard img {
+        width: 80px;
+        height: auto;
+    }
+    .productInfoCardTitle {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 500;
+        width: 100%;
+    }
+    .lightYellowSec {
+        margin-top: 40px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    .lightYellowSecImg {
+        left: auto;
+        right: 0;
+    }
+    .lightYellowSecCards {
+        margin-top: 25px;
+    }
+    .lightYellowSecCardCol {
+        border-right: 0;
+        border-bottom: 0;
+        padding-bottom: 20px;
+        padding-top: 0;
+    }
+    .lightYellowSecCardBox {
+        padding-right: 0;
+        padding-left: 0;
+    }
+    .lightYellowSecCardBox img {
+        width: 50px;
+        height: 50px;
+    }
+    .lightYellowSecCardColNew .lightYellowSecCardBox {
+        background-color: var(--mute1);
+        box-shadow: -1px 1px 10px 0px rgba(255, 165, 0, 0.10), 0px 0px 10px 0px #E7EAF1 inset;
+        border: 2px solid var(--vt-c-yellow);
+        padding: 16px !important;
+    }
+    .lightYellowSecCardColNew .lightYellowSecCardBox img {
+        width: 100px;
+    }
+    .lightYellowSecCardBox h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+    .lightYellowSecCardBox p {
+        margin-bottom: 0;
+    }
+    .whoNeed {
+        margin-top: 40px;
+    }
+    .whyGet {
+        margin-top: 40px;
+    }
+    .lightYellowSecCardCol {
+        border: 0 !important;
+    }
+    .lightYellowSecCardBox {
+        padding-top: 0 !important;
+        padding-bottom: 16px;
+        border-bottom: 0;
+    }
+    .lightYellowSecCardBox:first-child {
+        padding-top: 0;
+    }
+    .coverage {
+        margin-top: 40px;
+    }
+    .mostPopular {
+        margin-top: 40px;
+    }
+    .claimSec {
+        margin-top: 40px;
+    }
+    .inciTabPanelBoxLeft {
+        max-width: 100%;
+    }
+    .ProdFAQ {
+        margin-top: 40px;
+    }
+    .productStartup {
+        margin-top: 40px;
+    }
+    .productStartup .prodContainer > .row {
+        text-align: left !important;
+    }
+    .productStartupCard {
+        margin-bottom: 20px;
+        padding: 0px;
+    }
+    .productStartupCard:last-child {
+        margin-bottom: 0;
+    }
+    .productStartupCard img {
+        width: 60px;
+    }
+    .productStartupCard h4 {
+        font-weight: 600
+    }
+    .productStartupBottom {
+        margin-bottom: 40px;
+    }
+    .productStartupBottom .btnCommon {
+        padding: 14px 18px;
+        justify-content: center;
+    }
+    .productStartupListSec {
+        margin-bottom:  120px;
+    }
+    .productStartupIcon {
+        right: 30px;
+        bottom: -70px;
+        width: 150px;
+    }
+    .productPageNew .whyGet,
+    .productPageNew .coverage,
+    .productPageNew .mostPopular,
+    .productPageNew .claimSec,
+    .productPageNew .ProdFAQ,
+    .productPageNew .benefits {
+        padding-top: 40px;
+    }
+    .borderOuter {
+        border-radius: 24px;
+        padding: 24px;
+        width: calc(100% - 40px); 
+    }
+    .benefits {
+        margin-top: 40px;
+    }
+    .bnftCard {
+        border-bottom: 0;
+        border-right: 1px solid var(--darkText);
+    }
+    .bnftRow > div > div:first-child .bnftCard {
+        border-radius: 24px 24px 0 0;
+    }
+    .bnftRow > div > div:last-child .bnftCard {
+        border-radius: 0 0 24px 24px;
+        border-bottom: 1px solid var(--darkText);
+    }
+    .bnftCardImg {
+        padding: 24px;
+    }
+    .bnftCardInfo {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 575px) {
+    .productStartupListSec {
+        margin: 0 -20px 40px -20px;
+    }
+    .productStartupIcon {
+        right: 40px;
+        bottom: -75px;
+        width: 140px;
+        position: static;
+        margin: 30px auto 0 auto;
+    }
+    .ProductList li {
+        margin-right: 6px;
+    }
+}

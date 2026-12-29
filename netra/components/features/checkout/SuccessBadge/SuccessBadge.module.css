@@ -1,0 +1,21 @@
+.badge {
+  overflow: visible;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--status, var(--color-success)) 16%, transparent));
+}
+
+.seal {
+  transform-origin: 40px 40px;
+  animation: seal-turn 60s linear infinite;
+}
+
+@keyframes seal-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal {
+    animation: none;
+  }
+}

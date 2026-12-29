@@ -1,0 +1,17 @@
+.dockerignore
+.git
+.next
+.github
+
+node_modules
+out
+build
+
+Dockerfile
+
+npm-debug.log
+.env
+.env.*
+*.md
+.DS_Store
+coverage

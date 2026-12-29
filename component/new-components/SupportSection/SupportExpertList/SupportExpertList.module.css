@@ -1,0 +1,54 @@
+.supportExpertItem+.supportExpertItem {
+    margin-top: 16px;
+}
+
+.supportExpertItem a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.supportExpertInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.supportExpertInfo i {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 100px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.supportExpertInfo i img {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--success);
+    border-radius: 100px;
+}
+
+.supportExpertInfo h4,
+.supportExpertInfo p {
+    line-height: 150%;
+    margin: 0;
+}
+
+.supportExpertIcon {
+    color: var(--secondaryBg);
+}
+
+.supportExpertList>p {
+    line-height: 150%;
+    margin: 24px 0 0 0;
+    max-width: 60%;
+}
+
+@media (max-width: 767px) {
+    
+}

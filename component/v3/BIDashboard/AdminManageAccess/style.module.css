@@ -1,0 +1,45 @@
+.manageAccessBlock {
+  position: relative;
+}
+
+.manageAccessTableOuter {
+  margin-top: 24px;
+}
+
+.manageAccessTableHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.manageAccessTableHdr h3 {
+  margin: 0;
+}
+
+.manageAccessTableHdr button {
+  margin: 0;
+  border-radius: 12px !important;
+}
+
+.deactivateMobileLabel {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .goBackLabel {
+    display: none;
+  }
+
+  .deactivateFullLabel {
+    display: none;
+  }
+
+  .deactivateMobileLabel {
+    display: inline;
+  }
+}

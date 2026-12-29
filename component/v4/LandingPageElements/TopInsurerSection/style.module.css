@@ -1,0 +1,64 @@
+.sectionContainer {
+    background-color: var(--muteExtraLightBg);
+    padding: 80px 0;
+}
+
+.adInsurerMarqueeWrapper {
+    position: relative;
+    margin-top: 48px;
+}
+
+.adInsurerMarqueeItem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: max-content;
+    height: 55px;
+    margin: 0 30px;
+    white-space: nowrap;
+}
+
+.adInsurerMarqueeItem img {
+    width: auto;
+    height: 55px;
+}
+
+@media (max-width: 1699px) {
+    .sectionContainer {
+        padding: 70px 0;
+    }
+}
+
+@media (max-width: 1199px) {
+    .sectionContainer {
+        padding: 60px 0;
+    }
+
+    .adInsurerMarqueeItem {
+        margin: 0 24px;
+    }
+}
+
+@media (max-width: 991px) {
+    .sectionContainer {
+        padding: 50px 0;
+    }
+
+    .adInsurerMarqueeItem {
+        margin: 0 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sectionContainer {
+        padding: 48px 0;
+    }
+
+    .adInsurerMarqueeWrapper {
+        margin-top: 40px;
+    }
+
+    .adInsurerMarqueeItem {
+        margin: 0 16px;
+    }
+}

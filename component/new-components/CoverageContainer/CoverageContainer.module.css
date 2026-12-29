@@ -1,0 +1,184 @@
+.coverageBlock {
+  position: relative;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 0 12px 40px;
+  margin: 0 auto;
+}
+
+.coverageContent {
+  background-color: var(--whiteBg);
+  padding: 24px;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 24px;
+  height: fit-content;
+}
+
+.coverageContentScroll {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180px);
+  overflow: hidden;
+}
+
+.containerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.filterSwitch {
+  margin-left: auto;
+}
+
+.searchBox {
+  position: relative;
+  width: 100%;
+}
+
+.searchBox input {
+  background-color: var(--whiteBg);
+  color: var(--blackText1);
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid #0e2b7229;
+  border-radius: 12px;
+  transition: all 0.3s ease 0s;
+}
+
+.searchBox.disable input {
+  color: #a9acb199;
+  border-color: var(--greyBg);
+  cursor: no-drop;
+}
+
+.searchBox input:hover {
+  background-color: var(--greyBg);
+  color: var(--blackText1);
+  border-color: var(--greyBg);
+  box-shadow: none;
+  outline: none;
+}
+
+.searchBox input:focus {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+}
+
+.searchBox.disable input:hover,
+.searchBox.disable input:focus {
+  background-color: var(--whiteBg);
+  color: #a9acb199;
+}
+
+.searchBox input::placeholder {
+  color: var(--blackText1);
+  transition: all 0.3s ease 0s;
+}
+
+.searchBox.disable input::placeholder {
+  color: #a9acb199;
+}
+
+.searchBox input:hover::placeholder {
+  color: var(--blackText1);
+}
+
+.searchBox input:focus::placeholder {
+  color: var(--grayLightText2);
+}
+
+.searchBox.disable input:hover::placeholder,
+.searchBox.disable input:focus::placeholder {
+  color: #a9acb199;
+}
+
+.searchBox i {
+  position: absolute;
+  color: var(--grayLightText2);
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s ease 0s;
+}
+
+.searchBox.disable i {
+  color: #a9acb199;
+}
+
+.searchBox input:hover~i {
+  color: var(--blackText1);
+}
+
+.searchBox input:focus~i {
+  color: var(--grayLightText2);
+}
+
+.searchBox.disable input:hover~i,
+.searchBox.disable input:focus~i {
+  color: #a9acb199;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.separatorLine {
+  background-color: var(--greyBg);
+  height: 29px;
+  width: 1px;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .containerHeader {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .headerControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filterSwitch {
+    margin-left: 0;
+  }
+
+  .searchBox input {
+    padding: 10px 32px 10px 10px;
+  }
+
+  .separatorLine {
+    display: none;
+  }
+
+  .coverageContent {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

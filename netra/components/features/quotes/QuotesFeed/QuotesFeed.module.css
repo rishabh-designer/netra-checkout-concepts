@@ -1,0 +1,219 @@
+/* Extends 24px into the gutter (padding puts the content back) so card glows
+   aren't clipped at the edge. */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  width: calc(100% - 2 * var(--spacing-16));
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--spacing-16) - var(--spacing-24));
+  padding: var(--spacing-16) var(--spacing-24) 96px;
+  box-sizing: content-box;
+}
+
+.feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* Leave room under the grid for the docked compare bar. */
+.feed[data-comparing] {
+  padding-bottom: 136px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  flex-shrink: 0;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  min-width: 0;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--spacing-16);
+  flex-shrink: 0;
+}
+
+.crumbs {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+/* No Ask Netra box: the title keeps to the top, under the breadcrumb, and Need Help sits up top on the right. */
+.heading[data-bare] {
+  align-self: flex-start;
+  gap: var(--spacing-16);
+}
+
+.heading[data-bare] .crumbs {
+  justify-content: flex-start;
+}
+
+.aside[data-bare] {
+  justify-content: flex-start;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-lg);
+  font-style: italic;
+  font-weight: 400;
+  /* Instrument Serif uses its own letter spacing. */
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--color-label-basic);
+}
+
+/* Hidden for now (markup kept); remove `display: none` to show it. */
+.titleIcon {
+  display: none;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.count {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  /* The italic digit overhangs its box; padding stops it being clipped. */
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+}
+
+.countDigit {
+  display: inline-block;
+}
+
+.rule {
+  width: 100%;
+  padding: var(--spacing-8) var(--spacing-12);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--spacing-24);
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+}
+
+.cell > * {
+  flex: 1;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-32) var(--spacing-24);
+  border: var(--border-hairline) dashed var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  color: var(--color-label-primary);
+}
+
+.emptyBody {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-secondary);
+}
+
+.emptyReset {
+  margin-top: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-brand-primary);
+  cursor: pointer;
+}
+
+.emptyReset:hover {
+  background: var(--color-brand-primary-subtle);
+}
+
+/* Below the 2-column breakpoint the page scrolls naturally. */
+@media (max-width: 1100px) {
+  .feed {
+    height: auto;
+    overflow: visible;
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 760px) {
+  .topRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .heading[data-bare] {
+    align-self: stretch;
+  }
+  .aside {
+    display: contents;
+  }
+  .crumbs {
+    order: -1;
+    justify-content: flex-start;
+  }
+  .title {
+    font-size: var(--font-size-heading-sm);
+  }
+}

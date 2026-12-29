@@ -1,0 +1,82 @@
+.supportMngrCard {
+    position: relative;
+    background: linear-gradient(225deg, #E8E2FF 0%, #F4F1FF 5%, #F4F5F6 25%, #FFFFFF 50%, #F4F5F6 75%, #F4F1FF 95%, #E8E2FF 100%);
+    padding: 24px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 24px;
+    height: 100%;
+}
+
+.supportMngrHdr {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.supportMngrHdr i {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 100px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.supportMngrHdr i img {
+    border: 2px solid var(--success);
+    border-radius: 100px;
+    border-radius: 100px;
+}
+
+.supportMngrHdr h3 {
+    line-height: 120%;
+    margin: 0;
+    color: #4100CF;
+}
+
+.supportMngrHdr p {
+    line-height: 150%;
+    margin: 0;
+}
+
+.supportMngrBody {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--greyBg);
+}
+
+.supportMngrBody p {
+    line-height: 150%;
+    margin: 0;
+}
+
+.supportMngrFtr {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 24px;
+    background: var(--whiteBg);
+    border-top: 1px solid var(--greyBg);
+    border-radius: 0 0 24px 24px;
+}
+
+@media (max-width: 991px) {
+    .supportMngrCard {
+        padding: 20px;
+    }
+
+    .supportMngrFtr {
+        position: static;
+        padding: 16px 0 0 0;
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    .supportMngrCard {
+        padding: 16px;
+    }
+}

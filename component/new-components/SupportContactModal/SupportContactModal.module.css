@@ -1,0 +1,106 @@
+.supportActionList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.supportActionCard {
+  width: 100%;
+  border: 1px solid #e6e8ea;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 0 0 0 rgba(169, 172, 177, 0);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.supportActionCard:hover {
+  background: #f4f1ff;
+  border-color: #d1c6ff;
+  box-shadow: 0px 2px 16px 0px rgba(169, 172, 177, 0.24);
+}
+
+.supportActionMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.supportActionIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid #e6e8ea;
+  color: #4100cf;
+}
+
+.supportActionIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.supportActionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.supportActionTitle {
+  color: #a9acb1;
+  line-height: 100%;
+}
+
+.supportActionSubtitle {
+  color: #4100cf;
+  line-height: 100%;
+}
+
+.supportActionChevron {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 0.5px solid #e6e8ea;
+  color: #a9acb1;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.supportActionChevron svg {
+  width: 6px;
+  height: auto;
+}
+
+.supportActionCard:hover .supportActionChevron {
+  background: #f4f1ff;
+  border-color: #d1c6ff;
+  color: #4100cf;
+}
+
+@media (max-width: 767px) {
+  .supportActionCard {
+    padding: 12px;
+    gap: 10px;
+  }
+}

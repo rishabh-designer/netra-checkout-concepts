@@ -1,0 +1,200 @@
+/* ── Card shell ── */
+.rcmndtnRsltHdrOuter {
+  background: #ffffff;
+  border-radius: 32px;
+  border: 1.5px solid #dfe0e2;
+  box-shadow: inset 0px 0px 48px 0px rgba(65, 0, 207, 0.12);
+  padding: 19px 0;
+  overflow: hidden;
+}
+
+.dashboardHdrOuter {
+  border-radius: 20px;
+}
+
+/* ── Two-column row ── */
+.rcmndtnRsltHdrRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 178px;
+}
+
+/* ── Left side ── */
+.rcmndtnRsltHdrLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+  min-height: 178px;
+}
+
+.rcmndtnRsltHdrTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rcmndtnBackBtn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 0.667px solid #e6e8ea;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.rcmndtnBackBtn:hover,
+.rcmndtnBackBtn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.rcmndtnRsltHdrTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.32px;
+  color: #1c1d1f;
+  margin: 0;
+}
+
+.rcmndtnRsltHdrDesc {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #6f7378;
+  margin: 0;
+}
+
+/* ── Right side ── */
+.rcmndtnRsltHdrRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-shrink: 0;
+  min-height: 178px;
+}
+
+/* ── Breadcrumb ── */
+.rcmndtnBreadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rcmndtnBcrumbItem {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0.12px;
+  text-transform: uppercase;
+  color: #bec2c6;
+}
+
+.rcmndtnBcrumbSep {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(169, 172, 177, 0.48);
+}
+
+.rcmndtnBcrumbActive {
+  color: #6f7378;
+}
+
+/* ── Stats row ── */
+.rcmndtnStats {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.rcmndtnStatItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rcmndtnStatLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #a9acb1;
+}
+
+.rcmndtnStatValue {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #4100cf;
+}
+
+.rcmndtnStatDivider {
+  display: block;
+  width: 0.5px;
+  align-self: stretch;
+  background: #dfe0e2;
+  margin: 12px 0;
+}
+
+/* ── Breakpoints ── */
+@media (max-width: 1199px) {
+  .rcmndtnRsltHdrTitle {
+    font-size: 26px;
+  }
+
+  .rcmndtnStats {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .rcmndtnRsltHdrRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: unset;
+  }
+
+  .rcmndtnRsltHdrLeft,
+  .rcmndtnRsltHdrRight {
+    min-height: unset;
+    width: 100%;
+  }
+
+  .rcmndtnRsltHdrRight {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .rcmndtnRsltHdrOuter {
+    padding: 16px 0;
+  }
+
+  .rcmndtnRsltHdrTitle {
+    font-size: 22px;
+  }
+
+  .rcmndtnRsltHdrDesc {
+    font-size: 14px;
+  }
+
+  .rcmndtnStats {
+    gap: 16px;
+  }
+}

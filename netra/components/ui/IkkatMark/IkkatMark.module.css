@@ -1,0 +1,25 @@
+/* The SVG is a mask for the shape; background-color sets the colour. Height follows the 2:1 ratio, so set only the width. */
+.mark {
+  --ikkat-color: var(--color-brand-primary);
+  display: inline-block;
+  width: 8px;
+  aspect-ratio: 2 / 1;
+  background-color: var(--ikkat-color);
+  -webkit-mask: no-repeat center / contain;
+  mask: no-repeat center / contain;
+}
+
+.mark[data-pattern="1"] {
+  -webkit-mask-image: url("/bimanetra/ikkat/Ikkat1.svg");
+  mask-image: url("/bimanetra/ikkat/Ikkat1.svg");
+}
+
+.mark[data-pattern="2"] {
+  -webkit-mask-image: url("/bimanetra/ikkat/Ikkat2.svg");
+  mask-image: url("/bimanetra/ikkat/Ikkat2.svg");
+}
+
+.mark[data-pattern="3"] {
+  -webkit-mask-image: url("/bimanetra/ikkat/IkkatBead.svg");
+  mask-image: url("/bimanetra/ikkat/IkkatBead.svg");
+}

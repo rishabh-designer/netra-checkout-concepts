@@ -1,0 +1,267 @@
+.mainHdng {
+  text-align: center;
+}
+
+.mainHdng.left {
+  text-align: left;
+}
+
+.mainHdng.right {
+  text-align: right;
+}
+
+.mainHdngIcon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mainHdngIcon svg {
+  width: 16px;
+  height: 16px;
+  color: #0e2b72;
+}
+
+.mainHdng h1,
+.mainHdng h2 {
+  font-size: 40px;
+  color: var(--secondaryText);
+  font-family: var(--hFontSmbd) !important;
+  line-height: 48px;
+  letter-spacing: -0.34px;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.mainHdng.normal h1,
+.mainHdng.normal h2 {
+  font-family: var(--hFontMd) !important;
+  letter-spacing: 0;
+}
+
+.mainHdng.eLarge h1,
+.mainHdng.eLarge h2 {
+  font-size: 56px;
+  line-height: 67px;
+}
+
+.mainHdng.large h1,
+.mainHdng.large h2 {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.mainHdng.medium h1,
+.mainHdng.medium h2 {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+.mainHdng.small h1,
+.mainHdng.small h2 {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.mainHdng.extraSmall h1,
+.mainHdng.extraSmall h2 {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.mainHdng.black h1,
+.mainHdng.black h2 {
+  color: var(--blackText1);
+}
+
+.mainHdng.normal h1 b,
+.mainHdng.normal h2 b {
+  font-family: var(--hFontBd) !important;
+  letter-spacing: 0;
+}
+
+.mainHdng h1 span,
+.mainHdng h2 span,
+.mainHdng h1 em,
+.mainHdng h2 em {
+  color: var(--primaryText);
+  font-style: normal;
+}
+
+.mainHdng.dark h1,
+.mainHdng.dark h2 {
+  color: var(--whiteText);
+}
+
+.mainHdng.dark h1 span,
+.mainHdng.dark h2 span {
+  color: var(--primaryText);
+}
+
+.mainHdng p {
+  font-size: 20px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  max-width: 600px;
+  margin: 16px auto 0 auto;
+}
+
+.mainHdng.dark p {
+  color: var(--whiteText);
+}
+
+.mainHdng.left p,
+.mainHdng.right p {
+  margin: 8px 0 0 0;
+}
+
+@media (min-width: 1200px) {
+
+  .mainHdng h1 span,
+  .mainHdng h2 span {
+    font-size: 56px;
+    line-height: 66px;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 1199px) {
+
+  .mainHdng h1,
+  .mainHdng h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .mainHdng.eLarge h1,
+  .mainHdng.eLarge h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .mainHdng.large h1,
+  .mainHdng.large h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .mainHdng.medium h1,
+  .mainHdng.medium h2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .mainHdng.small h1,
+  .mainHdng.small h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .mainHdng.extraSmall h1,
+  .mainHdng.extraSmall h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 1199px) {
+
+  .mainHdng h1,
+  .mainHdng h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .mainHdng.eLarge h1,
+  .mainHdng.eLarge h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .mainHdng.large h1,
+  .mainHdng.large h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+
+  .mainHdng.medium h1,
+  .mainHdng.medium h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .mainHdng.small h1,
+  .mainHdng.small h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .mainHdng.extraSmall h1,
+  .mainHdng.extraSmall h2 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .mainHdng,
+  .mainHdng.left,
+  .mainHdng.right {
+    text-align: center;
+  }
+
+  .mainHdng h1,
+  .mainHdng h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .mainHdng.eLarge h1,
+  .mainHdng.eLarge h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .mainHdng.large h1,
+  .mainHdng.large h2 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .mainHdng.medium h1,
+  .mainHdng.medium h2 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .mainHdng h2 span {
+    font-size: 40px;
+    line-height: 52px;
+  }
+
+  .mainHdng.small h1,
+  .mainHdng.small h2 {
+    font-size: 22px;
+    line-height: 24px;
+  }
+
+  .mainHdng.extraSmall h1,
+  .mainHdng.extraSmall h2 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .mainHdng h1 br,
+  .mainHdng h2 br {
+    display: none;
+  }
+
+  .mainHdng p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}

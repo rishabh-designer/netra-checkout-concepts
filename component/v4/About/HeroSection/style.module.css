@@ -1,0 +1,122 @@
+/* ── Hero ── */
+.hero {
+  position: relative;
+  height: 840px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ── Background ── */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroBgImg {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.heroBgImgMobile {
+  display: none;
+}
+
+/* Orange glow at top — Figma 593-72517: blurred ellipse rgba(255,119,0,0.3) */
+.headerGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 258px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.headerGlow::before {
+  content: '';
+  position: absolute;
+  top: -84px;
+  left: 0;
+  right: 0;
+  height: 162px;
+  background: rgba(255, 119, 0, 0.3);
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+/* ── Heading ── */
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 116px;
+  max-width: 1000px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.heroTitle {
+  color: #000000;
+  margin: 0;
+}
+
+.heroSub {
+  color: #ff7700;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .hero {
+    height: 720px;
+  }
+
+  .heroContent {
+    padding-top: 100px;
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    height: 640px;
+  }
+
+  .heroContent {
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+    min-height: 600px;
+    padding-bottom: 80px;
+  }
+
+  .heroBgImgWeb {
+    display: none;
+  }
+
+  .heroBgImgMobile {
+    display: block;
+  }
+
+  .heroContent {
+    padding-top: 100px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .heroTitle,
+  .heroSub {
+    font-size: 38px !important;
+    line-height: 1;
+  }
+}

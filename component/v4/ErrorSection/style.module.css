@@ -1,0 +1,261 @@
+/* ── Section shell (Figma 112:27815 — fold-hero) ── */
+.errorBlock {
+    position: relative;
+    isolation: isolate;
+    background: #ffffff;
+    padding: 160px 0 80px 0;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+
+/* ── Top block: breadcrumb + intro (Figma Frame 2147240494, 543px) ── */
+.topBlock {
+    max-width: 543px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.errorIntro {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #9082b3;
+    text-align: center;
+    margin: 0;
+}
+
+/* ── Bottom block: folder + button (Figma Frame 2147240265, 860px gap 96px) ── */
+.bottomBlock {
+    max-width: 860px;
+    margin: 96px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 96px;
+}
+
+.errorText {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 415px;
+}
+
+.errorText i {
+    display: block;
+    text-align: center;
+}
+
+.errorText i.front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 319px;
+    transition: all 0.8s ease-out 0s;
+    z-index: 1;
+}
+
+.errorText i.front.show {
+    bottom: -50px;
+}
+
+.errorText i.front svg {
+    width: 615px;
+    height: 100%;
+    margin-left: -10px;
+    transform: rotateX(0);
+    transition: all 0.8s ease-out 0s;
+}
+
+.errorText i.front.show svg {
+    transform: rotateX(45deg);
+}
+
+.frontBlur {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 319px;
+    z-index: 0;
+}
+
+.frontBlur.show {
+    bottom: -50px;
+}
+
+.frontBlur span {
+    display: inline-block;
+    width: 615px;
+    height: 319px;
+    opacity: 0;
+    margin-left: -10px;
+    transition: opacity 0.8s ease-out;
+    clip-path: path('M577.676 16.2227H37.6896C21.7775 16.2227 9.81144 30.7302 12.8388 46.3517L60.1926 290.706C62.4991 302.608 72.9202 311.203 85.0434 311.203H541.604C554.156 311.203 564.812 302.004 566.646 289.587L602.717 45.2325C604.974 29.9463 593.128 16.2227 577.676 16.2227Z');
+    backdrop-filter: blur(22px);
+    transform: rotateX(0deg);
+}
+
+.frontBlur.show span {
+    opacity: 1;
+    transform: rotateX(45deg);
+}
+
+.errorHeading {
+    position: absolute;
+    font-size: 160px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #4100CF;
+    text-shadow: 0px 0px 56px rgba(214, 219, 234, 0.6);
+    left: 0;
+    top: 18px;
+    right: 0;
+    margin: 0;
+    animation: slideUp 0.8s ease-out forwards;
+    z-index: 1;
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ctaWrap {
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 1699px) {
+    .errorBlock {
+        padding: 140px 0 70px;
+    }
+
+    .errorHeading {
+        font-size: 140px;
+        top: 30px;
+    }
+
+    .bottomBlock {
+        margin-top: 80px;
+        gap: 80px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .errorBlock {
+        padding: 130px 0 60px;
+    }
+
+    .bottomBlock {
+        margin-top: 64px;
+        gap: 64px;
+    }
+}
+
+@media (max-width: 991px) {
+    .errorBlock {
+        padding: 120px 0 50px;
+    }
+
+    .errorHeading {
+        font-size: 120px;
+        top: 60px;
+    }
+
+    .bottomBlock {
+        margin-top: 56px;
+        gap: 56px;
+    }
+
+    .errorText {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 767px) {
+    .errorBlock {
+        padding: 100px 0 40px;
+    }
+
+    .topBlock {
+        padding: 0 16px;
+    }
+
+    .errorIntro {
+        font-size: 16px;
+    }
+
+    .bottomBlock {
+        margin-top: 40px;
+        gap: 40px;
+    }
+
+    .errorText {
+        min-height: 160px;
+    }
+
+    .errorText i.back svg {
+        width: 188px;
+        height: 154px;
+    }
+
+    .errorText i.front {
+        bottom: -3px;
+        height: 120px;
+    }
+
+    .errorText i.front.show {
+        bottom: -19px;
+    }
+
+    .errorText i.front svg {
+        width: 230px;
+        height: 120px;
+        margin-left: -3px;
+    }
+
+    .frontBlur {
+        height: 120px;
+    }
+
+    .frontBlur.show {
+        bottom: -17px;
+    }
+
+    .frontBlur span {
+        width: 230px;
+        height: 120px;
+        margin-left: -6px;
+        clip-path: path('M215.658 6.43137H14.7333C8.81256 6.43137 4.36009 11.8295 5.48653 17.6422L23.1066 108.565C23.9648 112.993 27.8424 116.192 32.3534 116.192H202.236C206.907 116.192 210.872 112.769 211.554 108.148L224.976 17.2257C225.816 11.5378 221.408 6.43137 215.658 6.43137Z');
+        backdrop-filter: blur(8.24px);
+    }
+
+    .errorHeading {
+        font-size: 60px;
+        top: 0;
+    }
+}
+
+@media (max-width: 375px) {
+    .errorHeading {
+        font-size: 50px;
+        top: 10px;
+    }
+}

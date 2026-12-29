@@ -1,0 +1,96 @@
+/* The step form: banner, then the section, 24 apart; no card chrome. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+/* Caution banner (638:17733): hairline, r8, p12, 16px icon + 14px copy. */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-caution-border);
+  border-radius: var(--radius-8);
+  background: var(--color-caution-subtle);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-caution-label);
+}
+
+.bannerIcon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2.5px;
+  flex-shrink: 0;
+}
+
+/* Section (638:16939): p12, 16 gap: title row, hairline, fields. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-12);
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  min-height: 32px;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.divider {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--color-divider);
+}
+
+/* "Buy in Another Person's Name" chip (638:16946): white, hairline, r8 → 12,
+   6/8, 14px SemiBold. */
+.chip {
+  display: inline-flex;
+  padding: var(--spacing-6) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-rule);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  color: var(--color-label-primary);
+}
+
+.chip[data-faded] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Mobile: the notice banner's copy at 12; the section runs to the page's
+   16 gutter (no side padding of its own), its title stacked over the switch. */
+@media (max-width: 999px) {
+  .banner {
+    font-size: var(--font-size-75);
+  }
+  .body {
+    padding-inline: 0;
+  }
+  /* The section title over the "Buy in Another Person's Name" switch. */
+  .section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

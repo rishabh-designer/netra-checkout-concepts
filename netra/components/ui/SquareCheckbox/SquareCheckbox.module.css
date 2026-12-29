@@ -1,0 +1,40 @@
+.box {
+  display: inline-flex;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.box[data-tone="info"] {
+  --sqc-fill: var(--color-info-fill);
+  --sqc-ring: var(--color-info-ring);
+}
+
+.box[data-tone="secondary"] {
+  --sqc-fill: var(--color-brand-secondary);
+  --sqc-ring: var(--color-brand-secondary-border);
+}
+
+.filled {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--sqc-fill) 45%, transparent));
+}
+
+.square {
+  fill: var(--color-card);
+}
+.filled .square {
+  fill: var(--sqc-fill);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--sqc-fill);
+  stroke-width: 1;
+}
+.filled .ring {
+  stroke: var(--sqc-ring);
+  stroke-width: 0.5;
+}
+
+.mark {
+  stroke: var(--color-label-inverse);
+}

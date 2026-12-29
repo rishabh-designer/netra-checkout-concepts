@@ -1,0 +1,10 @@
+diff --git a/node_modules/react-select-search/style.css b/node_modules/react-select-search/style.css
+index 9a78b71..a4c3a50 100644
+--- a/node_modules/react-select-search/style.css
++++ b/node_modules/react-select-search/style.css
+@@ -1,4 +1,4 @@
+-@import url('https://rsms.me/inter/inter.css');
++/* @import url('https://rsms.me/inter/inter.css'); */
+ 
+ /**
+  * Main wrapper

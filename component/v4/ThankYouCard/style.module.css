@@ -1,0 +1,255 @@
+/* ── Container ── */
+.tyCol {
+    font-family: "Anek Latin", sans-serif;
+    position: relative;
+    background: linear-gradient(135deg, #F4F1FF 0%, #FFFFFF 11%, #FFFFFF 86%, #F4F1FF 100%);
+    border: 1px solid #D1C6FF;
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    margin-bottom: 32px;
+}
+
+/* ── Section 1: Content ── */
+.tyContent {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Heading block */
+.tyHeading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tyTitle {
+    font-size: 40px;
+    font-weight: 600;
+    color: #1C1C1C;
+    line-height: 120%;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.tySubtitle {
+    font-size: 18px;
+    font-weight: 500;
+    color: #6F7378;
+    line-height: 150%;
+    margin: 0;
+    max-width: 560px;
+}
+
+/* Steps section */
+.tySteps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 522px;
+}
+
+.tyStepList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tyStepItem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1C1D1F;
+    line-height: 150%;
+}
+
+.tyTicker {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+}
+
+/* Contact bar */
+.tyContact {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 12px;
+    background: #F4F1FF;
+    border: 1px solid #D1C6FF;
+    border-radius: 8px;
+    white-space: nowrap;
+    margin-top: 60px;
+}
+
+.tyContactText {
+    font-size: 16px;
+    font-weight: 500;
+    color: #6F7378;
+    line-height: 150%;
+    margin: 0;
+}
+
+.tyContactLink {
+    color: #1869F4;
+    text-decoration: underline;
+}
+
+.tyContactLink:hover {
+    color: #1453c0;
+}
+
+/* ── Section 2: Insurer ── */
+.tyInsurer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-top: 1px solid #D1C6FF;
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+/* Insurer logo */
+.tyInsurerLogo {
+    display: flex;
+    align-items: center;
+}
+
+.tyInsurerLogoImg {
+    width: auto;
+    height: 56px;
+    max-width: 220px;
+    object-fit: contain;
+}
+
+/* Info row */
+.tyInsurerRow {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.tyInsurerInfo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.tyInfoField {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tyInfoLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #A9ACB1;
+    line-height: 150%;
+}
+
+.tyInfoValue {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1C1D1F;
+    line-height: 150%;
+}
+
+/* CTA button wrapper */
+.tyActnBtn {
+    flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+    .tyTitle {
+        font-size: 32px;
+    }
+
+    .tyInsurerRow {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tyActnBtn button {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .tySteps {
+        max-width: 100%;
+    }
+
+    .tyInsurerInfo {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .tyCol {
+        border-radius: 16px;
+        padding: 20px 16px;
+        gap: 32px;
+    }
+
+    .tyTitle {
+        font-size: 26px;
+    }
+
+    .tySubtitle {
+        font-size: 16px;
+    }
+
+    .tyContact {
+        white-space: normal;
+        width: 100%;
+    }
+
+    .tyContactText {
+        font-size: 14px;
+    }
+
+    .tyInsurerInfo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .tyActnBtn {
+        width: 100%;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #ffffff;
+        border-top: 1px solid #D1C6FF;
+        border-radius: 24px 24px 0 0;
+        padding: 16px;
+        z-index: 99;
+    }
+
+    .tyActnBtn button {
+        width: 100% !important;
+    }
+
+    .tyColInsurer .tyActnBtn {
+        background: linear-gradient(180deg, #ffffff 50%, #F4F1FF 100%);
+    }
+}

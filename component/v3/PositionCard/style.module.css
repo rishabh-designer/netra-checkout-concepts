@@ -1,0 +1,182 @@
+.opnPstnCard {
+  position: relative;
+  z-index: 1;
+}
+
+.opnPstnCard + .opnPstnCard {
+  margin-top: 20px;
+}
+
+.opnPstnCard::before {
+  position: absolute;
+  content: "";
+  width: 1px;
+  left: 5.5px;
+  top: 17px;
+  bottom: 0;
+  border: 0.5px dashed var(--grayLightBorder);
+  z-index: -1;
+}
+
+.opnPstnCard > h3 {
+  font-size: 24px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.opnPstnCard > h3 i {
+  background: var(--whiteBg);
+  color: var(--secondaryText);
+  width: 12px;
+  height: 15px;
+  display: flex;
+}
+
+.opnPstnnCol {
+  margin-top: 20px;
+}
+
+.opnPstnnCol h4 {
+  font-size: 20px;
+  color: var(--grayText);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.opnPstnnCol h4 i {
+  background: var(--whiteBg);
+  color: var(--grayText);
+  width: 12px;
+  height: 15px;
+  display: flex;
+}
+
+.opnPstnList {
+  padding-left: 20px;
+  margin-top: 16px;
+}
+
+.opnPstnListCol {
+  background-color: var(--muteText);
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid var(--muteBorder);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  transition: all 0.4s ease 0s;
+}
+
+.opnPstnListCol + .opnPstnListCol {
+  margin-top: 12px;
+}
+
+.opnPstnListCol:hover {
+  background-color: var(--primaryLightBg);
+  border-color: var(--primaryText);
+}
+
+.opnPstnListCol h5 {
+  font-size: 16px;
+  color: var(--secondaryExtraLightText);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+  transition: all 0.4s ease 0s;
+}
+
+.opnPstnListCol:hover h5 {
+  color: var(--secondaryText);
+}
+
+.opnPstnListCol p {
+  font-size: 14px;
+  color: var(--secondaryExtraLightText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 8px 0 0 0;
+}
+
+.opnPstnListBtn {
+  width: 155px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease 0s;
+}
+
+.opnPstnListCol:hover .opnPstnListBtn {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  
+}
+
+@media (max-width: 767px) {
+  .opnPstnCard::before {
+    display: none;
+  }
+  
+  .opnPstnCard > h3 {
+    color: var(--primaryText);
+  }
+
+  .opnPstnCard > h3 i {
+    display: none;
+  }
+
+  .opnPstnList {
+    padding-left: 0;
+  }
+
+  .opnPstnListCol {
+    padding: 12px 20px;
+  }
+
+  .opnPstnListCol h5 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .opnPstnnCol {
+    margin-top: 16px;
+  }
+
+  .opnPstnnCol h4 i {
+    display: none;
+  }
+
+  .opnPstnListBtn {
+    opacity: 1;
+    visibility: visible;
+    min-width: 140px;
+  }
+
+  .opnPstnListBtn button {
+    padding: 0 12px;
+    width: 100%;
+  }
+}

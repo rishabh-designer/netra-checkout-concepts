@@ -1,0 +1,66 @@
+.backBtn {
+  background-color: var(--whiteBg);
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  left: 12px;
+  top: 8px;
+  padding: 0 13.2px;
+  border: 1.5px solid var(--greyBg);
+  border-radius: 8px;
+  height: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+  width: fit-content;
+}
+
+.backBtn:hover {
+  background-color: var(--whiteBg);
+  color: var(--blackText1);
+  border-color: var(--grayBorder);
+  box-shadow: 0px 0px 20px 0px rgba(176, 176, 176, 0.4);
+}
+
+.closeBtn.backBtn {
+  background-color: var(--muteExtraLightBg);
+  padding: 0 7px;
+  width: 28px;
+  height: 28px;
+  border-width: 1px;
+  border-color: var(--muteBorderNew3);
+  border-radius: 8px;
+}
+
+.closeBtn.backBtn:hover {
+  background-color: var(--muteExtraLightBg);
+  border-color: var(--muteBorderNew3);
+  box-shadow: none;
+}
+
+.backBtn.right {
+  left: inherit;
+  top: 16px;
+  right: 16px;
+}
+
+.backBtn i {
+  position: relative;
+  color: var(--grayText);
+  top: -1px;
+}
+
+.backBtn i svg {
+  width: 12px;
+  height: 12px;
+}
+
+.backBtn span {
+  font-size: 12px;
+  color: var(--grayText);
+  font-weight: 600;
+  line-height: 20px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}

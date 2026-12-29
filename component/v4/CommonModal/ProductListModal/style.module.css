@@ -1,0 +1,234 @@
+/* ── Modal panel: violet inset glow + outer soft shadow (Figma 2089:38487) ── */
+.modalBody {
+  box-shadow:
+    0px 8px 24px 0px rgba(169, 172, 177, 0.6),
+    inset 0px 0px 32px 4px rgba(65, 0, 207, 0.24);
+  position: relative;
+}
+
+/* ── Decorative SVG anchored bottom-right (Figma I2089:38487;1741:49763) ── */
+.decor {
+  position: absolute;
+  right: -12%;
+  bottom: 100px;
+  width: 514px;
+  max-width: 45%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+@media (max-width: 767px) {
+  .decor {
+    display: none;
+  }
+
+  /* ── Fix modal height on mobile; header stays put, content scrolls ── */
+  .modalBody {
+    display: flex;
+    flex-direction: column;
+    min-height: 85vh;
+    max-height: 85vh;
+  }
+
+  .modalBody > div:last-child {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .modalHeader {
+    display: none !important;
+  }
+}
+
+/* ── Outer grid of group columns ── */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ── Group header: title + collapse arrow (arrow/interactivity is mobile-only) ── */
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── Group title (Liability / Property / Engineering / Transit) ──
+   !important overrides Bootstrap's global <h5> reboot styles
+   (font-family/weight/size) so the Figma serif-italic spec wins. */
+.groupTitle {
+  font-family: 'Instrument Serif', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  color: #6F7378 !important;
+  margin: 0 !important;
+}
+
+/* ── Collapse arrow: hidden on desktop, shown + rotates on mobile ── */
+.groupArrow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #6F7378;
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.groupArrowOpen {
+  transform: rotate(-90deg);
+}
+
+.groupContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ── Image card per group ── */
+.groupCard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 240 / 126;
+  border-radius: 6px;
+  border: 0.5px solid #E6E8EA;
+  overflow: hidden;
+  background-color: #F4F1FF;
+}
+
+.groupImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Product list ── */
+.productList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.productItem {
+  border-bottom: 0.5px solid #E6E8EA;
+}
+
+.productItem:last-child {
+  border-bottom: 0;
+}
+
+.productLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  text-decoration: none;
+  color: #1C1D1F;
+  transition: color 0.2s ease;
+}
+
+.productLink:hover,
+.productLink:focus-visible {
+  color: #FF7700;
+  outline: none;
+}
+
+.productName {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.productArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #FF7700;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.productLink:hover .productArrow,
+.productLink:focus-visible .productArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .groups {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .groupHeader {
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 4px 0;
+  }
+
+  .groupArrow {
+    display: inline-flex;
+  }
+
+  .groupContent {
+    display: none;
+  }
+
+  .groupContentOpen {
+    display: flex;
+  }
+}
+
+@media (max-width: 575px) {
+  .groups {
+    gap: 20px;
+  }
+}

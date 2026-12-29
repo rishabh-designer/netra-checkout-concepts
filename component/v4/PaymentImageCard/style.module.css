@@ -1,0 +1,15 @@
+.pymntImgCol {
+    background-color: var(--whiteBg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #0E2B7229;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.pymntImg {
+    width: 100%;
+    height: auto;
+}

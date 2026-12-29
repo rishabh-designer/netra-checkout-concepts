@@ -1,0 +1,155 @@
+.floatPhoneIconGroup .form-floating::before,
+.floatRuppeIconGroup .form-floating::before {
+    position: absolute;
+    left: 20px;
+    border-right: 1px solid var(--formBorderColor);
+    pointer-events: none
+}
+
+.floatFormGroup .form-floating {
+    display: grid
+}
+
+.floatFormGroup .form-floating>label {
+    background: var(--whiteBg);
+    left: 10px;
+    top: 14px;
+    font-size: 16px;
+    color: #A3A3A3;
+    font-weight: 500;
+    line-height: 24px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    padding: 0 10px;
+    height: auto;
+    pointer-events: none;
+    width: 80%;
+    max-width: 95%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.greyForm .floatFormGroup .form-floating>label {
+    background: var(--mute3)
+}
+
+.employeeBenefitForm .floatFormGroup .form-floating>label {
+    background: var(--mute5);
+    color: var(--vt-c-grayLight3)
+}
+
+.floatFormGroup .form-floating>.form-control:focus~label,
+.floatFormGroup .form-floating>.form-control:not(:placeholder-shown)~label,
+.floatFormGroup .form-floating>.form-select~label {
+    opacity: 1;
+    transform: scale(1) translateY(-30px) translateX(0);
+    width: auto;
+    color: var(--vt-c-blue)
+}
+
+.employeeBenefitForm .floatFormGroup .form-floating>.form-control:focus~label,
+.employeeBenefitForm .floatFormGroup .form-floating>.form-control:not(:placeholder-shown)~label,
+.employeeBenefitForm .floatFormGroup .form-floating>.form-select~label {
+    color: var(--vt-c-yellowActive)
+}
+
+.employeeBenefitForm .floatFormGroup .form-floating:hover label {
+    color: var(--gray)
+}
+
+.floatFormGroup .form-floating>.form-control:focus,
+.floatFormGroup .form-floating>.form-control:not(:placeholder-shown) {
+    padding-top: 12px;
+    padding-bottom: 12px
+}
+
+.floatFormGroup.tooltipDiv input {
+    padding-right: 60px
+}
+
+.floatRuppeIconGroup .form-floating input {
+    padding-left: 60px
+}
+
+.floatRuppeIconGroup .form-floating::before {
+    content: "₹";
+    top: 20px;
+    font-size: 18px;
+    padding-right: 15px;
+    color: var(--gray)
+}
+
+.floatPhoneIconGroup .form-floating input {
+    padding-left: 65px
+}
+
+.floatPhoneIconGroup .form-floating::before {
+    content: "+91";
+    top: 19px;
+    font-size: 16px;
+    padding-right: 10px;
+    color: var(--gray)
+}
+
+@media (max-width:1699px) {
+    .floatRuppeIconGroup .form-floating::before {
+        top: 18px
+    }
+}
+
+@media (max-width:767px) {
+    .floatFormGroup .form-floating>label {
+        left: 6px;
+        top: 16px;
+        font-size: 16px;
+        position: static;
+        text-overflow: unset;
+        overflow: visible;
+        white-space: unset;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+        color: var(--vt-c-blue)
+    }
+
+    .floatFormGroup .form-floating>.form-control:focus~label,
+    .floatFormGroup .form-floating>.form-control:not(:placeholder-shown)~label,
+    .floatFormGroup .form-floating>.form-select~label {
+        transform: scale(1) translateY(0) translateX(0)
+    }
+
+    .floatFormGroup input,
+    .floatFormGroup textarea {
+        order: 2
+    }
+
+    .floatFormGroup.tooltipDiv input {
+        padding-right: 50px
+    }
+
+    .floatRuppeIconGroup .form-floating input {
+        padding-left: 50px
+    }
+
+    .floatRuppeIconGroup .form-floating::before {
+        left: 18px;
+        top: inherit;
+        font-size: 16px;
+        padding-right: 12px;
+        bottom: 15px
+    }
+
+    .floatPhoneIconGroup .form-floating input {
+        padding-left: 60px
+    }
+
+    .floatPhoneIconGroup .form-floating::before {
+        left: 18px;
+        top: inherit;
+        font-size: 16px;
+        bottom: 16px
+    }
+}

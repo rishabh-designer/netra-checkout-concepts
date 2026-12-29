@@ -1,0 +1,143 @@
+.sectionContainer {
+  padding: 80px 0;
+}
+
+.faqHdngRght p {
+  font-size: 14px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 20.4px;
+  letter-spacing: -0.28px;
+  margin: 0;
+}
+
+.faqHdngBtns {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.lftBox {
+  background-image: url("https://images.bimakavach.com/v3/faqBg.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 202px;
+  border: 1px solid var(--muteLightBorder);
+  border-radius: 10px;
+  padding: 40px 80px 40px 32px;
+  min-height: 392px;
+}
+
+.lftColHdng {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayLightText);
+  margin: 0 0 48px 0;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  /* //styleName: Peetal/Sadak S2;
+font-family: Anek Latin; */
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 23.8px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayLightText);
+  border: 1px solid var(--grayExtraLightBorder);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn.selected {
+  color: var(--secondaryText);
+  border: 1px solid var(--secondaryBorder);
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .lftBox {
+    padding: 32px 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+
+  .faqHdngLft h2,
+  .faqHdngLft p {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .lftBox {
+    padding: 24px;
+    min-height: auto;
+  }
+
+  .faqHdngRght {
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  .faqHdngBtns {
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+
+  .faqHdng h2,
+  .faqHdng p {
+    text-align: center;
+  }
+
+  .faqHdngRght {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .faqHdngBtns {
+    flex-direction: column;
+  }
+
+  .lftBox {
+    background-image: inherit;
+    min-height: auto;
+    padding: 20px;
+    margin: 0 -16px;
+    border-radius: 0;
+  }
+
+  .btnGroup {
+    overflow: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+
+  .btnGroup::-webkit-scrollbar {
+    height: 0;
+  }
+}

@@ -1,0 +1,296 @@
+/* .authorizationModal>div {
+  max-width: 920px;
+} */
+
+.stepsWrap {
+  border: 1px solid #e4e8f1;
+  border-radius: 20px;
+  background: #f9fbff;
+  padding: 14px 16px 12px;
+}
+
+.stepsCard {
+  margin-top: 0 !important;
+}
+
+.stepsLabels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stepsLabels span {
+  color: #5e6b83;
+  text-align: center;
+  line-height: 140%;
+}
+
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.actionCard {
+  background: var(--whiteBg);
+  padding: 16px;
+  min-height: 172px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--greyBg);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.actionCard:hover {
+  background: linear-gradient(225deg, #E8E2FF 0%, #F4F1FF 5%, #FFFFFF 23%, #FFFFFF 46%, #FFFFFF 62%, #F4F1FF 81%, #E8E2FF 90%);
+  border-color: var(--muteBorderNew3);
+  box-shadow: 0 2px 16px 0 #A9ACB13D;
+}
+
+.actionCard.disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.hideOnMobile {
+  display: flex;
+}
+
+.mobileInfoCard {
+  display: none;
+}
+
+.actionCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.actionCardHeader h4 {
+  margin: 0;
+}
+
+.newBadge {
+  background-color: #00AB821F;
+  font-size: 14px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 150%;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--successLight);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.newBadge span {
+  background-color: var(--success);
+  width: 4px;
+  height: 4px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.actionCardFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 48px;
+}
+
+.actionCardFooter p {
+  line-height: 150%;
+  text-align: left;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+}
+
+.actionArrow {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+  width: 48px;
+  min-width: 48px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--greyBg);
+  border-radius: 12px;
+  transition: all 0.3s ease 0s;
+}
+
+/* .actionCard:hover .actionArrow {
+  background-color: var(--secondaryBg);
+  color: var(--whiteBg);
+  border-color: var(--secondaryExtraLightBg);
+  box-shadow: 0 4px 16px 0 var(--secondaryLight);
+} */
+
+.awaitCard {
+  position: relative;
+  background-color: var(--whiteBg);
+  border: 1px solid #dbe2ef;
+  border-radius: 18px;
+  margin-top: 16px;
+  padding: 20px;
+}
+
+.awaitIconPlaceholder {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  right: 12px;
+  top: 12px;
+}
+
+.awaitRotateIcon {
+  position: relative;
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.awaitRotateIcon:before {
+  background-image: url("https://images.bimakavach.com/v4/icons/checkRotateBg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(1turn)
+  }
+
+  to {
+    transform: rotate(0deg)
+  }
+}
+
+.awaitRotateIcon i {
+  position: absolute;
+  left: 29px;
+  top: 35px;
+  width: 44px;
+  height: auto;
+  transition: all .8s ease 0s;
+}
+
+.awaitRotateIcon i img {
+  width: 100%;
+  height: auto;
+}
+
+.awaitInfo {
+  max-width: 80%;
+}
+
+.awaitTagBtn {
+  background: var(--whiteBg);
+  padding: 6px 12px;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.awaitTagBtn i {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awaitInfo h4 {
+  margin: 16px 0;
+}
+
+.awaitFooter {
+  margin-top: 16px;
+}
+
+.awaitFooter button {
+  margin: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .stepsWrap {
+    padding: 12px 10px;
+  }
+
+  .stepsLabels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 6px;
+  }
+
+  .stepGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actionCardFooter p {
+    max-width: 100%;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+
+  .mobileInfoCard {
+    background: linear-gradient(180deg, #f7f9ff 0%, #ffffff 100%);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 16px;
+  }
+
+  .mobileInfoCardIcon {
+    background: var(--muteExtraLightBg);
+    color: var(--secondaryBg);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 12px;
+  }
+
+  .mobileInfoCardContent {
+    display: grid;
+    gap: 4px;
+  }
+
+  .mobileInfoCardContent h5,
+  .mobileInfoCardContent p {
+    margin: 0;
+  }
+}

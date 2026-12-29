@@ -1,0 +1,164 @@
+.addQuoteBtnDiv {
+    background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%23FFB400FF' strokeWidth='3' stroke-dasharray='6%2c 10' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+    border-radius: 20px;
+    max-width: 254px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 254px;
+    cursor: pointer;
+}
+
+.addQuoteBtnDiv.disabled {
+    opacity: 0.4;
+    cursor: no-drop;
+}
+
+.addQuoteBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.addQuoteBtn i {
+    background-color: var(--primaryLightBg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border: 1px solid #FFE8B0;
+    border-radius: 68px;
+}
+
+.addQuoteBtn h4 {
+    font-size: 14px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasDiv {
+    width: 500px;
+}
+
+.policyOffcanvasHeaderDiv {
+    position: relative;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--grayExtraLightBorder);
+    margin: 0 24px;
+}
+
+.policyOffcanvasHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.policyOffcanvasHeader h3 {
+    font-size: 32px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasClose {
+    color: var(--grayText);
+    cursor: pointer;
+}
+
+.policyOffcanvasBodyDiv {
+    padding: 32px;
+    height: calc(100% - 234px);
+    flex-grow: inherit;
+}
+
+.policyOffcanvasFtr {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    text-align: center;
+}
+
+.policyOffcanvasFtrBtn {
+    padding: 24px 0;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+.policyOffcanvasFtr p {
+    font-size: 14px;
+    color: var(--grayExtraLightText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+@media (max-width:1399px) {}
+
+@media (max-width:1199px) {}
+
+@media (max-width:991px) {}
+
+@media (max-width:767px) {
+    .addQuoteBtnDiv {
+        border-radius: 14px;
+        max-width: 100%;
+        height: auto;
+        min-width: 100%;
+        padding: 10px;
+    }
+
+    .addQuoteBtn {
+        gap: 8px;
+    }
+
+    .addQuoteBtn i {
+        width: 48px;
+        height: 48px;
+        border-radius: 48px;
+    }
+
+    .addQuoteBtn i svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .policyOffcanvasHeaderDiv {
+        padding: 16px 0;
+        margin: 0 16px;
+    }
+
+    .policyOffcanvasHeader h3 {
+        font-size: 22px;
+        line-height: 30px;
+    }
+
+    .policyOffcanvasBodyDiv {
+        padding: 16px;
+        height: calc(100% - 214px);
+    }
+
+    .policyOffcanvasFtr {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .policyOffcanvasFtrBtn {
+        padding: 16px 0;
+    }
+}

@@ -1,0 +1,170 @@
+.stepWrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+  overflow: hidden;
+}
+
+.stepScroll {
+  flex: 1;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.loadingState {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.policyGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.policyCard {
+  position: relative;
+  background: var(--whiteBg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 2px solid #A9ACB199;
+  border-radius: 16px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.policyCardSelected {
+  border-color: var(--secondaryBg);
+}
+
+.selectCircle {
+  position: absolute;
+  color: #A9ACB199;
+  top: 12px;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.selectCircleActive {
+  color: var(--secondaryBg);
+}
+
+.policyTop {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 16px;
+}
+
+.policyText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.policyImage {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.policyName {
+  line-height: 150%;
+  margin: 0;
+}
+
+.policyCompanyName {
+  line-height: 150%;
+  margin: 0;
+}
+
+.policyMetaWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.policyMeta {
+  line-height: 150%;
+  margin: 0;
+}
+
+.sectionTitle {
+  margin: 0 0 16px 0;
+}
+
+.policyStepForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.questionLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--secondaryBg);
+}
+
+@media (min-width: 992px) {
+  .policyGridList {
+    grid-template-columns: 1fr;
+  }
+
+  .policyGridList .policyCard {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .policyGridList .selectCircle {
+    position: static;
+  }
+
+  .policyGridList .policyTop {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .policyGridList .policyText {
+    flex: 1 1 auto;
+  }
+
+  .policyGridList .policyImage {
+    width: 40px;
+    height: 40px;
+  }
+
+  .policyGridList .policyMetaWrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 991px) {
+  .policyGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .policyCard {
+    grid-template-columns: auto 1fr;
+    row-gap: 8px;
+  }
+
+  .policyGrid {
+    grid-template-columns: 1fr;
+  }
+}

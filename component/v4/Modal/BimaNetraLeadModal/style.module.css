@@ -1,0 +1,161 @@
+.mdlOuter > div > div {
+  background-color: transparent;
+  border: 0;
+}
+
+.mdlBody {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  height: 675px;
+  max-height: 90vh;
+  padding: 56px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.backCta {
+  top: 16px;
+}
+
+.topGroup,
+.bottomGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1em;
+  letter-spacing: -0.01em;
+  color: #4100cf;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.description {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #a9acb1;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.helpText {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.5em;
+  color: #6f7378;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.helpText span {
+  color: #1c1d1f;
+}
+
+.resendLink {
+  color: #4100cf;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resendLink:hover {
+  text-decoration: underline;
+}
+
+.formDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.formDivider::before,
+.formDivider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.formDivider svg {
+  flex-shrink: 0;
+}
+
+@media (min-width: 767px) {
+  .mdlOuter > div {
+    max-width: 482px;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding-top: 48px;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+}
+
+/* ── Navigate transition overlay ── */
+.transitionOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  overflow: hidden;
+  pointer-events: none; /* optional */
+}
+
+.transitionBars {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: stretch; /* instead of flex-end */
+}
+
+.transitionBar {
+  flex: 1 0 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+
+.transitionBarFill {
+    width: 100%;
+    height: 100%;
+    background: #4100cf;
+    clip-path: inset(100% 0 0 0);
+    animation:
+        fill 700ms ease forwards,
+        drain 700ms ease forwards;
+}
+
+@keyframes fill {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes drain {
+    from {
+        clip-path: inset(0 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 100% 0);
+    }
+}

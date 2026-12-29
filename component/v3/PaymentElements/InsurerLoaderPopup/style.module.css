@@ -1,0 +1,271 @@
+.insurerLdrPopup>div>div {
+  background-color: var(--whiteBg);
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 32px;
+  box-shadow: 0 2px 16px 0 #A9ACB13D;
+  overflow: hidden;
+}
+
+.insurerLdrPopup>div>div>div {
+  padding: 0;
+}
+
+.insurerLdrHdr {
+  padding: 24px 24px 0 24px;
+}
+
+.insurerLdrHdr p {
+  line-height: 150%;
+}
+
+.insurerLdrBdy {
+  padding: 24px 12px;
+}
+
+.insurerLdrIcon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  min-width: 80px;
+  height: 80px;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.insurerLdrIcon:before {
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldPrimaryBg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  to {
+    transform: rotate(1turn)
+  }
+}
+
+.insurerLdrIcon i {
+  position: absolute;
+  left: 15px;
+  top: 13px;
+  width: 52px;
+  height: 52px;
+  transition: all .8s ease 0s;
+}
+
+.insurerLdrFtr {
+  background-color: var(--muteExtraLightBg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 32px;
+  border-top: 1px solid var(--muteBorderNew3);
+}
+
+.insurerLdrFtr p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-area: 12px;
+}
+
+.insurerLdrPrgrss {
+  background-color: var(--muteBorderNew3);
+  height: 4px;
+  border-radius: 24px;
+}
+
+.insurerLdrPrgrss>div {
+  background: linear-gradient(270deg, #4100CF 0%, #7B4FE5 100%);
+  border-radius: 24px;
+  box-shadow: 0 2px 16px 0 #A9ACB13D;
+}
+
+/* Steps Container */
+.stepsContainer {
+  background: linear-gradient(180deg, var(--muteExtraLightBg) 0%, var(--whiteBg) 55.31%);
+  padding: 20px 0;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 12px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.stepsList {
+  position: relative;
+}
+
+.stepsList::before,
+.stepsList::after {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, #FEFEFF 100%);
+  position: absolute;
+  content: "";
+  width: 66px;
+  height: 70px;
+  top: -18px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stepsList::before {
+  left: 0;
+}
+
+.stepsList::after {
+  right: 0;
+  transform: rotate(-180deg);
+}
+
+
+.stepsContainer ul {
+  display: flex;
+  width: 100%;
+  margin-top: 16px;
+  transition: transform 0.6s ease-in-out 0.3s;
+  will-change: transform;
+  padding: 0;
+  /* we will set dynamically in JS */
+}
+
+.stepsContainer ul li {
+  position: relative;
+  flex: 0 0 60%;
+  /* each li = 60% width of container */
+  display: flex;
+  justify-content: center;
+  margin: 0 20px;
+  z-index: 1;
+}
+
+.stepsContainer ul li+li::before {
+  position: absolute;
+  content: "";
+  left: -40px;
+  top: 17px;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed var(--muteBorderNew3);
+  z-index: -1;
+}
+
+.stepsContainer ul li span {
+  background-color: var(--whiteBg);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 35px;
+  padding: 0 8px;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 8px;
+}
+
+.stepsContainer ul li i {
+  position: relative;
+  background-color: var(--whiteBg);
+  display: inline-block;
+  color: var(--greenText);
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  border: 2px solid #A9ACB199;
+  border-radius: 16px;
+}
+
+.stepsContainer ul li.active i,
+.stepsContainer ul li.activated i {
+  border: 0;
+}
+
+.stepsContainer ul li i svg {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 0px;
+  top: 0px;
+}
+
+.stepsContainer ul li p {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes pulseText {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.animatedText {
+  display: inline-block;
+  animation: pulseText 1.5s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 991px) {
+  .insurerLdrHdr h4 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .insurerLdrPopup>div>div {
+    border-radius: 24px;
+  }
+
+  .insurerLdrHdr {
+    padding: 20px 12px 0 12px;
+  }
+
+  .insurerLdrHdr h4 {
+    font-size: 18px;
+  }
+
+  .insurerLdrBdy {
+    padding: 12px;
+  }
+
+  .insurerLdrFtr {
+    padding: 12px 20px;
+  }
+
+  .stepsContainer {
+    padding: 16px 0;
+  }
+
+  .stepsList::before,
+  .stepsList::after {
+    display: none;
+  }
+
+  .stepsContainer ul {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,456 @@
+.prchsSmmryPrdct {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 12px;
+}
+
+.prchsSmmryPrdct i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    min-width: 72px;
+    height: 72px;
+}
+
+.prchsSmmryPrdctName {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 120%;
+    color: #1C1D1F;
+    margin: 0;
+}
+
+.prchsSmmryCol {
+    background-color: #ffffff;
+    margin-top: 8px;
+    border: 1px solid #D1C6FF;
+    border-radius: 16px;
+    box-shadow: 0px 2px 16px 0px rgba(169, 172, 177, 0.24);
+    overflow: hidden;
+}
+
+.prchsSmmryHdr {
+    background-color: #F4F1FF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #D1C6FF;
+}
+
+.prchsSmmryHdr i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+
+.prchsSmmryHdrTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #4100CF;
+    margin: 0;
+}
+
+.prchsSmmryBdy {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.prchsSmmryInsurer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.prchsSmmryInsurer i {
+    display: flex;
+    align-items: center;
+    min-width: max-content;
+}
+
+.prchsSmmryInsurer i img {
+    width: auto;
+    min-width: max-content;
+    height: 36px;
+}
+
+.prchsSmmryInsurerName {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 120%;
+    color: #1C1D1F;
+    padding-left: 8px;
+    border-left: 1px solid #E6E8EA;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+}
+
+.priceSection {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.priceSectionTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 150%;
+    color: #1C1D1F;
+    margin: 0;
+}
+
+.priceRows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.priceRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.priceLabel {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 150%;
+    color: #A9ACB1;
+}
+
+.priceValue {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 150%;
+    color: #6F7378;
+}
+
+.priceDivider {
+    border: none;
+    border-top: 1px solid #E6E8EA;
+    margin: 0;
+}
+
+.totalValue {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 150%;
+    color: #4100CF;
+}
+
+.disclaimer {
+    padding: 0;
+    margin-top: auto;
+}
+
+.disclaimerCheck {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-left: 0;
+}
+
+.disclaimerCheck :global(.form-check-input),
+.disclaimerCheck label {
+    cursor: pointer;
+}
+
+.disclaimerCheck :global(.form-check-input) {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #A9ACB1;
+    background-color: #ffffff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px 8px;
+    margin: 3px 0 0 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    flex-shrink: 0;
+}
+
+.disclaimerCheck :global(.form-check-input:checked) {
+    background-color: #FF7700;
+    border-color: #FFE9D3;
+    box-shadow: 0px 0px 8px 0px rgba(255, 119, 0, 0.5);
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3.5L3.5 6.5L9 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.disclaimerCheck :global(.form-check-label) {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    color: #6F7378;
+    font-weight: 500;
+    line-height: 150%;
+    padding: 0;
+}
+
+.prchsSmmryFtr {
+    background-color: #F7F9FF;
+    padding: 16px;
+    border-top: 1px solid #CDD8F0;
+}
+
+.reviewStepFtr .prchsSmmryTop {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .prchsSmmryOuter {
+        background-color: #ffffff;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 24px 16px;
+        border: 1px solid #E6E8EA;
+        border-radius: 36px 36px 0 0;
+        box-shadow: 0 -12px 16px 0 rgba(169, 172, 177, 0.24);
+        z-index: 8;
+    }
+
+    /* Close button (Figma 919:18946 button-back) — only visible when expanded */
+    .prchsSmmryCloseBtn {
+        display: none;
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 8px;
+        background: #f4f5f6;
+        border: 1px solid #d1c6ff;
+        border-radius: 8px;
+        color: #1c1c1c;
+        cursor: pointer;
+        z-index: 9;
+    }
+
+    .prchsSmmryCloseBtn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .prchsSmmryCollapsed .prchsSmmryCloseBtn {
+        display: inline-flex;
+    }
+
+    .prchsSmmryPrdct {
+        display: none;
+    }
+
+    /* Product header (Figma 919:18748) — product name (left) + 56×56 icon (right) */
+    .prchsSmmryCollapsed .prchsSmmryPrdct {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 8px;
+        margin-bottom: 12px;
+    }
+
+    .prchsSmmryCollapsed .prchsSmmryPrdct i {
+        width: 56px;
+        min-width: 56px;
+        height: 56px;
+    }
+
+    .prchsSmmryCollapsed .prchsSmmryPrdctName {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .prchsSmmryCol {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    /* When expanded — column layout (card border lives on inner wrapper) */
+    .prchsSmmryCollapsed .prchsSmmryCol {
+        flex-direction: column;
+        align-items: stretch;
+        background-color: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+        margin-bottom: 12px;
+    }
+
+    /* New wrapper around header + body — receives the card border + shadow */
+    .prchsSmmryCollapsed .prchsSmmryCardWrap {
+        background-color: #ffffff;
+        border: 1px solid #D1C6FF;
+        border-radius: 16px;
+        box-shadow: 0 2px 16px rgba(169, 172, 177, 0.24);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .prchsSmmryHdr {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        transition: all 0.3s ease-in-out 0s;
+        cursor: pointer;
+    }
+
+    /* Card header — purple-tinted bg with bottom divider */
+    .prchsSmmryCollapsed .prchsSmmryHdr {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 16px;
+        border-top: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid #D1C6FF !important;
+        border-radius: 0;
+        background: #F4F1FF;
+    }
+
+    /* Hide "Purchase Summary" h4 in collapsed (compact) state */
+    .prchsSmmryHdr h4 {
+        display: none;
+    }
+
+    /* Show "Total Cost" + amount per Figma 919:18627 */
+    .prchsSmmryHdr h4.mblShow {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 0;
+    }
+
+    .prchsSmmryHdr h4.mblShow .mblCostLabel {
+        font-family: 'Anek Latin', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        color: #1c1d1f;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .prchsSmmryHdr h4.mblShow .mblCostInfo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        color: #1869f4;
+    }
+
+    .prchsSmmryHdr h4.mblShow .mblCostInfo svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .prchsSmmryHdr h4.mblShow .mblCostValue {
+        font-family: 'Anek Latin', sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1;
+        color: #4100cf;
+    }
+
+    /* When expanded, swap back to "Purchase Summary" title */
+    .prchsSmmryCollapsed .prchsSmmryHdr h4 {
+        display: block;
+    }
+
+    .prchsSmmryCollapsed .prchsSmmryHdr h4.mblShow {
+        display: none;
+    }
+
+    /* Chevron removed on mobile — left side (total + info icon) is now the tap target */
+    .prchsSmmryHdr > i {
+        display: none !important;
+    }
+
+    .prchsSmmryBdy {
+        display: none;
+        padding: 12px 16px;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .prchsSmmryCollapsed .prchsSmmryBdy {
+        display: flex;
+    }
+
+    .disclaimer {
+        padding: 0;
+        margin-top: 8px;
+    }
+
+    .prchsSmmryFtr {
+        background-color: transparent;
+        padding: 0;
+        border: 0;
+        margin-top: 8px;
+    }
+
+    .reviewStepFtr .prchsSmmryTop {
+        display: block;
+    }
+
+    .prchsSmmryCollapsed .reviewStepFtr .prchsSmmryTop {
+        display: none;
+    }
+
+    .reviewStepFtr .prchsSmmryBtm {
+        display: none;
+    }
+
+    .prchsSmmryCollapsed .reviewStepFtr .prchsSmmryBtm {
+        display: block;
+    }
+}

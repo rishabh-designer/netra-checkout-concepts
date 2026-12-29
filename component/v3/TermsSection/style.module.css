@@ -1,0 +1,66 @@
+.infrmtnList {
+  position: sticky;
+  transition: all 0.3s ease 0s;
+}
+
+.stickyDown.infrmtnList {
+  top: 80px;
+}
+
+.stickyUp.infrmtnList {
+  top: 20px;
+}
+
+.infrmtnList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.infrmtnList ul li+li {
+  margin-top: 16px;
+}
+
+.infrmtnList ul li a {
+  background-color: var(--whiteBg);
+  font-size: 18px;
+  color: var(--grayLightText2);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 0;
+  padding: 12px 60px 12px 20px;
+  display: block;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  transition: all 0.3s ease 0s;
+}
+
+.infrmtnList ul li a:hover {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+}
+
+.infrmtnList ul li.active a,
+.infrmtnList ul li.active a:hover {
+  background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+  color: var(--secondaryBg);
+  border-color: var(--muteBorderNew3);
+}
+
+.infrmtnList ul li a i {
+  position: absolute;
+  right: 20px;
+}
+
+.infrmtnList ul li a i svg path {
+  stroke-opacity: 1;
+}
+
+@media (max-width: 1199px) {}
+
+@media (max-width: 991px) {}
+
+@media (max-width: 767px) {}

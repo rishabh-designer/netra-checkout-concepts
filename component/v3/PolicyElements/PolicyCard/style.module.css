@@ -1,0 +1,1017 @@
+.allPolicyBlock {
+    background-color: var(--muteExtraLightBg);
+    padding: 80px 36px 0 36px;
+}
+
+.allPolicyContainer {
+    padding-bottom: 80px;
+}
+
+.policyFiltersOuter {
+    position: relative;
+}
+
+.policyFiltersOuter::before,
+.policyFiltersOuter::after {
+    background: linear-gradient(90deg, rgba(247, 249, 255, 0) 0%, rgba(247, 249, 255, 1) 100%);
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 45px;
+    top: 0;
+    pointer-events: none;
+    display: none;
+    z-index: 3;
+}
+
+.policyFiltersOuter::before {
+    left: 0;
+    transform: rotate(180deg);
+}
+
+.policyFiltersOuter::after {
+    right: 0;
+}
+
+.policyFilters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.policyFilterDrop {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.policyCard {
+    background-color: var(--whiteBg);
+    border: 1px solid var(--muteBorder);
+    border-radius: 14px;
+    box-shadow: 0 0 28px 0 var(--lightDarkBg);
+    overflow: hidden;
+}
+
+.policyCard.selected {
+    border-color: var(--secondaryBorder);
+}
+
+.policyUnvlbText {
+    background-color: var(--redLightBg);
+    padding: 8px 16px;
+    border-radius: 14px 14px 0 0;
+}
+
+.policyUnvlbText p {
+    font-size: 14px;
+    color: var(--redText);
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+}
+
+.policyHdr {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--grayExtraLightBorder);
+}
+
+.policyProduct {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.policyProduct h4 {
+    font-size: 18px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyInsurerTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.policyLogoImg {
+    width: auto;
+    height: 40px;
+    max-width: 100%;
+    max-height: fit-content;
+}
+
+.policyInstant {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.policyInstant span {
+    font-size: 15px;
+    color: var(--greenText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    text-transform: uppercase;
+}
+
+.policyInstant i {
+    color: var(--greenText);
+}
+
+.policyInstant i svg {
+    width: 18px;
+    height: 18px;
+}
+
+.policyBody {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+}
+
+.policyMobileCard .policyBody {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+}
+
+.policyBadges {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.policyMobileCard .policyBadges {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.policyBadges span {
+    font-size: 14px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    padding: 5px 10px;
+    border: 1px solid var(--grayLightBorder);
+    border-radius: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.policyBadges span i {
+    color: var(--primaryText);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.policyBadges span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyList {
+    margin-top: 10px;
+}
+
+.policyMobileCard .policyList {
+    margin-top: 0;
+}
+
+.policyList h4 {
+    font-size: 18px;
+    color: var(--blackText);
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.policyList ul li {
+    font-size: 15px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.policyList ul li+li {
+    margin-top: 4px;
+}
+
+.policyList li i {
+    color: var(--greenText);
+}
+
+.policyList li i svg {
+    width: 16px;
+    height: 16px;
+}
+
+.policyRightInfo {
+    text-align: right;
+}
+
+.policyMobileCard .policyRightInfo {
+    text-align: left;
+    width: 100%;
+}
+
+.policyExclusive span {
+    background-color: var(--muteExtraLightBg);
+    font-size: 12px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 12px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 32px;
+}
+
+.policyExclusive span i {
+    color: var(--secondaryText);
+    margin-top: -3px;
+}
+
+.policyExclusive span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyPrice {
+    color: var(--primaryText);
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 11px 0;
+}
+
+.policyMobileCard .policyPrice {
+    margin-bottom: 0;
+}
+
+.policyNoPrice {
+    color: var(--grayLightText);
+}
+
+.policyPrice span {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+}
+
+.policyPrice small {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.policyFtr {
+    background-color: var(--extraLightBg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+}
+
+.policyFeaBtn span {
+    font-size: 14px;
+    color: var(--secondaryLightText);
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.policyCompareCheck {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: auto;
+    padding-left: 0 !important;
+    margin: 0;
+}
+
+.policyCompareCheck input {
+    background-color: transparent;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--secondaryLightBorder);
+    border-radius: 2px !important;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.policyCompareCheck input:checked {
+    background-color: var(--secondaryLightBg);
+    border-color: var(--secondaryLightBorder);
+}
+
+.policyCompareCheck label {
+    font-size: 14px;
+    color: var(--secondaryLightText);
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.policyCompareCheck label::before {
+    content: "Add to Compare";
+}
+
+.policyCompareCheck input:checked~label::before {
+    content: "Remove Compare";
+}
+
+.noText .policyCompareCheck label::before {
+    display: none;
+}
+
+
+.policyCompareBtn p {
+    font-size: 14px;
+    color: var(--grayExtraLightText);
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+
+.policyFtrPrice {
+    color: var(--secondaryText);
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.policyFtrPrice span {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 26px;
+}
+
+.policyFtrPrice small {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+
+.policyOffcanvasDiv {
+    width: 100%;
+    border: 0;
+}
+
+.policyOffcanvasBodyDiv {
+    display: flex;
+    flex-grow: inherit;
+    padding: 0;
+    overflow: visible;
+    height: 100%;
+}
+
+.policyOffcanvasSidebar {
+    background-color: var(--secondaryBg);
+    width: 526px;
+    min-width: 526px;
+    max-width: 100%;
+    padding: 0 36px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    height: 100%;
+    overflow: auto;
+}
+
+.policyOffcanvasSidebarTop {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.policyOffcanvasLogo {
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--lightBorder);
+    border-radius: 0 0 24px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.policyOffcanvasLogo i img {
+    width: auto;
+    height: 70px;
+}
+
+.policyOffcanvasInfo div+div {
+    margin-top: 12px;
+}
+
+.policyOffcanvasInfo p {
+    font-size: 18px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasInfo h5 {
+    font-size: 20px;
+    color: var(--primaryText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasList {
+    padding: 32px 0;
+    border-top: 1px solid var(--secondaryDarkBorder);
+    border-bottom: 1px solid var(--secondaryDarkBorder);
+}
+
+.policyOffcanvasList h4 {
+    font-size: 18px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.policyOffcanvasList ul li {
+    font-size: 16px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.policyOffcanvasList ul li+li {
+    margin-top: 12px;
+}
+
+.policyOffcanvasList li i {
+    color: var(--primaryText);
+}
+
+.policyOffcanvasList li i svg {
+    width: 16px;
+    height: 16px;
+}
+
+.policyOffcanvasBadges>span {
+    font-size: 16px;
+    color: var(--muteDarkText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.policyOffcanvasBadges>span+span {
+    margin-top: 24px;
+}
+
+.policyOffcanvasBadges span span,
+.policyOffcanvasBadges span i {
+    color: var(--primaryText);
+}
+
+.policyOffcanvasBadges span i {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.policyOffcanvasBadges span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyOffcanvasDownload {
+    margin-top: 24px;
+}
+
+.policyOffcanvasExclusive span {
+    font-size: 14px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid var(--secondaryDarkBorder);
+    border-radius: 32px;
+}
+
+.policyOffcanvasExclusive span i {
+    color: var(--whiteText);
+    margin-top: -3px;
+}
+
+.policyOffcanvasExclusive span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyOffcanvasBody {
+    position: relative;
+    background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+    padding: 60px 24px 36px 40px;
+    width: 100%;
+    height: 100%;
+}
+
+.policyOffcanvasClose {
+    position: absolute;
+    top: 30px;
+    right: 24px;
+    cursor: pointer;
+}
+
+.policyOffcanvasClose svg {
+    width: 20px;
+    height: 20px;
+}
+
+.policyOffcanvasTabs {
+    height: calc(100% - 86px);
+}
+
+.policyOffcanvasTabs>div {
+    height: calc(100% - 130px);
+    overflow: auto;
+}
+
+.policyOffcanvasFeaList ol li {
+    position: relative;
+    list-style: none;
+    display: flex;
+    gap: 8px;
+}
+
+.policyOffcanvasFeaList ol li+li {
+    margin-top: 24px;
+}
+
+.policyOffcanvasFeaList ol li li {
+    padding-left: 24px;
+    margin-top: 16px;
+}
+
+.policyOffcanvasFeaList ol li li:before {
+    background-image: url("https://images.bimakavach.com/v3/icons/checkBlueIcon.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    position: absolute;
+    content: "";
+    width: 16px;
+    height: 16px;
+    left: 0;
+    top: 2px;
+}
+
+.policyOffcanvasFeaList ol li i {
+    color: var(--secondaryText);
+}
+
+.policyOffcanvasFeaList ol li i svg {
+    width: 16px;
+    height: 16px;
+}
+
+.policyOffcanvasFeaList ol li h4 {
+    font-size: 18px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasFeaList ol li>p {
+    font-size: 16px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    margin: 0;
+}
+
+.policyOffcanvasFeaList ol li div h5 {
+    font-size: 18px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 26px;
+    margin: 0 0 6px 0;
+}
+
+.policyOffcanvasFeaList ol li div p {
+    font-size: 16px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    margin: 0;
+}
+
+.policyOffcanvasBodyBtm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 2px solid var(--muteBorder);
+}
+
+.policyOffcanvasInstant {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.policyOffcanvasInstant span {
+    font-size: 16px;
+    color: var(--greenText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.policyOffcanvasInstant i {
+    color: var(--greenText);
+}
+
+.policyOffcanvasInstant i svg {
+    width: 16px;
+    height: 16px;
+}
+
+.policyOffcanvasPrice {
+    color: var(--secondaryText);
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.policyOffcanvasNoPrice {
+    color: var(--grayLightText);
+}
+
+.policyOffcanvasPrice span {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+}
+
+.policyOffcanvasPrice small {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+@media (min-width:1200px) {}
+
+@media (max-width:1699px) {
+    .policyOffcanvasSidebarTop {
+        gap: 24px;
+    }
+
+    .policyOffcanvasLogo {
+        padding: 16px 20px;
+    }
+
+    .policyOffcanvasLogo i img {
+        height: 55px;
+    }
+
+    .policyOffcanvasList {
+        padding: 24px 0;
+    }
+
+    .policyOffcanvasBadges>span+span {
+        margin-top: 16px;
+    }
+
+    .policyOffcanvasDownload {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width:1399px) {}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .allPolicyBlock {
+        padding: 60px 0 0 0;
+    }
+
+    .allPolicyContainer {
+        padding-bottom: 60px;
+    }
+
+    .policyBadges {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .policyPrice span {
+        font-size: 30px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .allPolicyBlock {
+        padding: 50px 0 0 0;
+    }
+
+    .allPolicyContainer {
+        padding-bottom: 50px;
+    }
+
+    .policyFilters {
+        justify-content: center;
+    }
+
+    .policyBadges {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .policyOffcanvasBodyDiv {
+        position: relative;
+        display: block;
+        overflow: auto;
+    }
+
+    .policyOffcanvasSidebar {
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        padding: 60px 40px 40px 40px;
+        gap: 32px;
+        height: auto;
+    }
+
+    .policyOffcanvasLogo {
+        border-radius: 12px;
+    }
+
+    .policyOffcanvasBody {
+        position: static;
+        padding: 40px;
+        height: auto;
+    }
+
+    .policyOffcanvasClose {
+        top: 24px;
+        right: 24px;
+        color: var(--whiteText);
+    }
+
+    .policyOffcanvasBodyBtm {
+        margin-top: 24px;
+    }
+}
+
+@media (max-width:767px) {
+    .allPolicyBlock {
+        padding: 40px 0 0 0;
+    }
+
+    .allPolicyContainer {
+        padding-bottom: 40px;
+    }
+
+    .policyFiltersOuter {
+        margin: 0 -16px;
+    }
+
+    .policyFiltersOuter::before,
+    .policyFiltersOuter::after {
+        display: none;
+    }
+
+    .policyFilters {
+        display: grid;
+        justify-content: center;
+        gap: 12px;
+        /* overflow-x: auto;
+        white-space: nowrap; */
+        padding: 0 16px;
+    }
+
+    .policyFilters::-webkit-scrollbar {
+        height: 0;
+    }
+
+    .policyFilters>div {
+        order: 2;
+    }
+
+    .policyFilters>div:last-child {
+        order: 1;
+    }
+
+    .policyFilterDrop>div:first-child input,
+    .policyFilterDrop>div:nth-child(2) input {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .policyHdr {
+        padding: 10px 16px;
+    }
+
+    .policyInstant span {
+        font-size: 13px;
+        white-space: nowrap;
+        line-height: 20px;
+    }
+
+    .policyInstant i svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .policyBody {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .policyBadges {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .policyPrice span {
+        font-size: 26px;
+    }
+
+    .policyRightInfo {
+        text-align: left;
+        width: 100%;
+    }
+
+    .policyActionBtn button {
+        width: 100% !important;
+    }
+
+    .policyFtr {
+        padding: 16px 20px;
+    }
+
+    .policyReviewFtr {
+        justify-content: center;
+    }
+
+    .policyReviewFtrPrice {
+        display: none;
+    }
+
+    .policyCompareCheck {
+        gap: 8px;
+    }
+
+    .policyBadges span {
+        font-size: 13px;
+        line-height: 14px;
+        padding: 10px;
+    }
+
+    .policyFeaBtn span {
+        font-size: 13px;
+    }
+
+    .policyCompareCheck label {
+        font-size: 13px;
+    }
+
+    .policyOffcanvasBodyDiv {
+        position: relative;
+        display: block;
+        overflow: auto;
+    }
+
+    .policyOffcanvasSidebar {
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        padding: 60px 20px 40px 20px;
+        gap: 24px;
+        height: auto;
+    }
+
+    .policyOffcanvasLogo {
+        border-radius: 12px;
+    }
+
+    .policyOffcanvasBody {
+        position: static;
+        padding: 20px;
+        height: auto;
+    }
+
+    .policyOffcanvasClose {
+        top: 16px;
+        right: 16px;
+        color: var(--whiteText);
+    }
+
+    .policyOffcanvasClose svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .policyOffcanvasFeaList ol li h4 {
+        font-size: 16px;
+    }
+
+    .policyOffcanvasFeaList ol li>p {
+        font-size: 15px;
+    }
+
+    .policyOffcanvasFeaList ol li div h5 {
+        font-size: 16px;
+    }
+
+    .policyOffcanvasFeaList ol li div p {
+        font-size: 15px;
+    }
+
+    .policyOffcanvasBodyBtm {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    /* .policyOffcanvasBodyBtmLeft {
+        display: flex;
+    } */
+
+    .policyOffcanvasPrice span {
+        font-size: 24px;
+        line-height: 36px;
+    }
+
+    .policyOffcanvasBtn button {
+        width: 100% !important;
+        margin-top: 16px;
+    }
+}

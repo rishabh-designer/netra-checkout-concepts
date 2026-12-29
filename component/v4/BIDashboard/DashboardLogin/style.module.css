@@ -1,0 +1,269 @@
+.authBlock {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* ── Violet ambient across the whole container (matches v4 product/claim pages) ── */
+.authBg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Violet glow at top, centred across the container — rgba(65,0,207,0.3) blur 100px */
+.authGlow {
+    position: absolute;
+    top: -150px;
+    left: 0;
+    right: 0;
+    height: 400px;
+    background: rgba(65, 0, 207, 0.3);
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.authNoise {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/v3/noise-texture.png');
+    background-repeat: repeat;
+    background-size: 1440px 1440px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ── Left media panel (rebuilt from Figma container-media) ──
+   46.5% of the frame, 12px padding around a 28px rounded card holding
+   the login image with a bottom orange fade */
+.authLeft {
+    position: relative;
+    flex: 0 0 46.5%;
+    max-width: 46.5%;
+    height: 100%;
+    padding: 12px;
+    z-index: 1;
+}
+
+.authMedia {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #F4F1FF;
+}
+
+.authMediaBase {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.authMediaFade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 25%;
+    background: linear-gradient(180deg, rgba(255, 119, 0, 0) 0%, rgba(255, 119, 0, 1) 100%);
+    pointer-events: none;
+}
+
+.authRight {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 80px 72px;
+}
+
+.authFormCol {
+    width: 473px;
+    max-width: 100%;
+}
+
+.authFormHdr {
+    text-align: center;
+}
+
+/* Violet brand logomark above the title (Figma: 52x48, gap 24 to title) */
+.authLogo {
+    display: inline-block;
+    margin-bottom: 24px;
+    line-height: 0;
+}
+
+.authLogo img {
+  width: 252px;
+  object-fit: contain;
+  object-position: left;
+}
+
+/* Lines + centred orange ornament between header and form (Figma: width 440, gap 16) */
+.authDivider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 440px;
+    max-width: 100%;
+    margin: 32px auto 0;
+}
+
+.authDividerLine {
+    flex: 1;
+    height: 1px;
+}
+
+.authDividerLine:first-child {
+    background: linear-gradient(90deg, rgba(210, 213, 216, 0) 0%, rgba(210, 213, 216, 1) 100%);
+}
+
+.authDividerLine:last-child {
+    background: linear-gradient(90deg, rgba(210, 213, 216, 1) 0%, rgba(210, 213, 216, 0) 100%);
+}
+
+.authDividerDot {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 8px;
+}
+
+/* Match login modal title/subtitle typography */
+.authFormHdr h4 {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    color: #1c1d1f;
+}
+
+.authFormHdr p {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #a9acb1;
+    margin-top: 12px !important;
+}
+
+.authFormHdr a {
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+.authFormHdr a svg {
+    width: 336px;
+    height: 38px;
+}
+
+.authFormBdy {
+    margin-top: 32px;
+}
+
+.authFormFtr {
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid var(--greyBg);
+    text-align: center;
+}
+
+.authFormFtr p {
+    line-height: 170%;
+}
+
+.authFtrLink {
+    color: #6F7378;
+    text-decoration: underline;
+}
+
+.authFtrLink:hover {
+    color: #6F7378;
+}
+
+@media (max-width: 1699px) {
+    .authRight {
+        padding: 72px 60px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .authRight {
+        padding: 60px 48px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .authRight {
+        padding: 60px 32px;
+    }
+}
+
+@media (max-width: 991px) {
+    .authBlock {
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 142px;
+    }
+
+    .authLeft {
+        display: none;
+    }
+
+    .authRight {
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .authFormBdy button {
+        position: fixed;
+        left: 24px;
+        right: 24px;
+        bottom: 68px;
+        width: calc(100% - 48px) !important;
+        z-index: 9;
+    }
+
+    .authFormFtr {
+        background-color: var(--whiteBg);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 88px 24px 24px 24px;
+        border: 0;
+        border-radius: 32px 32px 0 0;
+        box-shadow: 0 -4px 24px 0 #A9ACB152;
+        z-index: 2;
+    }
+
+    .authFormFtr p {
+        height: auto;
+        padding-top: 12px;
+        margin-top: 12px;
+        border-top: 1px solid var(--greyBg);
+    }
+}
+
+@media (max-width: 767px) {
+    .authRight {
+        padding: 32px 20px;
+    }
+
+    .authFormBdy {
+        margin-top: 20px;
+    }
+}

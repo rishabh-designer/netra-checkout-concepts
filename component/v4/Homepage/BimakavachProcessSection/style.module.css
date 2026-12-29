@@ -1,0 +1,612 @@
+/* ===== Section shell ===== */
+.sectionOuter {
+  position: relative;
+  background: transparent;
+  /* Single scale unit that drives every pixel value in this section.
+     16px at >=1440vw, ~11.03px at 992vw, linear between. Children below
+     express paddings/gaps/heights as calc(var(--scale-unit) * N), so the
+     whole layout shrinks proportionally with viewport — keeping content
+     aligned with the viewBox-% SVG path across the 992-1440 range. */
+  --scale-unit: clamp(11.025px, 1.111vw, 16px);
+  padding: calc(var(--scale-unit) * 5) 0 calc(var(--scale-unit) * 6.25);
+  overflow: hidden;
+}
+
+/* ===== Scroll-driven zig-zag motion path (desktop only) ===== */
+.pathOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Sits behind all story content. */
+  z-index: 0;
+}
+
+/* Force every direct piece of section content above the animation layer
+   AND defeat the .fade-in opacity:0 in case the global observer missed them. */
+.sectionOuter > .sectionHeader,
+.sectionOuter > .storyRow,
+.sectionOuter > .rowDivider {
+  position: relative;
+  z-index: 2;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.pathGuide {
+  stroke: #ffb875;
+  stroke-width: 1;
+  fill: none;
+  /* Keep stroke at exactly 1px regardless of SVG viewBox stretching */
+  vector-effect: non-scaling-stroke;
+}
+
+/* ===== Debug overlays — only render when PATH_DEBUG = true in index.js ===== */
+.debugGrid line {
+  stroke: rgba(65, 0, 207, 0.1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.debugCenter {
+  stroke: rgba(65, 0, 207, 0.3) !important;
+  stroke-width: 1 !important;
+  stroke-dasharray: 4 3;
+}
+
+.debugAnchor {
+  fill: #ff7700;
+  stroke: #ffffff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.debugLabel {
+  fill: #ff7700;
+  font-family: monospace;
+  font-size: 2.2px;
+  font-weight: 700;
+}
+
+/* Floating dev-only toggle button (bottom-right of viewport) */
+.debugToggle {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9999;
+  padding: 8px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: rgba(65, 0, 207, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(65, 0, 207, 0.4);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.debugToggle:hover {
+  background: rgba(65, 0, 207, 1);
+  transform: translateY(-1px);
+}
+
+.debugToggle:active {
+  transform: translateY(0);
+}
+
+.debugToggle[aria-pressed="true"] {
+  background: #ff7700;
+  box-shadow: 0 6px 18px rgba(255, 119, 0, 0.4);
+}
+
+/* kolam line 1 */
+.kolamLine1 {
+  position: absolute;
+  top: 70%;
+  left: 70%;
+  width: 100%;
+  height: auto;
+  z-index: -1;
+}
+
+.kolamLine2 {
+  position: absolute;
+  width: 30vw;
+  height: auto;
+  top: 25%;
+  left: 28%;
+  z-index: -1;
+}
+
+.kolamLine3 {
+  position: absolute;
+  width: 16vw;
+  height: auto;
+  top: 53%;
+  left: 9vw;
+  z-index: -1;
+}
+
+.kolamLine4 {
+  position: absolute;
+  width: 18vw;
+  height: auto;
+  bottom: -17vw;
+  left: 70%;
+  z-index: -1;
+}
+
+@media (min-width: 1550px) {
+  .kolamLine4 {
+    bottom: -16.5vw;
+    left: 65%;
+  }
+}
+@media (min-width: 1450px) {
+  .kolamLine4 {
+    bottom: -22.5vw;
+    left: 65%;
+  }
+}
+
+@media (min-width: 1500px) {
+  .kolamLine4 {
+    bottom: -19.5vw;
+    left: 65%;
+  }
+}
+
+@media (1430px <= width <= 1500px) {
+  .kolamLine4 {
+    bottom: -22.5vw;
+    left: 70%;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1430px) {
+    .kolamLine4 {
+        bottom: -24.5vw;
+        left: 70%;
+    }
+}
+
+.storyRowContainer {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 991px) {
+  .kolamLine1,
+  .kolamLine2,
+  .kolamLine3,
+  .kolamLine4 {
+    display: none;
+  }
+
+  .debugToggle {
+    display: none;
+  }
+}
+
+.debugControl {
+  fill: #ffffff;
+  stroke: #ff7700;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.debugHandle {
+  stroke: rgba(255, 119, 0, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Placeholder pill — swap visual once path alignment looks right.
+   Outer box stays at a fixed 56px so GSAP's align/centering math (cached at
+   init) keeps the pill pinned to the path. The visual orange dash is on the
+   ::before child, which scales responsively without disturbing the box. */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  pointer-events: none;
+  /* Animation rides behind content — pill peeks through gaps between cards/text */
+  z-index: 0;
+  /* Center the visual child inside the fixed box */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill::before {
+  content: "";
+  display: block;
+  /* 56px at full scale, shrinks via the shared section unit */
+  width: calc(var(--scale-unit) * 3.5);
+  height: 100%;
+  border-radius: 1000px;
+  background: #ff7700;
+  box-shadow: 0 0 2px 0 rgba(255, 119, 0, 1);
+}
+
+@media (max-width: 991px) {
+  .pathOverlay,
+  .pill {
+    display: none;
+  }
+}
+
+/* ===== Header ===== */
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 10vw;
+  overflow: visible;
+  width: 100%;
+}
+
+.sectionHeaderText {
+  flex-shrink: 0;
+  text-align: left;
+  padding-left: 60px;
+}
+
+.sectionHeaderSvg {
+  flex-shrink: 0;
+  margin-left: 0;
+  margin-bottom: 0;
+  display: block;
+}
+
+.sectionHeading {
+  color: var(--blackText1);
+  font-size: clamp(20px, 4vw, 64px);
+  margin: 0 0 16px 0;
+  position: relative;
+}
+
+.headingItalic {
+  color: #ff7700;
+}
+
+.sectionSubtitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #9082b3;
+  margin: 0;
+}
+
+/* ===== Kozam decorative mandala ===== */
+.kozam {
+  position: absolute;
+  width: 754px;
+  height: 754px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.kozamLeft {
+  left: -377px;
+}
+.kozamRight {
+  right: -377px;
+}
+
+/* ===== Story row — spacer col keeps card & text at full 1fr ===== */
+/* Row 2 (gap): 5% spacer | card 1fr | text 1fr */
+.storyRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 5fr 5fr 2fr;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Rows 1 & 3: 15% spacer | card 1fr | text 1fr */
+.storyRowIndent {
+  grid-template-columns: 2fr 5fr 5fr;
+}
+
+@media (min-width: 991px) {
+  .storyRow {
+    height: 30vw;
+    margin: 15vw 0 0;
+    gap: 2vw;
+    padding: 0 0 0 16px;
+  }
+
+  .storyRowIndent {
+    margin: 12vw 0 0;
+  }
+}
+
+/* ===== Card image wrapper ===== */
+.storyCardWrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.storyCardImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: filter 0.4s ease;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 140, 30, 0.7);
+}
+
+.storyCardImgGlow {
+  filter: drop-shadow(0 0 10px rgba(255, 140, 30, 0.7))
+    drop-shadow(0 0 20px rgba(255, 110, 0, 0.45));
+}
+
+/* ===== Story text ===== */
+.storyText {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--scale-unit) * 1.25);
+  padding: 0 16px 0 0;
+}
+
+.storyText button {
+  margin-top: 40px;
+}
+
+.storyHeading {
+  color: var(--blackText1);
+  margin: 0;
+}
+
+.storyItalic {
+  color: #ff7700;
+}
+
+.storyBody {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--blackText1);
+  margin: 0;
+  max-width: 450px;
+}
+
+.storySubLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #7e838b;
+  margin: 0;
+}
+
+/* ===== Row divider ===== */
+.rowDivider {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Right-side bracket: anchored to top-right of the divider */
+.curveRight {
+  position: absolute;
+  top: -226px; /* half the SVG height (452/2) so it straddles the row gap */
+  right: -24px;
+  width: 340px;
+  height: auto;
+  display: block;
+}
+
+/* Left-side bracket: anchored to top-left */
+.curveLeft {
+  position: absolute;
+  top: -190px; /* half of 380px display height */
+  left: -24px;
+  width: 220px;
+  height: auto;
+  display: block;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991px) {
+  .curveRight,
+  .curveLeft {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .sectionHeaderSvg {
+    width: 400px;
+    height: auto;
+  }
+}
+
+@media (max-width: 991px) {
+  .sectionHeaderSvg {
+    display: none;
+  }
+
+  .sectionHeaderText {
+    padding-left: 16px;
+  }
+
+  .sectionOuter {
+    padding: 60px 0 80px;
+  }
+
+  .storyRow,
+  .storyRowIndent {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 16px;
+  }
+
+  .storyRow > [aria-hidden="true"] {
+    display: none;
+  }
+
+  .storyText {
+    gap: 16px;
+  }
+
+  .storyBody {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionOuter {
+    padding: 40px 0 60px;
+  }
+
+  /* Heading centered per Figma 744:85689 — 38px Instrument Serif */
+  .sectionHeader {
+    margin-bottom: 40px;
+    justify-content: center;
+  }
+
+  .sectionHeaderText {
+    padding-left: 0;
+    padding: 0 12px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .sectionHeading {
+    font-size: 38px !important;
+    line-height: 1;
+  }
+
+  /* Story rows — image stacked over centered text per Figma 744:86020 */
+  .storyRow,
+  .storyRowIndent {
+    padding: 24px 12px;
+    gap: 24px;
+  }
+
+  .storyText {
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .storyHeading {
+    font-size: 34px !important;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .storyBody {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.7;
+    text-align: center;
+  }
+}
+
+/* ── Google Calendar modal ── */
+.calendarOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: overlayIn 0.2s ease;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.calendarModal {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: auto;
+  width: 95%;
+  max-height: 90vh;
+  animation: modalIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(65, 0, 207, 0.15) transparent;
+}
+
+.calendarModal::-webkit-scrollbar {
+  width: 4px;
+}
+
+.calendarModal::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.calendarModal::-webkit-scrollbar-thumb {
+  background: rgba(65, 0, 207, 0.15);
+  border-radius: 4px;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.calendarClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e6e8ea;
+  background: #ffffff;
+  color: #1c1d1f;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.calendarClose:hover {
+  background: #f4f1ff;
+  color: #4100cf;
+  border-color: #d1c6ff;
+}

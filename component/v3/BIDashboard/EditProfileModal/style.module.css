@@ -1,0 +1,78 @@
+.edtPrflMdlOuter>div>div {
+  background-color: transparent;
+  border: 0;
+}
+
+.edtPrflMdlBody {
+  position: relative;
+  background-color: var(--whiteBg);
+  padding: 0;
+  border: 1px solid #0E2B7229;
+  box-shadow: 0 4px 20px 0 #0E2B723D;
+  border-radius: 32px;
+  /* display: flex;
+  overflow: hidden; */
+}
+
+.edtPrflMdlCloseBtn {
+  background-color: var(--muteExtraLightBg);
+  position: absolute;
+  color: var(--blackText1);
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 8px;
+  top: 16px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.edtPrflMdlBackBtn {
+  top: 16px;
+  left: 24px;
+}
+
+.edtPrflMdlCntnt {
+  padding: 56px 24px 24px 24px;
+}
+
+.edtPrflMdlHdr h3 {
+  line-height: 150%;
+  margin: 0;
+}
+
+.edtPrflMdlHdr p {
+  line-height: 150%;
+  margin: 8px 0 0 0;
+}
+
+.edtPrflMdlFrmOuter {
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .edtPrflMdlOuter>div {
+    max-width: 520px;
+  }
+}
+
+/* @media (min-width: 992px) {
+  .edtPrflMdlOuter>div {
+    max-width: 950px;
+  }
+} */
+
+/* @media (min-width: 1200px) {
+  .edtPrflMdlOuter>div {
+    max-width: 1110px;
+  }
+} */
+
+@media (max-width: 767px) {
+  .edtPrflMdlCntnt {
+    padding: 52px 20px 20px 20px;
+  }
+}

@@ -1,0 +1,547 @@
+/* ── Outer wrapper — full viewport width, fixed ── */
+.headerOuter {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;
+}
+
+/* ── Frosted glass pill ── */
+.headerPill {
+    pointer-events: all;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #dfe0e2;
+    border-radius: 24px;
+    padding: 10px 16px;
+    gap: 0;
+    transition: max-width 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+                border-radius 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+}
+
+.headerPill.expanded {
+    max-width: 100%;
+    border-radius: 20px;
+}
+
+@media (min-width: 1400px) {
+    .headerPill.expanded {
+        max-width: 1356px;
+    }
+}
+
+/* ── Logo link ── */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+/* ── Spacer ── */
+.spacer {
+    flex: 1;
+    min-width: 0;
+}
+
+.hdrFullBlock {
+    padding: 24px 36px;
+}
+
+.hdrNewBlock.hdrBlock {
+    background-color: var(--mute5);
+    padding: 0;
+    border-bottom: 0;
+}
+
+.logo a {
+    display: inline-block;
+}
+
+.logoNew {
+    border: 1px solid var(--brown);
+    border-top: 0;
+    border-radius: 0 0 40px 40px;
+    padding: 20px 24px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logoLink {
+    position: relative;
+    display: flex;
+    height: 41px;
+    width: 222px;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out 0s;
+}
+
+.grpHlthLogo,
+.grpAcdntLogo {
+    position: absolute;
+    top: 0;
+    transition: all 0.5s ease-in-out 0s;
+}
+
+.grpHlthLogo {
+    left: 12px;
+}
+
+.grpAcdntLogo {
+    left: 0;
+}
+
+.bimaLogo {
+    position: absolute;
+    left: 10px;
+    top: 41px;
+    transition: all 0.5s ease-in-out 0s;
+}
+
+.logoLink:hover .bimaLogo {
+    top: 10px;
+}
+
+.logoLink:hover .grpHlthLogo,
+.logoLink:hover .grpAcdntLogo {
+    top: 41px;
+}
+
+.hdrBtnDiv {
+    min-height: 42px;
+}
+
+.hdrBtnDiv button {
+    border-radius: 12px !important;
+}
+
+/*.hdrNewBlock .hdrBtnDiv {
+    border: 1px solid var(--brown);
+    border-top: 0;
+    border-radius: 0 0 40px 40px;
+}*/
+.hdrNewBlock .hdrBtnDiv>div {
+    flex: 1 0;
+    transition: all 0.3s ease 0s;
+}
+
+/*.hdrNewBlock .hdrBtnDiv > div + div {
+    border-left: 1px solid var(--brown);
+}
+.hdrNewBlock .hdrBtnDiv > div:first-child {
+    border-radius: 0 0 0 40px;
+}
+.hdrNewBlock .hdrBtnDiv > div:last-child {
+    border-radius: 0 0 40px 0;
+}*/
+.hdrNewBlock .hdrBtnDiv>div>div .hdrDrpdwnBtn,
+.hdrNewBlock .hdrBtnDiv>div>button,
+.hdrNewBlock .hdrBtnDiv>div>.hdrBtnLink {
+    border-left: 1px solid var(--brown);
+    border-bottom: 1px solid var(--brown);
+}
+
+.hdrNewBlock .hdrBtnDiv>div:first-child>div .hdrDrpdwnBtn,
+.hdrNewBlock .hdrBtnDiv>div:first-child>.hdrBtnLink {
+    border-radius: 0 0 0 40px;
+}
+
+.hdrNewBlock .hdrBtnDiv>div:last-child>.hdrBtnLink {
+    border-right: 1px solid var(--brown);
+    border-radius: 0 0 40px 0;
+}
+
+.hdrNewBlock .hdrBtnDiv>div>div .hdrDrpdwnBtn:hover,
+.hdrNewBlock .hdrBtnDiv>div>button:hover,
+.hdrNewBlock .hdrBtnDiv>div>.hdrBtnLink:hover {
+    background-color: var(--mute1);
+}
+
+.hdrNewBlock .hdrBtnDiv>div>div .hdrDrpdwnBtn:focus,
+.hdrNewBlock .hdrBtnDiv>div>button:focus,
+.hdrNewBlock .hdrBtnDiv>div>.hdrBtnLink:focus {
+    background-color: var(--vt-c-yellow);
+    border-radius: 0;
+}
+
+.hdrBtn a {
+    justify-content: center;
+}
+
+.mobileBtn {
+    background-color: var(--muteExtraLightBg);
+    color: var(--blackText);
+    border: 1px solid #D6DBEA;
+    border-radius: 12px;
+    padding: 0;
+    min-width: auto;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileBtn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btnSmall {
+    font-size: 15px;
+    line-height: 15px;
+    padding: 16px;
+    text-align: center;
+}
+
+.btnBig {
+    font-size: 16px;
+    line-height: 58px;
+    padding: 0 20px;
+}
+
+.hdrBtn button:focus {
+    box-shadow: none;
+}
+
+.hdrNewBlock .hdrDrpdwnBtn,
+.hdrNewBlock .hdrBtnLink {
+    font-size: 15px;
+    color: var(--darkText);
+    font-weight: 500;
+    line-height: 15px;
+    padding: 32.5px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border-radius: 0;
+}
+
+.hdrNewBlock .hdrBtnLink svg path {
+    fill: var(--darkText);
+}
+
+.hdrDrpdwn button::after {
+    display: none;
+}
+
+.hdrDrpdwn button i {
+    transition: all 0.3s ease 0s;
+}
+
+.hdrNewBlock .hdrDrpdwn button i svg {
+    position: relative;
+    top: -2px;
+}
+
+.hdrDrpdwn button:focus+button,
+.hdrDrpdwn button:focus {
+    box-shadow: none;
+}
+
+.hdrNewBlock .hdrDrpdwn button>svg path {
+    fill: var(--darkText);
+}
+
+.hdrNewBlock .hdrDrpdwn button i svg path {
+    stroke: var(--darkText);
+}
+
+.hdrNewBlock .hdrDrpdwn button i.whtsApp svg path {
+    stroke: inherit;
+    fill: var(--darkText);
+}
+
+.hdrDrpMenu {
+    padding: 0;
+    min-width: 100%;
+    border: 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hdrDrpMenu>a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vt-c-blue);
+    padding: 0.65rem 1rem;
+}
+
+.hdrNewBlock .hdrDrpMenu>a {
+    color: var(--darkText);
+}
+
+.hdrDrpMenu>a+a {
+    border-top: 1px solid var(--vt-c-grayLight);
+}
+
+.hdrDwnldDrpdwn .hdrDrpMenu>a {
+    font-size: 18px;
+}
+
+.hdrBtnDrpdwn {
+    padding: 0;
+}
+
+.hdrTalkDrpdwn .hdrDrpMenu {
+    padding: 16px;
+    right: 0 !important;
+    left: inherit !important;
+    min-width: 240px;
+    border-radius: 0;
+}
+
+.hdrNewBlock .hdrTalkDrpdwn .hdrDrpMenu {
+    min-width: 100%;
+    border-radius: 0 0 40px 40px;
+}
+
+.hdrDrpMenu p {
+    font-size: 16px;
+    color: var(--vt-c-blue);
+    line-height: 22px;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-bottom: 24px;
+}
+
+.hdrDrpMenu p:last-child {
+    margin: 0;
+}
+
+.hdrDrpMenu p a {
+    color: var(--vt-c-blue);
+}
+
+.hdrTalkDrpdwn ul li {
+    display: flex;
+    align-items: center;
+    gap: 1rem
+}
+
+.hdrTalkDrpdwn ul li+li {
+    margin-top: 16px;
+}
+
+.hdrTalkDrpdwn ul li i {
+    min-width: 18px
+}
+
+.hdrTalkDrpdwn ul li span {
+    font-size: 15px;
+    color: #4B5979;
+    display: block
+}
+
+.hdrNewBlock .hdrTalkDrpdwn ul li span {
+    color: var(--darkText);
+}
+
+.hdrTalkDrpdwn ul li a {
+    font-size: 16px;
+    color: var(--primaryDark)
+}
+
+
+
+.offcanvasBtn {
+    display: inline-block;
+}
+
+.offcanvasBtn .btnMenuBar {
+    padding: 0;
+    margin: 0;
+    display: inline-block;
+    width: 25px;
+    height: 18px;
+    transition: all 0.4s ease 0s;
+    background: transparent;
+    border: 0;
+}
+
+.offcanvasBtn .btnMenuBar:focus {
+    box-shadow: none;
+}
+
+.offcanvasBtn .btnMenuBar span {
+    background: var(--vt-c-blue);
+    width: 25px;
+    height: 2px;
+    display: block;
+    transition: all 0.4s ease 0s;
+}
+
+.offcanvasBtn .btnMenuBar span.bar2 {
+    width: 18px;
+    margin: 6px 0 6px 7px;
+}
+
+.offcanvasBtn .btnMenuBar:hover span.bar2 {
+    margin: 6px 7px 6px 0;
+}
+
+.offcanvas-backdrop {
+    background-color: var(--secondary);
+}
+
+.offcanvas-backdrop.show {
+    opacity: .85;
+}
+
+.offcanvasOuter {
+    width: 320px;
+    border-right: 0;
+}
+
+.offcanvasHeader {
+    padding: 20px;
+    border-bottom: 1px solid #e5e5e5;
+    display: block;
+    text-align: center;
+}
+
+.offcanvasHeader .btn-close {
+    background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230B0033'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+    opacity: 1;
+    width: 30px;
+    line-height: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-block;
+    border-radius: 40px;
+    background-size: 16px;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
+.offcanvasOuter .btn-close:focus {
+    box-shadow: none;
+}
+
+.offcanvasLogo img {
+    max-width: 100%;
+}
+
+.offcanvasBody {
+    padding: 30px;
+}
+
+@media (max-width:1699px) {
+    .hdrFullBlock {
+        padding: 16px 36px;
+    }
+
+    .btnBig {
+        line-height: 52px;
+    }
+
+    .logoNew {
+        padding: 16px 20px;
+    }
+
+    .hdrNewBlock .hdrDrpdwnBtn,
+    .hdrNewBlock .hdrBtnLink {
+        padding: 28.5px 16px;
+    }
+}
+
+@media (max-width:1399px) {
+    .logoNew {
+        border-radius: 0 0 32px 32px;
+        padding: 16px 20px;
+    }
+
+    .hdrNewBlock .hdrDrpdwnBtn,
+    .hdrNewBlock .hdrBtnLink {
+        padding: 28.5px 16px;
+    }
+
+    .hdrNewBlock .hdrBtnDiv>div:first-child>div .hdrDrpdwnBtn,
+    .hdrNewBlock .hdrBtnDiv>div:first-child>.hdrBtnLink {
+        border-radius: 0 0 0 32px;
+    }
+
+    .hdrNewBlock .hdrBtnDiv>div:last-child>.hdrBtnLink {
+        border-radius: 0 0 32px 0;
+    }
+}
+
+@media (max-width:767px) {
+    .hdrBlock {
+        padding: 9px 0;
+    }
+
+    .logoNew {
+        border-radius: 0 0 24px 24px;
+        padding: 9px;
+    }
+
+    .logoLink {
+        width: 152px;
+    }
+
+    .grpHlthLogo {
+        width: 130px;
+    }
+
+    .bimaLogo {
+        left: 12px;
+        width: 130px;
+    }
+
+    .logoLink:hover .bimaLogo {
+        top: 12px;
+    }
+
+    .btnSmall {
+        padding: 10px;
+    }
+
+    button.btnSmall {
+        padding: 10px;
+    }
+
+    .hdrNewBlock .hdrDrpdwnBtn,
+    .hdrNewBlock .hdrBtnLink {
+        padding: 20.5px 12px;
+        height: 59.8px;
+    }
+
+    .hdrNewBlock .hdrBtnDiv>div:first-child>div .hdrDrpdwnBtn,
+    .hdrNewBlock .hdrBtnDiv>div:first-child>.hdrBtnLink {
+        border-radius: 0 0 0 24px;
+    }
+
+    .hdrNewBlock .hdrBtnDiv>div:last-child>.hdrBtnLink {
+        border-radius: 0 0 24px 0;
+    }
+
+    .hdrTlkExprt>div>div:first-child {
+        margin: 0 !important;
+    }
+
+    .hdrTlkExprt>div>div:first-child img {
+        width: 40px !important;
+        height: 40px !important;
+        border-width: 2px;
+    }
+
+    .hdrTlkExprt>div:first-child>div:last-child {
+        display: none;
+    }
+}

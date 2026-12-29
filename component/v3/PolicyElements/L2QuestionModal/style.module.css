@@ -1,0 +1,134 @@
+/* ══════════════════════════════════════════════════
+   L2QuestionModal — matches L1 edit modal design
+   ══════════════════════════════════════════════════ */
+
+.l2ModalDialog {
+  max-width: 504px;
+}
+
+.l2ModalContent {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Scrollbar on .modal element */
+.l2Modal {
+  scrollbar-width: thin;
+  scrollbar-color: #d9c4ff transparent;
+}
+
+.l2Modal::-webkit-scrollbar {
+  width: 2px;
+}
+
+.l2Modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.l2Modal::-webkit-scrollbar-thumb {
+  background-color: #d9c4ff;
+  border-radius: 99px;
+}
+
+.l2Modal::-webkit-scrollbar-thumb:hover {
+  background-color: #b89eff;
+}
+
+/* ── Header ── */
+.l2ModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #FFD2A8;
+  background: linear-gradient(180deg, #FFF6ED 0%, #ffffff 100%);
+  border-radius: 32px 32px 0 0;
+}
+
+.l2ModalTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1c1c1c;
+  line-height: 150%;
+}
+
+.l2ModalClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid #FFD2A8;
+  border-radius: 8px;
+  color: #6f7378;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.l2ModalClose:hover {
+  background: #FFF6ED;
+  color: #1c1c1c;
+}
+
+.l2ModalBody {
+  padding: 0;
+}
+
+/* ── FormCard ── */
+.formCard {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 70vh;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: linear-gradient(180deg, #FFF6ED 0%, #FFFFFF 15%, #FFFFFF 80%, #FFF6ED 100%) !important;
+  border-color: #dde8ff !important;
+  box-shadow: 0 8px 40px 0 rgba(65, 0, 207, 0.1) !important;
+  border-radius: 0 0 32px 32px !important;
+}
+
+/* ── Form body (scrollable) ── */
+.formBody {
+  margin-top: 0 !important;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 24px 20px 16px;
+}
+
+/* ── CTA footer ── */
+.formBtns {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, #FFF6ED 0%, #FFFFFF 15%, #FFFFFF 80%, #FFF6ED 100%);
+  padding: 16px 0 20px;
+  border-top: 1px solid #FFD2A8;
+  z-index: 1;
+}
+
+.formBtns hr {
+  display: none;
+}
+
+.formBtns button,
+.formBtns a {
+  width: 100% !important;
+}
+
+@media (max-width: 767px) {
+  .l2ModalDialog {
+    max-width: 100%;
+    margin: auto 16px;
+  }
+
+  .formCard {
+    max-height: 85vh;
+  }
+}

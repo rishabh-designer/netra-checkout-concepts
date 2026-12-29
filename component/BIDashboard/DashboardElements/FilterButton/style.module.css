@@ -1,0 +1,47 @@
+.fltrBtn {
+    background: transparent;
+    border: 1px solid var(--vt-c-blue);
+    padding: 0 10px;
+    border-radius: 0;
+    font-size: 15px;
+    color: var(--vt-c-blue);
+    font-weight: 500;
+    cursor: pointer;
+    line-height: 42px;
+    border-radius: 6px;
+    height: 44px;
+    display: inline-block;
+}
+
+.fltrBtn span {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.fltrBtn span svg {
+    width: 18px;
+}
+
+@media (max-width:1699px) {
+    .fltrBtn {
+        font-size: 14px;
+        line-height: 42px;
+        border-radius: 6px;
+        height: 44px;
+    }
+}
+
+@media (max-width:991px) {
+    .fltrBtn {
+        margin-left: 10px !important;
+    }
+}
+
+@media (max-width:767px) {
+    .fltrBtn {
+        font-size: 13px;
+        padding: 0 10px;
+        margin-left: 0 !important;
+        margin-top: 10px;
+    }
+}

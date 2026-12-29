@@ -1,0 +1,425 @@
+/* ── Card ── */
+.pStatusCard {
+  position: relative;
+  border: 1px solid #e0e0e0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* SVG bg — positioned absolute to fill the card */
+.pStatusBgSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* SVG-backed states — visual chrome comes entirely from the SVG */
+.success,
+.failed {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.pending {
+  background: linear-gradient(0deg, #FFFFFF 72%, #FFF8E7 100%);
+  border-color: #FFB400;
+  box-shadow: 0px 0px 57px 0px rgba(255, 180, 0, 0.12), inset 0px 0px 22px 0px rgba(255, 180, 0, 0.2);
+}
+
+/* ── Row ── */
+.pStatusRow {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  padding: clamp(100px, 10vw, 120px) clamp(100px, 10vw, 150px);
+}
+
+/* ── Left section ── */
+.pStatusLeft {
+  width: 58%;
+  min-width: 58%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── Badge ── */
+.pStatusBadge {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pStatusBadge svg,
+.pStatusBadge img {
+  width: 120px;
+  height: 120px;
+}
+
+/* ── Greeting ── */
+.pStatusGreeting {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #575757;
+  margin: 0;
+}
+
+.pStatusOrderId {
+  color: #1458D2;
+}
+
+/* ── Policy grid ── */
+.pStatusGrid {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.pStatusGridItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pStatusGridLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #A9ACB1;
+  display: block;
+}
+
+.pStatusGridValue {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #1C1D1F;
+  margin: 0;
+}
+
+.failed .pStatusGridValue,
+.pending .pStatusGridValue {
+  color: #BEC2C6;
+}
+
+/* ── CTAs row ── */
+.pStatusCtasRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Vertical divider ── */
+.pStatusDivider {
+  width: 1px;
+  background: #DDE8FF;
+  margin: 0 20px;
+  flex-shrink: 0;
+}
+
+.success .pStatusDivider {
+  background: #A9EAA2;
+}
+
+.failed .pStatusDivider {
+  background: #FFABAB;
+}
+
+/* ── Right section ── */
+.pStatusRight {
+  flex: 1;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ── Product ── */
+.pStatusProduct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pStatusProduct i img {
+  width: auto;
+  height: 80px;
+}
+
+.pStatusProductLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #A9ACB1;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pStatusProductName {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 120%;
+  color: #4100CF;
+  margin: 0;
+}
+
+/* ── Payment ── */
+.pStatusPayment {
+  display: flex;
+  flex-direction: column;
+}
+
+.pStatusAmount {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.01em;
+  color: #A9ACB1;
+  margin: 0;
+}
+
+.success .pStatusAmount {
+  color: #007B00;
+}
+
+.failed .pStatusAmount {
+  color: #CF0000;
+}
+
+.pStatusDate {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #A9ACB1;
+  margin: 0;
+}
+
+.failed .pStatusDate {
+  color: #1C1D1F;
+}
+
+/* ── Horizontal rule ── */
+.pStatusHRule {
+  border: 0;
+  border-top: 1px solid #DDE8FF;
+  margin: 0;
+}
+
+.success .pStatusHRule {
+  border-color: #A9EAA2;
+}
+
+.failed .pStatusHRule {
+  border-color: #FFABAB;
+}
+
+/* ── Insurer ── */
+.pStatusInsurer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pStatusInsurerLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #A9ACB1;
+}
+
+.pStatusInsurerName {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 120%;
+  color: #6F7378;
+  margin: 0 0 8px 0;
+}
+
+.pStatusInsurer i img {
+  width: auto;
+  height: 40px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .pStatusLeft {
+    width: 54%;
+    min-width: 54%;
+  }
+
+  .pStatusRow {
+    padding: clamp(100px, 15vw, 120px) clamp(100px, 15vw, 200px);
+  }
+
+  .pStatusGrid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .pStatusRow {
+    flex-direction: column;
+  }
+
+  .pStatusLeft {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .pStatusDivider {
+    width: auto;
+    height: 1px;
+    margin: 20px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Success / Failed / Pending — SVG bg supplies the pill + glow on mobile */
+  .success,
+  .failed,
+  .pending {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  /* Flatten left/right so we can reorder children individually */
+  .pStatusRow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: clamp(60px, 12vw, 120px) clamp(60px, 12vw, 200px) clamp(100px, 12vw, 120px);
+    gap: 16px;
+  }
+
+  .pStatusLeft,
+  .pStatusRight {
+    display: contents;
+  }
+
+  .pStatusDivider {
+    display: none;
+  }
+
+  .pStatusHRule {
+    display: none;
+  }
+
+  /* Order: badge -> product -> payment -> insurer -> greeting -> grid -> CTAs */
+  .pStatusBadge {
+    order: 1;
+    align-self: center;
+    width: 80px;
+    height: 80px;
+  }
+
+  .pStatusBadge svg,
+  .pStatusBadge img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .pStatusProduct {
+    order: 2;
+  }
+
+  .pStatusPayment {
+    order: 3;
+  }
+
+  .pStatusInsurer {
+    order: 4;
+  }
+
+  .pStatusGreeting {
+    order: 5;
+  }
+
+  .pStatusGrid {
+    order: 6;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .pStatusGridItem {
+    width: 100%;
+  }
+
+}
+
+/* ── Mobile sticky footer ── */
+.mobileStickyFooter {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-top: 1px solid #dfe0e2;
+  border-radius: 36px 36px 0px 0px;
+  box-shadow: 0px 2px 16px 0px rgba(169, 172, 177, 0.24);
+  padding: 24px 16px;
+  display: flex;
+  gap: 12px;
+}
+
+.mobileStickyBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #4100cf;
+  color: #ffffff;
+  border: 1.5px solid #4100cf;
+  border-radius: 16px;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mobileStickyBtn:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.mobileStickyBtn svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.mobileStickyBtn svg path,
+.mobileStickyBtn svg rect {
+  fill: #ffffff;
+  stroke: #ffffff;
+}

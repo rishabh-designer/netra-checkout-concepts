@@ -1,0 +1,97 @@
+.successPanel {
+  display: grid;
+  gap: 20px;
+}
+
+.successBadge {
+  background: linear-gradient(90deg, #f3fff7 0%, #ffffff 100%);
+  color: #0f5132;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #b7ebc6;
+  border-radius: 999px;
+}
+
+.successBadge i {
+  background: #d1fae5;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.successHero {
+  background: linear-gradient(135deg, #f8fff9 0%, #f4f8ff 100%);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #dceee0;
+  border-radius: 24px;
+}
+
+.successIconWrap {
+  position: relative;
+  width: 84px;
+  min-width: 84px;
+  height: 84px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successIconRing {
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.14) 0%, rgba(34, 197, 94, 0.04) 70%, rgba(34, 197, 94, 0) 100%);
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.successIconCore {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #ffffff;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  box-shadow: 0 14px 28px rgba(5, 150, 105, 0.22);
+  position: relative;
+  z-index: 1;
+}
+
+.successCopy {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+
+.successFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 767px) {
+  .successHero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .successIconWrap {
+    margin: 0 auto;
+  }
+
+  .successFooter {
+    justify-content: stretch;
+  }
+
+  .successFooter button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,112 @@
+.supportBlock {
+  position: relative;
+}
+
+.supportContainer {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+.supportRow {
+  display: flex;
+  gap: 24px;
+}
+
+.supportRow+.supportRow {
+  margin-top: 24px;
+}
+
+.supportCol {
+  width: calc(50% - 12px);
+  min-width: calc(50% - 12px);
+}
+
+.supportRow:first-child .supportCol:first-child {
+  width: 480px;
+  min-width: 480px;
+}
+
+.supportRow:first-child .supportCol:last-child {
+  width: calc(100% - 480px);
+}
+
+.supportActionList {
+  display: grid;
+  gap: 12px;
+}
+
+.supportActionCard {
+  background: var(--whiteBg);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.supportActionCard:hover {
+  background: var(--muteExtraLightBg);
+  border-color: var(--muteBorderNew3);
+}
+
+.supportActionIcon {
+  color: var(--blackText1);
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.supportActionContent {
+  display: grid;
+  gap: 0;
+}
+
+.supportActionSubtitle {
+  color: var(--blackText1);
+  transition: all 0.3s ease 0s;
+}
+
+.supportActionCard:hover .supportActionSubtitle {
+  color: var(--secondaryBg);
+}
+
+.supportActionArrow {
+  color: var(--Blue);
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .supportRow {
+    flex-direction: column;
+  }
+
+  .supportCol {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .supportRow:first-child .supportCol:first-child {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .supportRow:first-child .supportCol:last-child {
+    width: 100%;
+  }
+}

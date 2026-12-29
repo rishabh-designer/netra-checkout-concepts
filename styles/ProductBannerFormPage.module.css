@@ -1,0 +1,18 @@
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 16px;
+  background: transparent;
+}
+
+.form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 8px;
+  }
+}

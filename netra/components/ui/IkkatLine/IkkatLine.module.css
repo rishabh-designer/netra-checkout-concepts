@@ -1,0 +1,15 @@
+/* A colour-filled bar masked by a repeating tile of the two ikkat diamond patterns. */
+.line {
+  --ikkat-color: var(--color-brand-primary);
+  height: 4px;
+  background-color: var(--ikkat-color);
+  /* `space` fits only whole tiles, so the last diamond is never clipped. */
+  -webkit-mask-image: url("/bimanetra/ikkat/ikkat-line-tile.svg");
+  mask-image: url("/bimanetra/ikkat/ikkat-line-tile.svg");
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: auto 4px;
+  mask-size: auto 4px;
+  -webkit-mask-repeat: space no-repeat;
+  mask-repeat: space no-repeat;
+}

@@ -1,0 +1,41 @@
+.addPOCDtlInfo {
+  /* min-height: 320px; */
+}
+
+.addPOCDtlBtn {
+  margin-top: 24px;
+}
+
+.addPOCDtlBtn p {
+  line-height: 20px;
+  margin: 0 0 14px 0;
+}
+
+
+@media (max-width: 1199px) {
+  .addPOCDtlInfo {
+    /* min-height: 280px; */
+  }
+}
+
+@media (max-width: 991px) {
+  .addPOCDtlInfo {
+    /* min-height: 240px; */
+  }
+
+  .addPOCDtlBtn {
+    text-align: center;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .addPOCDtlInfo {
+    min-height: auto;
+  }
+
+  .addPOCDtlBtn {
+    text-align: center;
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,40 @@
+.note {
+  margin: calc(-1 * var(--spacing-12)) 0 var(--spacing-12);
+  padding: 0 var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.4;
+  color: var(--color-label-secondary);
+}
+
+/* Answer alert: green when covered, red when not. */
+.alert {
+  margin: calc(-1 * var(--spacing-12)) 0 var(--spacing-16);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.4;
+}
+
+.alert[data-tone="success"] {
+  background: var(--color-success-subtle);
+  color: var(--color-success-deep);
+}
+
+.alert[data-tone="error"] {
+  background: var(--color-error-tint);
+  color: var(--color-error-deep);
+}
+
+/* A classic question control (fire, machinery, file, tabs) shown among the new fields. */
+.island {
+  margin: 0 0 var(--spacing-16);
+}
+
+/* The form's extra buttons (FLOP/MLOP's Fill Form); its Continue is the modal's own button. */
+.actions {
+  margin: 0;
+}

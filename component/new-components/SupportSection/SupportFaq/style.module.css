@@ -1,0 +1,178 @@
+/* Figma 5109:85228 — Know Your Dashboard FAQ */
+.faqBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+}
+
+.faqItem {
+  border-bottom: 1px solid #E8E2FF;
+}
+
+.faqList .faqItem:last-child {
+  border-bottom: 0;
+}
+
+.faqItemOpen {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E8E2FF;
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faqQuestionText {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #6F7378;
+}
+
+.faqItemOpen .faqQuestionText {
+  color: #4100CF;
+}
+
+.faqIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #DFE0E2;
+  border-radius: 8px;
+  color: #6F7378;
+}
+
+.faqItemOpen .faqIcon {
+  border-color: #E8E2FF;
+  color: #1C1C1C;
+}
+
+.faqIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.faqAnswerWrap {
+  padding: 0 12px 12px;
+}
+
+.faqDivider {
+  display: block;
+  height: 1px;
+  background-color: #D2D5D8;
+  margin: 0 0 12px;
+}
+
+.faqAnswer,
+.faqAnswer div,
+.faqAnswer p,
+.faqAnswer li {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 170%;
+  color: #1C1C1C;
+  margin: 0;
+}
+
+.faqAnswer ul,
+.faqAnswer ol {
+  margin-left: 20px;
+  margin-top: 12px;
+}
+
+.faqAnswer ul {
+  list-style-type: disc;
+}
+
+.faqAnswer ol {
+  list-style-type: decimal;
+}
+
+.faqAnswer div + div,
+.faqAnswer p + p,
+.faqAnswer li + li,
+.faqAnswer ul ~ p,
+.faqAnswer ol ~ p {
+  margin-top: 12px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.paginationLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #7B8BB3;
+}
+
+.paginationBtn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #DFE0E2;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #1C1D1F;
+}
+
+.paginationBtn > svg {
+  width: 6px;
+  height: 10px;
+}
+
+@media (max-width: 1399px) {
+  .faqQuestionText {
+    font-size: 16px;
+  }
+
+  .faqAnswer,
+  .faqAnswer div,
+  .faqAnswer p,
+  .faqAnswer li {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .faqQuestionText {
+    font-size: 16px;
+    line-height: 140%;
+  }
+
+  .faqAnswer,
+  .faqAnswer div,
+  .faqAnswer p,
+  .faqAnswer li {
+    font-size: 14px;
+    line-height: 160%;
+  }
+}

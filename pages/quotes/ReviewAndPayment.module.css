@@ -1,0 +1,541 @@
+.reviewPage {
+  min-height: 100vh;
+  background: var(--muteExtraLightBg, #f8fbff);
+  padding: 100px 0 48px;
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.heroPanel {
+  background: var(--whiteBg, #ffffff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px 0 #a9acb13d;
+  padding: 32px;
+}
+
+.eyebrow {
+  color: var(--grayLightText2, #64748b);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 120%;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 12px;
+}
+
+.description {
+  color: var(--grayLightText2, #64748b);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  margin: 0;
+  max-width: 560px;
+}
+
+.formCardStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.formCardStack > div + div {
+  margin-top: 0;
+}
+
+.reviewFormCard {
+  border-color: var(--muteBorderNew3, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px 0 #a9acb13d;
+}
+
+.loadingCenter {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - 220px);
+}
+
+.loadingCard {
+  background: var(--whiteBg, #ffffff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px 0 #a9acb13d;
+  max-width: 640px;
+  padding: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.loadingSpinner {
+  animation: loadingSpin 0.9s linear infinite;
+  border: 4px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 50%;
+  border-top-color: var(--secondaryBg, #0e2b72);
+  height: 56px;
+  margin: 0 auto 20px;
+  width: 56px;
+}
+
+.loadingCopy {
+  color: var(--grayLightText2, #64748b);
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 150%;
+  margin: 10px auto 0;
+  max-width: 440px;
+}
+
+.loadingGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 28px;
+}
+
+.loadingGrid span {
+  animation: loadingShimmer 1.2s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--muteExtraLightBg, #f8fbff) 0%,
+    #eef4fb 50%,
+    var(--muteExtraLightBg, #f8fbff) 100%
+  );
+  background-size: 200% 100%;
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 12px;
+  display: block;
+  height: 54px;
+}
+
+@keyframes loadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loadingShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.successCenter {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - 220px);
+}
+
+.alreadyPaidCard {
+  background: linear-gradient(180deg, #e6f7f3 0%, #ffffff 42%);
+  border: 1px solid var(--greenLightBorder, #bbf7d0);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px 0 #a9acb13d;
+  max-width: 720px;
+  outline: 1px solid var(--greenLightBorder, #bbf7d0);
+  padding: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.successIcon {
+  color: var(--success, #00ab82);
+  display: inline-flex;
+  margin-bottom: 20px;
+}
+
+.successCopy {
+  color: var(--grayLightText2, #64748b);
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 150%;
+  margin: 10px auto 0;
+  max-width: 460px;
+}
+
+.successCopy span {
+  color: var(--secondaryBg, #0e2b72);
+  font-weight: 800;
+}
+
+.successPolicyRow {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 28px;
+  text-align: left;
+}
+
+.successPolicyItem {
+  align-items: center;
+  background: var(--whiteBg, #ffffff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.successPolicyItem img {
+  flex: 0 0 auto;
+  height: 36px;
+  object-fit: contain;
+  width: auto;
+}
+
+.successPolicyItem span,
+.successDetailItem span {
+  color: var(--grayLightText2, #64748b);
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 120%;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.successPolicyItem strong,
+.successDetailItem strong {
+  color: var(--secondaryBg, #0e2b72);
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 135%;
+  overflow-wrap: anywhere;
+}
+
+.successDetailGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+  text-align: left;
+}
+
+.successDetailItem {
+  background: var(--muteExtraLightBg, #f8fbff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.successDetailItem:nth-child(2) strong {
+  color: var(--greenText, #008968);
+  font-size: 20px;
+}
+
+.successDetailItem:nth-child(3) strong {
+  color: var(--greenText, #008968);
+}
+
+.successCta {
+  background: var(--secondaryBg, #0e2b72);
+  border-radius: 12px;
+  color: var(--whiteBg, #ffffff);
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 800;
+  justify-content: center;
+  line-height: 120%;
+  margin-top: 24px;
+  min-width: 180px;
+  padding: 14px 20px;
+  text-decoration: none;
+}
+
+.successCta:hover {
+  color: var(--whiteBg, #ffffff);
+}
+
+.failedCard {
+  background: linear-gradient(180deg, #fdecea 0%, #ffffff 42%);
+  border-color: var(--redLightBorder, #fecaca);
+  outline-color: var(--redLightBorder, #fecaca);
+}
+
+.failedIcon {
+  color: var(--danger, #e5564d);
+}
+
+.failedCard .successDetailItem:nth-child(2) strong,
+.failedCard .successDetailItem:nth-child(3) strong {
+  color: var(--redText, #b91c1c);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.detailItem {
+  background: var(--muteExtraLightBg, #f8fbff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.detailLabel {
+  color: var(--grayLightText2, #64748b);
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 120%;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.detailValue {
+  color: var(--secondaryBg, #0e2b72);
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 140%;
+  overflow-wrap: anywhere;
+}
+
+.summaryRail {
+  position: sticky;
+  top: 24px;
+}
+
+.productHeader {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.productImage {
+  border-radius: 8px;
+  flex: 0 0 auto;
+  height: 52px;
+  object-fit: contain;
+  width: 52px;
+}
+
+.productKicker {
+  color: var(--grayLightText2, #64748b);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 120%;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.productName {
+  color: var(--secondaryBg, #0e2b72);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 130%;
+}
+
+.summaryCard {
+  background: var(--whiteBg, #ffffff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px 0 #a9acb13d;
+  overflow: hidden;
+}
+
+.summaryHeader {
+  background: var(--muteExtraLightBg, #f8fbff);
+  border-bottom: 1px solid var(--muteBorderNew3, #e2e8f0);
+  padding: 16px 20px;
+}
+
+.summaryTitle {
+  color: var(--secondaryBg, #0e2b72);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 120%;
+  margin: 0;
+}
+
+.summaryBody {
+  padding: 20px;
+}
+
+.summaryFooter {
+  background: var(--muteExtraLightBg, #f8fbff);
+  border-top: 1px solid var(--muteBorderNew3, #e2e8f0);
+  padding: 16px;
+}
+
+.insurerBlock {
+  align-items: center;
+  background: var(--muteExtraLightBg, #f8fbff);
+  border: 1px solid var(--muteBorderNew3, #e2e8f0);
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px;
+}
+
+.insurerLogo {
+  flex: 0 0 auto;
+  height: 36px;
+  object-fit: contain;
+  width: auto;
+}
+
+.insurerName {
+  color: var(--secondaryBg, #0e2b72);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 130%;
+}
+
+.sectionLabel {
+  color: var(--grayLightText2, #64748b);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 120%;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.priceRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.priceRow,
+.totalRow {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.priceRow span:first-child {
+  color: var(--grayLightText2, #64748b);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.priceRow span:last-child {
+  color: var(--secondaryBg, #0e2b72);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.divider {
+  border-top: 1px dashed var(--muteBorderNew3, #e2e8f0);
+}
+
+.totalRow {
+  background: #f0fdf4;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.totalRow span:first-child {
+  color: #14532d;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.totalRow span:last-child {
+  color: #15803d;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+}
+
+.warning {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+}
+
+.payButton {
+  background: var(--secondaryBg, #0e2b72);
+  border: 0;
+  border-radius: 12px;
+  color: var(--whiteBg, #ffffff);
+  font-size: 16px;
+  font-weight: 800;
+  min-height: 52px;
+  padding: 14px 20px;
+  width: 100%;
+}
+
+.payButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@media (max-width: 991px) {
+  .reviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryRail {
+    position: static;
+  }
+
+  .loadingCenter,
+  .successCenter {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .reviewPage {
+    padding: 32px 0;
+  }
+
+  .heroPanel {
+    padding: 24px;
+  }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .loadingCard,
+  .alreadyPaidCard {
+    padding: 24px;
+  }
+
+  .loadingGrid,
+  .successPolicyRow,
+  .successDetailGrid {
+    grid-template-columns: 1fr;
+  }
+}

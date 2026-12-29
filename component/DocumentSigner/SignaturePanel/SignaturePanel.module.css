@@ -1,0 +1,120 @@
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardHeader {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondaryText);
+  margin-bottom: 12px;
+}
+
+.tabRow {
+  display: flex;
+  gap: 24px;
+  /* flex-wrap: wrap; */
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.tabButton {
+  position: relative;
+  background-color: transparent;
+  color: var(--grayLightText2);
+  text-decoration: none;
+  padding: 12px 0;
+  border: none;
+  transition: all 0.3s ease 0s;
+  cursor: pointer;
+}
+
+.tabButton:hover {
+  color: var(--blackText1);
+}
+
+.activeTab,
+.activeTab:hover {
+  color: var(--secondaryBg);
+}
+
+.activeTab::after {
+  background-color: var(--primaryBg);
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+}
+
+.tabContentRow {
+  margin-top: 16px;
+}
+
+.savedList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signatureItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--lightBorder);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  background: var(--whiteBg);
+  transition: all 0.2s ease-in-out;
+}
+
+.signatureItemSelected {
+  border-color: var(--vt-c-blue);
+  background: var(--vt-c-blueExtraLight1);
+}
+
+.signaturePreview {
+  flex: 1;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--whiteBg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.signatureActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.actionButton {
+  border: none;
+  background: transparent;
+  color: var(--secondaryText);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.emptyState {
+  text-align: center;
+  color: var(--grayText);
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+.hint {
+  padding: 10px 12px;
+  background: #f6ffed;
+  border-radius: 10px;
+  border: 1px solid #b7eb8f;
+  text-align: center;
+  font-size: 12px;
+  color: #52c41a;
+}

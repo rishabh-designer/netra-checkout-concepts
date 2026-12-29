@@ -1,0 +1,15 @@
+/* The canvas holds one texel per dither cell; the browser scales it up
+   without smoothing, so each cell stays a crisp square. */
+.canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* The source plays off-screen: only its frames are read. */
+.source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

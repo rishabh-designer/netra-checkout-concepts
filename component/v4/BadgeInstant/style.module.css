@@ -1,0 +1,81 @@
+.badgeInstant {
+  position: relative;
+  background-color: var(--greenBgNew);
+  padding: 6px 10px 6px 32px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.badgeGreyInstant {
+  background-color: var(--muteExtraLightBg);
+  border: 1px solid var(--successLight);
+}
+
+.badgeInstant.small {
+  padding: 8px 8px 8px 24px;
+  border-radius: 8px;
+  height: 28px;
+}
+
+.badgeInstant.absolute {
+  position: absolute;
+  right: -50px;
+  top: 16px;
+}
+
+.badgeInstant>i {
+  background: transparent;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: -1px;
+}
+
+.badgeInstant.small>i {
+  width: 12px;
+  min-width: 12px;
+  height: 12px;
+  left: 8px;
+}
+
+.badgeInstant.small>i svg {
+  width: 12px;
+  height: 12px;
+}
+
+.badgeInstant>span {
+  line-height: 100%;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .badgeInstant.absolute {
+    right: -24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .badgeInstant {
+    padding: 4px 8px 4px 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .badgeInstant.absolute {
+    top: -16px;
+    right: -18px;
+  }
+
+  .badgeGreyInstant {
+    margin-bottom: 6px;
+  }
+}

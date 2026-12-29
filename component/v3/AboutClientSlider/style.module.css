@@ -1,0 +1,32 @@
+.bnrClntSldr {
+  width: 742px;
+  max-width: 100%;
+}
+
+.bnrClntCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 47px;
+}
+
+.bnrClntCol>img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 90%;
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  margin: auto;
+}
+
+
+@media (max-width: 767px) {
+  .bnrClntSldr {
+    width: calc(100% - 44px);
+    max-width: 280px;
+  }
+}

@@ -1,0 +1,156 @@
+/* Not positioned, so the panel anchors to the host field wrapper instead. */
+.root {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.trigger {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  text-align: left;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--field-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Restore a focus ring, since the reset above removes the browser's. */
+.trigger:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-6);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-12) var(--spacing-8);
+  background: var(--color-card);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-raised);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-8);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-secondary);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.option[data-picked],
+.option[data-active] {
+  background: var(--color-brand-primary-subtle);
+}
+
+.option[data-active] {
+  color: var(--color-label-primary);
+}
+
+.label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The checked image's glow extends 8px past the box. */
+.box {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: var(--border-hairline) solid var(--color-success);
+  border-radius: 4px;
+  background: var(--color-card);
+}
+
+.checked {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: -8px;
+}
+
+.foot {
+  display: flex;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-12);
+  padding-top: var(--spacing-16);
+  border-top: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.reset,
+.apply {
+  flex: 1;
+  padding: var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: var(--track-600);
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reset {
+  background: var(--color-card);
+  color: var(--color-label-primary);
+}
+
+.reset:hover:not(:disabled) {
+  background: var(--color-card-sunken);
+}
+
+.apply {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+}
+
+.apply:hover:not(:disabled) {
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.reset:disabled,
+.apply:disabled {
+  border-color: var(--color-rule);
+  background: var(--color-fill-disabled);
+  color: var(--color-label-tertiary);
+  cursor: not-allowed;
+}

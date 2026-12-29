@@ -1,0 +1,278 @@
+/* ═══════════════════════════════════════════════════════════
+   BooleanRadio — Figma node 3200-53203
+   ═══════════════════════════════════════════════════════════ */
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booleanImg {
+  text-align: center;
+}
+
+/* ── Label row ── */
+.fieldLabel {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 8px;
+}
+
+.labelRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.labelText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.required {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f10000;
+}
+
+.tooltipIcon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+/* ── Options row ── */
+.optionsRow {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.optionsRow .card {
+  flex: 1;
+  min-width: 0;
+}
+
+/* hide native radio */
+.card input {
+  display: none;
+}
+
+/* ── Card label — default state ── */
+.card label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #d2d5d8;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ── Card text ── */
+.cardLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  color: #bec2c6;
+  flex: 1;
+  min-width: 0;
+  transition: color 0.2s ease;
+}
+
+/* ── Hover ── */
+.card label:hover {
+  border-color: #4100cf;
+  box-shadow: 0px 2px 16px 0px rgba(169, 172, 177, 0.24);
+}
+
+.card label:hover .cardLabel {
+  color: #6f7378;
+}
+
+/* ── Active / selected ── */
+.cardActive label {
+  background: rgba(65, 0, 207, 0.02) !important;
+  border-color: #4100cf !important;
+}
+
+.cardActive .cardLabel {
+  color: #4100cf !important;
+}
+
+/* ── Disabled ── */
+.cardDisabled label {
+  background: rgba(169, 172, 177, 0.08) !important;
+  border-color: rgba(169, 172, 177, 0.6) !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cardDisabled .cardLabel {
+  color: rgba(169, 172, 177, 0.48) !important;
+}
+
+/* ── Ticker icon suffix ── */
+.cardTicker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding-left: 8px;
+  color: rgba(169, 172, 177, 0.48);
+}
+
+.cardTicker svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.cardTickerActive {
+  color: #00AB82;
+}
+
+.cardDisabled .cardTicker {
+  color: rgba(169, 172, 177, 0.48) !important;
+}
+
+/* ── Help text ── */
+.helpText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #a9acb1;
+  padding: 8px;
+}
+
+/* ── Error text ── */
+.errorText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #cf0000;
+  padding: 8px;
+  text-align: left;
+}
+
+/* ── Icon variant (opt.image) ── */
+.iconOptionsRow.optionsRow {
+  gap: 16px;
+}
+
+.iconOptionsRow .card label {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+}
+
+.iconOptionsRow .card label .cardTicker {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0;
+}
+
+.iconCardText {
+  margin-top: 8px;
+}
+
+.cardDescription {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: #6f7378;
+  margin-top: 4px;
+}
+
+/* ── Legacy compact variant — matches legacyFloat input look ── */
+.legacyFloat {
+  margin-bottom: 16px;
+}
+
+.legacyFloat .fieldLabel {
+  padding: 0 0 8px;
+}
+
+.legacyFloat .labelText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+.legacyFloat .optionsRow {
+  gap: 8px;
+}
+
+.legacyFloat .card {
+  flex: 1;
+  border-radius: 12px;
+}
+
+.legacyFloat .card label {
+  padding: 12px 16px;
+  border-radius: 12px;
+  min-height: 60px;
+  border-color: #A9ACB199;
+}
+
+.legacyFloat .cardLabel {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Hover */
+.legacyFloat .card label:hover {
+  border-color: #0E2B72;
+}
+
+.legacyFloat .card label:hover .cardLabel {
+  color: #0E2B72;
+}
+
+/* Selected — blue border + yellow tick */
+.legacyFloat .cardActive label {
+  background: rgba(14, 43, 114, 0.04) !important;
+  border-color: #0E2B72 !important;
+}
+
+.legacyFloat .cardActive .cardLabel {
+  color: #0E2B72 !important;
+}
+
+.legacyFloat .cardActive .cardTicker {
+  color: #0E2B72 !important;
+}
+
+.legacyFloat .cardTickerActive {
+  color: #0E2B72 !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  .fieldLabel { padding: 10px 8px; }
+  .labelText  { font-size: 13px; }
+  .card label { padding: 10px 12px; }
+  .cardLabel  { font-size: 16px; }
+}

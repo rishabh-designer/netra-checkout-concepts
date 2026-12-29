@@ -1,0 +1,190 @@
+/* ── Outer wrapper — full viewport width, fixed ── */
+.headerOuter {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 999999;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+/* ── Pill ── */
+.headerPill {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #dfe0e2;
+  border-radius: 24px;
+  padding: 10px 16px;
+  gap: 0;
+  transition: max-width 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+              border-radius 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+}
+
+.headerPill.expanded {
+  max-width: 100%;
+  border-radius: 20px;
+}
+
+/* ── Logo ── */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  width: 151px;
+}
+
+.logo img,
+.logo svg {
+  width: 160px;
+  height: 18px;
+  display: block;
+}
+
+/* ── Nav pill ── */
+.nav {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  gap: 12px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.navItem {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1c1c1c;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 0;
+  background: none;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  border-color: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.navItem:hover,
+.navItem:focus-visible {
+  border-color: #FF7700;
+}
+
+.navChevron {
+  flex-shrink: 0;
+  color: #4100cf;
+  transition: transform 0.2s ease;
+}
+
+.navItem:hover .navChevron,
+.navItem:focus-visible .navChevron {
+  transform: translateY(1px);
+}
+
+.navDivider {
+  flex-shrink: 0;
+  color: #4100cf;
+  pointer-events: none;
+}
+
+/* Stacked text: default colour on top, brand purple below, clipped to a
+   single line. On hover the stack slides up to reveal the purple text. */
+.navItemLine {
+  display: inline-block;
+  height: 1.5em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.navItemLine > span {
+  display: block;
+  height: 1.5em;
+  transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.navItemLine > span + span {
+  color: #4100cf;
+}
+
+.navItem:hover .navItemLine > span,
+.navItem:focus-visible .navItemLine > span {
+  transform: translateY(-100%);
+}
+
+/* ── Spacer — grows as pill expands ── */
+.spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Login / Account button ── */
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  border: 1px solid #e8e2ff;
+  border-radius: 12px;
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #4100cf;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.loginBtn:hover {
+  background: linear-gradient(180deg, #3800b4 0%, #160049 100%);
+  border-color: #4100cf;
+  box-shadow: 0 2px 16px rgba(169, 172, 177, 0.24);
+  color: #ffffff;
+}
+
+.loginBtnLabel {
+  display: inline-block;
+}
+
+.loginBtn:hover .loginBtnLabel {
+  background: linear-gradient(90deg, #ffffff 75%, #4100cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.loginIcon {
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Breakpoint: clamp pill width within container on 1440px+ screens ── */
+@media (min-width: 1400px) {
+  .headerPill.expanded {
+    max-width: 1356px;
+  }
+}

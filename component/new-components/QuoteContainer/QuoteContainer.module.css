@@ -1,0 +1,66 @@
+.quoteCard {
+  background-color: var(--whiteBg);
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quoteCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.quoteMeta p {
+  margin: 0 0 8px;
+}
+
+.quoteItems {
+  border-top: 1px solid #eff1f4;
+  padding-top: 10px;
+}
+
+.quoteItemsTitle {
+  margin: 0 0 10px;
+}
+
+.quoteItemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.quoteItemPartner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quoteItemLogo {
+  width: 32px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #eceff3;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.quoteItemPremium {
+  white-space: nowrap;
+}
+
+.loading {
+  background: #fff;
+  border: 1px solid #dfe0e2;
+  border-radius: 12px;
+  padding: 24px;
+}

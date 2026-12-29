@@ -1,0 +1,289 @@
+.switchFltrBtn {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.noLabel.switchFltrBtn {
+  height: 16px;
+}
+
+.switchFltrBtn input {
+  background-image: inherit !important;
+  background-color: var(--whiteBg);
+  /* light red */
+  position: absolute;
+  margin-left: 0 !important;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1.25px solid var(--success);
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switchFltrSmplBtn.switchFltrBtn input {
+  border-color: #00000026;
+}
+
+.switchFormBtn.switchFltrBtn input {
+  height: 16px;
+  right: 10px;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* .switchFltrBtn input:focus {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e") !important;
+}*/
+
+.switchFltrBtn input:focus {
+  border-color: var(--success);
+  box-shadow: none;
+}
+
+.noLabelNew.switchFltrBtn input {
+  top: 0;
+}
+
+.switchFltrBtn input:checked {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+.switchFltrBtn input:checked:focus {
+  border-color: var(--success);
+}
+
+.switchFltrBtn input:active {
+  filter: brightness(100%);
+}
+
+.switchFltrSmplBtn.switchFltrBtn input:checked {
+  background-color: var(--secondaryBg);
+  border-color: var(--secondaryBg);
+}
+
+.switchFltrSmplBtn.switchFltrBtn input:focus {
+  border-color: #00000026;
+}
+
+.switchFltrSmplBtn.switchFltrBtn input:checked:focus {
+  border-color: var(--secondaryBg);
+}
+
+.switchFormBtn.switchFltrBtn input:checked {
+  background-color: var(--secondaryBg);
+  border-color: var(--secondaryBg);
+}
+
+.switchFormBtn.switchFltrBtn input:focus {
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.switchFormBtn.switchFltrBtn input:checked:focus {
+  border-color: var(--secondaryBg);
+}
+
+.switchFltrBtn input:checked[type=checkbox],
+.switchFltrBtn input:checked[type=checkbox]:focus {
+  background-image: inherit !important;
+}
+
+.noLabel.switchFltrBtn input {
+  position: static;
+  margin: 0;
+}
+
+.switchFltrBtn label {
+  background-color: var(--whiteBg);
+  font-size: 14px;
+  color: var(--blackText1);
+  font-weight: 600;
+  line-height: 120%;
+  font-stretch: 100%;
+  padding: 10px 56px 10px 14px;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 10px;
+  width: 170px;
+  height: 54px;
+  order: 1;
+  cursor: pointer;
+}
+
+.switchFltrSmplBtn.switchFltrBtn label {
+  background-color: transparent;
+  font-size: 20px;
+  padding: 0 48px 0 0;
+  border: 0;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+}
+
+.switchFormBtn.switchFltrBtn label {
+  background-color: transparent;
+  font-size: 16px;
+  color: var(--secondaryBg);
+  font-weight: 500;
+  padding: 8px 52px 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--muteBorderNew3);
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+}
+
+.switchInlineBtn.switchFltrBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.switchInlineBtn.switchFltrBtn input {
+  background-color: #e4e6ea;
+  border-color: #b8bdc5;
+  position: static;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  transform: none;
+  order: 1;
+}
+
+.switchInlineBtn.switchFltrBtn label {
+  background-color: transparent;
+  color: var(--blackText1);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  order: 2;
+}
+
+.switchInlineBtn.switchFltrBtn label::before {
+  background-color: #8f96a1;
+  left: 4px;
+  right: auto;
+}
+
+.switchInlineBtn.switchFltrBtn input:focus {
+  border-color: #b8bdc5;
+}
+
+.switchInlineBtn.switchFltrBtn input:checked,
+.switchInlineBtn.switchFltrBtn input:checked:focus {
+  background-color: var(--secondaryBg);
+  border-color: var(--secondaryBg);
+}
+
+.switchInlineBtn.switchFltrBtn input:checked[type=checkbox]~label::before,
+.switchInlineBtn.switchFltrBtn input:checked[type=checkbox]:focus~label::before {
+  background-color: var(--whiteBg);
+  left: 16px;
+  right: auto;
+}
+
+.noLabelNew.switchFltrBtn label {
+  position: relative;
+  padding: 0;
+  border: 0;
+  height: 16px;
+}
+
+.switchFltrBtn label::before {
+  background-color: var(--success);
+  position: absolute;
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 15px;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.switchFltrSmplBtn.switchFltrBtn label::before {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.switchFormBtn.switchFltrBtn label::before {
+  background-color: rgba(0, 0, 0, 0.25);
+  width: 12px;
+  height: 12px;
+  border-radius: 12px;
+  right: 27px;
+}
+
+.noLabelNew.switchFltrBtn label::before {
+  top: 5px;
+}
+
+.switchFltrBtn input:checked[type=checkbox]~label::before,
+.switchFltrBtn input:checked[type=checkbox]:focus~label::before {
+  background-color: var(--whiteBg);
+  right: 13px;
+}
+
+.switchFltrBtn input:disabled {
+  border-color: #00000026 !important;
+  opacity: 1 !important;
+}
+
+.switchFltrBtn input[disabled]~label,
+.switchFltrBtn input:disabled~label {
+  border-color: #A9ACB199 !important;
+  opacity: 1 !important;
+}
+
+.switchFltrBtn input[disabled]~label::before,
+.switchFltrBtn input:disabled~label::before {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 767px) {
+  .switchFltrBtn {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .switchFltrBtn input {
+    right: 0;
+  }
+
+  .switchFltrBtn label {
+    background-color: transparent;
+    padding: 0 40px 0 0;
+    border: 0;
+    border-radius: 0;
+    width: 100% !important;
+    height: auto;
+  }
+
+  .switchFltrSmplBtn.switchFltrBtn label {
+    font-size: 16px;
+    padding: 0 40px 0 0;
+  }
+
+  .switchFltrBtn label::before {
+    right: 14px;
+  }
+
+  .switchFltrBtn input:checked[type=checkbox]~label::before,
+  .switchFltrBtn input:checked[type=checkbox]:focus~label::before {
+    right: 3px;
+  }
+
+  .switchFormBtn.switchFltrBtn input:checked[type=checkbox]~label::before,
+  .switchFormBtn.switchFltrBtn input:checked[type=checkbox]:focus~label::before {
+    right: 13px;
+  }
+}

@@ -1,0 +1,45 @@
+.pymntInfoCol {
+  background-color: var(--whiteBg);
+  padding: 20px;
+  border: 1px solid var(--greyBg);
+  border-radius: 16px;
+  height: 100%;
+}
+
+.pymntInfoCol h3 {
+  margin: 0;
+}
+
+.pymntInfoCol p {
+  margin: 20px 0 0 0;
+}
+
+/* ── Failed variant ── */
+.failed {
+  background: linear-gradient(225deg, #FFECEC 0%, #FFFFFF 18%, #FFFFFF 84%, #FFECEC 100%);
+  border-color: #FFABAB;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.failedTitle {
+  color: #CF0000;
+}
+
+.failedDesc {
+  color: #6F7378;
+}
+
+/* ── Bottom note (refund info) ── */
+.pymntInfoNote {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: #4100CF;
+  margin: 0;
+}

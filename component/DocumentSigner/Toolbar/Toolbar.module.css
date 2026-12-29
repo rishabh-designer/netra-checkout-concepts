@@ -1,0 +1,48 @@
+.toolbar {
+  padding: 12px 16px;
+  background: var(--whiteBg);
+  border-bottom: 1px solid var(--lightBorder);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.iconButton {
+  border: 1px solid var(--lightBorder);
+  background: var(--whiteBg);
+  color: var(--secondaryText);
+  border-radius: 10px;
+  height: 36px;
+  width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

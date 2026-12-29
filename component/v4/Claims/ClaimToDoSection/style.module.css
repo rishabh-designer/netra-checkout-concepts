@@ -1,0 +1,203 @@
+/* ── Section shell (Figma 558:30708 — 1440×645) ── */
+.section {
+  position: relative;
+  background: #ffffff;
+  padding: 120px 0 80px;
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 8px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+}
+
+/* ── Heading — single flex row ── */
+.headingWrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.headingText {
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.headingItalic {
+  color: #4100cf;
+}
+
+/* comp-bima.expert pill (photo + badge baked into the image) */
+.expertImg {
+  height: 64px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* ── Journey row (4 steps with wavy connectors) ── */
+.journeyRow {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.journeyItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  max-width: 25%;
+}
+
+.journeyHead {
+  display: flex;
+  flex-direction: row;
+}
+
+.journeyIcon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-right: 8px;
+  margin-top: 2px;
+}
+
+.journeyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.journeyTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.journeyDesc {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #9082b3;
+  margin: 0;
+  position: relative;
+  padding-right: 10px;
+}
+
+/* .journeyDesc:before {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='31' viewBox='0 0 12 31' fill='none'%3E%3Cpath d='M1 0.5C1 0.223858 0.776142 0 0.5 0C0.223858 0 0 0.223858 0 0.5H0.5H1ZM0.5 30.5H0V31H0.5V30.5ZM11.5 31H12V30H11.5V30.5V31ZM0.5 0.5H0V30.5H0.5H1V0.5H0.5ZM0.5 30.5V31H11.5V30.5V30H0.5V30.5Z' fill='%23E8E2FF'/%3E%3C/svg%3E");
+  position: absolute;
+  left: -25px;
+  top: -12px; 
+} */
+
+
+/* Wavy dashed connector between items */
+.connectorWrap {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.connector {
+  display: block;
+}
+
+/* ── CTA Button ── */
+.ctaWrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1399px) {
+  .headingText { font-size: 48px; }
+}
+
+@media (max-width: 1199px) {
+  .section { padding: 80px 0 60px; }
+  .inner   { gap: 60px; padding: 8px 24px; }
+  .headingText { font-size: 44px; }
+  .journeyTitle { font-size: 22px; }
+}
+
+@media (max-width: 1025px) {
+  .journeyRow {
+    flex-wrap: wrap;
+    gap: 32px 16px;
+  }
+
+  .journeyItem {
+    flex: 0 0 calc(50% - 8px);
+    max-width: calc(50% - 8px);
+  }
+}
+
+@media (max-width: 767px) {
+  .journeyItem {
+    flex: 0 0 calc(70% - 8px);
+    max-width: calc(70% - 8px);
+  }
+}
+
+@media (max-width: 650px) {
+  .journeyItem {
+    flex: 0 0 calc(100% - 8px);
+    max-width: calc(100% - 8px);
+  }
+}
+
+@media (max-width: 991px) {
+  .section { padding: 60px 0 40px; }
+  .inner   { gap: 48px; }
+  .headingText { font-size: 36px; }
+  .expertImg   { height: 48px; }
+
+  .journeyRow {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px 16px;
+  }
+
+  .connectorWrap {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .section { padding: 48px 0 32px; }
+  .inner   { padding: 8px 16px; gap: 36px; }
+
+  .headingWrap { gap: 8px; justify-content: center; }
+
+  .headingText { font-size: 28px; text-align: center; }
+
+  .expertImg   { height: 40px; }
+
+  .journeyRow  { gap: 24px; }
+
+  .journeyItem { min-width: 0; width: 100%; max-width: 100%; }
+
+  .journeyTitle { font-size: 20px; }
+  .journeyDesc  { font-size: 16px; }
+}

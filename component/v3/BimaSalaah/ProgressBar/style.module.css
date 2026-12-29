@@ -1,0 +1,58 @@
+.prgrssBarCol {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+  
+.bar {
+    background-color: #D6DBEA;
+    position: relative;
+    width: 65px;
+    height: 2px;
+    border-radius: 100px;
+}
+
+.prgrssBarErrCol .bar {
+    background-color: #0E2B72;
+}
+
+.bar::before {
+    background-image: url("https://images.bimakavach.com/v3/BimaSalaah/loadingStar.svg");
+    background-repeat: no-repeat;
+    background-position: right;
+    position: absolute;
+    content: "";
+    display: block;
+    height: 12px;
+    width: 0;
+    left: 0;
+    top: -5px;
+    transition: width 7s linear;
+}
+
+.bar::after {
+    background-color: #FFB400;
+    position: absolute;
+    content: "";
+    display: block;
+    height: 100%;
+    width: 0;
+    left: 0;
+    top: 0;
+    border-radius: 100px;
+    transition: width 7s linear;
+}
+
+.prgrssBarErrCol .bar::before,
+.prgrssBarErrCol .bar::after {
+    display: none;
+}
+  
+.filled::before,
+.filled::after {
+    width: 100%;
+}
+
+.previouslyFilled::before {
+    opacity: 0;
+}

@@ -1,0 +1,171 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: clip;
+  background: var(--color-card);
+}
+
+/* The body's slot under the header: the skeleton, then the page, cross-fade in it. */
+.swap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 515px;
+  /* One viewport-tall row, so neither column can grow the page. */
+  grid-template-rows: minmax(0, 1fr);
+  overflow: clip;
+}
+
+.summaryPanel {
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+  background: linear-gradient(to bottom, var(--color-brand-primary-subtle), var(--color-card));
+  isolation: isolate;
+}
+
+.summaryStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+  padding: 36px var(--spacing-32) var(--spacing-32);
+}
+
+.kolam {
+  z-index: -1;
+  width: 305px;
+  max-width: 100%;
+  height: auto;
+  margin-top: calc(-1 * var(--spacing-32) - 3px);
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.preparing {
+  height: 24px;
+  padding: 0 var(--spacing-12);
+}
+
+.preparingLabel {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.formPanel {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-48);
+  max-width: 997px;
+  margin: 0 auto;
+  padding: var(--spacing-12) var(--spacing-32) 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-24);
+}
+
+/* The form sits 24px below the head, not the column's 48px gap. */
+.head + * {
+  margin-top: calc(-1 * var(--spacing-24));
+}
+
+/* Desktop: the head stays pinned while the form scrolls under it. */
+@media (min-width: 1101px) {
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--color-card);
+  }
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-64);
+  width: 100%;
+  padding-bottom: var(--spacing-16);
+  border-bottom: var(--border-hairline) solid var(--color-divider);
+}
+
+.title {
+  flex-shrink: 0;
+}
+
+.stepperSlot {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .titleRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-16);
+  }
+  .stepperSlot {
+    width: 100%;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-display-xs);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.28px;
+  color: var(--color-brand-primary);
+}
+
+.supportIcon {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 999px) {
+  .content {
+    padding-inline: var(--spacing-16);
+  }
+}
+
+@media (max-width: 1100px) {
+  .title {
+    font-size: var(--font-size-display-2xs);
+  }
+  .page {
+    height: auto;
+    overflow: visible;
+  }
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summaryPanel,
+  .formPanel {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,30 @@
+.thnkBimaSalahCol {
+    position: relative;
+    height: 100%;
+}
+
+.thnkBimaSalaahImg {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+}
+
+.thnkBimaSalahTxtSldr {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20%;
+    text-align: center;
+}
+
+.thnkBimaSalahTxtSldr i {
+    color: var(--whiteText);
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.thnkBimaSalahTxtSldr i svg {
+    backdrop-filter: blur(2.4724440574645996px);
+}
+
+@media (max-width: 767px) {}

@@ -1,0 +1,36 @@
+.formTipBadge {
+    background: #FFF9E6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 24px;
+    border: 1px solid #FFE890;
+    border-radius: 8px;
+}
+
+.formTipBadge i {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.formTipText {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 150%;
+    color: #B38F0A;
+}
+
+@media (max-width: 767px) {
+    .formTipBadge {
+        padding: 8px;
+        margin-bottom: 16px;
+    }
+
+    .formTipText {
+        font-size: 12px;
+    }
+}

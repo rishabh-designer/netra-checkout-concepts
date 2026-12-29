@@ -1,0 +1,83 @@
+.offcanvasOuterDiv {
+    width: 568px;
+    z-index: 1000001 !important;
+}
+
+
+.offcanvasHeaderDiv {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, #F4F1FF 100%);
+    padding: 16px 20px;
+    border-bottom: 1px solid #E8E2FF;
+}
+
+.offcanvasHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.offcanvasHeader h3 {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: -0.28px;
+    color: #1C1D1F;
+    margin: 0;
+}
+
+.headerCloseBtn {
+    border: 1px solid #E6E8EA !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+}
+
+.offcanvasBodyDiv {
+    padding: 24px;
+    height: calc(100% - 220px);
+    flex-grow: inherit;
+}
+
+.offcanvasFormCard {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: max-content !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.offcanvasFormBody {
+    margin: 0;
+}
+
+.offcanvasFormBtns {
+    background-color: var(--whiteBg);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px;
+    border-top: 1px solid var(--greyBg);
+    box-shadow: 0 8px 24px 0 #A9ACB199;
+    z-index: 9;
+}
+
+@media (max-width:767px) {
+    .offcanvasHeaderDiv {
+        padding: 16px;
+    }
+
+    .offcanvasBodyDiv {
+        padding: 16px;
+        height: calc(100% - 187px);
+    }
+
+    .offcanvasFormBtns {
+        left: 0;
+        right: 0;
+        padding: 16px;
+    }
+}

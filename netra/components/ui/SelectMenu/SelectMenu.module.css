@@ -1,0 +1,209 @@
+/* Not positioned, so the list anchors to the field wrapper and spans the whole field. */
+.root {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+/* Looks the same as the field's value text. */
+.trigger {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  text-align: left;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--field-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.trigger:disabled {
+  cursor: default;
+}
+
+/* Focus ring (the reset above removes the browser's). Hosts that style the whole field hide it. */
+.trigger:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-6);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Same placeholder style as the text input. */
+.trigger[data-empty] {
+  color: var(--color-label-placeholder);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-4);
+  list-style: none;
+  background: var(--color-card);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-raised);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  height: 40px;
+  padding: 0 var(--spacing-12);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-secondary);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.option[data-active] {
+  background: var(--color-card-sunken);
+}
+
+.label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  min-width: 0;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.groupLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-4);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-tertiary);
+}
+
+.groupLabel[data-tone="immediate"] {
+  color: var(--color-success-text);
+}
+
+.option + .groupLabel {
+  margin-top: var(--spacing-4);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  padding-top: var(--spacing-12);
+}
+
+/* Centre the icon with no inline baseline gap. */
+.mark > *,
+.groupLabel > div {
+  display: flex;
+  align-items: center;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Long lists scroll; a search box stays pinned at the top. */
+.list[data-scroll] {
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Rows keep their height and scroll instead of shrinking. */
+.list[data-scroll] > * {
+  flex-shrink: 0;
+}
+
+/* Searchable list: 12 under the field, 12/8 inset, rows wrap instead of truncating. */
+.searchList {
+  top: calc(100% + var(--spacing-12));
+  max-height: 400px;
+  padding: var(--spacing-12) var(--spacing-8);
+}
+
+.searchList .option {
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  height: auto;
+  padding: var(--spacing-8);
+  line-height: 1.5;
+}
+
+.searchList .option > :last-child {
+  flex-shrink: 0;
+  margin-top: var(--spacing-4);
+}
+
+.searchList .label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.searchList .option[data-active],
+.searchList .option[aria-selected="true"] {
+  background: var(--color-brand-primary-subtle);
+}
+
+.searchList .option[data-active] {
+  color: var(--color-label-primary);
+}
+
+/* The field's own text box while searching: reads like the value text. */
+.searchInput {
+  cursor: text;
+}
+
+.searchInput::placeholder {
+  color: var(--color-label-placeholder);
+}
+
+.searchList .empty {
+  padding: var(--spacing-8);
+}
+
+.empty {
+  padding: var(--spacing-12);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}

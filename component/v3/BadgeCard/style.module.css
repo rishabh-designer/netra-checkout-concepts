@@ -1,0 +1,46 @@
+.card {
+  background: var(--muteBg);
+  border: 1px solid var(--muteDarkBorder);
+  padding: 8px 20px 8px 20px;
+  gap: 4px;
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--secondaryLightText);
+  margin: 0px;
+}
+
+.secondary {
+  background: var(--muteBg1);
+  border: 1px solid var(--greenLightBorder);
+}
+
+.secondary > svg > path {
+  fill: var(--greenBg);
+}
+
+.secondary .title {
+  color: var(--greenText);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 4px 12px 4px 12px;
+    height: 32px;
+  }
+  
+  .title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

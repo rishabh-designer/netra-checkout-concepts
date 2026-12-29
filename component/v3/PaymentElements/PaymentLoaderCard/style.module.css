@@ -1,0 +1,28 @@
+.loaderList {
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 16px;
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+    max-width: 480px;
+}
+
+.loaderList ul li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    z-index: 1;
+}
+
+.loaderList ul li+li::before {
+    background-color: #DFE0E2;
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 8px;
+    bottom: 20px;
+    width: 1px;
+    z-index: -1;
+}

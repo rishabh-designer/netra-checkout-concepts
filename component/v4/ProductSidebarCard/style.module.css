@@ -1,0 +1,43 @@
+/* Figma 732-46224 — quote-card/web-variants (product details card) */
+.proSdbrCol {
+  font-family: "Anek Latin", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #E6E8EA;
+  border-radius: 16px;
+}
+
+/* ── Icon box ── */
+.proSdbrIconWrap {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #F4F5F6;
+  border-radius: 8px;
+}
+
+.proSdbrIcon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* ── Product name ── */
+.proSdbrHdr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px;
+}
+
+.proSdbrName {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1C1C1C;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  margin: 0;
+}

@@ -1,0 +1,85 @@
+name: CICD-develop
+
+on:
+  push:
+    branches: [develop]
+
+env:
+  DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+  DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+  NEXT_PUBLIC_REST_URL: ${{ secrets.NEXT_PUBLIC_REST_URL_DEV }}
+  NEXT_PUBLIC_IMAGE_BASE_URL: ${{secrets.NEXT_PUBLIC_IMAGE_BASE_URL}}
+  NEXT_PUBLIC_MIXPANEL_TOKEN: ${{ secrets.NEXT_PUBLIC_MIXPANEL_TOKEN_DEV }}
+  PORT: ${{ secrets.PORT }}
+
+jobs:
+  # Type check and unit tests; the image is only built when they pass.
+  check:
+    runs-on: [ubuntu-latest]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      # Same Node version and installer as the Dockerfile.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18.17.0"
+      - name: Install dependencies
+        run: npm install
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: npm test
+  build:
+    needs: check
+    runs-on: [ubuntu-latest]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./
+          push: true
+          no-cache: true
+          dockerfile: ./Dockerfile
+          tags: bimakavachtech/frontend-service:latest
+          # NEXT_PUBLIC_NETRA_UI (off | preview | on): set the NEXT_PUBLIC_NETRA_UI_DEV repository variable to change it.
+          build-args: |
+            PORT=${{ secrets.PORT }}
+            NEXT_PUBLIC_REST_URL=${{ secrets.NEXT_PUBLIC_REST_URL_DEV }}
+            NEXT_PUBLIC_IMAGE_BASE_URL=${{ secrets.NEXT_PUBLIC_IMAGE_BASE_URL }}
+            NEXT_PUBLIC_MIXPANEL_TOKEN=${{ secrets.NEXT_PUBLIC_MIXPANEL_TOKEN_DEV }}
+            NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL_DEV }}
+            NEXT_PUBLIC_NETRA_UI=${{ vars.NEXT_PUBLIC_NETRA_UI_DEV || 'preview' }}
+  deploy:
+    needs: build
+    runs-on: [self-hosted, frontend-service-dev]
+    steps:
+      - name: Pull image from docker hub
+        run: sudo docker pull bimakavachtech/frontend-service:latest
+      - name: Stop old container
+        run: sudo docker stop frontend-service || true
+      - name: Remove old container
+        run: sudo docker rm frontend-service || true
+      - name: Prune unused containers and images
+        run: sudo docker container prune -f && sudo docker image prune -f
+      - name: Run docker container
+        run: >-
+          sudo docker run -d
+          -p ${{ secrets.PORT }}:${{ secrets.PORT }}
+          -e NEXT_PUBLIC_FILE_URL=${{ secrets.NEXT_PUBLIC_FILE_URL }}
+          -e NEXT_PUBLIC_IMAGE_BASE_URL=${{ secrets.NEXT_PUBLIC_IMAGE_BASE_URL }}
+          -e NEXT_PUBLIC_REST_URL=${{ secrets.NEXT_PUBLIC_REST_URL_DEV }}
+          -e NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL_DEV }}
+          -e NEXT_PUBLIC_MIXPANEL_TOKEN=${{secrets.NEXT_PUBLIC_MIXPANEL_TOKEN_DEV}}
+          -e REVALIDATION_SECRET="${{ secrets.REVALIDATION_SECRET }}"
+          --name frontend-service
+          bimakavachtech/frontend-service

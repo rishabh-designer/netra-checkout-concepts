@@ -1,0 +1,112 @@
+.whatIsCol {
+  background: linear-gradient(180deg, rgba(168,185,226,1) 0%, rgba(228,236,255,1) 100%);
+  padding: 1px;
+  border-radius: 18px;
+}
+
+.whatIsInrCol {
+  background-color: var(--secondaryBg);
+  position: relative;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.whatIsInrBg {
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  background-size: contain;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+.whatIsTtl {
+  background-color: var(--whiteBg);
+  padding: 32px 48px;
+  width: 75%;
+}
+
+.whatIsTtl::before {
+  background-image: url('https://images.bimakavach.com/v3/ProductImages/whatIsGridBg.svg');
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  mix-blend-mode: darken;
+  z-index: 1;
+}
+
+.whatIsTtl h3 {
+  font-size: 32px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 38px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0 0 20px 0;
+}
+
+.whatIsTtl p {
+  font-size: 16px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .whatIsTtl h3 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .whatIsTtl h3 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+}
+
+@media (max-width: 767px) {
+  .whatIsInrBg {
+    background-size: 322px;
+  }
+
+  .whatIsInrBg::before {
+    background-color: var(--whiteBg);
+    position: absolute;
+    content: "";
+    left: 0;
+    bottom: 0;
+    top: 0;
+    width: calc(100% - 322px);
+    z-index: -1;
+  }
+
+  .whatIsTtl {
+    width: 100%;
+    padding: 30px 16px;
+    margin-bottom: 192px;
+  }
+
+  .whatIsTtl h3 {
+    font-size: 20px;
+    line-height: 24px;
+    margin: 0 0 10px 0;
+  }
+
+  .whatIsTtl p {
+    font-size: 14px;
+  }
+}

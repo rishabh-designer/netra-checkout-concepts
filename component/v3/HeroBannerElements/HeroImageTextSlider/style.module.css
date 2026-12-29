@@ -1,0 +1,12 @@
+.bnrImgTxtSldr {
+    height: 24px;
+}
+
+.bnrImgTxtSldr span {
+    font-size: 16.065px;
+    color: var(--whiteText);
+    font-weight: 550;
+    line-height: 24px;
+    letter-spacing: -0.643px;
+    text-transform: lowercase;
+}

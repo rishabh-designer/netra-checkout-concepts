@@ -1,0 +1,35 @@
+.section {
+  padding: 0 0 32px;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+.content {
+  background-color: var(--whiteBg);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.table {
+  border-radius: 20px;
+}
+
+.filterControl {
+  min-width: 220px;
+}
+
+.actionButton {
+  min-width: 132px;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .content {
+    padding: 16px;
+    border-radius: 20px;
+  }
+}

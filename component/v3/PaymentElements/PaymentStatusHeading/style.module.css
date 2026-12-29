@@ -1,0 +1,43 @@
+.pymntStatusHdng h3 {
+    font-size: 32px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntStatusHdng.medium h3 {
+    font-size: 28px;
+    line-height: 36px;
+}
+
+.pymntStatusHdng p {
+    font-size: 16px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 12px 0 0 0;
+}
+
+@media (max-width: 991px) {
+    .pymntStatusHdng.medium h3 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .pymntStatusHdng h3 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .pymntStatusHdng.medium h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+}

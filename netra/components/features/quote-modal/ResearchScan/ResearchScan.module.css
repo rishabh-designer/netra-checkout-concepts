@@ -1,0 +1,365 @@
+.scan {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-8);
+  text-align: center;
+}
+
+/* 3D stage for the scanned page and the scan bar.
+   Keep PAGE_W, PAGE_H and SEGS in scanKeyframes in sync with these sizes. */
+.stage {
+  --page-w: 168px;
+  --page-h: 230px;
+  --page-t: 4px;
+  --seg-w: calc(var(--page-w) / 8);
+  --bar-over: 14px;
+  --bar-h: 10px;
+  --bar-d: 22px;
+  /* Bar pieces overlap slightly so no gap shows where the page bends. */
+  --bar-lap: 3px;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(var(--page-h) + 2 * var(--spacing-12));
+  perspective: 900px;
+}
+
+.page {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--page-w);
+  height: var(--page-h);
+  transform-style: preserve-3d;
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  width: var(--seg-w);
+  height: var(--page-h);
+  transform-style: preserve-3d;
+}
+
+.strip[data-side="right"] {
+  transform-origin: left center;
+}
+
+.strip[data-side="left"] {
+  transform-origin: right center;
+}
+
+.page > .strip[data-side="right"] {
+  left: 50%;
+}
+
+.page > .strip[data-side="left"] {
+  left: calc(50% - var(--seg-w));
+}
+
+.strip > .strip[data-side="right"] {
+  left: var(--seg-w);
+}
+
+.strip > .strip[data-side="left"] {
+  left: calc(-1 * var(--seg-w));
+}
+
+/* Front or back face of a strip; the back is rotated, so its slice is mirrored. */
+.slice {
+  position: absolute;
+  inset: 0 -0.5px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--page-t) / 2));
+}
+
+.slice[data-back] {
+  transform: rotateY(180deg) translateZ(calc(var(--page-t) / 2));
+}
+
+.sheet {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: 26px 24px;
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-6);
+  background: var(--color-card);
+}
+
+.edge {
+  position: absolute;
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  background: var(--color-card-sunken);
+}
+
+.edge[data-side="top"],
+.edge[data-side="bottom"] {
+  top: calc((var(--page-h) - var(--page-t)) / 2);
+  left: 0;
+  width: var(--seg-w);
+  height: var(--page-t);
+}
+
+.edge[data-side="top"] {
+  transform: rotateX(90deg) translateZ(calc(var(--page-h) / 2));
+}
+
+.edge[data-side="bottom"] {
+  transform: rotateX(-90deg) translateZ(calc(var(--page-h) / 2));
+}
+
+.edge[data-side="end"] {
+  top: 0;
+  width: var(--page-t);
+  height: var(--page-h);
+  transform: rotateY(90deg);
+}
+
+.strip[data-side="right"] > .edge[data-side="end"] {
+  left: calc(var(--seg-w) - var(--page-t) / 2);
+}
+
+.strip[data-side="left"] > .edge[data-side="end"] {
+  left: calc(var(--page-t) / -2);
+}
+
+.line {
+  flex-shrink: 0;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-border-subtle);
+}
+
+.line[data-head] {
+  height: 8px;
+  margin-bottom: var(--spacing-6);
+  background: var(--color-border-neutral);
+}
+
+.gap {
+  flex-shrink: 0;
+  height: var(--spacing-8);
+}
+
+/* The scan bar, split into one piece per strip so it bends with the page. */
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--seg-w);
+  height: var(--bar-h);
+  margin-top: calc(var(--bar-h) / -2);
+  transform-style: preserve-3d;
+}
+
+.strip[data-outer][data-side="right"] > .bar {
+  width: calc(var(--seg-w) + var(--bar-over));
+}
+
+.strip[data-outer][data-side="left"] > .bar {
+  left: calc(-1 * var(--bar-over));
+  width: calc(var(--seg-w) + var(--bar-over));
+}
+
+.slab {
+  position: absolute;
+  backface-visibility: visible;
+}
+
+/* The back face is rotated, so its outer side is on the left. */
+.slab[data-side="front"],
+.slab[data-side="back"] {
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--bar-lap));
+  right: calc(-1 * var(--bar-lap));
+  background: var(--color-brand-primary);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-brand-primary) 20%, transparent);
+}
+
+.strip[data-outer][data-side="right"] > .bar > .slab[data-side="front"],
+.strip[data-outer][data-side="left"] > .bar > .slab[data-side="back"] {
+  right: 0;
+}
+
+.strip[data-outer][data-side="right"] > .bar > .slab[data-side="back"],
+.strip[data-outer][data-side="left"] > .bar > .slab[data-side="front"] {
+  left: 0;
+}
+
+.slab[data-side="front"] {
+  transform: translateZ(calc(var(--bar-d) / 2));
+}
+
+.slab[data-side="back"] {
+  transform: rotateY(180deg) translateZ(calc(var(--bar-d) / 2));
+}
+
+.slab[data-side="top"],
+.slab[data-side="bottom"] {
+  top: calc((var(--bar-h) - var(--bar-d)) / 2);
+  left: calc(-1 * var(--bar-lap));
+  right: calc(-1 * var(--bar-lap));
+  height: var(--bar-d);
+  background: var(--color-brand-primary-hover);
+}
+
+.strip[data-outer][data-side="right"] > .bar > .slab:is([data-side="top"], [data-side="bottom"]) {
+  right: 0;
+}
+
+.strip[data-outer][data-side="left"] > .bar > .slab:is([data-side="top"], [data-side="bottom"]) {
+  left: 0;
+}
+
+.slab[data-side="top"] {
+  transform: rotateX(90deg) translateZ(calc(var(--bar-h) / 2));
+}
+
+.slab[data-side="bottom"] {
+  transform: rotateX(-90deg) translateZ(calc(var(--bar-h) / 2));
+}
+
+.slab[data-side="end"] {
+  top: 0;
+  width: var(--bar-d);
+  height: var(--bar-h);
+  background: var(--color-brand-primary-deep);
+  transform: rotateY(90deg);
+}
+
+.strip[data-side="right"] > .bar > .slab[data-side="end"] {
+  left: calc(100% - var(--bar-d) / 2);
+}
+
+.strip[data-side="left"] > .bar > .slab[data-side="end"] {
+  left: calc(var(--bar-d) / -2);
+}
+
+.tickPin {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  transform: translateZ(calc(var(--page-t) / 2 + 1px));
+}
+
+.tick {
+  display: inline-flex;
+}
+
+.tick svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Its width is set from the TSX so it narrows as the page turns. */
+.shadow {
+  grid-area: 1 / 1;
+  align-self: end;
+  width: var(--page-w);
+  height: 16px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-label-tertiary) 45%, transparent), transparent);
+}
+
+.glint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  margin-top: -48px;
+  pointer-events: none;
+}
+
+.glint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-brand-primary) 6%, transparent),
+    transparent
+  );
+}
+
+.dither {
+  position: absolute;
+  left: 0;
+  right: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
+  animation: crawl 0.2s steps(2) infinite;
+}
+
+.dither[data-band="near"] {
+  top: 36px;
+  height: 24px;
+  background: repeating-conic-gradient(var(--color-brand-primary) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+  opacity: 0.175;
+}
+
+.dither[data-band="mid"] {
+  top: 18px;
+  height: 60px;
+  background: radial-gradient(circle at 1px 1px, var(--color-brand-primary) 0.8px, transparent 1.2px) 0 0 / 4px 4px;
+  opacity: 0.2;
+}
+
+.dither[data-band="far"] {
+  top: 0;
+  height: 96px;
+  background: radial-gradient(circle at 1px 1px, var(--color-brand-primary) 0.8px, transparent 1.2px) 0 0 / 8px 6px;
+  opacity: 0.15;
+}
+
+@keyframes crawl {
+  to {
+    background-position: 4px 2px;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+/* Fixed to one title's height so the layout doesn't jump while titles swap. */
+.titleRow {
+  min-height: calc(var(--font-size-100) * 1.25);
+}
+
+.title {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.25;
+  color: var(--color-label-primary);
+}
+
+.note {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.3;
+  color: var(--color-label-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dither {
+    animation: none;
+  }
+}

@@ -1,0 +1,1535 @@
+.quotePageBlock {
+    position: relative;
+    z-index: 1;
+    background-color: #ffffff;
+    padding-top: 76px;
+}
+
+/* Dashboard variant — no gradient/glow header band */
+.quotePageDashboard {
+    padding-top: 0;
+}
+
+.quotePageDashboard .quoteHdrBg,
+.quotePageDashboard .quoteHdrGlow {
+    display: none !important;
+}
+
+.quotePageDashboard .quoteLeftCol,
+.quotePageDashboard.quotePageNoRight .quoteLeftCol {
+    min-width: 240px;
+}
+
+.quotePageDashboard .quoteContainer {
+    padding: 0;
+}
+
+/* Reset PolicyInfo "Your Details" sticky behaviour on dashboard */
+.quotePageDashboard :global([class*="policyInfoCard"]) {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+}
+
+.quotePageDashboard :global([class*="l1FormBtns"]) {
+    position: static !important;
+    z-index: auto !important;
+}
+
+/* Quote card grid — min-width 330px per card, flex-wrap reflows 3 col -> 2 col
+   instead of Bootstrap's fixed viewport-based column breakpoints. */
+.quotePageDashboard .quotePageList :global([class*="col-xl-4"]) {
+    flex: 1 1 330px;
+    min-width: 330px;
+    max-width: 100%;
+    width: auto;
+}
+
+.quoteContainer {
+    padding: 0 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Header background band — Figma 1026-35207 ── */
+.quoteHdrBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 250px;
+    background: transparent;
+    overflow: visible;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.quoteHdrGlow {
+    position: absolute;
+    top: -179px;
+    left: 0;
+    right: 0;
+    height: 250px;
+    background: rgba(65, 0, 207, 0.3);
+    border-radius: 50%;
+    filter: blur(100px);
+}
+
+.quotePageL1QuestionBlock {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.quotePageBlock::before {
+    display: none;
+}
+
+.quotePageRow {
+    display: flex;
+}
+
+.quoteLeftCol {
+    position: relative;
+    width: 265px;
+    min-width: 265px;
+    padding: 24px 16px 32px 0;
+    transition: all 0.3s ease-in-out 0s;
+    opacity: 1;
+}
+
+.quoteCenterCol {
+    position: relative;
+    transition: width 0.3s ease-in-out 0s;
+    z-index: 99;
+}
+
+.quotePageNoRight .quoteLeftCol {
+    width: 436px;
+    min-width: 0;
+}
+
+.quoteRightCol {
+    width: 265px;
+    min-width: 265px;
+    padding: 24px 0 32px 24px;
+    border-left: 1px solid var(--greyBg);
+    opacity: 1;
+    transition: all 0.3s ease-in-out 0s;
+}
+
+.quotePageL1QuestionBlock .quoteRightCol {
+    width: 94px;
+    min-width: 94px;
+    padding-left: 18px;
+}
+
+.quoteRightSticky {
+    position: sticky;
+    top: 24px;
+}
+
+.quoteRightL1 {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 74px;
+    min-width: 74px;
+    opacity: 0;
+    transition: all 0.3s ease-in-out 0s;
+}
+
+.quotePageL1QuestionBlock .quoteRightL1 {
+    opacity: 1;
+}
+
+.quoteRightShow {
+    width: 241px;
+    min-width: 241px;
+    opacity: 1;
+    transition: all 0.3s ease-in-out 0s;
+}
+
+.quotePageL1QuestionBlock .quoteRightShow {
+    opacity: 0;
+}
+
+.quotePageHdr {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 32px 0;
+}
+
+/* ── Header top row: product info + need help ── */
+.quoteHdrTop {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.quoteHdrInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+}
+
+.quoteBreadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quoteBreadcrumb a,
+.quoteBreadcrumb span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #bec2c6;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.breadcrumbSep {
+    color: rgba(169, 172, 177, 0.48) !important;
+}
+
+.breadcrumbActive {
+    font-weight: 700 !important;
+    color: #6f7378 !important;
+}
+
+.quoteProductRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quoteProductIcon {
+    width: 80px;
+    min-width: 80px;
+    height: 80px;
+    display: flex;
+}
+
+.quoteProductTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1c1c1c;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* ── Need Help card in header ── */
+.quoteHdrNeedHelp {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* Top row: text info (left) + avatar stack (right) */
+.quoteHdrAvatars {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.quoteHdrNeedHelpTop {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.quoteHdrHelpInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.quoteHdrHelpInfo h4 {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1c1d1f;
+    margin: 0;
+    line-height: 110%;
+}
+
+.quoteHdrHelpInfo p {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #a9acb1;
+    margin: 0;
+    line-height: 110%;
+    letter-spacing: 0.01em;
+}
+
+/* Phone CTA button: number left, icon right */
+.quoteHdrHelpPhone {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 0.5px solid #d1c6ff;
+    border-radius: 11px;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4100cf;
+    text-decoration: none;
+    transition: box-shadow 0.2s ease;
+}
+
+.quoteHdrHelpPhone:hover {
+    box-shadow: 0 2px 8px rgba(65, 0, 207, 0.12);
+    color: #4100cf;
+    text-decoration: none;
+}
+
+.quoteHdrHelpPhone i {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: #4100cf;
+}
+
+.quoteHdrHelpPhone i svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Header bottom row: filters + toggle ── */
+.quoteHdrBottom {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.quoteHdrFilters {
+    display: flex;
+    gap: 32px;
+}
+
+/* ── Immediate Purchase toggle (Figma 1026-35288) ── */
+.instantPurchaseToggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 0.5px solid rgba(169, 172, 177, 0.6);
+    cursor: pointer;
+    user-select: none;
+}
+
+.instantPurchaseToggle:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Mobile filter icon button — opens SortFilterModal */
+.mobileFilterBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e8e2ff;
+    border-radius: 10px;
+    color: #4100cf;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobileFilterBtn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.instantPurchaseLabel {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1c1c1c;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.instantPurchaseSwitch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    width: 32px;
+    height: 16px;
+    border: 0.5px solid #4100cf;
+    border-radius: 32px;
+    background: #ffffff;
+    flex-shrink: 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.instantPurchaseNob {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #4100cf;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+    transform: translateX(0);
+}
+
+.instantPurchaseSwitchOn {
+    background: #4100cf;
+}
+
+.instantPurchaseSwitchOn .instantPurchaseNob {
+    background: #ffffff;
+    transform: translateX(16px);
+}
+
+.quoteFilterGroup {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+}
+
+.quoteFilterLabel {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1c1c1c;
+    padding: 8px;
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Relative wrapper for the dropdown panel */
+.quoteFilterWrapper {
+    position: relative;
+}
+
+/* Field trigger (Figma field.wrapper) */
+.quoteFilterField {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 0.5px solid rgba(169, 172, 177, 0.6);
+    border-radius: 0;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    line-height: 1;
+    transition: border-color 0.15s ease;
+}
+
+.quoteFilterField:hover,
+.quoteFilterFieldOpen {
+    border-bottom-color: #4100cf;
+}
+
+/* Placeholder text (no value selected) */
+.quoteFilterPlaceholder {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #bec2c6;
+    line-height: 1;
+}
+
+/* Selected value text */
+.quoteFilterValue {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1c1c1c;
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Chevron icon */
+.quoteFilterChevron {
+    display: flex;
+    align-items: center;
+    color: #7e838b;
+    flex-shrink: 0;
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+.quoteFilterChevronUp {
+    transform: rotate(0deg);
+}
+
+.quoteFilterChevron svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* Dropdown panel */
+.quoteFilterDropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(169, 172, 177, 0.24);
+    border-radius: 12px;
+    box-shadow: 0px 4px 24px 0px rgba(169, 172, 177, 0.24);
+    z-index: 200;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+/* Option row */
+.quoteFilterOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6f7378;
+    width: 100%;
+    text-align: left;
+    line-height: 1;
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.quoteFilterOption:hover {
+    background: #f4f1ff;
+    color: #1c1d1f;
+}
+
+.quoteFilterOptionActive {
+    background: #f4f1ff;
+    color: #4100cf;
+}
+
+/* Ticker icon inside option */
+.quoteFilterOptionTicker {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: rgba(169, 172, 177, 0.48);
+}
+
+.quoteFilterOptionTicker svg {
+    width: 14px;
+    height: 14px;
+}
+
+.quoteFilterOptionTickerActive {
+    color: #00b200;
+}
+
+.policyFilters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.policyFilters span {
+    background-color: var(--muteBorderNew3);
+    width: 1px;
+    min-width: 1px;
+    height: 32px;
+    display: flex;
+}
+
+.quotePageList {
+    padding: 32px;
+    background-color: #ffffff;
+}
+
+.quotePageL1QuestionBlock .quotePageList {
+    opacity: 0.35;
+}
+
+.policyCard {
+    position: relative;
+    background: linear-gradient(90deg, var(--whiteBg) 40.06%, var(--muteExtraLightBg) 53.54%);
+    border: 1px solid var(--formBorderHover);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out 0s;
+    z-index: 1;
+}
+
+.policyCard:hover,
+.policyCard.active,
+.policyCard.active:hover {
+    border-color: var(--muteBorderNew3);
+    box-shadow: 0 0 20px 0 #CDD8F07A;
+}
+
+.policyFolderBg {
+    position: absolute;
+    left: 0;
+    top: 52px;
+    right: 0;
+    z-index: -1;
+}
+
+.policyUnvlbText {
+    background-color: var(--redLightBg);
+    padding: 8px 16px;
+    border-radius: 14px 14px 0 0;
+}
+
+.policyUnvlbText p {
+    font-size: 14px;
+    color: var(--redText);
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+}
+
+.policyHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 20px;
+}
+
+.insurerLogo {
+    display: flex;
+    align-items: center;
+}
+
+.insurerLogo i {
+    padding-right: 16px;
+    margin-right: 16px;
+    border-right: 1px solid var(--greyBg);
+}
+
+.insurerLogoImg {
+    width: auto;
+    height: 32px;
+    max-width: 100%;
+    max-height: fit-content;
+}
+
+.insurerLogo span {
+    line-height: 120%;
+}
+
+.policyInstant {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.policyInstant span {
+    font-size: 15px;
+    color: var(--greenText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    text-transform: uppercase;
+}
+
+.policyInstant i {
+    color: var(--greenText);
+}
+
+.policyInstant i svg {
+    width: 18px;
+    height: 18px;
+}
+
+.policyBody {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 20px;
+    z-index: 1;
+}
+
+.policyLeftInfo {
+    width: 60%;
+}
+
+.policyList h4 {
+    margin: 0;
+}
+
+.policyList ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.policyOffcanvasList.policyList ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--muteBorderNew3);
+}
+
+.policyList ul li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 1px solid #1869F429;
+    border-radius: 30px;
+    height: 30px;
+    line-height: 110%;
+}
+
+.policyOffcanvasList.policyList ul li {
+    height: 33px;
+}
+
+.policyList li i {
+    color: var(--greenText);
+    width: 12px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.policyList li i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyRightInfo {
+    text-align: right;
+}
+
+.policyFtr {
+    background-color: var(--muteExtraLightBg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--muteBorderNew3);
+}
+
+.policyFtrActn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.policyFeaBtn span {
+    background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 12px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease 0s;
+}
+
+.policyFeaBtn span:hover {
+    background: var(--whiteBg);
+    border-color: var(--greyBg);
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+}
+
+.policyFeaBtn span svg {
+    color: var(--primaryBg);
+    width: 12px;
+    height: 12px;
+}
+
+.policyCompareCheck {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: auto;
+    padding-left: 0 !important;
+    margin: 0;
+}
+
+.policyCompareCheck input {
+    background-color: var(--whiteBg);
+    width: 16px;
+    height: 16px;
+    border: 1px solid #00000026;
+    border-radius: 4px !important;
+    cursor: pointer;
+    margin: 0 !important;
+    order: 1;
+}
+
+.policyCompareCheck input:focus {
+    border-color: #00000026;
+}
+
+.policyCompareCheck input:checked {
+    background-color: var(--secondaryBg);
+    border-color: var(--BlsecondaryBgue);
+}
+
+.policyCompareCheck label {
+    font-size: 12px;
+    color: var(--Blue);
+    font-weight: 600;
+    line-height: 150%;
+    font-stretch: 100%;
+    cursor: pointer;
+    margin: 0 !important;
+    order: 1;
+}
+
+.policyCompareCheck input:disabled~label {
+    cursor: no-drop;
+}
+
+.policyCompareCheck label::before {
+    content: "Add to Compare";
+}
+
+.policyCompareCheck input:checked~label::before {
+    content: "Remove Compare";
+}
+
+.noText .policyCompareCheck label::before {
+    display: none;
+}
+
+.policyCompareBtn p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.policyHelpText p {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}
+
+.policyOffcanvasDiv {
+    width: 100%;
+    border: 0;
+    height: 100vh;
+}
+
+.policyOffcanvasBodyDiv {
+    display: flex;
+    flex-grow: inherit;
+    padding: 55px 60px 124px 60px;
+    overflow: visible;
+    height: 100%;
+}
+
+.folderTopBg {
+    background-color: var(--secondaryBg);
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.folderTopBg i {
+    position: absolute;
+    left: -3px;
+    top: 16px;
+    right: -3px;
+    bottom: 0;
+    text-align: center;
+}
+
+.folderTopBg i svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+}
+
+.policyOffcanvasSidebar {
+    background: linear-gradient(180deg, var(--whiteBg) 65%, var(--muteExtraLightBg) 100%);
+    width: 400px;
+    min-width: 400px;
+    max-width: 100%;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    height: 100%;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 24px;
+    overflow: auto;
+}
+
+.policyOffcanvasSidebarTop {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.policyOffcanvasLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.policyOffcanvasLogo i img {
+    width: auto;
+    height: 40px;
+}
+
+.policyOffcanvasInfo div+div {
+    margin-top: 12px;
+}
+
+.policyOffcanvasInfo p {
+    font-size: 18px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasInfo h5 {
+    font-size: 20px;
+    color: var(--primaryText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasBadges>span {
+    font-size: 16px;
+    color: var(--muteDarkText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.policyOffcanvasBadges>span+span {
+    margin-top: 24px;
+}
+
+.policyOffcanvasBadges span span,
+.policyOffcanvasBadges span i {
+    color: var(--primaryText);
+}
+
+.policyOffcanvasBadges span i {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.policyOffcanvasBadges span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyOffcanvasExclusive span {
+    font-size: 14px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid var(--secondaryDarkBorder);
+    border-radius: 32px;
+}
+
+.policyOffcanvasExclusive span i {
+    color: var(--whiteText);
+    margin-top: -3px;
+}
+
+.policyOffcanvasExclusive span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.policyOffcanvasPrdctName {
+    padding-top: 24px;
+    border-top: 1px solid var(--muteBorderNew3);
+}
+
+.policyOffcanvasPrdctName i {
+    width: 56px;
+    min-width: 56px;
+    height: 56px;
+}
+
+.policyOffcanvasPrdctName h5 {
+    margin: 12px 0 0 0;
+}
+
+.policyOffcanvasBody {
+    position: relative;
+    padding: 40px 0 0 48px;
+    width: 100%;
+    height: 100%;
+}
+
+.policyOffcanvasClose {
+    position: absolute;
+    color: var(--whiteBg);
+    top: 20px;
+    right: 60px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.policyOffcanvasClose svg {
+    width: 15px;
+    height: 15px;
+}
+
+.policyOffcanvasTabs {
+    height: 100%;
+}
+
+.policyOffcanvasTabs>div {
+    height: calc(100% - 104px);
+    overflow: auto;
+}
+
+.policyOffcanvasFeaList ol li {
+    position: relative;
+    list-style: none;
+    display: flex;
+    gap: 8px;
+}
+
+.policyOffcanvasFeaList ol li+li {
+    margin-top: 24px;
+}
+
+.policyOffcanvasFeaList ol li li {
+    padding-left: 24px;
+    margin-top: 16px;
+}
+
+.policyOffcanvasFeaList ol li li:before {
+    background-image: url("https://images.bimakavach.com/v3/icons/checkBlueIcon.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    position: absolute;
+    content: "";
+    width: 16px;
+    height: 16px;
+    left: 0;
+    top: 2px;
+}
+
+.policyOffcanvasFeaList ol li i {
+    color: var(--secondaryText);
+}
+
+.policyOffcanvasFeaList ol li i svg {
+    width: 16px;
+    height: 16px;
+}
+
+.policyOffcanvasFeaList ol li h4 {
+    margin: 0;
+}
+
+.policyOffcanvasFeaList ol li>p {
+    font-size: 16px;
+    color: var(--blackText1);
+    font-weight: 500;
+    line-height: 150%;
+    margin: 0;
+}
+
+.policyOffcanvasFeaList ol li div h5 {
+    font-size: 18px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 150%;
+    margin: 0 0 6px 0;
+}
+
+.policyOffcanvasFeaList ol li div p {
+    font-size: 16px;
+    color: var(--blackText1);
+    font-weight: 500;
+    line-height: 150%;
+    margin: 0;
+}
+
+.policyOffcanvasBodyBtm {
+    background-color: var(--whiteBg);
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 60px;
+    border-top: 1px solid var(--greyBg);
+    box-shadow: 0 -8px 24px 0 #A9ACB152;
+}
+
+
+@media (max-width: 1699px) {
+    .policyOffcanvasBadges>span+span {
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .quoteLeftCol {
+        width: 255px;
+        min-width: 255px;
+        padding: 24px 16px 24px 0;
+    }
+
+    .quoteCenterCol {
+        width: calc(100% - 255px);
+    }
+
+    .quotePageHdr {
+        padding: 20px 24px 0;
+    }
+
+    .quoteFilterGroup {
+        width: 200px;
+    }
+
+    .quoteHdrFilters {
+        gap: 16px;
+    }
+
+    .quotePageList {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 1299px) {
+    .quoteContainer {
+        padding: 0 40px;
+    }
+
+    .quoteLeftCol {
+        width: 230px;
+        min-width: 230px;
+        padding: 20px 16px 20px 0;
+    }
+
+    .quoteCenterCol {
+        width: calc(100% - 230px);
+    }
+
+    .quoteRightSticky {
+        top: 20px;
+    }
+
+    .quotePageHdr {
+        padding: 16px 20px 0;
+    }
+
+    .quoteFilterGroup {
+        width: 160px;
+    }
+
+    .quoteHdrFilters {
+        gap: 12px;
+    }
+
+    .quoteProductTitle {
+        font-size: 24px;
+    }
+
+    .quotePageList {
+        padding: 20px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .quoteCenterCol {
+        width: calc(100% - 230px);
+    }
+}
+
+@media (max-width: 991px) {
+    .quoteContainer {
+        padding: 0 16px;
+    }
+
+    .quotePageBlock {
+        padding-bottom: 24px;
+    }
+
+    .quotePageL1QuestionBlock {
+        height: calc(100vh - 60px);
+    }
+
+    .quoteHdrBg {
+        height: 200px;
+    }
+
+    .quotePageRow {
+        flex-direction: column;
+    }
+
+    .quoteLeftCol,
+    .quotePageL1QuestionBlock .quoteLeftCol,
+    .quotePageNoRight .quoteLeftCol {
+        width: 100%;
+        min-width: 100%;
+        padding: 0 !important;
+        border-right: 0;
+    }
+
+    .quoteCenterCol,
+    .quotePageL1QuestionBlock .quoteCenterCol,
+    .quotePageNoRight .quoteCenterCol {
+        width: 100%;
+    }
+
+    .quoteRightCol,
+    .quotePageL1QuestionBlock .quoteRightCol {
+        width: 100%;
+        min-width: 100%;
+        padding: 0;
+        border-left: 0;
+    }
+
+    .quotePageL1QuestionBlock .quoteRightL1 {
+        display: none;
+    }
+
+    .quoteRightShow {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .quotePageL1QuestionBlock .quoteRightShow {
+        opacity: 1;
+    }
+
+    .quotePageHdr {
+        background-color: var(--muteExtraLightBg);
+        padding: 12px;
+        border-bottom: 1px solid var(--muteBorderNew3);
+    }
+
+    .quoteHdrTop {
+        display: none;
+    }
+
+    .quoteHdrFilters {
+        gap: 8px;
+    }
+
+    .quoteFilterGroup {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .quoteFilterLabel {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .quoteFilterField {
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+
+    .quoteProductTitle {
+        font-size: 20px;
+    }
+
+    .quotePageList {
+        padding: 24px 8px;
+    }
+
+    .policyOffcanvasBodyDiv {
+        position: relative;
+        display: block;
+        padding: 74px 0 90px 0;
+        overflow: hidden;
+        overflow-y: auto;
+    }
+
+    .folderTopBg i {
+        top: 28px;
+    }
+
+    .folderTopBg i svg {
+        height: auto;
+    }
+
+    .policyOffcanvasClose {
+        top: 12px;
+        right: 16px;
+    }
+
+    .policyOffcanvasSidebar {
+        background: transparent;
+        width: 100%;
+        min-width: 100%;
+        padding: 0 20px;
+        gap: 12px;
+        border: 0;
+        border-radius: 0;
+        height: auto;
+    }
+
+    .policyOffcanvasSidebarTop {
+        gap: 12px;
+    }
+
+    .policyOffcanvasLogo {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .policyOffcanvasList {
+        display: none;
+    }
+
+    .policyOffcanvasPrdctName {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .policyOffcanvasPrdctName i {
+        order: 2;
+    }
+
+    .policyOffcanvasPrdctName h5 {
+        margin: 0;
+        order: 1;
+    }
+
+    .policyOffcanvasBody {
+        background-color: var(--whiteBg);
+        padding: 0 20px;
+        margin-top: 20px;
+        height: auto;
+    }
+
+    .policyOffcanvasBodyBtm {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width:767px) {
+    .quoteHdrBottom {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .quoteHdrFilters {
+        width: 100%;
+    }
+
+    .quotePageList {
+        padding: 18px 8px;
+    }
+
+    .policyFolderBg {
+        left: -3px;
+        top: 62px;
+    }
+
+    .policyHdr {
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .policyBody {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px 16px;
+    }
+
+    .policyLeftInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .policyRightInfo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding-top: 20px;
+        border-top: 1px solid var(--muteBorderNew3);
+    }
+
+    .policyActionBtn button {
+        width: 100% !important;
+    }
+
+    .policyFtr {
+        padding: 12px 16px;
+    }
+
+    .policyFtrActn {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .policyCompareCheck {
+        gap: 8px;
+    }
+
+    .policyBadges span {
+        font-size: 13px;
+        line-height: 14px;
+        padding: 10px;
+    }
+
+    .policyHelpText p {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .policyCompareCheck label {
+        font-size: 13px;
+    }
+
+    .policyOffcanvasSidebar {
+        padding: 0 12px;
+    }
+
+    .policyOffcanvasBodyDiv {
+        padding: 74px 0 100px 0;
+    }
+
+    .policyOffcanvasBody {
+        padding: 0 12px;
+    }
+
+    .policyOffcanvasTabs>ul {
+        margin-left: -12px;
+        margin-right: -12px;
+        margin-bottom: 24px;
+        justify-content: center;
+    }
+
+    .policyOffcanvasTabs ul li+li {
+        margin: 0;
+    }
+
+    .policyOffcanvasTabs ul li button,
+    .policyOffcanvasTabs ul li button {
+        font-size: 2.7vw;
+        white-space: nowrap;
+        padding: 12px 1.2vw;
+    }
+
+    .policyOffcanvasBodyBtm {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+
+    .policyOffcanvasBodyBtm p span {
+        display: block;
+    }
+
+    .policyOffcanvasBtn button {
+        width: 200px;
+    }
+
+    .policyOffcanvasClose {
+        top: 12px;
+        right: 12px;
+    }
+
+    .policyOffcanvasClose svg {
+        width: 15px;
+        height: 15px;
+    }
+}

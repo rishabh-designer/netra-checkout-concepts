@@ -1,0 +1,24 @@
+.navIn {
+  animation: nav-in 600ms var(--ease-smooth) backwards;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navIn {
+    animation: none;
+  }
+}
+
+.form {
+  grid-area: form;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  min-width: 0;
+}

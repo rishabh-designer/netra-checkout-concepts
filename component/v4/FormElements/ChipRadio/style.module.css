@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════════════════════════
+   ChipRadio — Figma node 3197-51728
+   ═══════════════════════════════════════════════════════════ */
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Label row ── */
+.fieldLabel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+}
+
+.labelText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.required {
+  color: #f10000;
+}
+
+/* ── Pills row ── */
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+/* hide native radio */
+.chip input {
+  display: none;
+}
+
+/* ── Pill label — default state ── */
+.chip label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 0.5px solid #d2d5d8;
+  border-radius: 1000px;
+  background: #ffffff;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #6f7378;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease;
+  white-space: normal;
+  max-width: 100%;
+  user-select: none;
+}
+
+/* ── Hover ── */
+.chip label:hover {
+  border-color: #4100cf;
+  color: #1c1d1f;
+}
+
+/* ── Active / selected ── */
+.chipActive label {
+  background: #4100cf !important;
+  border-color: #4100cf !important;
+  color: #ffffff !important;
+}
+
+/* ── Disabled ── */
+.chipDisabled label {
+  background: rgba(169, 172, 177, 0.08) !important;
+  border-color: rgba(169, 172, 177, 0.56) !important;
+  color: rgba(169, 172, 177, 0.48) !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Radio icon container: 12px wide, 2px v-padding, stretch height ── */
+.chipIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  min-width: 12px;
+  align-self: stretch;
+  padding: 2px 0;
+  position: relative;
+}
+
+/* Default: 8px grey dot */
+.chipIcon::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(169, 172, 177, 0.48);
+  flex-shrink: 0;
+}
+
+/* Hide grey dot when TickerIcon is rendered */
+.chipActive .chipIcon::before {
+  display: none;
+}
+
+/* TickerIcon: 12×12, white on purple */
+.chipIcon svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+  color: #ffffff;
+}
+
+/* Disabled dot: lighter */
+.chipDisabled .chipIcon::before {
+  background: rgba(169, 172, 177, 0.48);
+}
+
+.chipLabel {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ── Help text ── */
+.helpText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #a9acb1;
+  padding: 8px;
+}
+
+/* ── Error text ── */
+.errorText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #cf0000;
+  padding: 8px;
+  text-align: left;
+}
+
+/* ── Legacy variant — blue border + yellow tick ── */
+.legacyFloat .fieldLabel {
+  padding: 0 0 8px;
+}
+
+.legacyFloat .labelText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+.legacyFloat .chip label {
+  padding: 10px 14px;
+  border-radius: 1000px;
+  border-color: #A9ACB199;
+  font-size: 14px;
+  color: #6f7378;
+}
+
+.legacyFloat .chip label:hover {
+  border-color: #0E2B72;
+  color: #0E2B72;
+}
+
+.legacyFloat .chipActive label {
+  background: rgba(14, 43, 114, 0.04) !important;
+  border-color: #0E2B72 !important;
+  color: #0E2B72 !important;
+}
+
+/* Yellow tick on selected chip */
+.legacyFloat .chipActive .chipIcon svg {
+  color: #FFB400 !important;
+}
+
+.legacyFloat .chipIcon::before {
+  background: rgba(169, 172, 177, 0.48);
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  .fieldLabel { padding: 10px 8px; }
+  .labelText  { font-size: 13px; }
+  .chip label { font-size: 16px; padding: 6px 8px; }
+}

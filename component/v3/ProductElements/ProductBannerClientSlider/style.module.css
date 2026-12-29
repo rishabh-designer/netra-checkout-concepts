@@ -1,0 +1,41 @@
+.bnrClntSldr {
+  position: relative;
+  max-width: 617px;
+  z-index: 1;
+}
+
+.bnrClntStrip {
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+  padding: 0;
+}
+
+.bnrClntCol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: max-content;
+  height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.clntSldrImg {
+  width: auto !important;
+  height: 20px !important;
+  max-width: 80px;
+  object-fit: contain;
+}
+
+@media (min-width: 991px) and (max-width: 1199px) {
+  .bnrClntSldr {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 767px) {
+  .bnrClntSldr {
+    max-width: 100%;
+  }
+}

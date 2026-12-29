@@ -1,0 +1,142 @@
+.formDtlCol {
+    background-color: #ffffff;
+    padding: 20px 24px 24px;
+    border: 1px solid #E6E8EA;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formDtlCol + .formDtlCol {
+    margin-top: 24px;
+}
+
+.formDtlHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.formDtlTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 120%;
+    color: #4100CF;
+    margin: 0;
+}
+
+.formDtlEdit {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #1458D2;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.formDtlEdit i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+
+.formDtlVerified {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #007B00;
+}
+
+.formDtlVerified em {
+    font-style: normal;
+}
+
+.formDtlVerified i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+
+.formDtlDivider {
+    border: none;
+    border-top: 1px solid #E6E8EA;
+    margin: 0;
+}
+
+.formDtlBdy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.formDtlItem {
+    width: calc(50% - 8px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formDtlItem.fullWidth {
+    width: 100%;
+}
+
+.formDtlLabel {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 150%;
+    color: #7E838B;
+    display: block;
+}
+
+.formDtlValue {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 150%;
+    color: #1C1D1F;
+    margin: 0;
+    word-break: break-word;
+}
+
+@media (max-width: 767px) {
+    .formDtlCol {
+        padding: 12px;
+        border-radius: 16px;
+        gap: 12px;
+    }
+
+    .formDtlTitle {
+        font-size: 16px;
+    }
+
+    .formDtlEdit,
+    .formDtlVerified {
+        font-size: 14px;
+    }
+
+    .formDtlItem {
+        width: calc(50% - 8px);
+    }
+}
+
+@media (max-width: 480px) {
+    .formDtlItem {
+        width: 100%;
+    }
+}

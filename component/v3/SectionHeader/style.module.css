@@ -1,0 +1,150 @@
+.mainHdng {
+  text-align: center;
+}
+
+.mainHdng.left {
+  text-align: left;
+}
+
+.mainHdng.right {
+  text-align: right;
+}
+
+.mainHdngIcon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mainHdngIcon svg {
+  width: 16px;
+  height: 16px;
+  color: #0e2b72;
+}
+
+.mainHdng h1, .mainHdng h2 {
+  font-size: 40px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.mainHdng.large h1, .mainHdng.large h2 {
+  font-size: 40px;
+  line-height: 40px;
+}
+
+.mainHdng.medium h1, .mainHdng.medium h2 {
+  font-size: 32px;
+  line-height: 38px;
+}
+
+.mainHdng.small h1, .mainHdng.small h2 {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.mainHdng.black h1, .mainHdng.black h2 {
+  color: var(--blackText);
+}
+
+.mainHdng h1 span, .mainHdng h2 span {
+  color: var(--primaryText);
+}
+
+.mainHdng.dark h1, .mainHdng.dark h2 {
+  color: var(--whiteText);
+}
+
+.mainHdng.dark p {
+  color: var(--primaryLightText);
+}
+
+.mainHdng p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  max-width: 574px;
+  margin: 8px auto 0 auto;
+}
+
+.mainHdng.left p,
+.mainHdng.right p {
+  margin: 8px 0 0 0;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .mainHdng h1, .mainHdng h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  
+  .mainHdng.large h1, .mainHdng.large h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  
+  .mainHdng.medium h1, .mainHdng.medium h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  
+  .mainHdng.small h1, .mainHdng.small h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .mainHdng h1, .mainHdng h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  
+  .mainHdng.large h1, .mainHdng.large h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  
+  .mainHdng.medium h1, .mainHdng.medium h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  
+  .mainHdng.small h1, .mainHdng.small h2 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mainHdng h1, .mainHdng h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .mainHdng.large h1, .mainHdng.large h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  
+  .mainHdng.medium h1, .mainHdng.medium h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  
+  .mainHdng.small h1, .mainHdng.small h2 {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .mainHdng p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

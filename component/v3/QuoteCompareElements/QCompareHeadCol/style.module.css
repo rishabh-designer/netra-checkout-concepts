@@ -1,0 +1,121 @@
+.quoteCompareHdr {
+    text-align: center;
+}
+
+.quoteCompareExclusive {
+    text-align: center;
+}
+
+.quoteCompareExclusive span {
+    background-color: var(--muteExtraLightBg);
+    font-size: 12px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 12px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 32px;
+}
+
+.quoteCompareExclusive span i {
+    color: var(--secondaryText);
+    margin-top: -3px;
+}
+
+.quoteCompareExclusive span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.quoteCompareInstant {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 24px;
+    margin-bottom: 8px;
+}
+
+.quoteCompareInstant span {
+    font-size: 16px;
+    color: var(--greenText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    text-transform: uppercase;
+}
+
+.quoteCompareInstant i {
+    color: var(--greenText);
+}
+
+.quoteCompareInstant i svg {
+    width: 18px;
+    height: 18px;
+}
+
+.quoteCompareLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+.quoteCompareLogoImg {
+    width: auto;
+    height: 60px;
+}
+
+.quoteComparePrice {
+    color: var(--blackText);
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    text-align: center;
+}
+
+.quoteComparePrice span {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+}
+
+.quoteComparePrice small {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+@media (max-width: 1699px) {}
+
+@media (max-width: 767px) {
+
+    .quoteCompareExclusive,
+    .quoteCompareInstant {
+        display: none;
+    }
+
+    .quoteCompareLogo {
+        background-color: var(--whiteBg);
+        border: 1px solid var(--grayExtraLightBorder);
+        border-radius: 14px;
+        width: 100%;
+        margin: 0 0 8px 0;
+    }
+
+    .quoteComparePrice span {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 30px;
+    }
+
+    .quoteComparePrice span small {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}

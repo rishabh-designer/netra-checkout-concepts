@@ -1,0 +1,72 @@
+.adminAccessHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.adminAccessTableHdr h3 {
+    margin: 0;
+}
+
+.adminAccessHdrActn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.adminAccessHdrActn button {
+    white-space: nowrap;
+    border-radius: 12px !important;
+}
+
+.secondaryHeaderButton {
+  background: transparent !important;
+  color: var(--secondaryBg) !important;
+  border: 1px solid var(--muteBorderNew3) !important;
+  box-shadow: none !important;
+}
+
+.secondaryHeaderButton:hover {
+  border-color: var(--Blue) !important;
+  color: var(--secondaryBg) !important;
+}
+
+
+.adminAccessTopSrch {
+    width: 100%;
+}
+
+.adminAccessTableOuter {
+    margin-top: 24px;
+}
+
+.adminAccessTableHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--greyBg);
+}
+
+@media (max-width: 767px) {
+    .adminAccessHdr {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .adminAccessTableHdr {
+        gap: 12px;
+    }
+
+    .adminAccessHdr .adminAccessHdrActn {
+        width: 100%;
+    }
+
+    .adminAccessHdrActn button {
+        width: calc(50% - 6px);
+        min-width: calc(50% - 6px);
+    }
+}

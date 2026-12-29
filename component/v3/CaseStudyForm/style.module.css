@@ -1,0 +1,21 @@
+.cnfrmHdng p {
+    font-size: 18px;
+    color: #A3A3A3;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    font-stretch: 115%; 
+    text-align: center;
+    margin: 24px 0 0 0;
+    margin-bottom: 20px;
+}
+
+.cnfrmHdng p a {
+    display: block;
+    color: var(--blackText);
+    font-weight: 600;
+}
+
+.formMinHeight {
+    min-height: 280px;
+}

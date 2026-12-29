@@ -1,0 +1,350 @@
+.page {
+  min-height: 100dvh;
+  background: var(--color-card);
+  /* The payment's status colours: green when paid. */
+  --status: var(--color-success);
+  --status-ink: var(--color-success-text);
+  --status-border: var(--color-success-border);
+  --status-subtle: var(--color-success-subtle);
+  --status-soft: var(--color-success-soft);
+  --paid-ink: var(--color-success-text);
+}
+
+/* Pending: orange, the amount greyed (not taken yet). */
+.page[data-status="pending"] {
+  --status: var(--color-pending);
+  --status-ink: var(--color-pending-deep);
+  --status-border: var(--color-pending-border);
+  --status-subtle: var(--color-pending-subtle);
+  --status-soft: var(--color-pending-soft);
+  --paid-ink: var(--color-label-secondary);
+  --paid-label-ink: var(--color-pending-deep);
+}
+
+/* Failed: red; the amount greys (nothing was taken), the line under it in red. */
+.page[data-status="failure"] {
+  --status: var(--color-error);
+  --status-ink: var(--color-error-deep);
+  --status-border: var(--color-error-border);
+  --status-subtle: var(--color-error-tint);
+  --status-soft: var(--color-error-soft);
+  --paid-ink: var(--color-label-secondary);
+  --paid-label-ink: var(--color-error-deep);
+}
+
+.body {
+  width: 100%;
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: var(--spacing-32) var(--spacing-32) 56px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.fold {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: var(--spacing-12);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  min-width: 0;
+  padding: var(--spacing-24);
+  border-radius: var(--radius-12);
+  background: var(--color-card);
+}
+
+.hello {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: var(--spacing-16) var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-card);
+  border-radius: var(--radius-24);
+  background: linear-gradient(70.4deg, var(--color-card) 83.9%, var(--status-subtle) 100%);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--status) 12%, transparent);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.helloTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+}
+
+.helloText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  min-width: 0;
+  max-width: 685px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-size: var(--font-size-heading-lg);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--status-ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--spacing-16) var(--spacing-32);
+}
+
+/* Subgrid keeps the values level when one stat's label wraps. */
+.stat {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: var(--spacing-4);
+}
+
+.stat dt {
+  align-self: end;
+}
+
+.stat dt {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-tertiary);
+}
+
+/* Pending or failed: nothing is confirmed, so the stats grey out. */
+.stats[data-muted] .stat dd {
+  color: var(--color-label-secondary);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-label-primary);
+}
+
+.upNextText {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing-24);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.upNextBody {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-primary);
+}
+
+.upNextLead {
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+}
+
+.upNextLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.badgeWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+}
+
+.badge {
+  width: 80px;
+  height: 80px;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.rule {
+  padding: var(--spacing-8) 0;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+  padding-top: var(--spacing-24);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.nextText {
+  font-size: var(--font-size-300);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-muted-primary);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  padding-top: var(--spacing-24);
+}
+
+.summary {
+  display: flex;
+  justify-content: center;
+}
+
+/* Same slow border beam as the Purchase Summary, in green. */
+.helloBeam {
+  position: relative;
+  border-radius: var(--radius-24);
+  isolation: isolate;
+}
+
+.beamRing,
+.beamGlow {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beamRing {
+  inset: 0;
+  z-index: 2;
+  padding: var(--border-hairline);
+  border-radius: var(--radius-24);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.beamGlow {
+  inset: -2px;
+  z-index: 0;
+  border-radius: calc(var(--radius-24) + 2px);
+  filter: blur(10px);
+  opacity: 0.55;
+}
+
+.beamSpin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1400px;
+  height: 1400px;
+  background: conic-gradient(
+    transparent 0% 62%,
+    var(--status-subtle) 72%,
+    var(--status-border) 82%,
+    color-mix(in srgb, var(--status) 55%, var(--status-border)) 90%,
+    transparent 97% 100%
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: hello-beam 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes hello-beam {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamSpin {
+    animation: none;
+    background: var(--status-border);
+  }
+  .beamRing {
+    opacity: 0.5;
+  }
+  .beamGlow {
+    opacity: 0.2;
+  }
+}
+
+/* Headset icon as a mask so it takes the button's colour. */
+.headset {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+@media (max-width: 1100px) {
+  .fold {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main {
+    padding: 0;
+  }
+}
+
+@media (max-width: 999px) {
+  .body {
+    padding: var(--spacing-16);
+  }
+  .badgeWrap {
+    width: 80px;
+    height: 80px;
+  }
+  .badge,
+  .badge > svg {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 700px) {
+  .stats {
+    column-gap: var(--spacing-16);
+  }
+  .helloTop,
+  .next {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Stacked: the badge goes first; the negative margins cancel its box's padding so it lines up with the text. */
+  .badgeWrap {
+    order: -1;
+    margin: 0 0 calc(-1 * var(--spacing-12)) calc(-1 * var(--spacing-12));
+  }
+}

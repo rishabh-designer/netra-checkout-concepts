@@ -1,0 +1,47 @@
+.supportCard {
+  background-color: var(--whiteBg);
+  padding: 24px;
+  border: 1px solid var(--greyBg);
+  border-radius: 24px;
+}
+
+.supportCardHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.supportCardHdr h3 {
+  line-height: 120%;
+  margin: 0;
+}
+
+.supportCardHdr p {
+  line-height: 150%;
+  margin: 0;
+}
+
+.supportCardBody {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--greyBg);
+}
+
+@media (max-width: 991px) {
+  .supportCard {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .supportCard {
+    padding: 16px;
+  }
+
+  .supportCardHdr {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

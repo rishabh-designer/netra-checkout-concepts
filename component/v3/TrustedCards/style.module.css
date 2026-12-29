@@ -1,0 +1,203 @@
+.tagCard {
+  display: flex;
+  gap: 21.26px;
+}
+
+.bnrTagDiv {
+  background-color: var(--whiteBg);
+  border: 1px solid var(--muteBorder);
+  color: var(--grayDarkText);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9.81px;
+  padding: 12px;
+  height: 87px;
+  width: 172px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.04em;
+  text-align: center;
+  font-stretch: 100%;
+}
+
+.bnrTagDiv i {
+  color: var(--primaryText);
+}
+
+.ratingTextBox {
+  display: flex;
+  gap: 2.5px;
+  color: var(--grayText);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.32px;
+  text-align: center;
+  font-stretch: 100%;
+}
+
+.trustedBoxBy {
+  background-color: var(--whiteBg);
+  color: var(--grayText);
+  padding: 12px;
+  height: 87.21px;
+  width: 171.14px;
+  border: 1px solid var(--muteLightBorder);
+  border-radius: 15.26px;
+  font-size: 15.26px;
+  font-weight: 600;
+  line-height: 22.89px;
+  letter-spacing: -0.04em;
+  text-align: center;
+  font-stretch: 100%;
+}
+
+.trustedBoxOne {
+  font-size: 14px;
+  color: var(--grayText);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  font-stretch: 100%;
+}
+
+.trustedBoxTwo {
+  font-size: 24px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 20px;
+  position: relative;
+  font-stretch: 100%;
+  letter-spacing: -0.48px;
+}
+
+.trustedBoxTwo::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: var(--primaryBg);
+}
+
+.trustedBoxThree {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.bnrRatingDiv {
+  display: flex;
+  gap: 3px;
+}
+
+.bnrRatingDiv span {
+  font-size: 18px;
+  color: var(--primaryText);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.32px;
+  margin: 0 6px;
+}
+
+.bnrRatingDiv i {
+  color: var(--primaryText);
+}
+
+.bnrRatingDiv i svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .tagCard {
+    display: flex;
+    gap: 16px;
+  }
+
+  .trustedBoxTwo::before {
+    left: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .tagCard {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .trustedBoxTwo::before {
+    left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .tagCard {
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .bnrTagDiv {
+    gap: 2px;
+    height: auto;
+    min-width: 110px;
+    border-radius: 7px;
+    font-size: 18px;
+    line-height: 24px;
+    padding: 0;
+    width: 100%;
+    border: 0;
+  }
+
+  .ratingTextBox {
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .trustedBoxBy {
+    min-width: 110px;
+    padding: 0;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    border: 0;
+    height: auto;
+  }
+
+  .trustedBoxOne {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .trustedBoxTwo::before {
+    left: -15px;
+  }
+
+  .trustedBoxTwo {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .trustedBoxThree {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+

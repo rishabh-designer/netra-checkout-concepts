@@ -1,0 +1,25 @@
+.emailVerifyBlock {
+  position: relative;
+  background: rgb(255,255,255);
+  background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(247,249,255,1) 35%, rgba(255,248,230,1) 100%);
+  padding: 160px 0 50px 0;
+  min-height: 100vh;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .emailVerifyBlock {
+    padding: 140px 0 60px 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .emailVerifyBlock {
+    padding: 130px 0 50px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .emailVerifyBlock {
+    padding: 120px 0 40px 0;
+  }
+}

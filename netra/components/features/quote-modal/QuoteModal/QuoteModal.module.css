@@ -1,0 +1,612 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-32) var(--spacing-16);
+  background: var(--color-scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) - 1);
+  overflow: hidden;
+  background: var(--color-page);
+}
+
+/* The panel gets focus on open (lib/dialog); hide the ring around the whole form. */
+.modal:focus {
+  outline: none;
+}
+
+.modal {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  max-width: 100%;
+  border-radius: var(--radius-24);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+
+/* Form panel: shown on the right (order: 2) but first in the DOM so keyboard focus reaches the form first. */
+.left {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  /* Only .fields scrolls, never the panel, so the footer CTA stays on screen. */
+  /* Explicit width (not flex-basis) so the modal's max-content sizing sees it. */
+  flex: 0 1 auto;
+  width: 581px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--spacing-12) var(--spacing-24) var(--spacing-24);
+  background: var(--color-card);
+}
+
+.formStack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  padding: var(--spacing-12) 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerLead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-weight: 400;
+  /* Reset: the serif font uses its own letter spacing. */
+  letter-spacing: 0;
+  font-size: var(--font-size-heading-lg);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  /* No gap: each field's reserved 28px help row provides the spacing. */
+  gap: 0;
+  /* The only scroll area in the form. */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.fieldsDivider {
+  margin-bottom: var(--spacing-20);
+}
+
+.personalize {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  /* The badge has no help row to space it, so add a margin before the field below. */
+  margin-bottom: var(--spacing-12);
+  padding: var(--spacing-8) var(--spacing-12);
+  background: linear-gradient(to right, var(--color-brand-primary-subtle), transparent);
+  border-radius: var(--radius-8);
+}
+
+.personalizeDone {
+  background: linear-gradient(to right, var(--color-success-subtle), transparent);
+}
+
+.personalizeLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-brand-primary);
+}
+
+.personalizeDone .personalizeLabel {
+  color: var(--color-success-text);
+}
+
+.personalizeSkip {
+  flex-shrink: 0;
+  padding: 0;
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  color: var(--color-info);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.actionRow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-24);
+  flex-shrink: 0;
+}
+
+.rowSep {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+.rowSepLine {
+  flex: 1;
+  height: var(--border-hairline);
+  background: color-mix(in srgb, var(--color-brand-secondary) 20%, var(--color-card));
+}
+
+.rowMark {
+  --ikkat-color: var(--color-brand-primary);
+}
+
+/* Engine panel: shown on the left (order: 1); see .left. */
+.rightGlow {
+  order: 1;
+  flex: 0 1 auto;
+  width: 500px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--spacing-64) var(--spacing-24) var(--spacing-24);
+  background: linear-gradient(to bottom, var(--color-card), var(--color-brand-secondary-subtle) 82.567%);
+  border: 1px dashed var(--color-brand-secondary-border);
+}
+
+.rightScroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+}
+
+.stepRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  list-style: none;
+}
+
+.engine {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.engineIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  /* So it collapses from the top when leaving Profile. */
+  transform-origin: top center;
+}
+
+.runnerRow {
+  display: contents;
+}
+
+.stripBot {
+  display: none;
+}
+
+.engineRunner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-24) 0;
+}
+
+.meterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+}
+
+.meterHeading {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-label-secondary);
+  white-space: nowrap;
+}
+
+.taskList {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taskDone,
+.taskPending {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-4) var(--spacing-8);
+}
+
+.taskDoneLabel {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-brand-primary);
+}
+
+.taskPendingLabel {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-tertiary);
+}
+
+.taskActiveRow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.taskHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-12);
+  background: var(--color-brand-primary-subtle);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-8);
+}
+
+.taskHeadButton {
+  width: 100%;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.taskHeadButton:hover {
+  background: color-mix(in srgb, var(--color-brand-primary-subtle) 82%, var(--color-brand-primary) 18%);
+}
+
+.taskHeadButton:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.taskChevron {
+  display: inline-flex;
+  flex: none;
+  transform-origin: 50% 50%;
+}
+
+.taskActiveLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  color: var(--color-label-basic);
+}
+
+.taskActiveCollapsed {
+  flex: 0 0 auto;
+}
+
+.taskBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.taskBodyInner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Narrow: stack, but never scroll the whole modal (it would push the CTA off-screen); only the fields scroll. */
+@media (max-width: 900px) {
+  .modal {
+    flex-direction: column;
+    width: 100%;
+  }
+  .left {
+    order: 1;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    padding: var(--spacing-12) var(--spacing-16) var(--spacing-16);
+  }
+  /* Keep the engine panel under the form short and non-scrolling; the form is the only scroll area. */
+  .rightGlow {
+    order: 2;
+    flex: none;
+    width: 100%;
+  }
+  .right {
+    flex: none;
+    padding: var(--spacing-12) var(--spacing-16);
+  }
+  .rightScroll,
+  .engine,
+  .engineRunner,
+  .taskList {
+    flex: none;
+    overflow: visible;
+  }
+  .engine {
+    gap: 0;
+  }
+  .engineRunner {
+    padding: 0;
+  }
+  .engineIntro {
+    display: none;
+  }
+  .modal {
+    position: relative;
+  }
+  /* Mobile: the form as a bottom sheet. .left uses display: contents so its parts can sit around the engine strip. */
+  .overlay {
+    align-items: flex-end;
+    padding: var(--spacing-40) var(--spacing-4) 0;
+  }
+  .modal {
+    gap: var(--spacing-12);
+    height: 100%;
+    /* Keep the CTA clear of the iPhone home bar. */
+    padding: var(--spacing-12) var(--spacing-12) calc(var(--spacing-12) + env(safe-area-inset-bottom));
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-bottom: 0;
+    border-radius: var(--radius-24) var(--radius-24) 0 0;
+    background: var(--color-card);
+    box-shadow: var(--shadow-footer);
+  }
+  /* Four rows: header | fields (scrolls) | engine strip | CTA. */
+  .modal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+  .modal .left,
+  .modal .formStack {
+    display: contents;
+  }
+  /* Single column so the open engine card can overlap the fields' row. */
+  .modal .header,
+  .modal .fields,
+  .modal .rightGlow,
+  .modal .actionRow {
+    grid-column: 1;
+  }
+  .modal .header {
+    grid-row: 1;
+    padding-top: var(--spacing-12);
+  }
+  .modal .fields {
+    grid-row: 2;
+    border-bottom: var(--border-hairline) solid var(--color-divider);
+  }
+  .modal .rightGlow {
+    grid-row: 3;
+  }
+  .modal .right {
+    padding: var(--spacing-8) var(--spacing-12);
+    border-radius: var(--radius-12);
+  }
+  .modal .actionRow {
+    grid-row: 4;
+    gap: var(--spacing-12);
+  }
+  .modal .rowSep {
+    display: none;
+  }
+  
+  
+  
+  /* The open engine card grows up over the fields' row while the fields slide down and fade. "intro" starts open. */
+  .modal[data-engine="intro"] .rightGlow,
+  .modal[data-engine="open"] .rightGlow,
+  .modal[data-engine="closing"] .rightGlow {
+    position: relative;
+    z-index: 1;
+    grid-row: 2 / 4;
+    align-self: end;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-12);
+  }
+  .modal[data-engine="open"] .rightGlow {
+    animation: engine-grow 0.6s var(--ease-engine);
+  }
+  .modal[data-engine="closing"] .rightGlow {
+    animation: engine-shrink 0.6s var(--ease-engine) forwards;
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .right {
+    flex: 1;
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .rightScroll {
+    flex: 1;
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .engine {
+    flex: 1;
+    gap: var(--spacing-12);
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .engineIntro {
+    display: flex;
+    gap: var(--spacing-12);
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .engineRunner,
+  .modal[data-engine]:not([data-engine="closed"]) .taskList {
+    flex: 1;
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .taskPending {
+    display: flex;
+  }
+  .modal[data-engine]:not([data-engine="closed"]) .taskActiveRow + .taskPending {
+    margin-top: auto;
+  }
+  .modal[data-engine="intro"] .fields,
+  .modal[data-engine="open"] .fields {
+    pointer-events: none;
+    animation: fields-away 0.6s var(--ease-engine) forwards;
+  }
+  .modal[data-engine="intro"] .fields {
+    animation-duration: 0s;
+  }
+  .modal[data-engine="closing"] .fields {
+    animation: fields-back 0.6s var(--ease-engine) forwards;
+  }
+  .modal[data-engine="closing"] .engineIntro {
+    animation: intro-fold 0.6s var(--ease-engine) forwards;
+  }
+  /* Hide the search result in the folded strip so its height is measured without it. */
+  .modal[data-engine="closed"] .taskBody {
+    display: none;
+  }
+  .modal[data-engine="closed"] .runnerRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+  }
+  .modal[data-engine="closed"] .runnerRow > .engineRunner {
+    flex: 1;
+    min-width: 0;
+  }
+  .modal[data-engine="closed"] .stripBot {
+    display: inline-flex;
+    flex-shrink: 0;
+    animation: strip-bot-in 0.3s var(--ease-out);
+  }
+  .modal[data-engine="closing"] .taskBody {
+    animation: body-out 0.3s var(--ease-standard) forwards;
+  }
+  /* Upcoming steps leave first so they don't collide with the task row as the card folds. */
+  .modal[data-engine="closing"] .taskPending {
+    animation: body-out 0.2s var(--ease-standard) forwards;
+  }
+  /* Never shrink below the folded height, so the pill doesn't squash and pop back. */
+  .modal[data-engine="closing"] .taskActiveRow {
+    min-height: var(--task-fold, 0px);
+    overflow: hidden;
+  }
+  /* Title and pills stack here, so pin × to the top-right. */
+  .header {
+    align-items: flex-start;
+  }
+  /* Pills always get their own line, so the header doesn't reflow when Back appears. */
+  .headerLead {
+    flex-wrap: wrap;
+  }
+  .headerLead .stepRow {
+    flex-basis: 100%;
+  }
+  .taskDone,
+  .taskPending {
+    display: none;
+  }
+}
+
+@keyframes engine-grow {
+  from {
+    height: var(--engine-from, 74px);
+  }
+}
+
+@keyframes engine-shrink {
+  to {
+    height: var(--engine-from, 74px);
+  }
+}
+
+@keyframes strip-bot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes body-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-fold {
+  to {
+    margin-top: calc(-1 * var(--intro-fold, 0px));
+    opacity: 0;
+  }
+}
+
+@keyframes fields-away {
+  to {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+@keyframes fields-back {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+

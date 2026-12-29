@@ -1,0 +1,383 @@
+.qstnCol,
+.qstnCol.disable.NoDisable,
+.qstnUpldCol.qstnCol.disable,
+.qstnUpldCol.qstnCol.disable.NoDisable {
+    background: var(--mute6);
+    padding: 24px;
+    position: relative;
+    border: 1px solid var(--vt-c-gray);
+    transition: all 0.4s ease 0s;
+}
+
+.qstnCol.disable {
+    background: var(--vt-c-gray);
+    border: 1px solid var(--gray);
+}
+
+.qstnErrorCol.qstnCol,
+.qstnErrorCol.qstnCol.disable.NoDisable,
+.qstnErrorCol.qstnUpldCol.qstnCol.disable,
+.qstnErrorCol.qstnUpldCol.qstnCol.disable.NoDisable,
+.qstnErrorCol {
+    background: var(--errorBg);
+    border: 1px solid var(--error);
+}
+
+
+.qstnErrorCol {
+    padding: 24px;
+    margin-left: 12px;
+    margin-right: 12px;
+    width: calc(100% - 24px);
+}       
+
+.qstnErrorCol.qstnCol {
+    margin: 0;
+    width: 100%;
+}
+
+.qstnCol.disable::before {
+    background: var(--vt-c-gray);
+    position: absolute;
+    content: "";
+    left: -1px;
+    top: -1px;
+    right: -1px;
+    bottom: -1px;
+    border: 1px solid var(--gray);
+    z-index: 1;
+}
+.qstnUpldCol.qstnCol.disable::before,
+.qstnUpldCol.qstnCol.disable.NoDisable:before {
+    background: var(--mute6);
+    border-color: var(--vt-c-gray);
+}
+
+.qstnCol.disable.NoDisable::before {
+    display: none;
+}
+
+.qstnErrorCol.qstnCol::before,
+.qstnErrorCol.qstnCol.disable.NoDisable::before,
+.qstnErrorCol.qstnUpldCol.qstnCol.disable::before,
+.qstnErrorCol.qstnUpldCol.qstnCol.disable.NoDisable::before {
+    background: var(--errorBg);
+    border-color: var(--error);
+}
+
+.qstnCol + .qstnCol {
+    margin-top: 24px;
+}
+
+.qstnColInner {
+    position: relative;
+}
+
+.qstnColInner > p {
+    padding-bottom: 12px;
+    margin: 0px;
+}
+
+.disable .qstnColInner {
+    z-index: 1;
+}
+
+.qstnName p,
+.disable.NoDisable .qstnName p,
+.qstnUpldCol.qstnCol.disable .qstnName p,
+.qstnUpldCol.qstnCol.disable.NoDisable .qstnName p {
+    font-size: 16px;
+    color: var(--black);
+    line-height: 24px;
+    font-weight: 500;
+    margin: 0;
+    pointer-events: inherit;
+}
+
+.disable .qstnName p {
+    color: var(--vt-c-grayLight3);
+    pointer-events: none;
+}
+
+.qstnErrorCol.disable .qstnName p {
+    color: var(--black);
+}
+
+.qstnName p + p {
+    margin-top: 20px;
+}
+
+.qstnNameWidth {
+    max-width: 790px;
+}
+
+.qstnKnwMrBtn {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.qstnKnwMrBtn button,
+.disable.NoDisable .qstnKnwMrBtn button {
+    background-color: transparent !important;
+    color: var(--vt-c-blueSky);
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: inherit;
+    border: 0;
+    box-shadow: none !important;
+    letter-spacing: 0;
+    padding: 2px 0 3px 0;
+    border-bottom: 1px solid var(--vt-c-blueSky);
+    border-radius: 0;
+}
+
+.disable .qstnKnwMrBtn button {
+    color: var(--vt-c-black3);
+    border-color: var(--vt-c-black3);
+    pointer-events: none;
+}
+
+.qstnUpldCol .qstnKnwMrBtn button,
+.qstnUpldCol .disable .qstnKnwMrBtn button {
+    pointer-events: inherit;
+    color: var(--vt-c-blueSky);
+    border-color: var(--vt-c-blueSky);
+}
+
+.qstnKnwMrBtn button:hover,
+.disable.NoDisable .qstnKnwMrBtn button:hover,
+.qstnKnwMrBtn button:focus,
+.disable.NoDisable .qstnKnwMrBtn button:focus {
+    background-color: transparent !important;
+    color: var(--vt-c-blueSkyHover1);
+    border-color: var(--vt-c-blueSkyHover1);
+    box-shadow: none !important;
+}
+
+.disable .qstnKnwMrBtn button:hover,
+.disable .qstnKnwMrBtn button:focus {
+    color: var(--vt-c-black3);
+    border-color: var(--vt-c-black3);
+}
+
+.qstnUpldCol .qstnKnwMrBtn button:hover,
+.qstnUpldCol .disable .qstnKnwMrBtn button:hover,
+.qstnUpldCol .qstnKnwMrBtn button:focus,
+.qstnUpldCol .disable .qstnKnwMrBtn button:focus {
+    color: var(--vt-c-blueSkyHover1);
+    border-color: var(--vt-c-blueSkyHover1);
+}
+
+.qstnKnwMrBtn button svg {
+    margin-left: 6px;
+}
+
+.qstnOptnDiv {
+    margin-top: -24px;
+    margin-left: -24px;
+}
+
+.qstnHint p,
+.disable.NoDisable .qstnHint p {
+    font-size: 16px;
+    color: var(--black);
+    line-height: 24px;
+    font-weight: 500;
+    pointer-events: inherit;
+}
+
+.disable .qstnHint p {
+    color: var(--vt-c-grayLight3);
+    pointer-events: none;
+}
+
+
+.qstnUpldDiv {
+    border-top: 1px solid var(--vt-c-gray);
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.qstnUpldDiv > div + div {
+    margin-top: 16px;
+}
+
+.qstnUpldDiv > div > p {
+    font-size: 15px;
+    color: var(--disable);
+}
+
+.qstnUpldCol .qstnUpldDiv > div > div > label {
+    color: var(--vt-c-gray);
+    cursor: no-drop;
+    pointer-events: none;
+}
+
+.qstnUpldCol.NoDisable .qstnUpldDiv > div > div > label {
+    background-color: var(--whiteBg);
+    color: var(--vt-c-blue);
+    cursor: pointer;
+    pointer-events: inherit;
+    box-shadow: 0px 4px 34px 0px #0000001A;
+}
+
+.tblFrmOuter {
+    margin-top: 12px;
+}
+
+.qstnEditBtn button {
+    background: var(--vt-c-yellow);
+    width: 75px;
+    line-height: 36px;
+    border-radius: 0;
+    text-align: center;
+    color: var(--black);
+    font-size: 14px;
+    font-weight: 500;
+    border: 0;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: none !important;
+}
+
+.qstnEditBtn button:hover,
+.qstnEditBtn button:focus {
+    color: var(--black);
+    background-color: var(--vt-c-yellow);
+    opacity: 0.9;
+}
+
+.qstnEditBtn {
+    position: absolute;
+    right: -35px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: auto;
+    transition: all 0.4s ease 0s;
+}
+
+.qstnEditBtn button i {
+    line-height: 20px;
+    margin-top: -6px;
+}
+
+.qstnCol:hover .qstnEditBtn {
+    right: -76px;
+}
+
+.NoDisable .qstnEditBtn {
+    display: none;
+}
+
+.qstnErrText {
+    margin: 12px 0 24px;
+}
+
+.qstnErrText,
+.qstnErrText p {
+    font-size: 16px;
+    color: var(--error);
+    font-weight: 500;
+    margin: 0;
+}
+
+.readonly > ul {
+    list-style-type: disc;
+    margin-left: 40px;
+  }
+
+
+@media (max-width:1699px) {
+    .qstnCol,
+    .qstnCol.disable.NoDisable,
+    .qstnUpldCol.qstnCol.disable,
+    .qstnUpldCol.qstnCol.disable.NoDisable {
+        padding: 20px;
+    }
+    .qstnErrorCol {
+        padding: 20px;
+    }
+    .qstnCol + .qstnCol {
+        margin-top: 20px;
+    }
+    .qstnName p,
+    .disable.NoDisable .qstnName p,
+    .qstnUpldCol.qstnCol.disable .qstnName p,
+    .qstnUpldCol.qstnCol.disable.NoDisable .qstnName p {
+        font-size: 15px;
+        line-height: 22px;
+    }
+    .qstnErrText {
+        margin: 12px 0 20px;
+    }
+    .qstnErrText p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width:767px) {
+    .qstnCol,
+    .qstnCol.disable.NoDisable {
+        padding: 16px;
+    }
+
+    .qstnErrorCol {
+        padding: 16px;
+    }
+
+    .qstnCol + .qstnCol {
+        margin-top: 16px;
+    }
+
+    .qstnCol.disable .qstnName {
+        width: calc(100% - 50px);
+    }
+
+    .qstnCol.disable.NoDisable .qstnName {
+        width: 100%;
+    }
+
+    .qstnOptnDiv {
+        margin-top: -16px;
+        margin-left: -16px;
+    }
+
+    .qstnOptnDiv button,
+    .disable.NoDisable .qstnOptnDiv button {
+        font-size: 16px;
+    }
+
+    .qstnEditBtn {
+        right: 10px;
+        top: 10px;
+        transform: inherit;
+        z-index: 1;
+    }
+
+    .qstnEditBtn button {
+        display: inline-block;
+        width: 35px;
+        line-height: 35px;
+    }
+
+    .qstnEditBtn button span {
+        display: none;
+    }
+
+    .qstnEditBtn button i {
+        margin-top: 0;
+        position: relative;
+        top: -2px;
+    }
+
+    .qstnErrText {
+        margin: 8px 0 0 0;
+    }
+
+    .qstnErrText p {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,357 @@
+.profileBlock {
+  position: relative;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+.profileContent {
+  background-color: var(--whiteBg);
+  padding: 24px;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 24px;
+}
+
+.tabRow {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.tabButton {
+  position: relative;
+  background-color: transparent;
+  color: var(--grayLightText2);
+  text-decoration: none;
+  padding: 12px 0;
+  border: none;
+  transition: all 0.3s ease 0s;
+}
+
+.tabButton:hover {
+  color: var(--blackText1);
+}
+
+.activeTab,
+.activeTab:hover {
+  color: var(--secondaryBg);
+}
+
+.activeTab::after {
+  background-color: var(--primaryBg);
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+}
+
+.tabContentRow {
+  margin-top: 24px;
+}
+
+.profileViewCard {
+  background-color: var(--whiteBg);
+  padding: 24px;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 24px;
+}
+
+.profileViewHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--muteExtraLightBg2);
+}
+
+.profileViewHdr h4 {
+  margin: 0;
+}
+
+.profileViewHdr>div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profileViewHdr button {
+  min-height: 44px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+}
+
+.profileViewBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.profileViewPhoto {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+.profileViewPhoto i {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 100%;
+}
+
+.profileViewPhoto i img {
+  border-radius: 100px;
+}
+
+.profileViewPhoto i span {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  right: -4px;
+  bottom: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.profileViewPhoto i span svg {
+  cursor: pointer;
+}
+
+.profileViewPhoto i span input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 34px;
+  cursor: pointer;
+}
+
+.profileViewPhoto>span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 150%;
+  width: 40px;
+  padding: 2px 8px;
+  margin: 10px auto 5px;
+  border: 1px solid var(--BlueLight);
+  border-radius: 40px;
+  box-shadow: 0 0 14px 0 #B7D1FC80;
+}
+
+.profileViewPhoto h5 {
+  line-height: 150%;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+
+.profileViewInfo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.profileViewInfo ul li {
+  display: flex;
+  flex-direction: column;
+  width: calc(50% - 10px);
+}
+
+.profileViewInfo ul li span {
+  line-height: 150%;
+}
+
+.profileViewLabel {
+  color: #A9ACB199;
+}
+
+.profileFormBtns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  margin-top: 48px;
+  border-top: 1px solid var(--greyBg);
+}
+
+.placeholderCard {
+  border: 1px dashed #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.placeholderTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.placeholderText {
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+.profileEditIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 24px;
+  background-color: var(--whiteBg);
+  color: var(--primaryBg);
+  border: 1px solid var(--lightDarkBg);
+  cursor: pointer;
+}
+
+.memberGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.memberCard {
+  background-color: var(--whiteBg);
+  padding: 20px 24px;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 24px;
+}
+
+.memberCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.memberCardHeader h4,
+.memberCardHeader p {
+  margin: 0;
+}
+
+.memberCardHeader button {
+  min-height: 44px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+}
+
+.permissionTree {
+  display: grid;
+  gap: 24px;
+}
+
+.permissionStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.permissionStatusEnabled {
+  background-color: #eefbf3;
+  border: 1px solid #b9e7c8;
+  color: #0f8a43;
+}
+
+.permissionStatusDisabled {
+  background-color: #f5f6f8;
+  border: 1px solid var(--lightDarkBg);
+  color: var(--grayLightText2);
+}
+
+.permissionEmpty {
+  margin: 0;
+  color: var(--grayLightText2);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .profileContent {
+    padding: 16px;
+  }
+
+  .tabRow {
+    gap: 16px;
+  }
+
+  .tabButton {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+
+  .profileViewCard {
+    padding: 16px;
+  }
+
+  .profileViewBody {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profileViewPhoto>span {
+    margin: 16px auto 4px auto;
+  }
+
+  .profileViewInfo ul {
+    flex-wrap: inherit;
+    gap: 16px;
+    flex-direction: column;
+    margin-top: 0;
+  }
+
+  .profileViewInfo ul li {
+    width: 100%;
+  }
+
+  .profileFormBtns {
+    margin-top: 24px;
+  }
+
+  .memberCard {
+    padding: 16px;
+  }
+
+  .permissionTree {
+    gap: 16px;
+  }
+
+  .permissionStatusBadge {
+    min-height: 32px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,157 @@
+.rewardCard {
+  background: var(--whiteBg);
+  padding: 24px;
+  border: 1px solid var(--greyBg);
+  border-radius: 24px;
+  box-shadow: none;
+  overflow: hidden;
+  transition: all 0.3s ease 0s;
+}
+
+.rewardCard:hover {
+  background: linear-gradient(114.27deg, #E8E2FF 0%, #F4F1FF 5%, #FFFFFF 22.67%, #FFFFFF 45.81%, #FFFFFF 62.08%, #F4F1FF 81.38%, #E8E2FF 90.05%);
+  border-color: #D1C6FF;
+  box-shadow: 0 8px 24px 0 #A9ACB199;
+}
+
+.rewardCardHdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rewardCardIcon i {
+  width: 80px;
+  min-width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.rewardCardIcon span {
+  background-color: var(--muteExtraLightBg);
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--greyBg);
+  border-radius: 12px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.rewardStatusBadge {
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.rewardStatusBadge i {
+  width: 4px;
+  height: 4px;
+  border-radius: 20px;
+}
+
+.statusNew {
+  background-color: #00AB821F;
+  border-color: var(--successLight);
+}
+
+.statusNew i {
+  background: var(--success);
+}
+
+.statusRedeemed {
+  background-color: #FFB4001F;
+  border-color: var(--primaryLightBorder);
+}
+
+.statusRedeemed i {
+  background: var(--primaryBg);
+}
+
+.statusExpired {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.statusExpired i {
+  background: #94a3b8;
+}
+
+.rewardCardBody {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--greyBg);
+}
+
+.rewardCardBody h3 {
+  line-height: 120%;
+  margin: 0;
+}
+
+.rewardCardBody h5 {
+  line-height: 150%;
+  margin: 0;
+}
+
+.rewardCardBody p {
+  line-height: 150%;
+  margin: 16px 0 0 0;
+}
+
+.rewardSubtitle {
+  line-height: 150%;
+  margin: 0;
+}
+
+.rewardCardFtr {
+  background-color: var(--lightBg2);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  margin: 24px -24px -24px -24px;
+  transition: all 0.3s ease 0s;
+}
+
+.rewardCard:hover .rewardCardFtr {
+  background-color: var(--muteExtraLightBg);
+}
+
+.actionButton {
+  min-width: auto !important;
+}
+
+.actionButton:last-child {
+  flex: 1;
+}
+
+@media (max-width: 991px) {
+  .rewardCard {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rewardCard {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actionButton {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+}

@@ -1,0 +1,247 @@
+.stepsRow {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 16px 24px;
+    border: 1px solid var(--lightDarkBg);
+}
+
+.stepsRowInner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -8px;
+    z-index: 1;
+}
+
+.stepsRowInner:before {
+    position: absolute;
+    content: "";
+    left: 40px;
+    top: 14px;
+    right: 40px;
+    height: 1.5px;
+    border-top: 1.5px dashed var(--muteBorderNew3);
+    z-index: -1;
+}
+
+.stepsCol {
+    position: relative;
+    background-color: var(--whiteBg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 4px;
+}
+
+.stepsCol:first-child {
+    padding-left: 0;
+}
+
+.stepsCol:last-child {
+    padding-right: 0;
+}
+
+.stepsCol>span {
+    background-color: #D6DBEA3D;
+    font-size: 12px;
+    color: var(--secondaryLight);
+    font-weight: 550;
+    line-height: 120%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    margin: 0;
+    border: 1px solid #D6DBEA3D;
+    border-radius: 28px;
+}
+
+.stepsCol.completed>span {
+    background-color: var(--muteBg1);
+    color: var(--success);
+    border-color: var(--greenLightBorder);
+}
+
+.stepsCol.progress>span {
+    background-color: var(--primaryExtraLightBg);
+    color: var(--secondaryBg);
+    border-color: var(--primaryLightBorder);
+}
+
+.stepsCol span i {
+    background-color: var(--formBorder);
+    width: 11px;
+    min-width: 11px;
+    height: 11px;
+    padding: 1px;
+    border-radius: 11px;
+    outline: 1px solid var(--grayExtraLightBorder);
+    outline-offset: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stepsCol i span {
+    background-color: var(--formBorder);
+    width: 11px;
+    height: 11px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.stepsCol.completed i {
+    background-color: var(--success);
+    outline-color: var(--success);
+}
+
+.stepsCol.completed i span {
+    background-color: var(--success);
+}
+
+.stepsCol.progress i {
+    background-color: var(--primaryBg);
+    outline-color: var(--primaryBg);
+}
+
+.stepsCol.progress i span {
+    background-color: var(--primaryBg);
+}
+
+.stepsCol span em {
+    font-style: normal;
+}
+
+.stepsContainer {
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #E6E8EA;
+    border-radius: 24px;
+    margin-top: 24px;
+}
+
+.stepsContainHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.stepsContainTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 120%;
+    color: #1C1D1F;
+    margin: 0;
+}
+
+.stepsContainBody {
+    margin-top: 24px;
+}
+
+@media (max-width: 1399px) {
+    .stepsRow {
+        padding: 16px 20px;
+    }
+
+    .stepsCol {
+        gap: 6px;
+        padding: 0 2px;
+    }
+
+    .stepsCol>span {
+        gap: 6px;
+        padding: 7px 8px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .stepsRow {
+        padding: 12px 16px;
+    }
+
+    .stepsCol {
+        padding: 0 2px;
+    }
+
+    .stepsCol>span {
+        gap: 6px;
+        padding: 6px;
+    }
+}
+
+
+@media (max-width: 1199px) {
+    .stepsCol {
+        padding: 0;
+    }
+
+    .stepsContainHdr {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    .stepsRow {
+        background-color: transparent;
+        padding: 0;
+        margin: 0 !important;
+        border: 0;
+        border-radius: 0;
+        text-align: right;
+    }
+
+    .stepsRowInner {
+        display: inline-flex;
+        justify-content: flex-end;
+        gap: 20px;
+        margin: 0;
+    }
+
+    .stepsRowInner:before {
+        left: 10px;
+        top: 5px;
+        right: 10px;
+    }
+
+    .stepsCol {
+        padding: 0;
+        border-radius: 20px;
+        z-index: 2;
+    }
+
+    .stepsCol>span {
+        background-color: transparent !important;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .stepsCol span em {
+        display: none;
+    }
+
+    .stepsContainer {
+        padding: 16px 12px;
+        margin-top: 16px;
+        border-radius: 20px;
+    }
+
+    .stepsContainBody {
+        margin-top: 16px;
+    }
+
+    .stepsContainBody button {
+        width: 100% !important;
+    }
+}

@@ -1,0 +1,14 @@
+.ring {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--color-card-recessed);
+  border-top-color: var(--color-brand-primary);
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+/* Pending: plain grey ring, so it reads as "waiting" next to the spinning active ring. */
+.ringMuted {
+  border-color: var(--color-label-tertiary);
+}

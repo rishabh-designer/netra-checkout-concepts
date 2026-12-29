@@ -1,0 +1,26 @@
+.badgeStep {
+  background: var(--whiteBg);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 1px solid var(--muteBorder);
+  border-radius: 8px;
+  height: 28px;
+}
+
+.badgeStep i {
+  background-color: var(--primaryBg);
+  width: 4px;
+  min-width: 4px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+  .badgeStep {
+    padding: 2px 7px;
+    height: 30px;
+  }
+}

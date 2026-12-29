@@ -1,0 +1,202 @@
+.desCheckCol + .desCheckCol {
+    border-top: 1px solid var(--formBorderColor);
+    padding-top: 24px;
+}
+.desCheckIcon {
+    background-color: #FFF8E6;
+    width: 56px;
+    min-width: 56px;
+    height: 56px;
+    text-align: center;
+    border: 1px solid #FFE8B0;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+}
+.desCheckData {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.desCheckInfo {
+    
+}
+.desCheckInfo h4 {
+    font-size: 24px;
+    color: #000000;
+    font-weight: 500;
+    line-height: 32px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+}
+.desCheckInfo p {
+    font-size: 14px;
+    color: #575757;
+    line-height: 20px;
+    font-stretch: 100%;
+    letter-spacing: -0.04em;
+    margin-bottom: 0;
+}
+.desCheckBottom {
+
+}
+.desCheckList {
+    margin-left: -58px;
+}
+.desCheckListCol {
+    background-color: var(--mute3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 16px;
+}
+.desCheckBox {
+    position: relative;
+    width: 20px;
+    height: 20px;
+}
+.desCheckBox span {
+    position: relative;
+    background-color: var(--vt-c-gray);
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+.desCheckBox span svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+}
+.desCheckListCol.active .desCheckBox span svg {
+    opacity: 1;
+}
+.desCheckBtn {
+    margin: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+}
+.desCheckBtn input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+}
+.desCheckInput {
+    width: 100%;
+}
+.desCheckListCol input,
+.desCheckListCol label {
+    background-color: var(--mute3) !important;
+}
+.desCheckStatus {
+    min-width: 24px;
+}
+
+/***Description Checkbox Without Icon Css Start***/
+.desCheckNewRow {
+
+}
+.desCheckNewCol {
+    
+}
+.desCheckNewBox {
+    position: relative;
+}
+.desCheckNewBox span {
+    position: absolute;
+    display: inline-block;
+    color: #0E2B72;
+    width: 16px;
+    height: 16px;
+    left: 0;
+    top: 6px;
+    border: 1px solid #A3A3A3;
+    border-radius: 16px;
+    pointer-events: none;
+}
+.desCheckNewBox span svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.desCheckNewCol.active .desCheckNewBox span {
+    border: 0
+}
+.desCheckNewCol.active .desCheckNewBox span svg {
+    opacity: 1;
+}
+.desCheckNewBtn {
+    position: relative;
+    margin: 0 !important;
+    padding: 0;
+    display: block;
+}
+.desCheckNewBtn input {
+    display: none;
+}
+.desCheckNewBtn label {
+    display: block;
+    padding-left: 32px;
+    cursor: pointer;
+}
+.desCheckNewBtn label h4 {
+    font-size: 24px;
+    color: #A3A3A3;
+    font-weight: 500;
+    line-height: 32px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+}
+.desCheckNewBtn label p {
+    font-size: 14px;
+    color: var(--disable);
+    line-height: 20px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    margin-bottom: 15px;
+}
+.desCheckNewCol.active .desCheckNewBtn label h4,
+.desCheckNewCol.active .desCheckNewBtn label p {
+    color: #000000;
+}
+.desCheckNewBottom {
+    padding-left: 0;
+}
+.desCheckListNewCol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+.desCheckNewInput {
+    width: 100%;
+}
+.desCheckNewStatus {
+    min-width: 24px;
+}
+/***Description Checkbox Without Icon Css End***/
+
+
+@media (max-width:767px) {
+    .desCheckNewBtn label {
+        padding-left: 30px;
+    }
+    .desCheckNewBtn label h4 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+    .desCheckNewBottom {
+        padding-left: 30px;
+    }
+}

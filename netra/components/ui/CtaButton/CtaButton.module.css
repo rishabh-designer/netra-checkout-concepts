@@ -1,0 +1,81 @@
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  /* Fixed so the button doesn't shrink while the text animation briefly unmounts the text. */
+  height: 58px;
+  padding: 0 var(--spacing-16);
+  background: var(--color-brand-secondary);
+  border: 1px solid var(--color-brand-secondary);
+  border-radius: var(--radius-24);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Holds the space so the chevron stays on the right while the text animates out
+   (popLayout takes the text out of flow during exit). */
+.labelSlot {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Fixed height so the label doesn't jump while the text remounts. */
+  display: flex;
+  align-items: center;
+  height: 24px;
+}
+
+.label {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.5;
+  /* Buttons centre text by default. */
+  text-align: left;
+  color: var(--color-label-inverse);
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Shine effect, remounted with the text loop (key={sheenTick}) so the two stay in sync. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -35%;
+  width: 35%;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-label-inverse) 32%, transparent),
+    transparent
+  );
+  animation: sheen-sweep 4s var(--ease-hold) both;
+}
+
+@keyframes sheen-sweep {
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
+}

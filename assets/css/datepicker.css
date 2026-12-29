@@ -1,0 +1,128 @@
+.dateFormGroup {
+    padding-top: 6px;
+}
+
+.dateFormGroup .MuiFormControl-root.MuiTextField-root {
+    width: 100%
+}
+
+.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl {
+    background-color: var(--whiteBg);
+    transform: translate(0, 18px) scale(1);
+    font-size: 14px;
+    color: var(--vt-c-gray);
+    font-family: "Anek Latin", sans-serif;
+    font-weight: 600;
+    line-height: 150%;
+    letter-spacing: 0;
+    left: 16px;
+    padding: 0 4px;
+    transition: opacity .1s ease-in-out, transform .1s ease-in-out
+}
+
+.dateFormSmallGroup.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl {
+    transform: translate(0, 16px) scale(1)
+}
+
+.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.Mui-focused,
+.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiFormLabel-filled {
+    transform: translate(0, -11px) scale(1);
+    color: var(--blackText1);
+}
+
+.dateFormGroup .MuiInputBase-root.MuiOutlinedInput-root {
+    border-radius: 12px;
+}
+
+.dateFormGroup .MuiInputBase-input.MuiOutlinedInput-input {
+    height: 1.5em;
+    color: var(--secondaryBg);
+    font-size: 18px;
+    font-weight: 500;
+    font-family: "Anek Latin", sans-serif;
+    padding-left: 16px
+}
+
+.dateFormSmallGroup.dateFormGroup .MuiInputBase-input.MuiOutlinedInput-input {
+    height: 1.188em;
+    color: var(--vt-c-blue);
+    font-size: 16px;
+    font-weight: 500;
+    font-family: "Anek Latin", sans-serif;
+    padding-left: 20px
+}
+
+.dateFormGroup .MuiOutlinedInput-notchedOutline {
+    border-color: var(--formBorder) !important
+}
+
+.dateFormGroup .MuiFormLabel-filled~.MuiInputBase-colorPrimary .MuiOutlinedInput-notchedOutline,
+.dateFormGroup .MuiInputBase-root.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: var(--secondaryBg) !important
+}
+
+.dateFormGroup .Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-width: 1px ! important;
+}
+
+.dateFormGroup .Mui-error .MuiOutlinedInput-notchedOutline,
+.dateFormGroup .Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-width: 1px;
+    border-color: var(--secondaryBg) !important
+}
+
+.MuiButtonBase-root.MuiPickersDay-root.Mui-selected {
+    background-color: var(--vt-c-blue)
+}
+
+.MuiDialog-root.MuiModal-root:has(.MuiPickersLayout-root),
+.MuiDialog-root.MuiModal-root:has(.MuiCalendarPicker-root),
+.MuiDialog-root.MuiModal-root:has(.MuiDateCalendar-root) {
+    z-index: 9999999 !important;
+}
+
+.dateFormGroup .is-invalid .MuiOutlinedInput-notchedOutline,
+.dateFormGroup .is-invalid .MuiInputBase-root.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #dc3545 !important
+}
+
+@media (max-width:1699px) {
+    .dateFormSmallGroup.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl {
+        font-size: 15px
+    }
+
+    .dateFormSmallGroup.dateFormGroup .MuiInputBase-input.MuiOutlinedInput-input {
+        font-size: 15px;
+        height: 1.267em
+    }
+}
+
+@media (max-width:767px) {
+    .dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl {
+        font-size: 12px;
+        left: 12px;
+        transform: translate(0, 16px) scale(1)
+    }
+
+    .dateFormSmallGroup.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl {
+        transform: translate(0, 14px) scale(1)
+    }
+
+    .dateFormSmallGroup.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.Mui-focused,
+    .dateFormSmallGroup.dateFormGroup .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiFormLabel-filled {
+        transform: translate(0, -11px) scale(1);
+        font-size: 14px
+    }
+
+    .dateFormGroup .MuiInputBase-input.MuiOutlinedInput-input {
+        height: 0.929em;
+        font-size: 14px;
+        padding-left: 12px
+    }
+
+    .dateFormSmallGroup.dateFormGroup .MuiInputBase-input.MuiOutlinedInput-input {
+        font-size: 14px;
+        height: 1.072em;
+        padding-left: 12px
+    }
+}

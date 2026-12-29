@@ -1,0 +1,316 @@
+/* ══════════════════════════════════════════════════
+   PolicyInfo — Figma 1026-35739
+   ══════════════════════════════════════════════════ */
+
+/* ── Card shell ── */
+.policyInfoCard {
+  position: sticky;
+  top: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef4ff 90%);
+  border: 1px solid #dde8ff;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 1;
+}
+
+/* ── Header ── */
+.policyInfoHdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px;
+  border-bottom: 1px solid #e8e2ff;
+}
+
+.policyInfoHdrTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #4100cf;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+}
+
+.policyInfoEditBtn {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1458d2;
+  line-height: 150%;
+  text-decoration: underline;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.policyInfoEditBtn:hover {
+  color: #0f45a8;
+}
+
+/* ── List ── */
+.policyInfoList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  padding-right: 4px;
+}
+
+.policyInfoList::-webkit-scrollbar {
+  width: 2px;
+}
+
+.policyInfoList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.policyInfoList::-webkit-scrollbar-thumb {
+  background: #dde8ff;
+  border-radius: 4px;
+}
+
+.policyInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.policyInfoQuestion {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #bec2c6;
+  line-height: 150%;
+  display: block;
+}
+
+.policyInfoAnswer {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6f7378;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════
+   Edit L1 Questions — matches PendingL1QuestionModal
+   ══════════════════════════════════════════════════ */
+
+.l1ModalDialog {
+  max-width: 504px;
+}
+
+.l1ModalContent {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.l1ModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #FFD2A8;
+  background: linear-gradient(180deg, #FFF6ED 0%, #ffffff 100%);
+  border-radius: 32px 32px 0 0;
+}
+
+.l1ModalTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1c1c1c;
+  line-height: 150%;
+}
+
+.l1ModalClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid #FFD2A8;
+  border-radius: 8px;
+  color: #6f7378;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.l1ModalClose:hover {
+  background: #FFF6ED;
+  color: #1c1c1c;
+}
+
+.l1ModalBody {
+  padding: 0;
+}
+
+/* FormCard — override orange theme with purple quote theme */
+.l1FormCard {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 70vh;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: linear-gradient(180deg, #FFF6ED 0%, #FFFFFF 15%, #FFFFFF 80%, #FFF6ED 100%) !important;
+  border-color: #dde8ff !important;
+  box-shadow: 0 8px 40px 0 rgba(65, 0, 207, 0.1) !important;
+  border-radius: 0 0 32px 32px !important;
+}
+
+.l1FormBody {
+  margin-top: 0 !important;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 24px 20px 0;
+}
+
+/* Scrollbar is on the .modal element (Bootstrap overflow-y: auto) */
+.l1Modal {
+  scrollbar-width: thin;
+  scrollbar-color: #d9c4ff transparent;
+}
+
+.l1Modal::-webkit-scrollbar {
+  width: 2px;
+}
+
+.l1Modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.l1Modal::-webkit-scrollbar-thumb {
+  background-color: #d9c4ff;
+  border-radius: 99px;
+}
+
+.l1Modal::-webkit-scrollbar-thumb:hover {
+  background-color: #b89eff;
+}
+
+.l1FormBtns {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, #FFF6ED 0%, #FFFFFF 15%, #FFFFFF 80%, #FFF6ED 100%);
+  padding: 16px 0 20px;
+  border-top: 1px solid #dde8ff;
+  z-index: 1;
+}
+
+.l1FormBtns hr {
+  display: none;
+}
+
+.l1FormBtns button,
+.l1FormBtns a {
+  width: 100% !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1299px) {
+  .policyInfoCard {
+    top: 20px;
+  }
+}
+
+@media (max-width: 991px) {
+  .policyInfoCard {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    padding: 10px 8px;
+    background: none;
+    gap: 0;
+  }
+
+  .policyInfoHdr {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  /* Mobile title: image + product name side-by-side */
+  .policyInfoHdr h5 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1c1c1c;
+  }
+
+  .policyInfoHdr h5 i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .policyInfoHdr h5 i img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Edit button: smaller font + tighter icon */
+  .policyInfoEditBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4100cf;
+    text-decoration: none;
+  }
+
+  .policyInfoEditBtn i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+  }
+
+  .policyInfoEditBtn i svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .policyInfoList {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .l1ModalDialog {
+    max-width: 100%;
+    margin: auto 16px;
+  }
+
+  .l1FormCard {
+    max-height: 85vh;
+  }
+}

@@ -1,0 +1,326 @@
+/* ── Section shell (Figma 558:30541 — 1440×798) ── */
+.section {
+  position: relative;
+  background: linear-gradient(0deg, #ffffff 0%, #ffe9d3 60%, #ffffff 100%);
+  padding: 120px 0 24px;
+  overflow: hidden;
+}
+
+/* ── Background ambient layers ── */
+.sectionBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.peachGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1200px;
+  height: 600px;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 184, 110, 0.25);
+  filter: blur(120px);
+  border-radius: 50%;
+}
+
+/* ── Inner row ── */
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* ── Left: image card (Figma 558:30553 — 830×532) ── */
+.imageCard {
+  position: relative;
+  width: 830px;
+  height: 532px;
+}
+
+
+/* ── Right: stage card (Figma 593:104751 — 491×606) ── */
+.stageCard {
+  position: relative;
+  width: 491px;
+  height: 520px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 55%, rgba(255, 246, 237, 0.6) 100%);
+  border: 0.5px solid rgba(65, 0, 207, 0.12);
+  border-radius: 24px;
+  box-shadow: 0px 0px 12px 0px rgba(232, 226, 255, 1);
+}
+
+/* ── Stage header ── */
+.stageHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  border: 1px solid rgba(65, 0, 207, 0.12);
+  border-radius: 16px;
+}
+
+.stageTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1c1c1c;
+  margin: 0;
+  font-feature-settings: "zero" 1;
+}
+
+.headerArrows {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+}
+
+.arrowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #dfe0e2;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.arrowBtn:not(:disabled):hover {
+  background: #f4f1ff;
+  border-color: rgba(65, 0, 207, 0.12);
+}
+
+.arrowBtn:disabled {
+  background: rgba(169, 172, 177, 0.24);
+  cursor: not-allowed;
+}
+
+/* ── Divider — line with centered stitch icon ── */
+.divider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: #d1c6ff;
+}
+
+.dividerIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0 -1px;
+  color: #ff7700;
+}
+
+/* ── Items list ── */
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 0 12px;
+  flex: 1;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 1000px;
+  align-self: flex-start;
+}
+
+.chipPrimary {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  border: 1px solid rgba(65, 0, 207, 0.12);
+  color: #4100cf;
+}
+
+.chipSuccess {
+  background: linear-gradient(180deg, #ffffff 0%, #ecfbea 100%);
+  border: 1px solid #d4f5cf;
+  color: #007b00;
+}
+
+.chipDot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.chipLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: currentColor;
+}
+
+/* Item body */
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 32px;
+}
+
+.itemDescription {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #9082b3;
+  margin: 0;
+}
+
+.itemEta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.etaLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #7e838b;
+}
+
+.etaValue {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1869f4;
+}
+
+/* ── Bottom marquee strip (Figma 559:32691) ── */
+.marqueeStrip {
+  position: relative;
+  z-index: 1;
+  margin-top: 80px;
+  background: #4100cf;
+  height: 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.marqueeTrack {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  gap: 8px;
+  padding: 2px 12px 4px;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.marqueeDot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.marqueeText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1399px) {
+  .imageCard { width: 700px; height: 480px; }
+  .stageCard { width: 460px; height: 560px; }
+}
+
+@media (max-width: 1199px) {
+  .section   { padding: 80px 0 24px; }
+  .inner     { gap: 24px; padding: 0 24px; }
+  .imageCard { width: 540px; height: 420px; }
+  .stageCard { width: 420px; height: auto; min-height: 520px; }
+  .stageTitle { font-size: 24px; }
+  .itemDescription { font-size: 20px; }
+  .marqueeStrip { margin-top: 60px; }
+}
+
+@media (max-width: 991px) {
+  .section   { padding: 60px 0 24px; }
+  .inner     {
+    flex-direction: column;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .imageCard { width: 100%; height: 420px; }
+  .stageCard { width: 100%; height: auto; }
+  .marqueeStrip { margin-top: 48px; }
+}
+
+@media (max-width: 767px) {
+  .section   { padding: 40px 0 24px; }
+  .inner     { padding: 0 16px; gap: 24px; }
+  .imageCard { height: 320px; border-radius: 24px; }
+  .stageCard {
+    padding: 12px;
+    border-radius: 20px;
+    gap: 20px;
+    min-height: 430px;
+  }
+  .stageHeader { padding: 10px 12px; }
+  .stageTitle  { font-size: 22px; }
+  .itemsList   { gap: 24px; padding: 0 4px; }
+  .itemDescription { font-size: 18px; }
+  .chipLabel { font-size: 16px; }
+  .marqueeStrip { margin-top: 32px; }
+}
+
+@media (max-width: 480px) {
+  .imageCard { height: 240px; }
+}

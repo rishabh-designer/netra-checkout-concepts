@@ -1,0 +1,97 @@
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+}
+
+.labelText {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.required {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  color: #f10000;
+}
+
+.fieldWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 0.5px solid rgba(169, 172, 177, 0.6);
+}
+
+.wrapperError {
+  border-bottom-color: #f10000;
+}
+
+.prefix {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1c1c1c;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 6px;
+  border-right: 1px solid rgba(169, 172, 177, 0.4);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1c1c1c;
+  line-height: 1.5;
+}
+
+.input::placeholder {
+  color: rgba(169, 172, 177, 0.8);
+}
+
+/* suppress number spinners */
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.statusIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.iconDefault { opacity: 1; }
+.iconSuccess { opacity: 1; }
+.iconError   { opacity: 1; }
+
+.errorText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #f10000;
+  margin: 4px 8px 0;
+  line-height: 1.5;
+}

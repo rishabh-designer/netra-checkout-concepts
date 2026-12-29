@@ -1,0 +1,61 @@
+.cmnFrmUpdts {
+  margin-top: 8px;
+}
+
+.cmnFrmUpdts label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.cmnFrmUpdts label input {
+  display: none;
+}
+
+.cmnFrmUpdts label i {
+  font-style: normal;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  border: 1px solid var(--grayDarkBorder);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmnFrmUpdts label i svg {
+  opacity: 0;
+}
+
+.cmnFrmUpdts label input[type="checkbox"]:checked~i svg {
+  opacity: 1;
+}
+
+.cmnFrmUpdts label span {
+  font-size: 14px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+
+.cmnFrmUpdts label>svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cmnFrmUpdts label>svg path {
+  fill: var(--greenBg) !important;
+}
+
+
+@media (max-width: 767px) {
+  .cmnFrmUpdts label span {
+    font-size: 13px;
+    line-height: 20px;
+  }
+}

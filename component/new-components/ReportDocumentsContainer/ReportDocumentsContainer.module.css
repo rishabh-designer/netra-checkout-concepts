@@ -1,0 +1,24 @@
+.downloadButton {
+  min-height: 32px;
+  border: 1px solid #d8dce4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #313131;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.downloadButton:hover:not(:disabled) {
+  border-color: #127fff;
+  color: #127fff;
+}
+
+.downloadButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,64 @@
+.quoteCommSucsIcon {
+  position: relative;
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  transition: all 0.4s ease 0s;
+  z-index: 1;
+}
+
+.quoteCommSucsIcon:before {
+  background-image: url("https://images.bimakavach.com/2026/common/modal/Shield_bg.webp");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  to {
+    transform: rotate(1turn)
+  }
+}
+
+.quoteCommSucsIcon i {
+  position: absolute;
+  left: 25%;
+  top: 24%;
+  width: 52px;
+  height: 52px;
+  transition: all .8s ease 0s;
+}
+
+@media (max-width: 991px) {
+  .quoteCommSucsIcon {
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+    padding: 10px;
+  }
+
+  .quoteCommSucsIcon i {
+    width: 30px;
+    height: 30px;
+    left: 16px;
+    top: 15px;
+  }
+
+  .quoteCommSucsIcon i img {
+    width: 30px;
+    height: 30px;
+  }
+}

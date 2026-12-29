@@ -1,0 +1,174 @@
+.sectionContainer {
+  background-color: var(--muteText);
+  background-image: url("https://images.bimakavach.com/v3/ProductImages/useCasesBg.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.useCaseCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 385px;
+  height: 542px;
+  padding: 80px 0;
+}
+
+.useCaseTtl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.useCaseTtl h3 {
+  font-size: 24px;
+  color: var(--grayDarkText);
+  font-weight: 600;
+  line-height: 32px;
+  font-stretch: 115%;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  font-size: 14px;
+  color: var(--grayLightText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  background-color: var(--whiteBg);
+  border: 1px solid var(--grayExtraLightBorder);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn.selected {
+  color: var(--secondaryText);
+  border: 1px solid var(--secondaryBorder);
+}
+
+.useCaseCntnt {
+  margin-top: 0;
+}
+
+.useCaseCntnt h4 {
+  font-size: 20px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.useCaseCntnt p {
+  font-size: 14px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.useCaseBtn {
+  margin-top: 0;
+}
+
+.useCaseBtn button {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+.useCaseImg {
+  object-fit: cover;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .useCaseCntnt {
+    margin-top: 48px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .sectionContainer {
+    padding: 50px 0;
+  }
+
+  .useCaseCol {
+    text-align: center;
+  }
+
+  .useCaseTtl {
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+
+  .btnGroup {
+    justify-content: center;
+  }
+
+  .useCaseCntnt {
+    max-width: 100%;
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .useCaseMedia {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+
+  .useCaseCol {
+    justify-content: center;
+    max-width: 100%;
+    height: auto;
+    padding: 0;
+  }
+
+  .useCaseTtl {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .btnGroup {
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 4px 12px;
+  }
+
+  .useCaseCntnt {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .useCaseCntnt h4 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+  }
+
+  .useCaseMedia {
+    margin: 16px -16px 0 -16px;
+  }
+
+  .useCaseImg {
+    height: 381px;
+  }
+}

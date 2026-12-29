@@ -1,0 +1,206 @@
+.modalOuter > div {
+  max-width: 504px;
+  width: 504px;
+}
+
+.modalOuter > div > div {
+  background-color: transparent;
+  border: 0;
+}
+
+/* Body */
+.modalBody {
+  background: #ffffff;
+  border: 1px solid rgba(14, 43, 114, 0.16);
+  border-radius: 32px;
+  box-shadow: 0px 4px 20px 0px rgba(14, 43, 114, 0.24);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Header */
+.modalHdr {
+  padding: 24px 24px 12px;
+}
+
+.modalHdrRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.modalTitle {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 120%;
+  color: #CF0000;
+  margin: 0;
+}
+
+.modalTitleActivate {
+  color: #1869F4;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border: 0.78px solid #E6E8EA;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #6F7378;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: #f5f5f5;
+}
+
+.closeBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.modalDesc {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #A9ACB1;
+  margin: 0;
+}
+
+/* Fields */
+.stackFields {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldRow + .fieldRow {
+  margin-top: 20px;
+}
+
+.fieldLabel {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #BEC2C6;
+}
+
+.fieldValue {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #1C1D1F;
+}
+
+.fieldDivider {
+  height: 0;
+  border-top: 0.5px solid rgba(169, 172, 177, 0.4);
+}
+
+/* Footer */
+.modalFooter {
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dividerRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 0;
+  border-top: 0.5px solid rgba(14, 43, 114, 0.12);
+}
+
+.ctaBtn {
+  width: 100%;
+  padding: 20px 36px;
+  background: #F10000;
+  border: 0.5px solid #F10000;
+  border-radius: 20px;
+  color: #ffffff;
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ctaBtn:hover {
+  opacity: 0.88;
+}
+
+.ctaBtnActivate {
+  background: var(--primaryBg, #1869F4);
+  border-color: var(--primaryBg, #1869F4);
+}
+
+@media (max-width: 540px) {
+  .modalOuter > div {
+    width: calc(100% - 24px);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .modalBody {
+    border-radius: 20px;
+  }
+
+  .modalHdr {
+    padding: 16px 16px 12px;
+  }
+
+  .modalTitle {
+    font-size: 22px;
+  }
+
+  .modalDesc {
+    font-size: 14px;
+  }
+
+  .stackFields {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .fieldList {
+    gap: 16px;
+  }
+
+  .modalFooter {
+    padding: 0 16px 16px;
+  }
+
+  .ctaBtn {
+    padding: 16px 24px;
+    font-size: 16px;
+  }
+}

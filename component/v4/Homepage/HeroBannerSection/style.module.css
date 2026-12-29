@@ -1,0 +1,393 @@
+/* ── Hero section ── */
+.hero {
+  position: relative;
+  height: 840px;
+  overflow: hidden;
+}
+
+/* ── On-load reveal (pure CSS, LCP-safe: H1 stays static) ──
+   Uses opacity + transform only (GPU compositor — no paint/layout work).
+   Easing matches GSAP power3.out from privado.ai reference. */
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: heroReveal 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  animation-delay: 0.1s;
+  will-change: opacity, transform, filter;
+}
+
+.revealSub     { animation-delay: 0.22s; }
+.revealCta     { animation-delay: 0.34s; }
+.revealTrusted { animation-delay: 0.46s; }
+.revealClients { animation-delay: 0.58s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ── Background layers ── */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroBgImg {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Orange glow at top — Figma header-gradient: blurred ellipse rgba(255,119,0,0.3) */
+.headerGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 258px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.headerGlow::before {
+  content: '';
+  position: absolute;
+  top: -84px;
+  left: 0;
+  right: 0;
+  height: 162px;
+  background: rgba(255, 119, 0, 0.3);
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+/* Purple gradient on bottom half — matches Figma: rgba(65,0,207) overlay */
+.heroGradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 448px;
+  background: linear-gradient(180deg, rgba(65, 0, 207, 0) 0%, rgba(65, 0, 207, 1) 100%);
+  pointer-events: none;
+}
+
+/* ── Heading ── */
+.heroHead {
+  position: relative;
+  z-index: 1;
+  padding-top: 122px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.heroTitle {
+  color: #000000;
+  margin: 0;
+}
+
+/* Orange italic — matches Figma ts1 span style #FF7700 */
+.heroEm {
+  color: #FF7700;
+}
+
+.heroSub {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #9082B3;
+  margin: 0;
+  max-width: 600px;
+}
+
+/* ── CTA button ── */
+.heroCta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* ── Bottom transparent section ── */
+.heroBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding-bottom: 48px;
+  text-align: center;
+}
+
+/* "Trusted by 5000+ Businesses Across India" */
+.trustedRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.trustedLabel {
+  color: #ffffff !important;
+}
+
+/* 56px italic — between is-serif-48 and is-serif-64 */
+.trustedNumber {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* ── Client logo pill — Figma 714-24660 ── */
+.clientPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 32px;
+  box-shadow: 0 0 12.339px 0 #E8E2FF inset;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+/* Each cell: 203×92px matches Figma fixed cell dimensions.
+   Stacks two logo images (setA + setB) absolutely so they can swap. */
+.clientCell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 204px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+/* Logo swap (mirrors privado.ai .leaders_list .first_item / .second_item).
+   Per-cell stagger via the --i CSS var so cells cascade left → right
+   instead of all 5 flipping in unison. */
+.leadersLogo {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  max-height: 70px;
+  object-fit: contain;
+  margin: auto;
+  opacity: 0;
+  animation: leadersSwap 6s ease-in-out infinite;
+  will-change: opacity, transform, filter;
+}
+
+.firstItem  { animation-delay: calc(var(--i, 0) * 0.12s); }
+.secondItem { animation-delay: calc(var(--i, 0) * 0.12s - 2s); }
+.thirdItem  { animation-delay: calc(var(--i, 0) * 0.12s - 4s); }
+.fourthItem { animation-delay: calc(var(--i, 0) * 0.12s - 6s); }
+.fifthItem  { animation-delay: calc(var(--i, 0) * 0.12s - 8s); }
+
+/* Mobile pill hidden by default; desktop pill always visible */
+.clientPillMobile { display: none; }
+
+/* 5-set keyframe: each logo visible for 20% of a 10s cycle */
+@keyframes leadersSwap5 {
+  0%           { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+  3%           { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  17%          { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  20%, 100%    { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+}
+
+@keyframes leadersSwap {
+  0%           { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+  5%           { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  28%          { opacity: 1; transform: scale(1);    filter: blur(0);   }
+  33%, 100%    { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadersLogo  { animation: none; }
+  .firstItem    { opacity: 1; }
+  .secondItem,
+  .thirdItem    { opacity: 0; }
+}
+
+/* White pill divider — Figma Subtract: 18.51×7.52px, borderRadius 330px, fill #FFF */
+.clientDivider {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 19px;
+  height: 8px;
+  border-radius: 330px;
+  background: #ffffff;
+}
+
+/* Inline-SVG divider — keep small and responsive */
+.clientDividerSvg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 6px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1399px) {
+  .hero {
+    height: 780px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .hero {
+    height: 720px;
+  }
+
+  .heroHead {
+    padding-top: 100px;
+  }
+
+  .heroSub {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .clientCell {
+    width: 170px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    height: 680px;
+  }
+
+  .heroHead {
+    padding-top: 80px;
+  }
+
+  .trustedNumber {
+    font-size: 44px;
+  }
+
+  /* Tablet: keep one line, show 4 logos — hide 5th cell + its leading divider */
+  .clientCell {
+    width: 140px;
+    height: 64px;
+  }
+
+  .clientDividerSvg {
+    width: 12px;
+    height: 5px;
+  }
+
+  .clientPill > :nth-child(n + 8) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .leadersLogo{
+    max-height: 40px;
+  }
+
+  .hero {
+    /* Mobile: section fills the viewport. dvh accounts for the URL bar collapse;
+       100vh fallback for engines without dvh support. */
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* Image already uses object-fit: cover via .heroBgImg, so it scales to fill
+     the 100dvh section. Center keeps the focal point on screen at portrait. */
+  .heroBgImg {
+    object-position: center center;
+  }
+
+  .heroHead {
+    padding-top: 100px;
+    gap: 8px;
+  }
+
+  .heroTitle {
+    font-size: 38px !important;
+    line-height: 1;
+  }
+
+  .heroSub {
+    font-size: 18px;
+  }
+
+  .heroBottom {
+    padding-bottom: 24px;
+  }
+
+  /* Single-line "Trusted by 5000+ Businesses Across India" — fluid scale */
+  .trustedRow {
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(4px, 1.6vw, 8px);
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+
+  .trustedLabel {
+    font-size: clamp(15px, 6vw, 24px) !important;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .trustedNumber {
+    font-size: clamp(20px, 10.2vw, 40px);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Swap pills: hide desktop, show mobile */
+  .clientPillDesktop { display: none; }
+  .clientPillMobile {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .clientCell {
+    flex: 1;
+    height: 50px;
+  }
+
+  .clientDividerSvg {
+    width: 10px;
+    height: 4px;
+  }
+
+  /* 5-set animation for mobile pill — override name+duration only, preserve per-item delays */
+  .clientPillMobile .leadersLogo {
+    animation-name: leadersSwap5;
+    animation-duration: 10s;
+  }
+}

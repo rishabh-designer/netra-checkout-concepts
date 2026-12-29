@@ -1,0 +1,512 @@
+﻿.policyCardBlock {
+  position: sticky;
+  top: 0;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+.policyCardContent {
+  background-color: var(--whiteBg);
+  padding: 24px;
+  border: 1px solid var(--lightDarkBg);
+  border-radius: 24px;
+  height: fit-content;
+}
+
+.policyCardContentScroll {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180px);
+  overflow: hidden;
+}
+
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.containerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.searchBox {
+  position: relative;
+  width: 100%;
+  top: 3px;
+}
+
+.searchBox input {
+  background-color: var(--whiteBg);
+  color: var(--blackText1);
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid #0e2b7229;
+  border-radius: 12px;
+  transition: all 0.3s ease 0s;
+}
+
+.searchBox.disable input {
+  color: #a9acb199;
+  border-color: var(--greyBg);
+  cursor: no-drop;
+}
+
+.searchBox input:hover {
+  background-color: var(--greyBg);
+  color: var(--blackText1);
+  border-color: var(--greyBg);
+  box-shadow: none;
+  outline: none;
+}
+
+.searchBox input:focus {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+}
+
+.searchBox.disable input:hover,
+.searchBox.disable input:focus {
+  background-color: var(--whiteBg);
+  color: #a9acb199;
+}
+
+.searchBox input::placeholder {
+  color: var(--blackText1);
+  transition: all 0.3s ease 0s;
+}
+
+.searchBox.disable input::placeholder {
+  color: #a9acb199;
+}
+
+.searchBox input:hover::placeholder {
+  color: var(--blackText1);
+}
+
+.searchBox input:focus::placeholder {
+  color: var(--grayLightText2);
+}
+
+.searchBox.disable input:hover::placeholder,
+.searchBox.disable input:focus::placeholder {
+  color: #a9acb199;
+}
+
+.searchBox i {
+  position: absolute;
+  color: var(--grayLightText2);
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s ease 0s;
+}
+
+.searchBox.disable i {
+  color: #a9acb199;
+}
+
+.searchBox input:hover~i {
+  color: var(--blackText1);
+}
+
+.searchBox input:focus~i {
+  color: var(--grayLightText2);
+}
+
+.searchBox.disable input:hover~i,
+.searchBox.disable input:focus~i {
+  color: #a9acb199;
+}
+
+.hdrActnMblBtn button {
+  background-color: var(--whiteBg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--lightNewBg1);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.filterButtonActive {
+  border-color: #f5b2b2 !important;
+}
+
+.filterActiveDot {
+  width: 8px;
+  min-width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fe5f55;
+  box-shadow: 0 0 0 2px #ffe8e7;
+}
+
+.hdrActnMblBtn {
+  display: none;
+}
+
+.headerActions {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.headerActionHdr {
+  background-color: var(--muteExtraLightBg);
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border-bottom: 1px solid var(--muteBorderNew3);
+  border-radius: 24px 24px 0 0;
+}
+
+.headerActionHdr h4 {
+  line-height: 120%;
+  margin: 0;
+}
+
+.headerActionHdr button {
+  background-color: var(--muteExtraLightBg);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 8px;
+}
+
+.headerActionBody {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.headerActionFtr {
+  background-color: var(--whiteBg);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  border-top: 1px solid var(--greyBg);
+  box-shadow: 0 8px 24px 0 #A9ACB199;
+}
+
+.headerActionFtr button {
+  font-size: 15px !important;
+  padding: 0 16px !important;
+  width: 50% !important;
+}
+
+.policyList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.policyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.filterSwitch label {
+  position: relative;
+  padding: 12px 48px 12px 12px;
+  border-bottom: 1px solid #a9acb199;
+  cursor: pointer;
+}
+
+.switchOptions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.switchOptions button {
+  background-color: var(--whiteBg);
+  color: var(--secondaryBg);
+  border: 1px solid #a9acb199;
+  border-radius: 999px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.switchOptions button:hover {
+  border-color: var(--secondaryBg);
+}
+
+.switchOptions button.switchOptionActive {
+  background-color: var(--secondaryBg);
+  color: var(--whiteBg);
+  border-color: var(--secondaryBg);
+}
+
+.filterSwitch label input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  background-color: var(--muteExtraLightBg2);
+  position: absolute;
+  top: 18px;
+  right: 12px;
+  width: 24px;
+  height: 12px;
+  border-radius: 56px;
+  transition: all 0.3s ease 0s;
+}
+
+.slider::before {
+  background-color: var(--secondaryBg);
+  position: absolute;
+  content: "";
+  width: 8px;
+  height: 8px;
+  left: 2px;
+  top: 2px;
+  border-radius: 40px;
+  transition: all 0.3s ease 0s;
+}
+
+.filterSwitch label input:checked+.slider {
+  background-color: var(--secondaryBg);
+}
+
+.filterSwitch label input:checked+.slider::before {
+  background-color: var(--whiteBg);
+  left: inherit;
+  right: 2px;
+}
+
+.filterSelect {
+  max-width: 250px;
+}
+
+.filterSelect select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: #0f172a;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+}
+
+.filterSelect select:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.detailLabel {
+  color: var(--formBorder);
+}
+
+.detailValue {
+  color: var(--blackText);
+}
+
+.actionDisabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.insurerCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: normal;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.insurerLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--whiteBg);
+  border: 1px solid var(--muteBorderNew3);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.emptyState {
+  background: linear-gradient(180deg, var(--muteExtraLightBg) 0%, var(--whiteBg) 55.31%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 12px;
+  height: 369px;
+}
+
+.emptyState p {
+  max-width: 50%;
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .policyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .emptyState p {
+    max-width: 60%;
+  }
+}
+
+@media (max-width: 991px) {
+  .searchBox {
+    top: 0;
+  }
+
+  .searchBox input {
+    padding: 10px 32px 10px 10px;
+  }
+
+  .hdrActnMblBtn {
+    display: block;
+  }
+
+  .headerActions {
+    background-color: var(--whiteBg);
+    position: fixed;
+    left: 0;
+    top: 42px;
+    right: 0;
+    bottom: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #0E2B7229;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 4px 20px 0 #0E2B723D;
+    transition: all 0.3s ease 0s;
+    z-index: 93;
+  }
+
+  .headerActionsOpen.headerActions {
+    display: flex;
+  }
+
+  .headerActionHdr {
+    display: flex;
+  }
+
+  .headerActionBody {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 16px 32px 16px;
+    width: 100%;
+    height: calc(100% - 180px);
+    overflow: auto;
+  }
+
+  .headerActionBody>div {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .headerActionBody>div:first-child {
+    order: 3;
+    padding-top: 16px;
+    border-top: 1px solid var(--muteBorderNew3);
+  }
+
+  .filterSwitch label {
+    width: 100%;
+  }
+
+  .headerActionFtr {
+    display: flex;
+  }
+
+  .headerActionOverlay {
+    background-color: #A9ACB199;
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(2px);
+    z-index: 92;
+  }
+}
+
+@media (max-width: 767px) {
+  .policyCardBlock {
+    position: relative;
+    top: inherit;
+  }
+
+  .containerHeader {
+    align-items: stretch;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .headerControls {
+    width: 42%;
+    min-width: 42%;
+  }
+
+  .policyCardContent {
+    padding: 16px;
+  }
+
+  .policyCardContentScroll {
+    height: auto;
+  }
+
+  .policyGrid {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+
+  .emptyState {
+    padding: 24px;
+    height: auto;
+    margin-top: 16px;
+  }
+
+  .emptyState p {
+    max-width: 80%;
+  }
+}

@@ -1,0 +1,51 @@
+.signDocumentBlock {
+    padding: 110px 0 24px;
+}
+
+.signDcmntCntntCol {
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--muteExtraLightBg2);
+    border-radius: 16px;
+}
+
+.signDcmntCntntItem+.signDcmntCntntItem {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--muteExtraLightBg2);
+}
+
+.signDcmntCntntItem h4 {
+    margin: 0;
+}
+
+.signDcmntCntntItem ul li,
+.signDcmntCntntItem p {
+    margin: 12px 0 0 0;
+}
+
+.signDcmntCntntItem ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.signDcmntCntntItem ul li b {
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .signDcmntCntntCol {
+        padding: 16px;
+    }
+
+    .signDcmntCntntItem ul li {
+        margin-top: 16px;
+    }
+
+    .signDcmntCntntItem+.signDcmntCntntItem {
+        padding-top: 16px;
+        margin-top: 16px;
+    }
+}

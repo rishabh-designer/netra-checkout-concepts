@@ -1,0 +1,176 @@
+.sectionContainer {
+  padding: 80px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ── Section heading ── */
+.heading {
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.divider {
+  width: 100%;
+}
+
+.headingTitle {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1em;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.headingItalic {
+  font-style: italic;
+  color: #4100cf;
+}
+
+/* ── Carousel wrapper — matches ProductGridSection.carouselWrap ── */
+.carouselWrap {
+  position: relative;
+  padding: 0 56px;
+}
+
+.swiper {
+  width: 100%;
+}
+
+.slide {
+  height: auto;
+}
+
+/* ── Nav buttons — matches ProductGridSection.navBtn ── */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e6e8ea;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.navBtn:hover {
+  background: #e8e2ff;
+  border-color: #e8e2ff;
+  color: #4100cf;
+}
+
+.navBtn:disabled,
+.navBtn:global(.swiper-button-disabled) {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.navPrev { left: 24px; }
+.navNext { right: 24px; }
+
+/* ── Card ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.8px solid #e6e8ea;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 100%;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  border-color: #d1c6ff;
+  box-shadow: 0px 4px 24px 0px rgba(65, 0, 207, 0.1);
+}
+
+/* ── Image area ── */
+.cardMedia {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Label pill ── */
+.cardLabel {
+  margin: 14px;
+  background: #ffffff;
+  border: 1.8px solid #e6e8ea;
+  border-radius: 20px;
+  box-shadow: 0px 3.6px 29px 0px rgba(169, 172, 177, 0.24);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTitle {
+  font-family: 'Instrument Serif', serif !important;
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.2em;
+  color: #4100cf;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.cardDesc {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: clamp(17px, 2vw, 29px);
+  line-height: 1.5em;
+  color: #1c1d1f;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1399px) {
+  .sectionContainer { padding: 70px 0; }
+  .headingTitle { font-size: 48px; }
+  .carouselWrap { padding: 0 48px; }
+}
+
+@media (max-width: 1199px) {
+  .sectionContainer { padding: 60px 0; }
+  .headingTitle { font-size: 40px; }
+  .carouselWrap { padding: 0 44px; }
+}
+
+@media (max-width: 991px) {
+  .sectionContainer { padding: 50px 0; }
+  .headingTitle { font-size: 36px; }
+  .heading { margin-bottom: 32px; }
+  .carouselWrap { padding: 0 40px; }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer { padding: 40px 0; }
+  .headingTitle { font-size: 38px; text-align: center; }
+  .heading { margin-bottom: 24px; }
+  .carouselWrap { padding: 0 16px; }
+  .cardLabel { margin: 10px; padding: 14px 12px; }
+  .navBtn { width: 36px; height: 36px; }
+  .navPrev { left: 8px; }
+  .navNext { right: 8px; }
+}

@@ -1,0 +1,111 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 80px;
+  background:
+    radial-gradient(circle at 0 0, rgba(232, 226, 255, 0.62), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #faf9ff 100%);
+}
+
+.heading {
+  margin: 0 auto 40px;
+  padding: 0 24px;
+  color: #1c1d1f;
+  text-align: center;
+}
+
+.headingAccent {
+  color: #ff7700;
+}
+
+.cardRail {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 4px 2px 20px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cardRail::-webkit-scrollbar {
+  display: none;
+}
+
+.singleCardRail {
+  justify-content: center;
+}
+
+.cardItem {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.card {
+  height: 100%;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.navigationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1c1d1f;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navigationButton:hover,
+.navigationButton:focus-visible {
+  border-color: #4100cf;
+  color: #4100cf;
+  box-shadow: 0 4px 12px rgba(65, 0, 207, 0.12);
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .centeredRail {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 991px) {
+  .section {
+    padding: 64px 10px;
+  }
+
+  .cardItem {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 10px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  .cardRail {
+    gap: 16px;
+  }
+
+  .cardItem {
+    flex-basis: 88%;
+  }
+}

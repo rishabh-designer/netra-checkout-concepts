@@ -1,0 +1,373 @@
+/*
+ * BimaNetra design tokens and base styles, scoped to the BimaNetra pages.
+ *
+ * Why a CSS module: Pages Router only allows global CSS in _app, which would
+ * restyle the whole site. Every selector is anchored on `.root` (NetraShell),
+ * and portals render inside it so they get the tokens too.
+ *
+ * Specificity (keep this in mind when editing):
+ *  - `:where(.root)` adds no specificity, so component classes still win.
+ *  - The "neutralise" block undoes the site's legacy element styles (bootstrap,
+ *    base.css, v3/v4-custom.css) at the same specificity; this file loads later, so it wins.
+ *  - v3-custom.css sets `font-family: "Anek Latin" !important` on some elements.
+ *    The last rule re-applies `--el-font` with !important, so any component that
+ *    sets font-family must also set `--el-font` to the same value.
+ */
+
+.root {
+  --color-brand-primary: #4100cf;
+  --color-brand-primary-deep: #3101b5;
+  --color-brand-primary-hover: #3800b4;
+  --color-brand-primary-muted: #9082b3;
+  --color-brand-primary-subtle: #f4f1ff;
+  --color-brand-primary-subtle-bold: #e8e2ff;
+  --color-brand-secondary-subtle: #fff6ed;
+  --color-brand-secondary-border: #ffd2a8;
+  --color-brand-secondary-subtle-bold: #ffe9d3;
+  --color-brand-primary-faint: #dbd7ea;
+  --color-brand-primary-border: #d1c6ff;
+  --color-brand-secondary: #ff7700;
+  --color-brand-secondary-deep: #b35300;
+  /* Gold medal badge, light to dark. */
+  --color-medal-glint: #fff2d8;
+  --color-medal-light: #ecbf7f;
+  --color-medal: #c98b45;
+  --color-medal-mid: #a2672c;
+  --color-medal-deep: #6a3d15;
+  --color-medal-shadow: #2f1a08;
+  --color-brand-primary-tint: rgba(65, 0, 207, 0.08);
+
+  --color-label-basic: #1c1c1c;
+  --color-label-primary: #1c1d1f;
+  --color-label-secondary: #6f7378;
+  --color-label-tertiary: #70747c;
+  --color-label-placeholder: #6a7179;
+  --color-label-inverse: #ffffff;
+  --color-label-subtle-primary: #7b8bb3;
+  --color-label-disabled: rgba(169, 172, 177, 0.48);
+  --color-fill-disabled: rgba(169, 172, 177, 0.24);
+  --color-label-warm: #8f6d4f;
+  --color-label-muted-primary: #9082b3;
+
+  --color-success: #00b200;
+  /* Text needs a darker green to stay readable (4.5:1 on white); icons and fills keep the bright one. */
+  --color-success-text: #008400;
+  --color-success-border: #a9eaa2;
+  --color-success-subtle: #ecfbea;
+  --color-success-soft: #d4f5cf;
+  --color-success-tint: rgba(0, 178, 0, 0.08);
+  --color-success-deep: #007b00;
+  --color-error-deep: #cf0000;
+  --color-error-tint: #ffecec;
+  --color-caution-label: #8b6f08;
+  --color-label-hint: #7e838b;
+  --color-caution: #ffcf0e;
+  --color-caution-subtle: #fff9e6;
+  --color-caution-border: #ffe890;
+  --color-gold: #ffb800;
+  --color-gold-highlight: #fff1b8;
+  --color-indicator: #00ab82;
+  --color-indicator-bg: rgba(0, 171, 130, 0.12);
+  --color-indicator-border: #a3e1d2;
+  --color-special: #39b0b0;
+  --color-special-light: #71c9c9;
+  --color-special-border: #a2dede;
+  --color-special-subtle-bold: #cfefef;
+  --color-info: #1458d2;
+  --color-info-fill: #1869f4;
+  --color-info-ring: #dde8ff;
+  --color-info-subtle: #eef4ff;
+  --color-info-border: #b9d1ff;
+  --color-roundel-border: #cdd8f0;
+  --color-error: #f10000;
+  --color-error-subtle: rgba(241, 0, 0, 0.05);
+  --color-error-border: #ffb4b4; /* failed payment seal hairline, beam */
+  --color-error-soft: #ffd6d6; /* failed payment seal gradient top */
+  /* Payment pending: a warning orange, apart from the brand's orange (BimaNetra). */
+  --color-pending: #f39200;
+  --color-pending-deep: #a85f00;
+  --color-pending-border: #ffd79a;
+  --color-pending-subtle: #fff6e8;
+  --color-pending-soft: #ffe6bf;
+
+  --color-card: #ffffff;
+  --color-card-sunken: #f4f5f6;
+  --color-card-recessed: #e6e8ea;
+  --color-page: #fbfaff;
+  --color-page-top: #f5f2ff;
+  --color-nav-surface: rgba(255, 255, 255, 0.5);
+  --color-border-neutral: #dfe0e2;
+  --color-divider: #d2d5d8;
+  --color-border-subtle: #e6e8ea;
+  --color-input-fill: rgba(65, 0, 207, 0.02);
+  --color-input-stroke: rgba(169, 172, 177, 0.56);
+  --color-rule: rgba(169, 172, 177, 0.6);
+  --color-scrim: rgba(169, 172, 177, 0.8); /* keep in sync with SideDrawer's SCRIM */
+
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+
+  /* Easing curves; keep in sync with lib/motion.ts. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-hold: cubic-bezier(1, 0, 0, 1);
+  --ease-engine: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-easy: cubic-bezier(0.33, 0, 0.67, 1);
+  --duration-flip: 0.25s;
+
+  /* Page-level z-index layers, low to high. A scrim sits one below its layer,
+     e.g. calc(var(--z-modal) - 1). Component-internal stacking stays local. */
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-sheet: 30;
+  --z-panel: 35;
+  --z-overlay: 40;
+  --z-modal: 100;
+  --z-toast: 200;
+  --z-tooltip: 1000;
+
+  --shadow-raised: 0 0 12px rgba(169, 172, 177, 0.24);
+  --shadow-raised-wide: 0 0 24px rgba(169, 172, 177, 0.24);
+  --shadow-low-raised: 0 2px 16px rgba(169, 172, 177, 0.24);
+  --shadow-mid-raised: 0 0 6px rgba(14, 43, 114, 0.24);
+  --shadow-modal-lilac: 0 0 16px rgba(65, 0, 207, 0.12);
+  --shadow-footer: 0 -12px 16px rgba(169, 172, 177, 0.24);
+  --shadow-ghost-glow: inset 0 0 24px rgba(255, 119, 0, 0.08);
+  --shadow-card-hover: 0 0 12px rgba(169, 172, 177, 0.6);
+  --shadow-overlay: 0 24px 80px rgba(28, 28, 28, 0.24);
+  --shadow-popup: 0 0 32px rgba(169, 172, 177, 0.6);
+  --shadow-button-primary-hover: 0 0 16px rgba(65, 0, 207, 0.48);
+  --shadow-button-secondary-hover: 0 0 16px rgba(255, 119, 0, 0.48);
+  --shadow-gold-glow: 0 0 36px rgba(255, 119, 0, 0.16);
+  --gradient-quotes-hero: linear-gradient(180deg, #eef4ff 0%, #ffffff 77.58%);
+
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+
+  --font-size-50: 10px;
+  --font-size-75: 12px;
+  --font-size-100: 14px;
+  --font-size-200: 16px;
+  --font-size-300: 18px;
+  --font-size-400: 20px;
+  --font-size-heading-sm: 24px;
+  --font-size-heading-md: 28px;
+  --font-size-heading-lg: 32px;
+  --font-size-heading-xl: 40px;
+  --font-size-display-2xs: 34px;
+  --font-size-display-sm: 38px;
+  --font-size-display-xs: 48px;
+  --font-size-display-md: 64px;
+
+  --border-hairline: 0.5px;
+
+  /* Letter spacing per Anek Latin weight, so text keeps the same width at any
+     weight. Use the one matching the font weight, e.g. var(--track-600). */
+  --track-300: 0.0116em;
+  --track-400: 0.0053em;
+  --track-500: 0em;
+  --track-550: -0.0059em;
+  --track-600: -0.0117em;
+  --track-650: -0.0165em;
+  --track-700: -0.0213em;
+  --track-800: -0.0305em;
+  /* Top bar height: 12px padding + 29px button + hairline. */
+  --nav-height: 53.5px;
+  --nav-button-height: 29px;
+
+  /* Squircle corners everywhere; change the exponent here to adjust all of them. */
+  --corner-smoothing: superellipse(2);
+
+  /* Fonts are already loaded by the site (_app and _document), so reuse them
+     instead of loading second copies with next/font. */
+  --font-anek-latin: "Anek Latin";
+  --font-anek-devanagari: "Anek Devanagari";
+  --font-anek-bangla: "Anek Bangla";
+  --font-anek-gujarati: "Anek Gujarati";
+  --font-anek-gurmukhi: "Anek Gurmukhi";
+  --font-anek-kannada: "Anek Kannada";
+  --font-anek-malayalam: "Anek Malayalam";
+  --font-anek-odia: "Anek Odia";
+  --font-anek-tamil: "Anek Tamil";
+  --font-anek-telugu: "Anek Telugu";
+  --font-instrument-serif: "Instrument Serif";
+  --font-body: var(--font-anek-latin), var(--font-anek-devanagari),
+    var(--font-anek-bangla), var(--font-anek-gujarati),
+    var(--font-anek-gurmukhi), var(--font-anek-kannada),
+    var(--font-anek-malayalam), var(--font-anek-odia), var(--font-anek-tamil),
+    var(--font-anek-telugu), sans-serif;
+  --font-display: var(--font-instrument-serif), serif;
+  /* The serif webfont only supports kerning and common ligatures. */
+  --font-display-features: "kern" 1, "liga" 1;
+  --el-font: var(--font-body);
+
+  /* Base text styles, overriding what would inherit from the site's body. */
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-label-basic);
+  background: var(--color-page);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Browsers without corner-shape (e.g. Safari): use smaller radii so plain
+   round corners look like the squircle ones. */
+@supports not (corner-shape: superellipse(2)) {
+  .root {
+    --radius-6: 4px;
+    --radius-8: 5px;
+    --radius-12: 7px;
+    --radius-16: 10px;
+    --radius-20: 12px;
+    --radius-24: 14px;
+    --radius-32: 19px;
+  }
+}
+
+/* ---- Base styles ---- */
+
+:where(.root *):not(:where([data-classic], [data-classic] *)) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Squircle corners (only affects elements with a border-radius). Full circles
+   should opt out with `corner-shape: round`. */
+:where(.root *, .root *::before, .root *::after):not(:where([data-classic], [data-classic] *)) {
+  corner-shape: var(--corner-smoothing);
+}
+
+:where(.root) :is(button, input, select, textarea, option):not(:where([data-classic], [data-classic] *)) {
+  font-family: inherit;
+}
+
+:where(.root) :is(b, strong):not(:where([data-classic], [data-classic] *)) {
+  letter-spacing: var(--track-700);
+}
+
+:where(.root) a:not(:where([data-classic], [data-classic] *)) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root) :is(img, video):not(:where([data-classic], [data-classic] *)) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.root) :focus-visible:not(:where([data-classic], [data-classic] *)) {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Undo the site's legacy element styles (same specificity) ---- */
+
+:where(.root) :is(p, ul, ol, dl, dd, h1, h2, h3, h4, h5, h6):not(:where([data-classic], [data-classic] *)) {
+  margin: 0;
+}
+
+:where(.root) dt:not(:where([data-classic], [data-classic] *)) {
+  font-weight: revert;
+}
+
+:where(.root) :is(b, strong):not(:where([data-classic], [data-classic] *)) {
+  font-weight: revert;
+}
+
+:where(.root) mark:not(:where([data-classic], [data-classic] *)) {
+  padding: 0;
+  background-color: revert;
+}
+
+:where(.root) p:not(:where([data-classic], [data-classic] *)) {
+  font-weight: inherit;
+}
+
+:where(.root) :is(ul, ol):not(:where([data-classic], [data-classic] *)) {
+  padding: 0;
+  list-style: revert;
+}
+
+:where(.root) :is(h1, h2, h3, h4, h5, h6):not(:where([data-classic], [data-classic] *)) {
+  font-size: revert;
+  font-weight: revert;
+  line-height: revert;
+}
+
+:where(.root) label:not(:where([data-classic], [data-classic] *)) {
+  display: revert;
+}
+
+:where(.root) button:not(:where([data-classic], [data-classic] *)) {
+  border-radius: revert;
+}
+
+:where(.root) :is(img, svg):not(:where([data-classic], [data-classic] *)) {
+  vertical-align: revert;
+}
+
+:where(.root) :is(input, button, select, optgroup, textarea):not(:where([data-classic], [data-classic] *)) {
+  font-size: revert;
+  line-height: revert;
+}
+
+:where(.root) hr:not(:where([data-classic], [data-classic] *)) {
+  margin: 0;
+  color: revert;
+  background-color: revert;
+  opacity: revert;
+}
+
+:where(.root) hr:not([size]):not(:where([data-classic], [data-classic] *)) {
+  height: revert;
+}
+
+/* Beats v3-custom.css's `font-family: "Anek Latin" !important` on these elements. */
+.root :is(button, h1, h2, h3, h4, h5, h6, p, a, li):not([data-classic] *) {
+  font-family: var(--el-font) !important;
+}
+
+/* ---- Classic island ----
+   Classic site components inside the new UI are wrapped in [data-classic].
+   The rules above skip it, and it resets to the site's body typography. */
+/* Scrollbars: the browser's own bar, thin, its thumb in brand primary subtle on a clear track. No specificity,
+   so an element that hides its bar (scrollbar-width: none) keeps doing so. Classic islands keep the site's. */
+:where(.root, .root *:not([data-classic], [data-classic] *)) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-primary-subtle) transparent;
+}
+
+.root [data-classic] {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #000;
+}
+
+/* Portal target for drawers, tooltips, etc. Must not use transform, filter or
+   contain, or position: fixed children would stop being relative to the viewport. */
+.portals {
+  display: contents;
+}

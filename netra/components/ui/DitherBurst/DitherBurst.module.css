@@ -1,0 +1,9 @@
+/* Centred on a zero-size origin; pixelated so the dither cells stay crisp. */
+.canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  pointer-events: none;
+}

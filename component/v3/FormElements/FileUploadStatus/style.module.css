@@ -1,0 +1,39 @@
+.fileUploadStatus {
+  font-size: 16px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 24px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  margin: 0;
+  height: 56px;
+  border-radius: 10px;
+  padding: 16px 20px;
+  border: 1px solid var(--secondaryBorder);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fileUploadStatus span {
+  color: var(--grayText);
+  cursor: pointer;
+}
+
+.fileUploadStatus.success {
+  color: var(--greenText);
+}
+
+.fileUploadStatus.error {
+  color: var(--redText);
+}
+
+@media (max-width:767px) {
+  .fileUploadStatus {
+    font-size: 14px;
+    line-height: 20px;
+    height: 54px;
+    padding: 12px;
+  }
+}

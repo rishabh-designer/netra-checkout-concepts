@@ -1,0 +1,361 @@
+.sectionContainer {
+  background-color: var(--whiteBg);
+  padding: 80px 0 60px 0;
+  overflow: hidden;
+}
+
+/* ---------- Heading ---------- */
+.tstmnlHdng {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.headingText {
+  font-family: "Instrument Serif", "Anek Latin", Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--blackText1);
+  margin: 0;
+  text-align: center;
+}
+
+.headingAccent {
+  font-style: italic;
+  color: var(--violetAccentText);
+}
+
+/* ---------- Top divider with center dot ---------- */
+.topDivider {
+  margin-bottom: 40px;
+}
+
+.topDividerDot {
+  width: 20px;
+  height: 8px;
+  margin: 0 16px;
+  background-color: var(--ftrAlertText);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ---------- Slider ---------- */
+.cstmrRvwSldr {
+  position: relative;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.cstmrRvwSldr :global(.swiper) {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- Testimonial card (bg image design) ---------- */
+.cstmrRvwCard {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 76/33;
+  overflow: hidden;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: right center;
+}
+
+/* Stacking context for text overlay */
+.cardInner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Left 45% — text overlay */
+.cardTextCol {
+  position: absolute;
+  top: 50px;
+  left: 150px;
+  right: 150px;
+  bottom: 50px;
+  overflow: hidden;
+}
+
+.quoteText {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(18px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--blackText1);
+  margin: 0;
+}
+
+.quoteText :global(em) {
+  font-style: italic;
+  color: #FF7700;
+}
+
+/* ---------- Brand chip row ---------- */
+.brandChipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.brandChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: var(--whiteBg);
+  border: 0.5px solid var(--muteBorderNew2);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.brandChip:hover {
+  border-color: var(--violetSoftBorder);
+  transform: translateY(-1px);
+}
+
+.brandChipActive {
+  background: linear-gradient(180deg, var(--violetAccentText) 0%, #2C0091 100%);
+  border-color: #FFB875;
+}
+
+.brandChipLabel {
+  color: var(--blackText1);
+}
+
+.brandChipActive .brandChipLabel {
+  color: var(--whiteBg);
+}
+
+.brandChipAvatars {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 5.8px;
+}
+
+.brandChipAvatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: -5.8px;
+  background-color: var(--whiteBg);
+  border: 0.5px solid var(--whiteBg);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.brandChipAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Bar pagination ---------- */
+.barPagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px;
+}
+
+/* ---------- Mobile navigation (hidden by default) ---------- */
+.mobileNav {
+  display: none;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid #e8e2ff;
+  border-radius: 8px;
+  color: #1c1c1c;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.navBtn:hover {
+  border-color: var(--violetSoftBorder);
+}
+
+.brandChipStatic {
+  cursor: default;
+  pointer-events: none;
+}
+
+.bar {
+  width: 10px;
+  height: 4px;
+  background-color: var(--muteBorderNew2);
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+}
+
+.bar:hover:not(.barActive) {
+  background-color: var(--violetSoftBorder);
+}
+
+.barActive {
+  width: 74px;
+  background-color: var(--violetAccentText);
+}
+
+/* ---------- Small variant (preserved for landing page usage) ---------- */
+.small {
+  background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+  padding: 40px 16px;
+}
+
+.smallReviewWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.smallReviewAuthor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--muteBorderNew2);
+}
+
+.smallReviewAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 32px;
+  border: 1px solid var(--muteBorderNew2);
+  object-fit: cover;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .sectionContainer {
+    padding: 64px 0 48px 0;
+  }
+
+  .headingText {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 991px) {
+  .sectionContainer {
+    padding: 56px 0 40px 0;
+  }
+
+  .headingText {
+    font-size: 36px;
+  }
+
+  /* Portrait card — bg image applied via inline style; switch to portrait ratio */
+  .cstmrRvwCard {
+    aspect-ratio: 351 / 661;
+    background-size: cover;
+    background-position: top center;
+  }
+
+  /* Quote text — top portion, centered horizontally */
+  .cardTextCol {
+    position: absolute;
+    top: 40%;
+    left: 8%;
+    right: 8%;
+    width: 84%;
+    display: flex;
+    align-items: flex-start;
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* Responsive font */
+  .quoteText {
+    font-size: clamp(16px, 4.5vw, 24px);
+    line-height: 1.5;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0 32px 0;
+  }
+
+  .tstmnlHdng {
+    margin-bottom: 22px;
+  }
+
+  /* Heading 38px per Figma 744:87779 */
+  .headingText {
+    font-size: 38px !important;
+    line-height: 1;
+  }
+
+  .topDivider {
+    margin-bottom: 24px;
+  }
+
+  .topDividerDot {
+    width: 14px;
+    height: 6px;
+  }
+
+  .cstmrRvwSldr {
+    margin-bottom: 24px;
+  }
+
+  .cstmrRvwCard {
+    border-radius: 16px;
+    background-image: var(--mobile-bg) !important;
+    background-position: top center !important;
+    aspect-ratio: 70 / 150;
+  }
+
+  /* Quote text 24px Anek Latin Medium, line-height 170% per Figma;
+     fluid down to an 18px floor on the smallest phones */
+  .quoteText {
+    font-size: clamp(22px, 7vw, 34px);
+    line-height: 1.7;
+  }
+
+  /* Hide multi-chip row + bar pagination; mobile shows compact nav instead */
+  .brandChipRow {
+    display: none;
+  }
+
+  .barPagination {
+    display: none;
+  }
+
+  .mobileNav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,220 @@
+.claimReceiptOuter {
+    padding: 160px 0 80px 0;
+}
+
+.claimReceiptContent {
+    background: linear-gradient(74deg, var(--muteExtraLightBg) 33.82%, var(--whiteBg) 80.42%);
+    position: relative;
+    display: flex;
+    width: 100%;
+    pointer-events: auto;
+    background-clip: padding-box;
+    border: 2px solid var(--muteBorder);
+    border-radius: 14px;
+    max-width: 800px;
+    margin: 48px auto 0 auto;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.claimReceiptContent::before {
+    background-image: url("https://images.bimakavach.com/v3/claimReceiptBg.svg");
+    background-repeat: no-repeat;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.claimReceiptLft {
+    background: linear-gradient(180deg, #0E2B72 0%, #050F28 100%);
+    position: relative;
+    min-width: 400px;
+    width: 400px;
+    padding: 50px 32px;
+    border-radius: 0px 0px 337px 0px;
+    box-shadow: 0px 0px 40px 0px rgba(14, 43, 114, 0.20);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.claimReceiptLft::before {
+    background-image: url("https://images.bimakavach.com/v3/BimaSalaah/rcmndtnLftBg.svg");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.claimReceiptLft h2 {
+    font-size: 32px;
+    color: var(--neutrals-kiran-white, #FFF);
+    font-weight: 600;
+    line-height: 38.4px;
+    letter-spacing: -0.64px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.claimReceiptLft p {
+    font-size: 15px;
+    color: var(--whiteText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.28px;
+    max-width: 260px;
+    margin: 20px 0 0 0;
+}
+
+.claimReceiptBadgeIconCol {
+    background-image: url("https://images.bimakavach.com/v3/badgeShadowDark.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    position: relative;
+    width: 102px;
+    min-width: 102px;
+    height: 102px;
+    padding: 18px;
+    margin: 40px 0 0 0;
+    transition: all .4s ease 0s;
+    z-index: 1;
+  }
+  
+.claimReceiptBadgeIconCol:before {
+    background-image: url("https://images.bimakavach.com/v3/badgeTextWhite.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transition: all 5s ease 0s;
+    animation: rotate 15s linear infinite;
+    z-index: -1;
+}
+  
+  @keyframes rotate {
+    0% {
+        transform: rotate(0deg)
+    }
+  
+    to {
+        transform: rotate(1turn)
+    }
+  }
+  
+.claimReceiptBadgeIcon {
+    position: absolute;
+    left: 25px;
+    top: 30px;
+    right: 0;
+    bottom: 0;
+    width: 51px;
+    transition: all .8s ease 0s;
+}
+
+.claimReceiptRght {
+    padding: 80px 40px;
+    width: 100%;
+}
+
+.claimReceipList ul li + li {
+    margin-top: 20px;
+}
+
+.claimReceipList ul li h4 {
+    font-size: 18px;
+    color: var(--blackText);
+    font-weight: 600;
+    line-height: 22px;
+    letter-spacing: -0.36px;
+    margin: 0;
+}
+
+.claimReceipList ul li p {
+    font-size: 17px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.36px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.claimReceipList ul li p span {
+    color: var(--primaryText);
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+@media (max-width: 1199px) {
+    .claimReceiptOuter {
+        padding: 140px 0 60px 0;
+    }
+
+    .claimReceiptLft {
+        min-width: 400px;
+        width: 400px;
+        padding: 60px 32px;
+    }
+
+    .claimReceiptLft h2 {
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .claimReceiptRght {
+        padding: 40px 40px;
+    }
+}
+
+@media (max-width: 991px) {
+    .claimReceiptOuter {
+        padding: 130px 0 50px 0;
+    }
+
+    .claimReceiptContent {
+        flex-direction: column;
+    }
+
+    .claimReceiptLft {
+        min-width: 100%;
+        width: 100%;
+        padding: 50px 24px 50px 24px;
+        border-radius: 0px 0px 210px 0px;
+    }
+
+    .claimReceiptLft h2 {
+        font-size: 26px;
+        line-height: 30px;
+        margin-bottom: 40px;
+    }
+
+    .claimReceiptRght {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .claimReceiptOuter {
+        padding: 120px 0 40px 0;
+    }
+
+    .claimReceiptContent {
+        margin-top: 0;
+    }
+}

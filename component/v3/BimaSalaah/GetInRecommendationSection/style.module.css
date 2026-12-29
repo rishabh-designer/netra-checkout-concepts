@@ -1,0 +1,132 @@
+.getRcmndtnBlock {
+    background: #2C0091;
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 16px;
+    z-index: 999999;
+}
+
+.getRcmndtnCol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+    max-width: 320px;
+    height: calc(100vh - 48px);
+    text-align: center;
+    margin: 0 auto;
+}
+
+.getRcmndtnErrCol.getRcmndtnCol {
+    gap: 8rem;
+}
+
+.getRcmndtnBdy h3 {
+    font-size: 32px;
+    color: #FF7700;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: -0.2px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.getRcmndtnErrCol .getRcmndtnBdy h3 {
+    font-size: 24px;
+    color: #FE5F55;
+    font-weight: 500;
+    line-height: 32px;
+}
+
+.getRcmndtnBdy span {
+    font-size: 16px;
+    color: #9082B3;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    font-stretch: 100%;
+    display: block;
+    margin: 12px 0 8px 0;
+}
+
+.getRcmndtnBdy p {
+    font-size: 20px;
+    color: #FFFFFF;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.getRcmndtnLogo {
+    width: 160px !important;
+    min-width: 160px !important;
+    height: 160px !important;
+}
+
+.getRcmndtnFtr p {
+    font-size: 12px;
+    color: #BEC2C6;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: -0.2px;
+    font-stretch: 100%;
+    margin: 20px 0 0 0;
+}
+
+.getRcmndtnErrCol .getRcmndtnFtr p {
+    color: #FFCDCA;
+}
+
+@media (max-width: 1399px) {
+    .getRcmndtnCol {
+        gap: 4rem;
+    }
+
+    .getRcmndtnErrCol.getRcmndtnCol {
+        gap: 6rem;
+    }
+}
+
+@media (max-width: 1199px) {
+    .getRcmndtnCol {
+        gap: 3rem;
+    }
+
+    .getRcmndtnErrCol.getRcmndtnCol {
+        gap: 5rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .getRcmndtnErrCol.getRcmndtnCol {
+        gap: 3rem;
+    }
+
+    .getRcmndtnBdy h3 {
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .getRcmndtnBdy span {
+        font-size: 15px;
+    }
+
+    .getRcmndtnBdy p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .getRcmndtnFtr p {
+        margin: 16px 0 0 0;
+    }
+}

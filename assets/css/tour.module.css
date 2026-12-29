@@ -1,0 +1,26 @@
+.heading {
+  color: #0e2b72;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 150%;
+}
+
+.description {
+  color: #b4bdd3;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.topBorder {
+  border-top: 1px solid #b4bdd3;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.end {
+  display: flex;
+  justify-content: flex-end;
+}

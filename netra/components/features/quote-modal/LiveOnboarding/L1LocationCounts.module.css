@@ -1,0 +1,119 @@
+/* Rows in the onboarding field's look (InteractiveInput): a filled top-rounded box over a bottom stroke. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin-bottom: var(--spacing-16);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2, 2px);
+  margin: 0;
+  padding: var(--spacing-12) var(--spacing-8) var(--spacing-4);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-basic);
+}
+
+.req {
+  color: var(--color-error);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-bottom: 1px solid var(--color-input-stroke);
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
+  background: var(--color-card);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.row:hover {
+  border-bottom-color: var(--color-label-secondary);
+}
+
+.row[data-on] {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+}
+
+.row[data-error] {
+  border-bottom-color: var(--color-error);
+  background: var(--color-error-subtle);
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-width: 0;
+  padding: var(--spacing-4) 0;
+  border: 0;
+  background: none;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  text-align: left;
+  color: var(--color-label-hint);
+  cursor: pointer;
+}
+
+.row[data-on] .name {
+  color: var(--color-brand-primary);
+}
+
+.counter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-input-stroke);
+  border-radius: var(--radius-6);
+  background: var(--color-card);
+  color: var(--color-brand-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.step:hover:not(:disabled) {
+  border-color: var(--color-brand-primary);
+}
+
+.step:disabled {
+  color: var(--color-label-hint);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.count {
+  min-width: 28px;
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  text-align: center;
+  color: var(--color-label-basic);
+}
+
+.error {
+  margin: 0;
+  padding: 0 var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-error);
+}

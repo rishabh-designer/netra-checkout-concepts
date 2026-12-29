@@ -1,0 +1,628 @@
+/* ── Section ── */
+.section {
+  position: relative;
+  padding: 80px 0 60px;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(255, 233, 211, 1) 60%, rgba(255, 255, 255, 1) 100%);
+  overflow: hidden;
+}
+
+/* ── Purple kozam — top-left decorative ── */
+.kozam {
+  position: absolute;
+  top: -377px;
+  left: -377px;
+  width: 754px;
+  height: 754px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+/* ── Heading ── */
+.heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.title {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+/* Orange italic "for every risk." */
+.titleEm {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  color: #ff7700;
+}
+
+.subtitle {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #9082b3;
+  margin: 0;
+}
+
+/* ── Mobile: simple static 2-col grid, no carousel/scroll/hover animation ── */
+.mobileGridContainer {
+  position: relative;
+  z-index: 1;
+}
+
+.mobileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Figma "card-product.NEW" (node 4431:81977) — title over a bleeding, clipped
+   illustration, no hover/animation. Reference card is 169×134. */
+.mobileCard {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 169 / 134;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 0.5px solid #d2d5d8;
+  background: linear-gradient(225deg, #FFFFFF 84%, #F4F1FF 100%);
+  text-decoration: none;
+  color: #1C1D1F;
+}
+
+.mobileCardHead {
+  z-index: 2;
+  padding: 10px 6px 0px;
+}
+
+.mobileCardTitle {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #1C1D1F;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.mobileCardShapeWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mobileCardIcon {
+  position: absolute;
+  top: 50%;
+  height: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+/* ── Carousel — 4 cards visible per view (Figma 2089:34966) ── */
+.carouselWrap {
+  position: relative;
+  z-index: 1;
+  padding: 0 56px;
+}
+
+.swiper {
+  width: 100%;
+}
+
+.slide {
+  height: auto;
+}
+
+/* Nav arrows — chevron.controls component from Figma (1604:34056) */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  /* Rounded-square shape per Figma spec (6px on 18px = ~33%; scaled to ~12px on 44px) */
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #E6E8EA;
+  color: #1A1A1A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.navBtn:hover {
+  background: #E8E2FF;
+  border-color: #E8E2FF;
+  color: #4100CF;
+}
+
+.navBtn:disabled,
+.navBtn.swiper-button-disabled {
+  display: none;
+}
+
+/* Touch devices have no :hover, so present the highlighted state by default
+   and animate to the default (white) state for 300ms while the user taps —
+   mimicking the desktop hover→active feedback loop. */
+@media (hover: none) {
+  .navBtn {
+    background: #E8E2FF;
+    border-color: #E8E2FF;
+    color: #4100CF;
+    transition: background 300ms ease, border-color 300ms ease, color 300ms ease;
+  }
+
+  .navBtn:active {
+    background: #ffffff;
+    border-color: #E6E8EA;
+    color: #1A1A1A;
+  }
+
+  /* Disabled state hides the chevron entirely */
+  .navBtn:disabled,
+  .navBtn.swiper-button-disabled {
+    display: none;
+  }
+}
+
+.navPrev { left: 24px; }
+.navNext { right: 24px; }
+
+/* ── Single card — Figma 316×280, scales with slide ── */
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 316 / 280;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid #FFFFFF;
+  background: linear-gradient(225deg, #FFFFFF 84%, #F4F1FF 100%);
+  text-decoration: none;
+  color: #1C1D1F;
+}
+
+/* Head — positioning context that stacks title + description in the same spot */
+.cardHead {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Product name — slides up & out of the card on hover */
+.cardTitle {
+  position: relative;
+  display: block;
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #1C1D1F;
+  text-align: center;
+  white-space: pre-line;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.5s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.card:hover .cardTitle {
+  transform: translate3d(0, calc(-100% - 30px), 0);
+  opacity: 0;
+}
+
+/* Description — semi-transparent white pill, matches Figma 1611:38099.
+   Mirror animation of the title: starts above the card and slides down
+   into the title's spot on hover. */
+.cardDesc {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin: 0;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  padding: 4px 16px;
+  background: rgba(255, 255, 255, 0.64);
+  border-radius: 12px;
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1C1D1F;
+  text-align: center;
+  /* Centered horizontally + parked above the card vertically */
+  transform: translate3d(-50%, calc(-100% - 30px), 0);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.5s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.card:hover .cardDesc {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+}
+
+/* Illustration area — single static icon, no hover effects */
+.cardShapeWrap {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cardIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* translate3d forces this element onto its own GPU layer so the scale
+     and opacity transitions composite without re-rasterizing the SVG. */
+  transform: translate3d(-50%, 0, 0) scale(1);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.7s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.card:hover .cardIcon {
+  transform: translate3d(-50%, 0, 0) scale(2);
+  opacity: 0;
+}
+
+/* Hover image — stacked over the default icon, invisible at rest.
+   On hover it fades in and zooms 50%. Same default position as .cardIcon. */
+.cardIconHover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0) scale(0.2);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.5s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.card:hover .cardIconHover {
+  /* `--hover-scale` and `--hover-delay` are set per-product via inline style */
+  transform: translate3d(-50%, -20%, 0) scale(var(--hover-scale, 2.5));
+  opacity: 1;
+  transition-delay: var(--hover-delay, 0s);
+}
+
+/* Touch devices: animate the card that is actually visible in the viewport.
+   The IntersectionObserver toggles .cardInView on the slide wrapper div,
+   so the animation fires on real visibility — no Swiper active-class dependency.
+
+   Transition-delay only applies on the enter path (default → in-view).
+   When the card scrolls out, .cardInView is removed and the base rules take
+   over with no delay, so the card snaps back to default immediately. */
+@media (hover: none) {
+  .slideCard {
+    height: 100%;
+  }
+
+  .cardInView .cardTitle {
+    transform: translate3d(0, calc(-100% - 30px), 0);
+    opacity: 0;
+    transition-duration: 500ms;
+    transition-delay: 0.4s;
+  }
+
+  .cardInView .cardDesc {
+    transform: translate3d(-50%, 0, 0);
+    opacity: 1;
+    transition-duration: 500ms;
+    transition-delay: 0.4s;
+  }
+
+  .cardInView .cardIcon {
+    transform: translate3d(-50%, 0, 0) scale(2);
+    opacity: 0;
+    transition-duration: 500ms;
+    transition-delay: 0.4s;
+  }
+
+  .cardInView .cardIconHover {
+    transform: translate3d(-50%, -20%, 0) scale(var(--hover-scale, 2.5));
+    opacity: 1;
+    transition-duration: 500ms;
+    transition-delay: calc(0.4s + var(--hover-delay, 0s));
+  }
+}
+
+/* ── CTA button ── */
+.cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+/* ── Outcomes section ── */
+.outcomes {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 77%, rgba(244, 241, 255, 1) 100%);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.outcomesDecor {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1405px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+@media (max-width: 767px) {
+  .outcomesDecor {
+    display: none;
+  }
+}
+
+.outcomesInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* "The insurance Indian businesses always deserved." */
+.outcomesTitle {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  color: #1c1c1c;
+  margin: 0;
+  text-align: center;
+}
+
+.outcomesEm {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  color: #ff7700;
+}
+
+/* ── Stats row — 3 items space-between ── */
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  gap: 40px;
+}
+
+/* Each stat column */
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 192px;
+}
+
+/* Number: Instrument Serif Italic 80px, #FF7700 */
+.statNumber {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 80px;
+  line-height: 1;
+  color: #ff7700;
+}
+
+/* Horizontal divider — stroke #E8E2FF, 50% opacity */
+.statDivider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(232, 226, 255, 0.5);
+  margin: 0;
+}
+
+/* Text group below divider */
+.statText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+/* Label: Anek Latin SemiBold 24px */
+.statLabel {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1c1c1c;
+  display: block;
+}
+
+/* Description: Anek Latin Medium 16px */
+.statDesc {
+  font-family: 'Anek Latin', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #6f7378;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1399px) {
+  .carouselWrap {
+    padding: 0 48px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding: 60px 0 48px;
+  }
+
+  .carouselWrap {
+    padding: 0 44px;
+  }
+
+  .cardTitle {
+    font-size: 24px;
+    margin: 20px 24px 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .section {
+    padding: 48px 0 40px;
+  }
+}
+
+@media (max-width: 991px) {
+  .outcomes {
+    padding: 60px 0;
+  }
+
+  .outcomesInner {
+    gap: 48px;
+  }
+
+  .statNumber {
+    font-size: 64px;
+  }
+
+  .statLabel {
+    font-size: 20px;
+  }
+
+  .statDesc {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .outcomes {
+    padding: 40px 0;
+  }
+
+  .outcomesInner {
+    gap: 48px;
+  }
+
+  /* Match Figma 912:66311 — column stack with full-width divider */
+  .outcomesTitle {
+    font-size: 38px !important;
+    line-height: 1;
+  }
+
+  .statsRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .statItem {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .statNumber {
+    font-size: 56px;
+    width: auto;
+    text-align: center;
+  }
+
+  .statDivider {
+    display: block;
+    width: 100%;
+    border-top: 1px solid rgba(232, 226, 255, 0.5);
+  }
+
+  .statText {
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .statLabel {
+    font-size: 20px;
+    letter-spacing: -0.012em;
+  }
+
+  .statDesc {
+    font-size: 16px;
+    text-align: center;
+    color: #6f7378;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 40px 0 32px;
+  }
+
+  .heading {
+    gap: 22px;
+    margin-bottom: 38px;
+  }
+
+  .title {
+    font-size: 38px !important;
+    line-height: 1;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .cta {
+    margin-top: 32px;
+  }
+}

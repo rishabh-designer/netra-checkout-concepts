@@ -1,0 +1,46 @@
+.trigger {
+  color: var(--primaryBg);
+  background: transparent;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0px;
+  border-radius: 999px;
+  cursor: help;
+}
+
+.trigger svg {
+  width: 20px;
+  height: 20px;
+  color: #1869F4;
+}
+
+.tooltipOverlay {
+  z-index: 1080;
+}
+
+.tooltipOverlay :global(.tooltip-inner) {
+  min-width: 220px;
+  max-width: 270px;
+  background: linear-gradient(180deg, #ffffff 0%, #edf3ff 100%);
+  border: 1px solid #d6dbea;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px #0e2b7224;
+  color: var(--secondaryBg);
+  font-size: 14px;
+  line-height: 150%;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.tooltipOverlay :global(.tooltip-arrow)::before {
+  border-top-color: #edf3ff;
+}
+
+.tooltipText {
+  display: block;
+}

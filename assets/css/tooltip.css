@@ -1,0 +1,79 @@
+.tooltip,
+.tooltip-inner {
+    opacity: 1 !important;
+    z-index: 9999999;
+}
+
+.tooltipIcon {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer
+}
+
+.tooltipDiv .tooltipIcon {
+    position: absolute;
+    right: 40px;
+    top: 15px;
+    z-index: 1
+}
+
+.floatFormGroup.tooltipDiv .tooltipIcon {
+    right: 20px
+}
+
+.bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow:before,
+.bs-tooltip-top .tooltip-arrow:before {
+    border-top-color: var(--greyBg)
+}
+
+.bs-tooltip-auto[data-popper-placement^=right] .tooltip-arrow:before,
+.bs-tooltip-end .tooltip-arrow:before {
+    border-right-color: var(--greyBg)
+}
+
+.bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow:before,
+.bs-tooltip-bottom .tooltip-arrow:before {
+    border-bottom-color: var(--greyBg)
+}
+
+.bs-tooltip-auto[data-popper-placement^=left] .tooltip-arrow:before,
+.bs-tooltip-start .tooltip-arrow:before {
+    border-left-color: var(--greyBg)
+}
+
+.tooltip-inner {
+    background-color: var(--greyBg);
+    max-width: 200px !important;
+    font-size: 14px;
+    color: var(--blackText1);
+    font-weight: 500;
+    line-height: 150%;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+@media (max-width:767px) {
+    .tooltipDiv .tooltipIcon {
+        right: 40px;
+        top: inherit;
+        bottom: 18px;
+        z-index: 3
+    }
+
+    .floatFormGroup.tooltipDiv .tooltipIcon {
+        right: 16px
+    }
+
+    .tooltipIcon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .tooltipIcon img {
+        width: 14px;
+        height: 14px
+    }
+}

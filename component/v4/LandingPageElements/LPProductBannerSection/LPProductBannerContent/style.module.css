@@ -1,0 +1,307 @@
+.contentWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 0px 3rem;
+}
+
+.topBlockPreSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Top section: chip + title + description ── */
+.topSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Immediate Purchase chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfbea 100%);
+  border: 0.5px solid #a9eaa2;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.chipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #00b200;
+}
+
+.chipIcon svg {
+  width: 10px;
+  height: 10px;
+}
+
+.chipText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5em;
+  letter-spacing: 0.01em;
+  color: #00b200;
+}
+
+/* Title */
+.title {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1em;
+  color: #4100cf;
+  margin: 0;
+}
+
+/* Price section */
+.priceSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coverText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.priceText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #4100cf;
+  margin: 0;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 0.5px solid rgba(169, 172, 177, 0.5);
+  margin: 0;
+}
+
+/* ── Items list ── */
+.itemsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  order: 2;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.itemIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #FF7700;
+}
+
+.itemIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.itemText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1em;
+  color: #1c1d1f;
+}
+
+/* ── Trusted by section ── */
+.trustedWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: auto;
+  order: 3;
+}
+
+.trustedHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trustedText {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1em;
+  color: #4100cf;
+}
+
+.trustedCount {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1em;
+  color: #ff7700;
+}
+
+/* Client logo grid */
+.clientGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 0.5px solid #cdd8f0;
+  border-radius: 24px;
+  overflow: hidden;
+  width: 90%;
+}
+
+.clientCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 10px 16px;
+}
+
+.clientCell:nth-child(3n) {
+  border-right: none;
+}
+
+.clientCell:nth-last-child(-n+3):nth-child(3n+1),
+.clientCell:nth-last-child(-n+3):nth-child(3n+2),
+.clientCell:nth-last-child(-n+3):nth-child(3n),
+.clientCell:last-child {
+  border-bottom: none;
+}
+
+.clientImg {
+  object-fit: contain;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Right col form ── */
+.formWrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .formWrap {
+    justify-content: center;
+  }
+
+  .clientGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* trustedWrap above itemsList on mobile */
+  .trustedWrap {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .itemsList {
+    order: 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .contentWrap {
+    padding: 0px;
+  }
+
+  .topSection{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .topSection h1 {
+    text-align: center;
+  }
+
+
+  .itemsList {
+    padding: 10px;
+  }
+ 
+  .title {
+    font-size: 20px;
+    line-height: 1.1em;
+  }
+
+  .priceSection {
+    align-items: center;
+    text-align: center;
+  }
+
+  .coverText {
+    font-size: clamp(16px, 5.2vw, 20px);
+  }
+
+  .priceText {
+    font-size: clamp(20px, 6.4vw, 24px);
+  }
+
+  .itemText  {
+    font-size: 18px;
+  }
+
+  .trustedText {
+    font-size: 20px;
+  }
+
+  .trustedCount {
+    font-size: 36px;
+  }
+  .trustedHeader {
+    justify-content: center;
+  }
+
+  .clientGrid {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  /* .clientCell:nth-child(3n) {
+    border-right: 0.5px solid #cdd8f0;
+  } */
+
+  .clientCell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .clientCell:nth-child(n+9) {
+    display: none;
+  }
+
+  .formWrap {
+    justify-content: center;
+    margin-top: 8px;
+    padding: 0px;
+  }
+}

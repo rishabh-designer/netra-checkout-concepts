@@ -1,0 +1,153 @@
+.rateExprncCol {
+  font-family: "Anek Latin", sans-serif;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 16px;
+  border: 1px solid #E6E8EA;
+  border-radius: 16px;
+}
+
+/* ── Header row ── */
+.rateExprncTop {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rateExprncText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rateTitle {
+  font-size: 24px;
+  font-weight: 650;
+  color: #1C1D1F;
+  line-height: 120%;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.rateSub {
+  font-size: 14px;
+  font-weight: 500;
+  color: #A9ACB1;
+  line-height: 150%;
+  margin: 0;
+}
+
+/* ── Rating options ── */
+.rateExprncRadio {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.rateOption {
+  flex: 1;
+  cursor: pointer;
+}
+
+.rateOption input {
+  display: none;
+}
+
+.rateOptionLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 6px;
+  background: #ffffff;
+  border: 1px solid #D1C6FF;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6F7378;
+  line-height: 1;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.rateOptionLabel:hover {
+  border-color: #9880EF;
+  background: #F4F1FF;
+}
+
+.rateOption input:checked ~ .rateOptionLabel {
+  border-color: #D1C6FF;
+  background: #4100CF;
+  color: #ffffff;
+}
+
+.rateOptionEmoji {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ── Footer: divider + CTA ── */
+.rateExprncBtn {
+  padding-top: 20px;
+  border-top: 1px solid #E6E8EA;
+  margin-top: 16px;
+}
+
+.rateSubmitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 32px;
+  background: #ffffff;
+  border: 1px solid #4100CF;
+  border-radius: 10px;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4100CF;
+  line-height: 150%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rateSubmitBtn:hover:not(:disabled) {
+  background: #F4F1FF;
+}
+
+.rateSubmitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rateSubmitBtnGhost {
+  border-color: #D1C6FF;
+  color: #6F7378;
+}
+
+.rateSubmitBtnGhost:hover:not(:disabled) {
+  background: #f4f5f6;
+  border-color: #A9ACB1;
+}
+
+@media (max-width: 991px) {
+  .rateExprncCol {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rateExprncCol {
+    padding: 20px;
+  }
+}

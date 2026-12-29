@@ -1,0 +1,895 @@
+/* font-family */
+.heading-r-font {
+  font-family: var(--hFontRg) !important;
+}
+
+.heading-m-font {
+  font-family: var(--hFontMd) !important;
+}
+
+.heading-sb-font {
+  font-family: var(--hFontSmbd) !important;
+}
+
+.heading-b-font {
+  font-family: var(--hFontBd) !important;
+}
+
+.heading-i-r-font {
+  font-family: var(--hFontIt) !important;
+}
+
+.heading-i-m-font {
+  font-family: var(--hFontMd-It) !important;
+}
+
+.heading-i-sb-font {
+  font-family: var(--hFontSmbd-It) !important;
+}
+
+.heading-i-b-font {
+  font-family: var(--hFontBd-It) !important;
+}
+
+/* text color */
+.text-primary,
+.text-primary:hover,
+body .text-primary {
+  color: var(--primaryBg) !important;
+}
+
+
+.text-secondaryLight2 {
+  color: var(--secondaryLight2) !important;
+}
+
+.text-white {
+  color: var(--whiteBg) !important;
+}
+
+.text-whiteLight {
+  color: var(--lightText1) !important;
+}
+
+.text-secondary {
+  color: var(--secondaryBg) !important;
+}
+
+.text-secondaryLight {
+  color: var(--secondaryLight) !important;
+}
+
+.text-secondaryExtraLight {
+  color: var(--secondaryExtraLightBg) !important;
+}
+
+.text-black-regular {
+  color: var(--blackText1) !important;
+}
+
+.text-black {
+  color: var(--blackBg) !important;
+}
+
+.text-blue {
+  color: var(--Blue) !important;
+}
+
+.text-gray-dark {
+  color: var(--grayDarkText) !important;
+}
+
+.text-gray-light {
+  color: var(--grayLightText2) !important;
+}
+
+.text-gray-extraLight {
+  color: var(--formBorder) !important;
+}
+
+.text-mute-light {
+  color: var(--muteExtraLightBg) !important;
+}
+
+.text-mute-dark {
+  color: var(--lightDarkText) !important;
+}
+
+.text-red {
+  color: var(--redText) !important;
+}
+
+.text-green {
+  color: var(--success) !important;
+}
+
+.text-ftrHeading {
+  color: var(--ftrHeadingText) !important;
+}
+
+.text-ftrLink {
+  color: var(--ftrLinkText) !important;
+}
+
+.text-ftrAccent {
+  color: var(--ftrAccentText) !important;
+}
+
+.text-ftrAlert {
+  color: var(--ftrAlertText) !important;
+}
+
+.ml-4 {
+  margin-left: 24px !important;
+}
+
+/* font-size: 64 */
+.font64-r {
+  font-size: 64px;
+  line-height: 76px;
+  letter-spacing: -1.28px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font64-m {
+  font-size: 64px;
+  line-height: 76px;
+  letter-spacing: -1.28px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font64-b {
+  font-size: 64px;
+  line-height: 76px;
+  letter-spacing: -1.28px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 56 */
+.font56-r {
+  font-size: 56px;
+  line-height: 66px;
+  letter-spacing: -1.12px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font56-m {
+  font-size: 56px;
+  line-height: 66px;
+  letter-spacing: -1.12px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font56-b {
+  font-size: 56px;
+  line-height: 66px;
+  letter-spacing: -1.12px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 48 */
+.font48-r {
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.96px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font48-m {
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.96px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font48-b {
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.96px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 40 */
+.font40-r {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.4px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font40-m {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.4px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font40-b {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.4px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 32 */
+.font32-r {
+  font-size: 32px;
+  line-height: 48px;
+  letter-spacing: -0.32px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font32-m {
+  font-size: 32px;
+  line-height: 48px;
+  letter-spacing: -0.32px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font32-b {
+  font-size: 32px;
+  line-height: 48px;
+  letter-spacing: -0.32px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 28 */
+.font28-r {
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: -0.28px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font28-m {
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: -0.28px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font28-b {
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: -0.28px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.font28-eb {
+  font-weight: 700;
+}
+
+/* font-size: 24 */
+.font24-r {
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font24-m {
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font24-b {
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.font24-eb {
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  font-weight: 700;
+}
+
+/* font-size: 22 */
+.font22-r {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font22-m {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font22-b {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 20 */
+.font20-r {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.font20-m {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font20-b {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.font20-eb {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 700;
+}
+
+/* font-size: 18 */
+.font18-r {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font18-m {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font18-b {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.font18-eb {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 700;
+}
+
+/* font-size: 16 */
+.font16-r {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font16-m {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font16-b {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.font16-eb {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 700;
+}
+
+/* font-size: 14 */
+.font14-r {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font14-m {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font14-b {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 12 */
+.font12-r {
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font12-m {
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font12-b {
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+/* font-size: 10 */
+.font10-r {
+  font-size: 10px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font10-m {
+  font-size: 10px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+.font10-b {
+  font-size: 10px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+@media (max-width: 1399px) {
+
+  .font64-r,
+  .font64-m,
+  .font64-b {
+    font-size: 60px;
+    line-height: 72px;
+  }
+
+  .font56-r,
+  .font56-m,
+  .font56-b {
+    font-size: 52px;
+    line-height: 62px;
+  }
+
+  .font48-r,
+  .font48-m,
+  .font48-b {
+    font-size: 42px;
+    line-height: 52px;
+  }
+
+  .font40-r,
+  .font40-m,
+  .font40-b {
+    font-size: 38px;
+    line-height: 46px;
+  }
+
+  .font32-r,
+  .font32-m,
+  .font32-b {
+    font-size: 30px;
+    line-height: 44px;
+  }
+
+  .font28-r,
+  .font28-m,
+  .font28-b,
+  .font28-eb {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .font24-r,
+  .font24-m,
+  .font24-b,
+  .font24-eb {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .font22-r,
+  .font22-m,
+  .font22-b {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .font20-r,
+  .font20-m,
+  .font20-b,
+  .font20-eb {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .font18-r,
+  .font18-m,
+  .font18-b,
+  .font18-eb {}
+
+  .font16-r,
+  .font16-m,
+  .font16-b,
+  .font16-eb {}
+}
+
+@media (max-width: 1199px) {
+
+  .font64-r,
+  .font64-m,
+  .font64-b {
+    font-size: 56px;
+    line-height: 68px;
+    letter-spacing: -1.12px;
+  }
+
+  .font56-r,
+  .font56-m,
+  .font56-b {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.96px;
+  }
+
+  .font48-r,
+  .font48-m,
+  .font48-b {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .font40-r,
+  .font40-m,
+  .font40-b {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .font32-r,
+  .font32-m,
+  .font32-b {
+    font-size: 28px;
+    line-height: 40px;
+  }
+
+  .font28-r,
+  .font28-m,
+  .font28-b,
+  .font28-eb {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .font24-r,
+  .font24-m,
+  .font24-b,
+  .font24-eb {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .font22-r,
+  .font22-m,
+  .font22-b {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .font20-r,
+  .font20-m,
+  .font20-b,
+  .font20-eb {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .font18-r,
+  .font18-m,
+  .font18-b,
+  .font18-eb {}
+
+  .font16-r,
+  .font16-m,
+  .font16-b,
+  .font16-eb {}
+}
+
+@media (max-width: 991px) {
+
+  .font64-r,
+  .font64-m,
+  .font64-b {
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: -0.96px;
+  }
+
+  .font56-r,
+  .font56-m,
+  .font56-b {
+    font-size: 44px;
+    line-height: 52px;
+  }
+
+  .font48-r,
+  .font48-m,
+  .font48-b {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .font40-r,
+  .font40-m,
+  .font40-b {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .font32-r,
+  .font32-m,
+  .font32-b {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .font28-r,
+  .font28-m,
+  .font28-b,
+  .font28-eb {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .font24-r,
+  .font24-m,
+  .font24-b,
+  .font24-eb {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .font22-r,
+  .font22-m,
+  .font22-b {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .font20-r,
+  .font20-m,
+  .font20-b,
+  .font20-eb {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .font18-r,
+  .font18-m,
+  .font18-b,
+  .font18-eb {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .font16-r,
+  .font16-m,
+  .font16-b,
+  .font16-eb {}
+}
+
+@media (max-width: 767px) {
+
+  .font64-r,
+  .font64-m,
+  .font64-b {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.96px;
+  }
+
+  .font56-r,
+  .font56-m,
+  .font56-b {
+    font-size: 40px;
+    line-height: 52px;
+  }
+
+  .font48-r,
+  .font48-m,
+  .font48-b {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .font40-r,
+  .font40-m,
+  .font40-b {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .font32-r,
+  .font32-m,
+  .font32-b {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .font28-r,
+  .font28-m,
+  .font28-b,
+  .font28-eb {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .font24-r,
+  .font24-m,
+  .font24-b,
+  .font24-eb {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .font20-r,
+  .font20-m,
+  .font20-b,
+  .font20-eb {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .font18-r,
+  .font18-m,
+  .font18-b,
+  .font18-eb {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .font16-r,
+  .font16-m,
+  .font16-b,
+  .font16-eb {}
+}
+
+@media (max-width: 375px) {
+
+  .font64-r,
+  .font64-m,
+  .font64-b {
+    font-size: 44px;
+    line-height: 52px;
+  }
+
+  .font56-r,
+  .font56-m,
+  .font56-b {
+    font-size: 36px;
+    line-height: 48px;
+  }
+
+  .font48-r,
+  .font48-m,
+  .font48-b {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .font40-r,
+  .font40-m,
+  .font40-b {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .font32-r,
+  .font32-m,
+  .font32-b {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .font28-r,
+  .font28-m,
+  .font28-b,
+  .font28-eb {}
+
+  .font24-r,
+  .font24-m,
+  .font24-b,
+  .font24-eb {}
+
+  .font20-r,
+  .font20-m,
+  .font20-b,
+  .font20-eb {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .font18-r,
+  .font18-m,
+  .font18-b,
+  .font18-eb {}
+
+  .font16-r,
+  .font16-m,
+  .font16-b,
+  .font16-eb {}
+}

@@ -1,0 +1,100 @@
+.cmmnMdlFrm {
+  padding: 0 5px;
+}
+
+.cmmnMdlMedia {
+  border: 2px solid var(--muteBorder);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.cmmnMdlImg {
+  width: 100%;
+  height: auto;
+}
+
+.cmmnMdlLft>p {
+  font-size: 14px;
+  color: var(--blackText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.28px;
+  padding: 20px 32px 0 32px;
+  margin: 0;
+}
+
+.cmmnMdlLft>p.error {
+  color: var(--redText);
+}
+
+.cmmnMdlRght {
+  padding: 48px 32px 0 32px;
+}
+
+.cmmnMdlFtr {
+  background-color: var(--muteExtraLightBg);
+  padding: 24px;
+  margin: 24px -24px -24px -24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (min-width: 991px) {
+  .cmmnMdlOuter>div {
+    max-width: 750px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cmmnMdlOuter>div {
+    max-width: 920px;
+  }
+}
+
+@media (max-width: 1699px) {
+  .cmmnMdlRght {
+    padding: 40px 32px 0 32px;
+  }
+
+  .cmmnMdlFtr {
+    padding: 16px 20px;
+    margin: 20px -20px -20px -20px;
+  }
+}
+
+@media (max-width: 1399px) {
+  .cmmnMdlRght {
+    padding: 24px 24px 0 24px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .cmmnMdlLft>p {
+    padding: 20px 12px 0 12px;
+  }
+
+  .cmmnMdlRght {
+    padding: 0 12px 0 12px;
+  }
+}
+
+@media (max-width: 991px) {
+  .cmmnMdlLft>p {
+    padding: 20px 0 0 0;
+  }
+
+  .cmmnMdlRght {
+    padding: 0;
+  }
+
+  .cmmnMdlFtr button {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .cmmnMdlFtr {
+    padding: 16px;
+    margin: 16px -16px -16px -16px;
+  }
+}

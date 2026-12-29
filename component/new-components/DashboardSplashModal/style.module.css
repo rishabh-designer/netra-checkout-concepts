@@ -1,0 +1,230 @@
+.contentWrap {
+  background: linear-gradient(180deg, var(--muteExtraLightBg) 0%, var(--whiteBg) 55.31%);
+  border: 1px solid var(--muteBorderNew3);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.userMeta {
+  background-color: var(--whiteBg);
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  top: 20px;
+  right: 20px;
+  padding: 10px 12px;
+  border: 1px solid #0E2B7229;
+  border-radius: 12px;
+}
+
+.userImageWrap {
+  background-color: var(--muteExtraLightBg);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.userImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.userImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e7eefc 0%, #f7f9ff 100%);
+  color: var(--primaryColor);
+}
+
+.heroState {
+  width: 100%;
+  max-width: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroIconWrap {
+  position: relative;
+  width: 240px;
+  min-width: 240px;
+  height: 240px;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.heroIconWrap:before {
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSecondaryBg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(1turn)
+  }
+
+  to {
+    transform: rotate(0deg)
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.heroIconWrap i {
+  position: absolute;
+  left: 57px;
+  top: 57px;
+  width: 125px;
+  height: 125px;
+  transition: all .8s ease 0s;
+}
+
+.heroIconWrap i img {
+  width: 100%;
+  height: auto;
+}
+
+.updateList {
+  display: grid;
+  gap: 12px;
+}
+
+.updateItem+.updateItem {
+  margin-top: 16px;
+}
+
+.updateItem h4 {
+  background-color: var(--whiteBg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 150%;
+  padding: 6px 8px;
+  margin: 0;
+  border: 1px solid var(--muteBorderNew3);
+  border-radius: 12px;
+}
+
+.updateItem h4 i {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+}
+
+.updateItem h4 i svg {
+  width: 16px;
+  height: 16px;
+}
+
+.updateItemList {
+  padding-left: 12px;
+  margin: 8px 0 0 0;
+}
+
+.updateItemList li {
+  background-color: transparent;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.updateItemList li:hover {
+  background-color: var(--muteExtraLightBg);
+  border-color: var(--muteBorderNew3);
+  box-shadow: 0 2px 16px 0 #A9ACB13D;
+}
+
+.updateItemList li+li {
+  margin-top: 8px;
+}
+
+.updateItemList li>i {
+  opacity: 0;
+  transition: all 0.3s ease 0s;
+}
+
+.updateItemList li:hover>i {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .splashModal>div {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 992px) {
+  .splashModal>div {
+    max-width: 900px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .splashModal>div {
+    max-width: 1000px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contentWrap {
+    min-height: 220px;
+  }
+
+  .userMeta {
+    position: static;
+    margin-bottom: 16px;
+  }
+
+  .heroState {
+    min-height: 220px;
+  }
+
+  .heroIconWrap {
+    width: 180px;
+    min-width: 180px;
+    height: 180px;
+  }
+
+  .heroIconWrap i {
+    left: 42px;
+    top: 42px;
+    width: 95px;
+    height: 95px;
+  }
+}

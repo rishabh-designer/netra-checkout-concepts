@@ -1,0 +1,240 @@
+/* ===== Base ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* chevron hidden by default — zero width so no space is reserved */
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  margin-left: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    max-width 0.22s ease,
+    margin-left 0.22s ease;
+  flex-shrink: 0;
+}
+
+.btn:hover .chevron,
+.btn:focus-visible .chevron {
+  opacity: 1;
+  max-width: 20px;
+  margin-left: 4px;
+  transform: translateX(0);
+}
+
+/* ===== Prime (violet gradient) ===== */
+.prime {
+  background: linear-gradient(180deg, #4100CF 0%, #210069 100%);
+  border-color: #4100CF;
+  color: #FFFFFF;
+}
+
+.prime .label {
+  color: #FFFFFF;
+  transition: background 0.22s ease, -webkit-text-fill-color 0.22s ease;
+}
+
+.prime .chevron {
+  color: #FFFFFF;
+}
+
+.prime:hover,
+.prime:focus-visible {
+  background: linear-gradient(180deg, #3800B4 0%, #160049 100%);
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+/* gradient text on hover for prime */
+.prime:hover .label,
+.prime:focus-visible .label {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8E2FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Secondary (white / violet-tint) ===== */
+.secondary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F1FF 100%);
+  border-color: #E8E2FF;
+  color: #3E01C4;
+}
+
+.secondary .label {
+  color: #3E01C4;
+}
+
+.secondary .chevron {
+  color: #3E01C4;
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: #F4F1FF;
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+/* ===== Outline (white bg, thin violet border) — Figma 5343:70092 ===== */
+.outline {
+  background: #FFFFFF;
+  border: 0.5px solid #4100CF;
+  color: #4100CF;
+  padding: 16px 28px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.outline .label {
+  color: #4100CF;
+}
+
+.outline .chevron {
+  color: #4100CF;
+}
+
+.outline:hover,
+.outline:focus-visible {
+  background: #F4F1FF;
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+.outline .spinner {
+  border-color: rgba(65, 0, 207, 0.25);
+  border-top-color: #4100CF;
+}
+
+/* ===== Violet (solid fill, always-visible icon) ===== */
+.violet {
+  background: #4100cf !important;
+  border-color: #4100cf !important;
+  color: #ffffff !important;
+  padding: 16px 28px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  gap: 8px;
+}
+
+.violet .label {
+  color: #ffffff;
+}
+
+.violet:hover:not(:disabled),
+.violet:focus-visible:not(:disabled) {
+  background: #370ab0 !important;
+  border-color: #370ab0 !important;
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+.violet:disabled {
+  background: #4100cf !important;
+  border-color: #4100cf !important;
+}
+
+.violet .spinner {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+}
+
+/* ===== Orange ("Buy Now") ===== */
+.btnOrange {
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.orange {
+  background: #ff7700 !important;
+  border-color: #ff7700 !important;
+  color: #ffffff !important;
+}
+
+.orange .label {
+  color: #ffffff;
+}
+
+.orange:hover:not(:disabled),
+.orange:focus-visible:not(:disabled) {
+  background: #e56a00 !important;
+  border-color: #e56a00 !important;
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+/* chevron always visible, no animation */
+.chevronOrange {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.orange .spinner {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+}
+
+/* ===== States ===== */
+.disabled,
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Prevent Bootstrap / browser UA from overriding bg on :disabled */
+.prime:disabled  { background: linear-gradient(180deg, #4100CF 0%, #210069 100%) !important; border-color: #4100CF !important; }
+.secondary:disabled { background: linear-gradient(180deg, #FFFFFF 0%, #F4F1FF 100%) !important; border-color: #E8E2FF !important; }
+.outline:disabled { background: #FFFFFF !important; border-color: #4100CF !important; }
+.orange:disabled { background: #ff7700 !important; border-color: #ff7700 !important; }
+
+.loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.secondary .spinner {
+  border-color: rgba(65, 0, 207, 0.25);
+  border-top-color: #4100CF;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

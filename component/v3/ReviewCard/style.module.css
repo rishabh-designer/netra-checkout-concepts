@@ -1,0 +1,108 @@
+.reviewCard {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--muteLightBorder);
+  cursor: pointer;
+  transition: all ease-in 0.3s;
+  margin: 1px;
+}
+
+.reviewCard:hover {
+  border: 1px solid var(--secondaryDarkBorder);
+  background-color: var(--muteText);
+}
+
+.reviewCard > svg > path {
+  transition: all ease-in 0.3s;
+}
+
+.reviewCard:hover > svg > path {
+  fill: var(--primaryBg);
+}
+
+.reviewCard > p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayText);
+  transition: all ease-in 0.3s;
+}
+
+.ellipsis {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  height: 72px;
+  max-height: 72px;
+}
+
+.reviewCard:hover > p {
+  color: var(--blackText1);
+}
+
+.nameImage{
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  /*background-color: var(--primaryBg);*/
+}
+
+.googleRatingCard {
+  border: 1px solid var(--muteBorder);
+  background-color: var(--whiteBg);
+  border-radius: 65px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+
+.googleRatingCard > span {
+  border-left: 1px solid var(--muteBorder);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 5px;
+}
+
+.googleReiverName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 25.31px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  color: var(--grayText);
+}
+
+.googleCompanyName {
+  font-size: 10.42px;
+  color: var(--grayText1);
+  font-weight: 500;
+  line-height: 15.63px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+  margin: 0px;
+  margin-top: 3px;
+}
+
+.googleRating {
+  font-size: 10px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  font-stretch: 100%;
+}
+

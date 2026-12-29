@@ -1,0 +1,8 @@
+/* Anchors the type-ahead list right under the input. data-reserve keeps the help row's space below it. */
+.field {
+  position: relative;
+}
+
+.field[data-reserve] {
+  margin-bottom: var(--spacing-28);
+}

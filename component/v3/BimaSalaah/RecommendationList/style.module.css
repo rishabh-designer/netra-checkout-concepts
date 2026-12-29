@@ -1,0 +1,73 @@
+.rcmndtnListOuter {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── Section header ── */
+.rcmndtnListHdr {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 664px;
+}
+
+.rcmndtnListTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #1c1d1f;
+  margin: 0;
+}
+
+.rcmndtnListDesc {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #6f7378;
+  margin: 0;
+}
+
+/* ── Cards grid: 3 cols → 2 → 1 ── */
+.rcmndtnListCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 1199px) {
+  .rcmndtnListOuter {
+    gap: 32px;
+  }
+
+  .rcmndtnListTitle {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .rcmndtnListCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .rcmndtnListOuter {
+    gap: 24px;
+  }
+
+  .rcmndtnListTitle {
+    font-size: 22px;
+  }
+
+  .rcmndtnListDesc {
+    font-size: 15px;
+  }
+
+  .rcmndtnListCards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,30 @@
+.marqueeSection {
+  background: var(--primaryDarkBg1);
+  background: linear-gradient(180deg, var(--primaryDarkBg1) 0%, var(--primaryBg) 34.26%, var(--primaryDarkBg2) 90.39%);
+  padding: 16px 0;
+}
+
+.autoWidthSlide {
+  width: auto !important;
+}
+
+.marqueeItem {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+  margin-right: 32px;
+}
+
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .marqueeSection {
+    padding: 20px 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .marqueeSection {
+    padding: 20px 0;
+  }
+}

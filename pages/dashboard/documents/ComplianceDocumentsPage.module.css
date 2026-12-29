@@ -1,0 +1,50 @@
+.section {
+  padding: 0 0 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.docLink {
+  color: #127fff;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.docLink:hover {
+  text-decoration: underline;
+}
+
+.downloadButton {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d8dce4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #313131;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.downloadButton:hover:not(:disabled) {
+  border-color: #127fff;
+  color: #127fff;
+}
+
+.downloadButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media only screen and (max-width: 991px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+

@@ -1,0 +1,125 @@
+.prdctBnrBlock {
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+  padding: clamp(100px, 7vw, 100px) 0px 0px;
+  overflow: hidden;
+}
+
+/* ── Bottom marquee strip ── */
+.marqueeStrip {
+  background: #4100cf;
+  height: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.marqueeTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  animation: marqueeRoll 22s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeRoll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.marqueeDivider {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.marqueeText {
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ── Floating scroll-to-top CTA ── */
+.prdctBnrBtm {
+  position: fixed;
+  right: 24px;
+  z-index: 992;
+  transition: bottom 0.3s ease;
+}
+
+.prdctBnrBtm :global(button) {
+  border-radius: 12px !important;
+  padding: 12px 20px !important;
+  height: auto !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1em !important;
+}
+
+.prdctBnrBtm.bottomUp {
+  bottom: 24px;
+}
+
+.prdctBnrBtm.bottomDown {
+  bottom: -80px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1699px) {
+  .prdctBnrBlock {
+    padding-bottom: 50px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .prdctBnrBlock {
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 991px) {
+  .prdctBnrBlock {
+    padding-bottom: 40px;
+  }
+
+  .marqueeStrip {
+    margin-top: 40px;
+  }
+
+  .prdctBnrBtm {
+    right: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .prdctBnrBlock {
+    padding-bottom: 0;
+  }
+
+  .marqueeStrip {
+    margin-top: 32px;
+  }
+
+  .prdctBnrBtm {
+    right: 12px;
+    bottom: 16px;
+  }
+
+  .prdctBnrBtm.bottomDown {
+    bottom: -80px;
+  }
+}

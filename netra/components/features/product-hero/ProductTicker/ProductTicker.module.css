@@ -1,0 +1,48 @@
+.strip {
+  width: 100%;
+  background: var(--color-brand-primary);
+  padding: var(--spacing-6) var(--spacing-12);
+  overflow: hidden;
+}
+
+/*
+ * Seamless marquee. Items use margin, not flex gap, so the track is an exact
+ * number of identical periods and shifting by one period loops without a seam.
+ */
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: ticker-scroll 8000ms linear infinite;
+  will-change: transform;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% / var(--ticker-repeat)));
+  }
+}
+
+.diamond {
+  flex-shrink: 0;
+  margin-right: var(--spacing-12);
+}
+
+.phrase {
+  margin-right: var(--spacing-12);
+  font-size: var(--font-size-50);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-inverse);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

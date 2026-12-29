@@ -1,0 +1,25 @@
+.pymntCntctSprtCol {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pymntCntctSprtImg {
+    width: auto;
+    height: 40px;
+}
+
+@media (max-width: 767px) {
+    .pymntCntctSprtCol {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pymntCntctSprtImg {
+        height: 60px;
+    }
+
+    .pymntCntctSprtCol button {
+        width: 100% !important;
+    }
+}

@@ -1,0 +1,270 @@
+.navigationBar {
+  background-color: var(--dashboardBg);
+  position: sticky;
+  top: 73px;
+  padding: 12px 0;
+  z-index: 90;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+.navContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.navLinks {
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0;
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #D1C6FF;
+  border-radius: 16px;
+}
+
+.navLinks li {
+  width: 100%;
+}
+
+.navLink {
+  position: relative;
+  font-size: 14px;
+  color: #6F7378;
+  font-weight: 500;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease 0s;
+}
+
+.navLink:hover {
+  background-color: #F4F1FF;
+  color: #4100CF;
+}
+
+/* .navLinkActive .navLink::before {
+  background-image: url("https://images.bimakavach.com/v4/icons/activeMenuBadge.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  position: absolute;
+  content: "";
+  left: 50%;
+  top: 44px;
+  width: 263px;
+  height: 32px;
+  pointer-events: none;
+  transform: translateX(-50%);
+} */
+
+.navLinkActive .navLink,
+.navLinkActive .navLink:hover {
+  background-color: #4100CF;
+  color: var(--whiteBg);
+}
+
+.navLink i {
+  color: var(--greyText);
+  opacity: 0.6;
+  transition: all 0.3s ease 0s;
+}
+
+.navLink:hover i {
+  color: #4100CF;
+  opacity: 1;
+}
+
+.navLinkActive .navLink i,
+.navLinkActive .navLink:hover i {
+  color: var(--whiteBg);
+  opacity: 1;
+}
+
+.navLink i svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mobileNavBtn {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  display: none;
+}
+
+.mobileNavBtn button {
+  background-color: var(--whiteBg);
+  color: #A9ACB199;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--greyBg);
+  border-radius: 4px;
+}
+
+
+.navDropdown {
+  position: relative;
+  min-width: 250px;
+  width: 250px;
+}
+
+.navDropdown>i {
+  position: absolute;
+  color: var(--secondaryBg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.navDropSelect {
+  font-size: 16px;
+  color: var(--secondaryBg);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 16px 40px 16px 40px;
+  border: 0;
+  border-radius: 16px;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.navDropSelect i {
+  position: absolute;
+  color: #A9ACB199;
+  right: 16px;
+}
+
+.navigationMblOverlay {
+  background-color: #A9ACB199;
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(2px);
+  z-index: 92;
+}
+
+@media (max-width: 1199px) {
+  .navLink {
+    gap: 6px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 991px) {
+  .navigationBar {
+    top: 73px;
+  }
+
+  .navLink span {
+    display: none;
+  }
+
+  .navLinkActive .navLink span {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .navigationBar {
+    background-color: var(--whiteBg);
+    position: fixed;
+    left: 0;
+    top: inherit;
+    right: 0;
+    bottom: 0;
+    padding: 12px 0;
+    border: 1px solid var(--lightDarkBg);
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 4px 20px 0 #0E2B723D;
+    z-index: 93;
+  }
+
+  .navContent {
+    position: relative;
+  }
+
+  .navLinks {
+    background-color: transparent;
+    padding: 0;
+    border: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navLinks li {
+    display: none;
+    width: calc(50% - 6px);
+  }
+
+  .navLinks li.navLinkActive {
+    display: block;
+    width: calc(100% - 48px);
+  }
+
+  .navigationMobileBar .navLinks li {
+    display: block;
+    width: calc(50% - 6px);
+  }
+
+  .navLink {
+    background-color: #F4F1FF;
+    color: #4100CF;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .navLinks li.navLinkActive .navLink {
+    justify-content: flex-start;
+    border-radius: 16px;
+  }
+
+  .navigationMobileBar .navLinks li.navLinkActive .navLink {
+    justify-content: center;
+    border-radius: 16px;
+  }
+
+  .navLink i {
+    color: #4100CF;
+  }
+
+  .navLink span {
+    display: block;
+  }
+
+  .mobileNavBtn {
+    display: block;
+  }
+
+  .navDropdown {
+    display: none;
+  }
+}

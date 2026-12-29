@@ -1,0 +1,471 @@
+.btnCommon {
+  background-color: var(--whiteBg);
+  font-size: 14px;
+  color: var(--grayText);
+  font-weight: 600;
+  line-height: 20px;
+  font-stretch: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* min-width: 120px; */
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--grayExtraLightBorder);
+  border-radius: 20px;
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.btnCommon.btnExtraSmall {
+  font-size: 15px;
+  min-width: 112px;
+  max-width: 100%;
+  height: 32px;
+  min-height: 32px !important;
+  padding: 0 8px;
+  border-width: 1px;
+  border-radius: 8px;
+  gap: 4px;
+}
+
+.btnCommon.btnMedium {
+  font-size: 16px;
+  min-width: 210px;
+  max-width: 100%;
+  height: 56px;
+  padding: 0 24px;
+  border-width: 2px;
+  border-radius: 20px;
+  gap: 16px;
+}
+
+.btnCommon.btnNormal {
+  font-size: 16px;
+  min-width: 166px;
+  max-width: 100%;
+  height: 40px;
+  min-height: 40px !important;
+  padding: 0 16px;
+  border-width: 2px;
+  border-radius: 12px;
+  gap: 16px;
+}
+
+.btnCommon.btnLarge {
+  font-size: 20px;
+  min-width: 310px;
+  max-width: 100%;
+  height: 64px;
+  padding: 0 24px;
+  border-width: 2px;
+  border-radius: 20px;
+  gap: 16px;
+}
+
+.fontNormal.btnCommon.btnLarge {
+  font-size: 16px;
+}
+
+.btnCommon.btnGapLarge {
+  gap: 16px !important;
+}
+
+.btnCommon.btnPrimary {
+  background-color: var(--primaryBg);
+  color: var(--blackText);
+  border-color: var(--primaryText);
+}
+
+.btnCommon.btnSecondary {
+  background-color: var(--secondaryBg);
+  color: var(--muteText);
+  border-color: var(--secondaryText);
+}
+
+.btnCommon.btnOrange {
+  background-color: #FF7700;
+  color: #FFFFFF;
+  border-color: #FF7700;
+}
+
+.btnCommon.btnOrange:hover,
+.btnCommon.btnOrange:focus {
+  background-color: #E56A00;
+  color: #FFFFFF;
+  border-color: #E56A00;
+  box-shadow: 0px 4px 20px 0px rgba(255, 119, 0, 0.4);
+}
+
+.btnCommon.btnOrange.btnLoading,
+.btnCommon.btnOrange.btnDisabled {
+  background-color: #FF7700;
+  border-color: #FF7700;
+  opacity: 0.6;
+}
+
+.btnCommon.btnViolet {
+  background-color: #4100CF;
+  color: #ffffff;
+  border-color: #4100CF;
+}
+
+.btnCommon.btnViolet:hover,
+.btnCommon.btnViolet:focus {
+  background-color: #3800B4;
+  border-color: #3800B4;
+  color: #ffffff;
+}
+
+.btnCommon.btnViolet.btnDisabled{
+  opacity: 0.6;
+}
+
+.btnCommon.btnViolet.btnLoading {
+  background-color: #E8E2FF;
+  border-color: #E8E2FF;
+  opacity: 0.6;
+}
+
+.btnCommon.btnGhostViolet {
+  background-color: transparent;
+  color: #4100CF;
+  border-color: #4100CF;
+}
+
+.btnCommon.btnGhostViolet:hover,
+.btnCommon.btnGhostViolet:focus {
+  background-color: #f4f1ff;
+  border-color: #2e0099;
+  color: #2e0099;
+}
+
+.btnCommon.btnGhostViolet.btnLoading,
+.btnCommon.btnGhostViolet.btnDisabled {
+  border-color: #4100CF;
+  color: #4100CF;
+  opacity: 0.6;
+}
+
+.btnCommon.btnBlue {
+  background-color: var(--WhiteBg);
+  color: var(--Blue);
+  border-color: var(--muteBorderNew3);
+}
+
+.btnCommon.btnDelete {
+  background-color: var(--errorExtraLight);
+  color: var(--blackText1);
+  border-width: 1px;
+  border-color: var(--error);
+}
+
+.btnCommon.btnError {
+  background-color: var(--errorExtraLight);
+  color: var(--error);
+  border-color: var(--errorLight);
+}
+
+.btnCommon.btnVoilot {
+  background-color: var(--secondaryBg);
+  color: var(--whiteText);
+  border-color: var(--secondaryBg);
+}
+
+.btnCommon.btnWhite {
+  background: var(--whiteBg);
+  background: linear-gradient(180deg,
+      var(--whiteBg) 0%,
+      var(--muteExtraLightBg) 100%);
+  color: var(--secondaryText);
+  border-color: var(--lightBorder);
+}
+
+.btnCommon.btnViewAll {
+  background: var(--whiteBg);
+  background: linear-gradient(180deg,
+      var(--whiteBg) 0%,
+      var(--muteExtraLightBg) 100%);
+  color: var(--secondaryText);
+  min-width: 243px;
+  border-color: rgba(14, 43, 114, 0.16);
+  outline: 1px solid transparent !important;
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.btnCommon.btnViewAll:hover,
+.btnCommon.btnViewAll:focus {
+  background: linear-gradient(180deg, var(--secondaryBg) 0%, var(--secondaryDarkBg1) 100%);
+  color: var(--whiteText) !important;
+  border-color: var(--whiteBorder) !important;
+  outline-color: var(--whiteBorder) !important;
+  box-shadow: 0px 4px 20px 0px var(--muteExtraDarkBorder) !important;
+}
+
+.btnCommon.btnViewAll i,
+.btnCommon.btnViewAll i {
+  transform: rotate(0);
+}
+
+.btnCommon.btnViewAll:hover i,
+.btnCommon.btnViewAll:focus i {
+  color: var(--primaryText) !important;
+  transform: rotate(-180deg);
+}
+
+.btnCommon.btnGrey {
+  background-color: var(--lightBg);
+  color: var(--secondaryText);
+  border-color: var(--grayExtraLightBorder);
+}
+
+.btnCommon.whatsapp {
+  background-color: var(--greenBg);
+  color: var(--whiteText);
+  border-color: var(--greenBg);
+}
+
+.btnCommon.btnActive {
+  background-color: var(--whiteBg);
+  color: var(--secondaryText);
+  border-color: #4100CF;
+}
+
+/* Figma 3749-8798 — hover keeps the purple outline, darkens text, adds purple glow */
+.btnCommon.btnActive:hover,
+.btnCommon.btnActive:focus {
+  background-color: var(--whiteBg);
+  color: #3800B4;
+  border-color: #4100CF;
+  box-shadow: 0px 0px 16px 0px rgba(65, 0, 207, 0.24);
+}
+
+.btnCommon.btnDisabled {
+  background-color: #A9ACB13D;
+  color: var(--grayText2);
+  border-width: 1px;
+  border-color: var(--formBorder);
+  opacity: 1;
+}
+
+.btnCommon.btnLoading {
+  background-color: #E8E2FF;
+  border-color: var(--muteBorderNew3);
+  justify-content: center !important;
+  opacity: 1;
+}
+
+.btnCommon:hover,
+.btnCommon:focus {
+  background-color: var(--whiteBg);
+  color: var(--blackText);
+  border-color: var(--grayBorder);
+  box-shadow: 0px 0px 20px 0px rgba(176, 176, 176, 0.4);
+}
+
+.btnCommon.btnPrimary:hover,
+.btnCommon.btnPrimary:focus {
+  background-color: var(--primaryBg);
+  color: var(--blackText);
+  border-color: var(--whiteBorder);
+  box-shadow: 0px 0px 20px 0px rgba(255, 180, 0, 0.6);
+}
+
+.btnCommon.btnSecondary:hover,
+.btnCommon.btnSecondary:focus {
+  background-color: var(--secondaryBg);
+  color: var(--whiteText);
+  border-color: var(--whiteBorder);
+  box-shadow: 0px 4px 20px 0px var(--muteExtraDarkBorder);
+}
+
+.btnCommon.btnBlue:hover,
+.btnCommon.btnBlue:focus {
+  background-color: var(--WhiteBg);
+  color: var(--Blue);
+  border-color: var(--Blue);
+}
+
+.btnCommon.btnDelete:hover,
+.btnCommon.btnDelete:focus {
+  background-color: var(--errorExtraLight);
+  color: var(--error);
+  border-color: var(----error);
+}
+
+.btnCommon.btnError:hover,
+.btnCommon.btnError:focus {
+  background-color: var(--errorExtraLight);
+  color: var(--error);
+  border-color: var(--errorLight);
+}
+
+.btnCommon.btnVoilot:hover,
+.btnCommon.btnVoilot:focus {
+  background-color: var(--secondaryBgDark);
+  color: var(--whiteText);
+  border-color: var(--whiteBorder);
+  box-shadow: 0px 4px 20px 0px var(--muteExtraDarkBorder);
+}
+
+.btnCommon.btnWhite:hover,
+.btnCommon.btnWhite:focus {
+  background: var(--whiteBg);
+  background: linear-gradient(180deg,
+      var(--whiteBg) 0%,
+      var(--muteExtraLightBg) 100%);
+  color: var(--secondaryText);
+  border-color: var(--grayExtraLightBorder);
+}
+
+.btnCommon.btnGrey:hover,
+.btnCommon.btnGrey:focus {
+  background-color: var(--lightBg);
+  color: var(--secondaryText);
+  border-color: var(--grayExtraLightBorder);
+  box-shadow: 0px 0px 20px 0px rgba(176, 176, 176, 0.4);
+}
+
+.btnWithRightIcon {
+  display: inline-flex;
+  justify-content: space-between !important;
+}
+
+.btnCommon:focus {
+  box-shadow: none !important;
+}
+
+.btnCommon .iconLeft,
+.btnCommon .iconRight {
+  position: relative;
+  left: 0;
+  transition: all 0.3s ease 0s;
+}
+
+.btnCommon:hover .iconLeft {
+  /*left: -4px;*/
+}
+
+.btnCommon:hover .iconRight {
+  /*left: 4px;*/
+}
+
+.btnCommon i svg path {
+  transition: all 0.3s ease 0s;
+}
+
+.animateText {
+  display: flex;
+  gap: 8px;
+}
+
+.animateText span {
+  position: relative;
+  color: #9BB8FF;
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* yellow layer grows left-to-right underneath white */
+.animateText span::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primaryText);
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0%;
+  animation: leftToRightFill 1.2s linear infinite;
+}
+
+/* keyframes for filling left to right */
+@keyframes leftToRightFill {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.btnDisabled .animateText span {
+  color: var(--grayText2);
+}
+
+.btnDisabled .animateText span::before {
+  display: none;
+}
+
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .btnCommon {
+    padding: 0 24px;
+  }
+
+  .btnCommon.btnMedium {
+    font-size: 15px;
+    height: 52px;
+  }
+
+  .btnCommon.btnMedium,
+  .btnCommon.btnLarge {
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 767px) and (max-width: 992px) {
+  .btnCommon {
+    min-height: 54px !important;
+    margin: auto;
+  }
+
+  .btnCommon.btnLarge {
+    font-size: 18px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 767px) {
+  .btnCommon {
+    padding: 0 24px;
+  }
+
+  .btnCommon,
+  .btnCommon.btnMedium,
+  .btnCommon.btnLarge {
+    font-size: 16px;
+    height: 54px;
+    padding: 0 24px;
+    border-width: 1px;
+    border-radius: 20px;
+    min-width: auto;
+    width: 220px;
+    max-width: 100%;
+    text-align: center !important;
+  }
+
+  .btnSmall {
+    font-size: 14px;
+    line-height: 20px;
+    width: auto;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .btnCommon.btnViewAll,
+  .btnCommon.btnViewAll {
+    background: linear-gradient(180deg, var(--secondaryBg) 0%, var(--secondaryDarkBg1) 100%);
+    color: var(--whiteText) !important;
+    border-color: var(--whiteBorder) !important;
+    outline: 1px solid var(--whiteBorder) !important;
+    box-shadow: 0px 4px 20px 0px var(--muteExtraDarkBorder) !important;
+  }
+
+  .btnCommon.btnViewAll i,
+  .btnCommon.btnViewAll i {
+    color: var(--primaryText) !important;
+    transform: rotate(-180deg);
+  }
+}

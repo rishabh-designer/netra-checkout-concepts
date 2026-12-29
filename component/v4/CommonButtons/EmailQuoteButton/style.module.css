@@ -1,0 +1,111 @@
+/* ── Simple Email Quote CTA — matches Login button style ── */
+.mainBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  border: 1px solid #e8e2ff;
+  border-radius: 12px;
+  font-family: 'Anek Latin', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #4100cf;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.mainBtn:hover {
+  background: linear-gradient(180deg, #3800b4 0%, #160049 100%);
+  border-color: #4100cf;
+  box-shadow: 0 2px 16px rgba(169, 172, 177, 0.24);
+  color: #ffffff;
+}
+
+.mainBtn:hover > i,
+.mainBtn:hover .innerBtn > i {
+  color: #ffffff;
+}
+
+.mainBtn:hover .innerBtn span {
+  background: linear-gradient(90deg, #ffffff 75%, #4100cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.loading.mainBtn,
+.loading.mainBtn:hover {
+  opacity: 0.8;
+  box-shadow: none;
+}
+
+.mainBtn > i {
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  color: #4100cf;
+}
+
+.innerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.loading .innerBtn {
+  color: #4100cf;
+}
+
+.innerBtn > i {
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.spinner {
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  border-top: 2px solid var(--whiteBorder);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile.mainBtn {
+    padding: 6px 12px;
+  }
+
+  .mobile .innerBtn span {
+    display: none;
+  }
+
+  .spinner {
+    border: 2px solid rgba(65, 0, 207, 0.2);
+    border-top: 2px solid #4100cf;
+  }
+}

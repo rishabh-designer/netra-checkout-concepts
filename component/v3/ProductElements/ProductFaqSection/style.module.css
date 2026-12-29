@@ -1,0 +1,355 @@
+/* .sectionContainer {
+  padding: 80px 0;
+} */
+
+.faqWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.faqHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.faqTitle {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  color: var(--blackText1);
+  white-space: nowrap;
+}
+
+/* ── Animated word ticker ── */
+.faqTitleTicker {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.1em;
+  line-height: 1;
+}
+
+.faqTitleWord {
+  display: inline-block;
+  color: var(--violetAccentText);
+  line-height: 0.85;
+  will-change: transform, opacity;
+}
+
+/* New word enters from bottom */
+.faqTitleWordIn {
+  animation: wordSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Current word exits upward */
+.faqTitleWordOut {
+  animation: wordSlideOut 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wordSlideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes wordSlideOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.faqHeaderToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  background-color: var(--whiteBg);
+  border: 1.5px solid var(--violetSoftBorder);
+  border-radius: 12px;
+  color: var(--blackText1);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.faqHeaderToggle:hover {
+  background-color: var(--violetSoftBorder);
+}
+
+.faqHeaderToggle svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faqHeaderToggleCollapsed svg {
+  transform: rotate(-90deg);
+}
+
+/* ---------- FAQ card ---------- */
+.faqCard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faqCardHidden {
+  display: none;
+}
+
+.faqRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.faqQuestion:hover {
+  background-color: var(--muteExtraLightBg);
+}
+
+.faqQuestionText {
+  flex: 1 0 0;
+  min-width: 0;
+  color: var(--muteText2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.faqQuestionOpen .faqQuestionText {
+  color: var(--muteText2);
+}
+
+/* ---------- Icon button on each row ---------- */
+.faqIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  background-color: var(--whiteBg);
+  border: 1px solid var(--muteBorderNew2);
+  border-radius: 8px;
+  color: var(--grayLightText2);
+  flex-shrink: 0;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.faqIconBtn svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faqIconBtnOpen {
+  border-color: var(--violetSoftBorder);
+  color: var(--violetAccentText);
+}
+
+.faqIconBtnOpen svg {
+  transform: rotate(45deg);
+}
+
+/* ---------- Animated answer wrapper (collapse/expand) ---------- */
+.faqAnswerWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faqAnswerOpen {
+  grid-template-rows: 1fr;
+}
+
+.faqAnswerOpen ul,
+.faqAnswerOpen ol {
+  list-style: disc !important;
+}
+
+.faqAnswerInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ---------- Divider inside open item ---------- */
+.faqDivider {
+  height: 1px;
+  background-color: var(--violetSoftBorder);
+  width: 100%;
+}
+
+/* ---------- Divider between closed rows ---------- */
+.faqRowDivider {
+  height: 1px;
+  background-color: var(--muteBorderNew2);
+  width: 100%;
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+
+.faqRowDividerHidden {
+  opacity: 0;
+}
+
+/* ---------- Answer ---------- */
+.faqAnswer {
+  padding: 12px;
+  color: var(--blackText1);
+  line-height: 1.7;
+  opacity: 0;
+  font-weight: 400 !important;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.25s ease 0.05s,
+    transform 0.3s ease 0.05s;
+}
+
+.faqAnswerOpen .faqAnswer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faqAnswer p {
+  margin: 0 0 8px 0;
+}
+
+.faqAnswer p:last-child {
+  margin-bottom: 0;
+}
+
+.faqAnswer ul,
+.faqAnswer ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  padding: 0 16px;
+}
+
+.paginationLabel {
+  color: var(--muteText2);
+  margin: 0;
+}
+
+.paginationBtns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.paginationBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  background-color: var(--whiteBg);
+  border: 1px solid var(--muteBorderNew2);
+  border-radius: 8px;
+  color: var(--blackText1);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.paginationBtn:hover:not(:disabled) {
+  border-color: var(--violetSoftBorder);
+  color: var(--violetAccentText);
+}
+
+.paginationBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .sectionContainer {
+    padding: 60px 0;
+  }
+
+  .faqWrapper {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionContainer {
+    padding: 40px 0;
+  }
+
+  .faqHeader {
+    gap: 16px;
+  }
+
+  .faqTitle {
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .faqHeaderToggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .faqQuestion {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .faqAnswer {
+    padding: 12px;
+  }
+
+  .pagination {
+    padding: 0 8px;
+  }
+}

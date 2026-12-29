@@ -1,0 +1,74 @@
+.rcmndtnRsltBlock {
+  padding: 80px 0;
+}
+
+.dashboardRsltBlock {
+  padding: 16px 0;
+}
+
+.rcmndtnRsltBdy {
+  max-width: 1400px;
+  padding: 0 12px;
+  margin: 48px auto 0;
+}
+
+.dashboardRsltBdy {
+  margin-top: 32px;
+}
+
+/* ── White card wrapping both list sections ── */
+.rcmndtnAllLists {
+  background: #ffffff;
+  border: 1px solid #e6e8ea;
+  border-radius: 24px;
+  padding: 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── Orange dot divider between sections ── */
+.rcmndtnSectionDivider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rcmndtnSectionDividerLine {
+  display: block;
+  flex: 1;
+  height: 0.5px;
+  background: #e6e8ea;
+}
+
+
+@media (max-width: 1199px) {
+  .rcmndtnRsltBlock {
+    padding: 80px 0 60px 0;
+  }
+
+  .rcmndtnRsltBdy {
+    margin-top: 40px;
+  }
+
+  .rcmndtnAllLists {
+    padding: 24px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rcmndtnRsltBlock {
+    padding: 80px 0 40px 0;
+  }
+
+  .rcmndtnRsltBdy {
+    margin-top: 32px;
+  }
+
+  .rcmndtnAllLists {
+    padding: 20px 16px;
+    gap: 32px;
+    border-radius: 16px;
+  }
+}

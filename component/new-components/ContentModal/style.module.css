@@ -1,0 +1,456 @@
+.cntntMdlOuter>div>div {
+  background-color: transparent;
+  border: 0;
+}
+
+.cntntMdlInfo {
+  padding-top: 10px;
+}
+
+.cntntMdlBody {
+  background: linear-gradient(102deg, #E8E2FF 0.05%, #F4F1FF 3.72%, #FFF 9.7%, #FFF 50.05%, #FFF 85.02%, #F4F1FF 98.05%, #E8E2FF 100.05%);
+  padding: 24px;
+  border: 1px solid #0E2B7229;
+  border-radius: 32px;
+  box-shadow: 0px 4px 20px 0px #0E2B723D;
+}
+
+.cntntPrvwMdlBody {
+  background: linear-gradient(102deg, #E8E2FF 0.05%, #F4F1FF 3.72%, #FFF 9.7%, #FFF 50.05%, #FFF 85.02%, #F4F1FF 98.05%, #E8E2FF 100.05%);
+}
+
+.cntntMdlHdr {
+  border-bottom: 1px solid var(--greyBg);
+  padding-bottom: 12px;
+}
+
+.cntntPrvwMdlBody .cntntMdlHdr {
+  border-bottom: 0;
+}
+
+.cntntMdlTtl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cntntMdlTtl>div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cntntMdlIcon {
+  border-radius: 12px;
+  overflow: hidden;
+} 
+
+.cntntMdlTtl h3 {
+  line-height: 120%;
+  margin: 0;
+}
+
+.cntntMdlHdr p {
+  line-height: 150%;
+  margin: 12px 0 0 0;
+}
+
+.contentScroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.formMdlCntnt {
+  padding: 16px 0 0 0;
+}
+
+.formGrid {
+  display: grid;
+  /* gap: 16px; */
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* .formField {
+  margin-bottom: 0;
+} */
+
+.formCheckbox {
+  margin: 0;
+}
+
+.formCheckbox input,
+.formCheckbox label {
+  cursor: pointer;
+}
+
+.formCheckbox label {
+  font-size: 16px;
+  color: var(--secondaryBg);
+  font-weight: 500;
+  line-height: 150%;
+}
+
+.formCheckbox input:checked {
+  background-color: var(--success);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' strokeLinecap='round' strokeLinejoin='round' strokeWidth='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e") !important;
+  border-color: var(--success);
+}
+
+.previewListColumn {
+  display: flex;
+  gap: 24px;
+}
+
+.previewList {
+  display: grid;
+  gap: 12px;
+  padding-left: 12px;
+  border-left: 2px solid #0E2B7229;
+  margin: 40px 0;
+}
+
+.previewListColumn .previewList {
+  width: calc(50% - 12px);
+  min-width: calc(50% - 12px);
+}
+
+.previewRow {
+  display: grid;
+}
+
+.previewLabel {
+  color: #A9ACB199;
+  line-height: 150%;
+}
+
+.previewValue {
+  line-height: 120%;
+  word-break: break-word;
+}
+
+.previewIconPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 280px;
+}
+
+.previewRotateIcon {
+  position: relative;
+  width: 160px;
+  min-width: 160px;
+  height: 160px;
+  transition: all .4s ease 0s;
+  z-index: 1;
+}
+
+.previewRotateIcon:before {
+  background-image: url("https://images.bimakavach.com/v4/icons/checkRotateBg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(1turn)
+  }
+
+  to {
+    transform: rotate(0deg)
+  }
+}
+
+.previewRotateIcon i {
+  position: absolute;
+  left: 45px;
+  top: 52px;
+  width: 64px;
+  height: auto;
+  transition: all .8s ease 0s;
+}
+
+.previewRotateIcon i img {
+  width: 100%;
+  height: auto;
+}
+
+.previewListBtn button {
+  background-color: var(--muteExtraLightBg) !important;
+  padding: 12px 16px !important;
+  border-radius: 12px !important;
+}
+
+.modalFooter {
+  background-color: var(--whiteBg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 32px;
+  margin: 24px -24px -24px -24px;
+  border-top: 1px solid var(--greyBg);
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 8px 24px 0 #A9ACB199;
+}
+
+/* @media (min-width: 768px) {
+  .cntntMdlOuter>div {
+    width: 50vw;
+    min-width: 50%;
+    max-width: 900px;
+  }
+} */
+
+.marineDclrtnMdlCntnt {
+  min-height: 360px;
+}
+
+
+.pEndorsmentList {
+  margin: 40px 0;
+}
+
+.pEndorsmentList ul li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-left: 24px;
+}
+
+.pEndorsmentList ul li+li {
+  border-top: 1px solid var(--muteBorderNew3);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.pEndorsmentList ul li em {
+  font-style: normal;
+  color: var(--muteBorderNew3);
+  position: absolute;
+  left: -24.5px;
+  top: 24px;
+  bottom: -28px;
+  overflow: hidden;
+}
+
+.pEndorsmentList ul li+li em {
+  top: 40px;
+}
+
+.pEndorsmentList ul li>i {
+  position: absolute;
+  left: -24px;
+  top: 0;
+  color: var(--secondaryBg);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.pEndorsmentList ul li:first-child>i {
+  color: var(--success);
+}
+
+.pEndorsmentList ul li:nth-child(2)>i {
+  color: var(--primaryBg);
+}
+
+.pEndorsmentList ul li+li>i {
+  top: 16px;
+}
+
+.pEndorsmentList ul li>i svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pEndorsmentList ul li h5,
+.pEndorsmentList ul li p {
+  margin: 0;
+}
+
+.pEndorsmentList ul li>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border: 1px solid var(--success);
+  border-radius: 26px;
+  height: 26px;
+  white-space: nowrap;
+}
+
+.pEndorsmentList ul li:last-child>span {
+  color: var(--grayLightText2);
+  border-color: var(--greyBg);
+}
+
+.pEndorsmentList ul li>span i svg {
+  width: 14px;
+  height: 14px;
+}
+
+.modalStepIndicatorWrap {
+  display: flex;
+  align-items: center;
+}
+
+.modalStepIndicatorTrack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.modalStepDot {
+  position: relative;
+  background-color: var(--whiteBg);
+  width: 17px;
+  height: 17px;
+  border-radius: 20px;
+  border: 1px solid #A9ACB199;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalStepDotCompleted {
+  border-color: var(--success);
+}
+
+.modalStepDotActive {
+  border-color: var(--primaryBg);
+}
+
+.modalStepDotPending {
+  border-color: #A9ACB199;
+}
+
+.modalStepDot i {
+  background-color: var(--whiteBg);
+  width: 12px;
+  height: 12px;
+  border-radius: 12px;
+}
+
+.modalStepDotCompleted.modalStepDot i {
+  background-color: var(--success);
+}
+
+.modalStepDotActive.modalStepDot i {
+  background-color: var(--primaryBg);
+}
+
+.modalStepDotPending.modalStepDot i {
+  background-color: #A9ACB199;
+}
+
+.modalStepConnector {
+  width: 24px;
+  height: 1px;
+  border: 1.5px dashed var(--muteBorderNew3);
+  margin: 0 4px;
+}
+
+@media (min-width: 1200px) {
+  .mdl_xxl>div {
+    width: 90vw;
+    max-width: 90vw;
+  }
+
+  .mdl_xl>div {
+    width: 70vw;
+    max-width: 70vw;
+  }
+}
+
+@media (min-width: 992px) {
+  .claimRequestModal>div {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cntntMdlBody {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .marineDclrtnMdlCntnt {
+    min-height: 0;
+    max-height: calc(50vh - 60px);
+    overflow-y: auto;
+  }
+
+  /* .cntntMdlOuter>div {
+    width: 100%;
+    min-width: 100%;
+    margin: 0 12px;
+  } */
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .previewListColumn {
+    gap: 8px;
+  }
+
+  .previewList {
+    margin: 24px 0;
+  }
+
+  .previewListColumn .previewList {
+    width: calc(50% - 4px);
+    min-width: calc(50% - 4px);
+    padding-left: 8px;
+  }
+
+  .previewRow {
+    grid-template-columns: 1fr;
+  }
+
+  .previewValue {
+    text-align: left;
+  }
+
+  .modalFooter {
+    justify-content: stretch;
+    flex-direction: column;
+    padding: 16px;
+    margin: 24px -16px -16px -16px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .modalFooter button {
+    width: 100% !important;
+  }
+
+  .modalStepIndicatorWrap {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .previewListColumn .previewLabel {
+    width: 110px;
+  }
+}

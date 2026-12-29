@@ -1,0 +1,282 @@
+/* ── Hero (v4 baseline — matches FaqPage) ── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+  padding: 160px 0 48px;
+  overflow: hidden;
+}
+
+
+.heroRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.heroText {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Animated shield (Speed Service Savings) ── */
+.shieldIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  padding: 10px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.shieldIcon::before {
+  content: '';
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSpeedServiceSavingsText.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  animation: shieldRotate 15s linear infinite;
+  z-index: -1;
+}
+
+.shieldIcon::after {
+  content: '';
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSpeedServiceSavingsShadow.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  width: 70px;
+  height: 70px;
+  z-index: -1;
+}
+
+@keyframes shieldRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.shieldIcon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 37px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+}
+
+.shieldIcon i :global(img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.breadcrumbLink {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #bec2c6;
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: #4100cf;
+}
+
+.breadcrumbSep {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(169, 172, 177, 0.48);
+}
+
+.breadcrumbCurrent {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 700 !important;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #6f7378 !important;
+}
+
+/* ── Title ── */
+.heroTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: #4100cf;
+  margin: 0;
+  text-align: left;
+}
+
+/* ── Meta row ── */
+.heroMeta {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8px;
+  border-top: 1px solid rgba(214, 219, 234, 0.6);
+  border-bottom: 1px solid rgba(214, 219, 234, 0.6);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metaLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: rgba(169, 172, 177, 0.95);
+}
+
+.metaValue {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #7e838b;
+}
+
+/* ── Body ── */
+.body {
+  background: #ffffff;
+  padding: 32px 0 80px;
+}
+
+/* Sticky section nav (ported from v3 TermsSection) */
+.infrmtnList {
+  position: sticky;
+  top: 96px;
+  transition: top 0.3s ease 0s;
+}
+
+.stickyDown {
+  top: 96px;
+}
+
+.stickyUp {
+  top: 20px;
+}
+
+.infrmtnList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.infrmtnList ul li + li {
+  margin-top: 4px;
+}
+
+.infrmtnList ul li a {
+  position: relative;
+  background: transparent;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  color: #7e838b;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  padding: 8px 40px 8px 12px;
+  display: block;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.infrmtnList ul li a:hover {
+  background: rgba(65, 0, 207, 0.04);
+  color: #1c1c1c;
+}
+
+.infrmtnList ul li.active a,
+.infrmtnList ul li.active a:hover {
+  background: #ffffff;
+  color: #1c1c1c;
+  border-bottom-color: #dfe0e2;
+}
+
+.infrmtnList ul li a i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.contentList {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1699px) {
+  .hero { padding-top: 140px; }
+}
+
+@media (max-width: 1199px) {
+  .hero { padding-top: 130px; }
+  .heroTitle { font-size: 48px; }
+}
+
+@media (max-width: 991px) {
+  .hero { padding: 120px 0 36px; }
+  .heroTitle { font-size: 40px; }
+  .heroRow  { margin-bottom: 24px; }
+  .heroMeta { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 8px; }
+  .body     { padding: 24px 0 56px; }
+}
+
+@media (max-width: 767px) {
+  .hero { padding: 100px 0 32px; }
+  .heroTitle { font-size: 32px; }
+  .heroRow  { gap: 12px; margin-bottom: 20px; }
+  .shieldIcon { display: none; }
+  .breadcrumbCurrent { font-size: 11px; }
+  .metaLabel, .metaValue { font-size: 11px; }
+  .body     { padding: 20px 0 48px; }
+  .contentList { gap: 16px; }
+}

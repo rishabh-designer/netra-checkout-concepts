@@ -1,0 +1,137 @@
+.panel.panel[data-bare] {
+  border: var(--border-hairline) solid var(--color-brand-secondary-subtle-bold);
+  border-radius: var(--radius-32);
+  box-shadow: var(--shadow-modal-lilac);
+  background:
+    linear-gradient(to bottom, transparent, var(--color-card) var(--spacing-48)),
+    linear-gradient(to right, var(--color-card) 10%, var(--color-brand-secondary-subtle) 75%);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-20) var(--spacing-20) 0;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  --el-font: var(--font-display);
+  font-feature-settings: var(--font-display-features);
+  font-style: italic;
+  font-weight: 400;
+  /* The serif font uses its own spacing, so reset the inherited value. */
+  letter-spacing: 0;
+  font-size: var(--font-size-heading-sm);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--spacing-24) + var(--spacing-2)) var(--spacing-20) var(--spacing-8);
+  --field-prefix-ink: var(--color-label-disabled);
+}
+
+/* Typed number keeps a plain background. Doubled class to beat the field's own status style. */
+.body.body [data-status="userFilled"] {
+  background: var(--color-card);
+}
+
+.otp input {
+  letter-spacing: 0.2em;
+}
+
+.note,
+.resend {
+  padding: var(--spacing-8) var(--spacing-32) 0 var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.4;
+  color: var(--color-label-tertiary);
+}
+
+.note[data-tone="error"] {
+  color: var(--color-error);
+}
+
+.resend {
+  padding-top: var(--spacing-4);
+}
+
+.resendBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-info);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+
+.foot {
+  padding: var(--spacing-16) var(--spacing-20);
+  border-top: var(--border-hairline) solid var(--color-border-neutral);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-brand-secondary-subtle) 50%, var(--color-card)), var(--color-card) var(--spacing-24));
+}
+
+.cta {
+  padding-block: var(--spacing-20);
+  font-size: var(--font-size-300);
+}
+
+/* Intro and "sent" (Mail Quotes, Notify Me): the node under the title, 20 all round. */
+.still {
+  padding: var(--spacing-24) var(--spacing-20) var(--spacing-20);
+}
+
+/* Two buttons, 12 apart, sharing the width. */
+.pair {
+  display: flex;
+  gap: var(--spacing-12);
+}
+
+.pair > .cta {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: var(--spacing-12);
+}
+
+/* Phones: show as a bottom sheet. */
+@media (max-width: 900px) {
+  .panel.panel[data-bare] {
+    border-radius: var(--radius-24) var(--radius-24) 0 0;
+  }
+  .foot {
+    padding-bottom: calc(var(--spacing-16) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 700px) {
+  .head {
+    padding: var(--spacing-16) var(--spacing-16) 0;
+  }
+  .body,
+  .still {
+    padding-inline: var(--spacing-16);
+  }
+  .foot {
+    padding-inline: var(--spacing-16);
+  }
+}

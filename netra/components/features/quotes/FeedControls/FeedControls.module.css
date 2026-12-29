@@ -1,0 +1,236 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+.dropdowns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--spacing-16);
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Values already say "Filtering: …" / "Sorting by …", so the row hides the label; the mobile sheet keeps it. */
+.row .fieldLabel {
+  display: none;
+}
+
+/* In the row each field hugs its value (long insurer names cap at 340px and get an ellipsis). */
+.row .field {
+  width: max-content;
+  max-width: 340px;
+}
+
+.fieldLabel {
+  padding: var(--spacing-6) var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-basic);
+}
+
+/* Anchors the option list under the field. Always styled as filled, since the feed is always filtered and sorted. */
+.dropdown {
+  position: relative;
+  display: flex;
+  border-bottom: var(--border-hairline) solid var(--color-brand-primary);
+  background: var(--color-input-fill);
+  transition: background 0.15s ease;
+}
+
+.dropdown:hover {
+  background: var(--color-brand-primary-subtle);
+}
+
+.dropdown [role="option"] {
+  font-size: var(--font-size-75);
+}
+
+/* Fields hug their value, so let the menu grow to fit its options, opening from the field's left edge. */
+.row .dropdown > * > [role="listbox"],
+.row .dropdown > * > div:has(> [role="listbox"]) {
+  left: 0;
+  right: auto;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Scoped under .dropdown to beat SelectMenu's own trigger reset regardless of CSS load order. */
+.dropdown .trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-12);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+
+.suffix {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.chevron {
+  display: inline-flex;
+  transition: transform var(--duration-flip) var(--ease-out);
+}
+
+.dropdown[data-open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Keyboard focus uses the input focus style; an outline ring would be clipped by the edge-to-edge sheet. */
+.dropdown:has(:focus-visible) {
+  border-bottom-color: var(--color-brand-primary);
+  background: var(--color-input-fill);
+}
+
+.dropdown .trigger:focus-visible {
+  outline: none;
+}
+
+.divider {
+  width: 0.5px;
+  height: 16px;
+  background: var(--color-label-tertiary);
+}
+
+.toggleBox {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-rule);
+  border-radius: var(--radius-8);
+  background: var(--color-card);
+}
+
+/* Mobile: a bar that opens a bottom sheet. */
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .row {
+    display: none;
+  }
+
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-16);
+    width: 100%;
+    padding: var(--spacing-12) 0;
+    border-bottom: var(--border-hairline) solid var(--color-brand-primary-border);
+  }
+}
+
+.sheetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.5;
+  color: var(--color-label-basic);
+  cursor: pointer;
+}
+
+/* Option lists open in place (pushing the rest down) rather than floating. */
+.sheetFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding-bottom: var(--spacing-8);
+}
+
+.sheetFields .field {
+  width: 100%;
+}
+
+/* In the sheet, labels and values use the sheet's padding. Tripled selector beats the trigger rules regardless of load order. */
+.sheetFields .fieldLabel,
+.sheetFields .trigger.trigger.trigger {
+  padding-inline: 0;
+}
+
+.sheetFields .dropdown {
+  flex-direction: column;
+}
+
+.sheetFields .dropdown > * > [role="listbox"],
+.sheetFields .dropdown > * > div:has(> [role="listbox"]) {
+  position: static;
+  margin-top: var(--spacing-4);
+}
+
+.sheetFields .dropdown > * {
+  flex-direction: column;
+}
+
+.sheetFoot {
+  display: flex;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-12);
+}
+
+.sheetReset,
+.sheetApply {
+  flex: 1;
+  padding: var(--spacing-12);
+  border: var(--border-hairline) solid var(--color-border-neutral);
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sheetReset {
+  background: var(--color-card);
+  color: var(--color-label-primary);
+}
+
+.sheetApply {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+}
+
+.sheetApply:hover:not(:disabled) {
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.sheetReset:disabled,
+.sheetApply:disabled {
+  border-color: var(--color-rule);
+  background: var(--color-fill-disabled);
+  color: var(--color-label-tertiary);
+  cursor: not-allowed;
+}

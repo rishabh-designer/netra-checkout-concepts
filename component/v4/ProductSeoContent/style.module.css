@@ -1,0 +1,363 @@
+.prdctSeoBlock {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  background-color: var(--white);
+}
+
+.prdctLftDiv {
+  background-color: transparent;
+  border: 0;
+  padding: 68px 30px 68px 30px;
+  display: flex;
+  transition: all 0.3s ease-in 0s;
+}
+
+/* Mobile SEO heading — Figma 1044:41235 (36px Instrument Serif, centered, italic part purple) */
+.mblSeoHeading {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1;
+  color: #1c1c1c;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.mblSeoHeadingEm {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  color: #4100cf;
+}
+
+.prdctLftCntnt {
+  position: sticky;
+  top: 30px;
+  width: 315px;
+  min-width: 315px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  max-height: calc(100vh - 160px);
+  padding: 16px 0px 16px 16px;
+  background: linear-gradient(180deg, rgba(244, 241, 255, 0.20) 0%, rgba(232, 221, 255, 0.20) 100%);
+  border: 1px solid #E8E2FF;
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out 0s;
+  z-index: 2;
+}
+
+.stickyDown .prdctLftCntnt {
+  top: 80px;
+  max-height: calc(100vh - 200px);
+}
+
+.prdctLftCntnt.noSticky {
+  position: sticky;
+  top: 30px;
+  height: 100%;
+  max-height: max-content;
+}
+
+.stickyDown .prdctLftCntnt.noSticky {
+  top: 80px;
+}
+
+.defaultDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.defaultDiv p {
+  margin-bottom: 0;
+}
+
+.activeDiv {
+  display: flex;
+  flex-direction: column;
+}
+
+.prdctRghtDiv {
+  position: relative;
+  width: 100%;
+  padding: 72px 72px 72px 16px;
+}
+
+.skipBtn {
+  position: fixed;
+  right: 30px;
+  bottom: 120px;
+  z-index: 9;
+}
+
+/* ---------- Sidebar header ---------- */
+.sideMenuHeading {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1C1C1C;
+  margin: 0 0 20px 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+/* ---------- Sidebar item ---------- */
+.sideMenu {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  margin: 0 !important;
+  cursor: pointer;
+  color: #7E838B;
+  border-bottom: 0.5px solid #E8E2FF;
+  transition: color 0.2s ease;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.sideMenu:last-child {
+  border-bottom: 0;
+}
+
+.sideMenu:hover {
+  color: #4100CF;
+}
+
+.sideMenu i {
+  flex-shrink: 0;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transform: translateX(-4px);
+  color: #4100CF;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sideMenu i svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sideMenu.active {
+  color: #4100CF;
+}
+
+.sideMenu.active i {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Selected-item indicator bar (Figma 100-53212) */
+.sideMenu.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: #AC9CFF;
+  border-radius: 24.89px 0 0 24.89px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@media (min-width: 576px) {
+  .prdctLftDiv {
+    padding-left: calc((100% - 518px)/2);
+  }
+
+  .prdctRghtDiv {
+    padding-right: calc((100% - 518px)/2);
+  }
+
+  .skipBtn {
+    right: calc((100% - 518px)/2);
+  }
+}
+
+@media (min-width: 768px) {
+  .prdctLftDiv {
+    padding-left: calc((100% - 698px)/2);
+  }
+
+  .prdctRghtDiv {
+    padding-right: calc((100% - 698px)/2);
+  }
+
+  .skipBtn {
+    right: calc((100% - 698px)/2);
+  }
+}
+
+@media (min-width: 992px) {
+  .prdctLftDiv {
+    padding-left: calc((100% - 938px)/2);
+  }
+
+  .prdctRghtDiv {
+    padding-right: calc((100% - 938px)/2);
+  }
+
+  .skipBtn {
+    right: calc((100% - 938px)/2);
+  }
+}
+
+@media (min-width: 1200px) {
+  .prdctLftDiv {
+    padding-left: calc((100% - 1240px)/2);
+  }
+
+  .prdctRghtDiv {
+    padding-right: calc((100% - 1240px)/2);
+  }
+
+  .skipBtn {
+    right: calc((100% - 1240px)/2);
+  }
+}
+
+@media (min-width: 1300px) {
+  .prdctLftDiv {
+    padding-left: calc((100% - 1340px)/2);
+  }
+
+  .prdctRghtDiv {
+    padding-right: calc((100% - 1340px)/2);
+  }
+
+  .skipBtn {
+    right: calc((100% - 1340px)/2);
+  }
+}
+
+@media (min-width: 1400px) {
+  .prdctLftDiv {
+    padding-left: calc((100% - 1440px)/2);
+  }
+
+  .prdctRghtDiv {
+    padding-right: calc((100% - 1440px)/2);
+  }
+
+  .skipBtn {
+    right: calc((100% - 1440px)/2);
+  }
+}
+
+@media (max-width: 1199px) {
+  .prdctLftDiv,
+  .prdctRghtDiv {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 991px) {
+  .prdctSeoBlock {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .skipBtn {
+    display: none;
+    bottom: 10px;
+  }
+
+  .prdctLftDiv {
+    background-color: transparent;
+    padding: 24px 12px 0;
+    display: block;
+    position: static;
+    z-index: auto;
+    border: 0;
+  }
+
+  .prdctLftDiv.stickyUp,
+  .prdctLftDiv.stickyDown {
+    position: static;
+    top: auto;
+  }
+
+  .prdctLftCntnt,
+  .prdctLftCntnt.noSticky {
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    text-align: center;
+    max-height: none;
+    position: static;
+  }
+
+  .defaultDiv,
+  .activeDiv {
+    display: none;
+  }
+
+  .prdctLftCntnt h2 {
+    text-align: center;
+  }
+
+  .prdctLftCntnt h2 br {
+    display: none;
+  }
+
+  .prdctRghtDiv {
+    padding: 12px 12px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .prdctLftDiv {
+    display: block;
+    padding: 24px 12px;
+    position: static;
+  }
+
+  .prdctLftDiv.stickyUp,
+  .prdctLftDiv.stickyDown {
+    position: static;
+    top: auto;
+  }
+
+  .prdctLftCntnt {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .prdctRghtDiv {
+    max-width: 540px;
+    padding: 24px 16px;
+  }
+}

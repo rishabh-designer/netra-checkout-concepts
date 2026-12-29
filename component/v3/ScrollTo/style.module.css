@@ -1,0 +1,90 @@
+.mainHdng {
+  text-align: center;
+}
+
+.mainHdng.left {
+  text-align: left;
+}
+
+.mainHdng.right {
+  text-align: right;
+}
+
+.mainHdng h2 {
+  font-size: 40px;
+  color: var(--secondaryText);
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.mainHdng.large h2 {
+  font-size: 40px;
+  line-height: 40px;
+}
+
+.mainHdng.medium h2 {
+  font-size: 32px;
+  line-height: 38px;
+}
+
+.mainHdng.small h2 {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.mainHdng.black h2 {
+  color: var(--blackText);
+}
+
+.mainHdng h2 span {
+  color: var(--primaryText);
+}
+
+.mainHdng.dark p {
+  color: var(--primaryLightText);
+}
+
+.mainHdng p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  max-width: 574px;
+  margin: 8px auto 0 auto;
+}
+
+.mainHdng.left p,
+.mainHdng.right p {
+  margin: 8px 0 0 0;
+}
+
+@media screen and (max-width: 768px) {
+  .mainHdng h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .mainHdng.large h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .mainHdng.medium h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .mainHdng.small h2 {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .mainHdng p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

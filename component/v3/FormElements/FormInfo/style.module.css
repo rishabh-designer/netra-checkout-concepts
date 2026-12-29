@@ -1,0 +1,15 @@
+.cmnFrmInfo p {
+  font-size: 13px;
+  color: var(--grayText);
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.02em;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.cmnFrmInfo p a,
+.cmnFrmInfo p span {
+  color: var(--secondaryLightText);
+  cursor: pointer;
+}

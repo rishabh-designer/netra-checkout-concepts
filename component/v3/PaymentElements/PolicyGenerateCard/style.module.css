@@ -1,0 +1,275 @@
+.plcyGnrtCard {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 24px 20px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 16px;
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+    max-width: 480px;
+}
+
+.plcyGnrtCard.successful {
+    border-color: #D9F2EC;
+    outline: 1px solid #D9F2EC;
+}
+
+.plcyGnrtCard.successful.compeleted {
+    border-color: var(--muteBorder);
+    outline: 0;
+}
+
+.plcyGnrtHdr {
+    position: relative;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid transparent;
+}
+
+.compeleted .plcyGnrtHdr {
+    border-color: #CDD8F0;
+}
+
+.plcyGnrtHdr h4 {
+    font-size: 24px;
+    color: var(--blackText1);
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.plcyGnrtPgrss {
+    height: 4px;
+    border-radius: 8px;
+}
+
+.plcyGnrtHdr .plcyGnrtPgrss {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.plcyGnrtPgrss > div {
+    background: #FFE8B0;
+    background: linear-gradient(90deg, rgba(255, 232, 176, 1) 0%, rgba(255, 180, 0, 1) 100%);
+    border-radius: 8px;
+}
+
+.plcyGnrtBody {
+    margin-top: 16px;
+}
+
+.plcyGnrtBody ul {
+    overflow: hidden;
+    clear: both;
+}
+
+.plcyGnrtBody ul li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1;
+}
+
+.plcyGnrtBody ul li + li {
+    padding-top: 24px;
+}
+
+.plcyGnrtBody ul li+li::before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 8px;
+    bottom: 24px;
+    border-width: 0 0 0 1px;
+    border-style: dashed;
+    border-color: #DFE0E2;
+    width: 1px;
+    z-index: -1;
+}
+
+.plcyGnrtBody ul li.active::before,
+.plcyGnrtBody ul li.activated::before {
+    border-style: solid;
+}
+
+.plcyGnrtBody ul li i {
+    position: relative;
+    background-color: var(--whiteBg);
+    display: inline-block;
+    color: var(--greenText);
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    border: 2px solid #A9ACB199;
+    border-radius: 16px;
+}
+
+.plcyGnrtBody ul li.active i,
+.plcyGnrtBody ul li.activated i {
+    border-color: transparent;
+}
+
+.plcyGnrtBody ul li i svg {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 0px;
+    top: 0px;
+}
+
+.plcyGnrtBody ul li p {
+    position: relative;
+    font-size: 18px;
+    color: var(--blackText1);
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+    width: 100%;
+    transition: opacity 0.3s ease;
+}
+
+.plcyGnrtBody ul li.active p {
+    color: var(--primaryText);
+}
+
+.plcyGnrtBody ul li.activated p a {
+    color: var(--grayText);
+}
+
+@keyframes pulseText {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animatedText {
+  display: inline-block;
+  animation: pulseText 1.5s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.plcyGnrtFtr {
+    background-color: var(--whiteBg);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px;
+    border-top: 1px solid #DFE0E2;
+    box-shadow: 0px -8px 24px 0 #A9ACB152;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 92px;
+    z-index: 99;
+}
+
+.plcyGnrtFtrInfo {
+    width: 404px;
+    max-width: 100%;
+}
+
+.plcyGnrtFtrInfo p {
+    font-size: 18px;
+    color: var(--secondaryText);
+    font-weight: 550;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 4px 0;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {}
+
+@media (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+    .plcyGnrtCard {
+        padding: 24px 16px;
+    }
+
+    .plcyGnrtHdr h4 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .plcyGnrtBody ul li+li::before {
+        top: 3px;
+        left: 9px;
+        bottom: 20px;
+    }
+
+    .plcyGnrtBody ul li p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .plcyGnrtFtr {
+        padding: 20px 24px;
+        height: 88px;
+        border-radius: 32px 32px 0 0;
+    }
+
+    .plcyGnrtFtr button {
+        min-width: 400px !important;
+    }
+
+    .plcyGnrtFtrInfo p {
+        font-size: 16px;
+    }
+    
+    .plcyGnrtCardOuter {
+        position: absolute;
+        left: 20px;
+        top: 120px;
+        right: 20px;
+    }
+
+    .fadeOutAnimation {
+        animation: fadeOut 2s ease-in-out forwards;
+    }
+
+    /* Animation Keyframes */
+    @keyframes fadeOut {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    .scrollUpAnimationNo {
+        animation: scrollUp 3.5s ease-out forwards;
+    }
+
+    /* Keyframes to animate from bottom */
+    @keyframes scrollUp {
+        from {
+            transform: translateY(100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width: 575px) {
+    .plcyGnrtFtr button {
+        min-width: 100% !important;
+    }
+}

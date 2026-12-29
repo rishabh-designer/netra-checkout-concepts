@@ -1,0 +1,72 @@
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  width: 100%;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.pillLink {
+  display: inline-flex;
+  border-radius: 1000px;
+  corner-shape: round;
+  text-decoration: none;
+}
+
+.pillLink:focus-visible {
+  outline: 2px solid var(--color-brand-primary); /* 3:1+ on white: the faint border tint was ~1.6 */
+  outline-offset: 2px;
+}
+
+/* Styles the StepPill's own element on hover. */
+.pillLink:hover > span {
+  border-color: var(--color-success);
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 1000px;
+  corner-shape: round;
+  background: var(--color-card-recessed);
+  box-shadow: 0 2px 16px rgba(169, 172, 177, 0.24);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 1000px;
+  corner-shape: round;
+  background: var(--color-brand-primary);
+}
+
+.fill[data-state="done"] {
+  background: var(--color-success);
+}
+
+/* Phones: size columns to their pills so longer labels aren't squeezed. */
+@media (max-width: 999px) {
+  .stepper {
+    gap: var(--spacing-8);
+  }
+  .step {
+    flex: 1 0 auto;
+  }
+}
+
+@media (max-width: 374px) {
+  .stepper {
+    gap: var(--spacing-4);
+  }
+}

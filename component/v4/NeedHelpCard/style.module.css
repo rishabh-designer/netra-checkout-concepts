@@ -1,0 +1,96 @@
+.needHelpCol {
+  font-family: "Anek Latin", sans-serif;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F1FF 82%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 64px;
+  padding: 16px;
+  border: 1px solid #CDD8F0;
+  border-radius: 24px;
+}
+
+.callOnly.needHelpCol {
+  gap: 24px;
+  padding: 24px 12px 16px;
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.small.needHelpCol,
+.small.callOnly.needHelpCol {
+  gap: 8px;
+  padding: 16px 6px;
+}
+
+.needHelpTtl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.needHelpTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.01em;
+  color: #1C1C1C;
+  margin: 0;
+}
+
+.needHelpDesc {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #A9ACB1;
+  margin: 0;
+}
+
+.needHelpAction {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.small .needHelpAction {
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #A9ACB13D;
+}
+
+.needHelpLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 0.5px solid #CDD8F0;
+  border-radius: 11px;
+  color: #4100CF !important;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 100%;
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.small .needHelpAction a {
+  width: 37px;
+  justify-content: center;
+}
+
+.needHelpLink:hover {
+  box-shadow: 0px 4px 16px 0px rgba(65, 0, 207, 0.12);
+  border-color: #B5A8F5;
+}
+
+.small .needHelpAction a span {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .needHelpCol {
+    padding: 16px;
+    gap: 32px;
+  }
+}

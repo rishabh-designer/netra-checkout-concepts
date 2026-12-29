@@ -1,0 +1,73 @@
+.badgePaperPolicy {
+  position: relative;
+  background-color: var(--whiteBg);
+  padding: 6px 10px 6px 32px;
+  border: 1px solid var(--muteBorderNew2);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.badgePaperPolicy.small {
+  padding: 8px 8px 8px 24px;
+  border-radius: 8px;
+  height: 28px;
+}
+
+.badgePaperPolicy.absolute {
+  position: absolute;
+  right: -50px;
+  top: 16px;
+}
+
+.badgePaperPolicy>i {
+  background: transparent;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: -1px;
+}
+
+.badgePaperPolicy.small>i {
+  width: 12px;
+  min-width: 12px;
+  height: 12px;
+  left: 8px;
+}
+
+.badgePaperPolicy.small>i svg {
+  width: 12px;
+  height: 12px;
+}
+
+.badgePaperPolicy>span {
+  line-height: 100%;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .badgePaperPolicy.absolute {
+    right: -24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .badgePaperPolicy {
+    padding: 4px 8px 4px 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .badgePaperPolicy.absolute {
+    top: -16px;
+    right: -18px;
+  }
+}

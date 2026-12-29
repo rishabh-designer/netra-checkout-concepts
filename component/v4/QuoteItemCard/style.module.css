@@ -1,0 +1,941 @@
+/* ══════════════════════════════════════════════════
+   QuoteItemCard — Figma 1026-35295 / 1026-35427 / 689-13719
+   ══════════════════════════════════════════════════ */
+
+/* ── Card shell ── */
+.card {
+    font-family: "Anek Latin", sans-serif;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    flex: 1;
+    height: 100%;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* State: has premium (Immediate Purchase available) */
+.cardPremium {
+    border: 1px solid #e6e8ea;
+}
+
+.cardPremium:hover {
+    border-color: #d2d5d8;
+    box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+/* State: no premium (Get Quote) */
+.cardNoQuote {
+    border: 1px solid #e6e8ea;
+}
+
+.cardNoQuote:hover {
+    border-color: #d2d5d8;
+    box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+/* ── Top section ── */
+.cardTop {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+/* ── Logo row ── */
+.logoRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f4f5f6;
+    border-radius: 8px;
+    min-height: 48px;
+}
+
+.logoWrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.logoImg {
+    width: auto;
+    height: 32px;
+    max-width: 140px;
+    object-fit: contain;
+}
+
+/* ── Immediate Purchase badge ── */
+.instantBadge {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 8px;
+    background: linear-gradient(180deg, #ffffff 0%, #ecfbea 100%);
+    border: 0.5px solid #a9eaa2;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.instantIcon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.instantText {
+    font-size: 12px;
+    font-weight: 500;
+    color: #00b200;
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+/* ── Card header ── */
+.cardHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 12px;
+    flex: 1;
+}
+
+.insurerName {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1c1c1c;
+    letter-spacing: -0.01em;
+    line-height: 150%;
+    margin: 0;
+}
+
+.infoRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
+
+/* ── Help text col ── */
+.helpCol {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+}
+
+.helpLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #7b8bb3;
+    line-height: 1;
+}
+
+.helpValue {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4100cf;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+/* ── CTA button ── */
+.ctaBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 12px;
+    height: 40px;
+    cursor: pointer;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 150%;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.ctaBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Filled — has premium */
+.ctaBtnFilled {
+    background: #4100cf;
+    border: none;
+    color: #ffffff;
+    padding: 8px 16px;
+}
+
+.ctaBtnFilled:not(:disabled):hover {
+    background: #3600b0;
+}
+
+/* Ghost — get quote */
+.ctaBtnGhost {
+    background: transparent;
+    border: 1px solid #e8e2ff;
+    color: #4100cf;
+    padding: 8px 12px;
+}
+
+.ctaBtnGhost:not(:disabled):hover {
+    background: #f4f1ff;
+}
+
+/* Loading spinner inside button */
+.btnSpinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Bottom bar ── */
+.cardFtr {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    min-height: 44px;
+    background: #f4f1ff;
+    border-radius: 8px;
+    gap: 8px;
+}
+
+/* ── View All Features pill ── */
+.viewFeaturesBtn {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 12px 6px 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+    border: 1px solid #dfe0e2;
+    border-radius: 1000px;
+    cursor: pointer;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4100cf;
+    line-height: 150%;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: box-shadow 0.15s ease;
+}
+
+.viewFeaturesBtn:hover {
+    box-shadow: 0 2px 8px rgba(65, 0, 207, 0.1);
+}
+
+.chevronRight {
+    display: flex;
+    align-items: center;
+    color: #ff7700;
+    flex-shrink: 0;
+}
+
+/* ── Compare section ── */
+.compareBtnRight {
+    margin-left: auto;
+}
+
+.compareBtn {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.compareBtn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.compareCheck {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.compareCheckOn {
+    background: #1869f4;
+    border-color: #1869f4;
+}
+
+.compareCheckDis {
+    opacity: 0.5;
+}
+
+.compareLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1869f4;
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.compareUnavail {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.compareUnavailLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(169, 172, 177, 0.6);
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════
+   Features Modal — Figma 681-22961
+   ══════════════════════════════════════════════════ */
+
+/* Dialog shell */
+.ocDialog {
+    max-width: 1100px;
+    width: calc(100% - 32px);
+    margin: 16px auto;
+    max-height: 80vh;
+}
+
+.ocContent {
+    background: linear-gradient(180deg, #F4F1FF 0%, #FFFFFF 15%, #FFFFFF 80%, #F4F1FF 100%) !important;
+    border: 1px solid #E8E2FF !important;
+    box-shadow: 0px 0px 32px 0px rgba(65, 0, 207, 0.12) !important;
+    border-radius: 32px !important;
+}
+
+/* Body: row layout */
+.ocBody {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding: 24px 20px 20px !important;
+    position: relative;
+    max-height: 80vh;
+    overflow: hidden;
+    min-height: 660px;
+}
+
+/* Close button */
+.ocClose {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    background: #ffffff;
+    border: 1px solid #E8E2FF;
+    border-radius: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    color: #1C1D1F;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.ocClose:hover {
+    background: #F4F1FF;
+}
+
+/* ── Left panel ── */
+.ocLeft {
+    background: #FFFFFF;
+    border: 1px solid #DDE8FF;
+    border-radius: 24px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    width: 320px;
+    min-width: 280px;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.ocLeftTop {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 4vh, 36px);;
+}
+
+/* Header: badge + logo + name */
+.ocHead {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ocHeadRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Instant badge (in modal) */
+.ocInstantBadge {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    background: linear-gradient(180deg, #ffffff 0%, #ecfbea 100%);
+    border: 0.5px solid #a9eaa2;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.ocInstantIcon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ocInstantText {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #00b200;
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+/* Insurer logo + name */
+.ocInsurerRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ocInsurerLogo {
+    width: auto;
+    height: 36px;
+    max-width: 100px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.ocInsurerName {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 20px;
+    font-weight: 550;
+    color: #4100CF;
+    line-height: 120%;
+    letter-spacing: -0.01em;
+}
+
+/* Top Features section */
+.ocFeatures {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ocFeaturesTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1C1D1F;
+    line-height: 120%;
+    margin: 0;
+}
+
+/* Pills list */
+.ocPills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ocPill {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 1000px;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 105, 244, 0.16);
+    width: fit-content;
+    max-width: 100%;
+}
+
+.ocPillIcon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ocPillText {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1C1D1F;
+    line-height: 150%;
+}
+
+/* ── Left bottom: divider + product ── */
+.ocLeftBtm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ocDivider {
+    margin: 0;
+    border-color: #DDE8FF;
+    opacity: 1;
+}
+
+.ocProduct {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ocProductName {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1C1D1F;
+    line-height: 120%;
+    margin: 0;
+    text-align: left;
+}
+
+.ocDownload {
+    display: flex;
+    justify-content: center;
+}
+
+/* ── Right panel ── */
+.ocRight {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Tabs */
+.ocTabs {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ocTabs :global(.nav-tabs) {
+    justify-content: flex-start !important;
+    margin-bottom: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.ocTabs :global(.nav-tabs)::-webkit-scrollbar {
+    display: none;
+}
+
+.ocTabs :global(.nav-tabs .nav-item),
+.ocTabs :global(.nav-tabs li) {
+    flex-shrink: 0;
+}
+
+.ocTabs :global(.nav-tabs .nav-link),
+.ocTabs :global(.nav-tabs li button) {
+    white-space: nowrap;
+}
+
+.ocTabs :global(.nav-tabs .nav-link.active),
+.ocTabs :global(.nav-tabs .nav-item.show .nav-link) {
+    border-color: #FF7700 !important;
+    color: #FF7700 !important;
+}
+
+.ocTabs :global(.tab-content) {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 16px;
+      min-height: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #d6beff transparent;
+  }
+
+  .ocTabs :global(.tab-content)::-webkit-scrollbar {
+      width: 4px;
+  }
+  
+  .ocTabs :global(.tab-content)::-webkit-scrollbar-track {
+      background: transparent;
+  }
+  
+  .ocTabs :global(.tab-content)::-webkit-scrollbar-thumb {
+      background-color: #d6beff;
+      border-radius: 4px;
+  }
+
+  .ocTabs :global(.tab-content)::-webkit-scrollbar-thumb:hover {
+      background-color: #d6beff;
+  }
+
+/* Coverage list */
+.ocCoverList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0 100px;
+}
+
+/* Coverage item */
+.ocCoverItem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ocCoverHead {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+}
+
+/* Circle-check ticker */
+.ocTicker {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+}
+
+.ocCoverTitle {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1C1D1F;
+    line-height: 150%;
+    letter-spacing: 0.01em;
+    margin: 0;
+}
+
+.ocCoverBody {
+    padding-left: 18px;
+}
+
+.ocCoverDesc {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6F7378;
+    line-height: 150%;
+}
+
+/* ── Footer ── */
+.ocFooter {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    left: calc(320px + 20px + 24px);
+    background: #FFFFFF;
+    border: 1px solid #DFE0E2;
+    border-radius: 12px;
+    box-shadow: 0px -8px 24px 0px rgba(169, 172, 177, 0.32);
+    padding: 12px 16px;
+    z-index: 5;
+}
+
+.ocFooterInner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ocHelpText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ocHelpLabel {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7B8BB3;
+    line-height: 1;
+}
+
+.ocHelpValue {
+    font-family: "Anek Latin", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4100CF;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+.ocCtaBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    background: #4100CF;
+    border: none;
+    border-radius: 12px;
+    font-family: "Anek Latin", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 150%;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.ocCtaBtn:hover {
+    background: #3600b0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+    .ocDialog {
+        max-width: calc(100% - 16px);
+        margin: 8px auto;
+    }
+
+    .ocContent {
+        border-radius: 24px !important;
+    }
+
+    .ocBody {
+        flex-direction: column;
+        padding: 16px 12px 16px !important;
+        gap: 16px;
+        min-height: 70vh;
+        max-height: 90vh;
+        height: 70vh;
+    }
+
+    /* Hide left panel on mobile — features list (right) is enough */
+    .ocLeft {
+        display: none;
+    }
+
+    .ocLeftTop {
+        gap: 20px;
+    }
+
+    .ocRight {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ocTabs {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Tab header horizontally scrollable on mobile */
+    .ocTabs :global(.nav-tabs),
+    .ocTabs :global(ul.nav-tabs) {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin-bottom: 16px !important;
+        justify-content: flex-start !important;
+        min-height: 44px;
+        width: 100%;
+    }
+
+    .ocTabs :global(.nav-tabs)::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ocTabs :global(.nav-tabs .nav-item),
+    .ocTabs :global(.nav-tabs li) {
+        flex-shrink: 0;
+    }
+
+    .ocTabs :global(.nav-tabs .nav-link),
+    .ocTabs :global(.nav-tabs li button) {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .ocFooter {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+/* ══════════════════════════════════════════════════
+   Skeleton — Figma 689-13719
+   ══════════════════════════════════════════════════ */
+
+.skeletonCard {
+    font-family: "Anek Latin", sans-serif;
+    background: #ffffff;
+    border: 1px solid #f4f5f6;
+    border-radius: 16px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+.skeletonTop {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skeletonLogoRow {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f4f5f6;
+    border-radius: 8px;
+    min-height: 48px;
+}
+
+.skeletonBar {
+    border-radius: 6px;
+    background: linear-gradient(90deg, #dfe0e2 0%, #f4f5f5 50%, #dfe0e2 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeletonLogo    { width: 140px; height: 30px; }
+.skeletonName    { width: 70%; height: 30px; }
+.skeletonLabel   { width: 64px; height: 8px; }
+.skeletonValue   { width: 82px; height: 12px; }
+.skeletonBtn     { width: 88px; height: 40px; border-radius: 12px; }
+
+.skeletonHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 12px;
+}
+
+.skeletonInfoRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.skeletonHelpCol {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.skeletonFtr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(169, 172, 177, 0.24);
+    border-radius: 8px;
+    min-height: 44px;
+}
+
+.skeletonFtrBar { width: 130px; height: 30px; }
+.skeletonFtrBarR { width: 100px; height: 16px; }
+
+.labelShort { display: none; }
+.labelFull  { display: inline; }
+
+/* ── Responsive ── */
+@media (max-width: 575px) {
+    .instantText { font-size: 11px; }
+    .insurerName { font-size: 18px; }
+    .ctaBtn      { font-size: 14px; height: 36px; }
+    .ctaBtnFilled { padding: 6px 12px; }
+    .ctaBtnGhost  { padding: 6px 10px; }
+}
+
+@media (max-width: 425px) {
+    .labelFull  { display: none; }
+    .labelShort { display: inline; }
+}

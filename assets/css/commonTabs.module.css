@@ -1,0 +1,65 @@
+.commonTabs {
+    border: 0;
+    border-bottom: 1px solid var(--grayExtraLightBorder);
+    margin-bottom: 48px;
+    justify-content: flex-end;
+}
+
+.noBorder.commonTabs {
+    border: 0;
+}
+
+.yellowTabs.commonTabs {
+    border-color: var(--greyBg);
+}
+
+.commonTabs li {
+    border: 0;
+}
+
+.commonTabs li+li {
+    margin-left: 24px;
+}
+
+.commonTabs li button {
+    font-size: clamp(10px , 2vw, 18px);
+    color: var(--primaryText);
+    font-weight: 600;
+    line-height: 150%;
+    font-stretch: 100%;
+    padding: 12px 0;
+    border-width: 0 0 2px 0 !important;
+    border-style: solid !important;
+    border-color: transparent !important;
+}
+
+.blueTabs.commonTabs li button,
+.yellowTabs.commonTabs li button {
+    color: var(--grayText);
+}
+
+@media (max-width:1699px) {
+    .commonTabs li+li {
+        margin-left: 32px;
+    }
+}
+
+@media (max-width:1199px) {
+    .commonTabs li+li {
+        margin-left: 20px;
+    }
+}
+
+@media (max-width:991px) {}
+
+@media (max-width:767px) {
+    .commonTabs li+li {
+        margin-left: 6px;
+    }
+
+    .commonTabs li button {
+        font-size: 14px;
+        line-height: 20px;
+        padding: 12px 6px;
+    }
+}

@@ -1,0 +1,132 @@
+/* Figma 5109:85020 — bento-k.b/coming.soon */
+.sprtKnwldgUcmngCard {
+    position: relative;
+    background: linear-gradient(-90deg, #FFE9D3 0%, #FFF6ED 25%, #FFFFFF 72%, #F4F1FF 100%);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 24px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 32px;
+    box-shadow: 0 2px 16px 0 #A9ACB13D;
+    overflow: hidden;
+}
+
+.sprtKnwldgUcmngMedia {
+    position: absolute;
+    left: 24px;
+    bottom: -50px;
+}
+
+.sprtKnwldgUcmngMedia img {
+    width: 80%;
+    height: auto;
+    display: block;
+}
+
+.sprtKnwldgUcmngInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    flex: 1;
+    height: 100%;
+    margin-left: 420px;
+}
+
+.sprtKnwldgUcmngTag {
+    background-color: var(--Blue);
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border: 1px solid #B9D1FF;
+    border-radius: 8px;
+}
+
+.sprtKnwldgUcmngTitle {
+    font-size: 28px;
+    line-height: 100%;
+    color: var(--primaryBg);
+    margin: 12px 0;
+}
+
+.sprtKnwldgUcmngInfo p {
+    line-height: 150%;
+    margin: 0;
+}
+
+.sprtKnwldgUcmngFoot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+}
+
+.sprtKnwldgUcmngSoon {
+    line-height: 100%;
+}
+
+.sprtKnwldgUcmngBtn {
+    background-color: #FFFFFF !important;
+    border-radius: 16px !important;
+    justify-content: space-between !important;
+}
+
+@media (max-width: 1299px) {
+    .sprtKnwldgUcmngMedia {
+        width: 300px;
+    }
+
+    .sprtKnwldgUcmngInfo {
+        gap: 32px;
+        margin-left: 332px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .sprtKnwldgUcmngMedia {
+        width: 44%;
+    }
+
+    .sprtKnwldgUcmngInfo {
+        gap: 32px;
+        margin-left: calc(44% + 32px);
+    }
+}
+
+@media (max-width: 991px) {
+    .sprtKnwldgUcmngCard {
+        padding: 20px;
+    }
+
+    .sprtKnwldgUcmngMedia {
+        left: 20px;
+    }
+
+    .sprtKnwldgUcmngInfo {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sprtKnwldgUcmngCard {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .sprtKnwldgUcmngMedia {
+        position: static;
+        width: 100%;
+        margin: 0 auto;
+        order: 2;
+    }
+
+    .sprtKnwldgUcmngInfo {
+        gap: 20px;
+        margin-left: 0;
+        order: 1;
+    }
+}

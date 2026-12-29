@@ -1,0 +1,18 @@
+.pymntBlock {
+    background: linear-gradient(180deg, #F7F9FF 0%, #FFFFFF 100%);
+    padding-top: 80px;
+}
+
+.paymentRMRow {
+    padding: 0px clamp(20px, 7vw, 120px) 40px;
+}
+
+@media (max-width: 767px) {
+  .pymntContainer {
+    padding-bottom: 110px;
+  }
+
+  .pymntBlock {
+    padding-top: 80px;
+  }
+}

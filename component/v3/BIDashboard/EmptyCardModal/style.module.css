@@ -1,0 +1,66 @@
+.emptyMdlOuter>div>div {
+  background-color: transparent;
+  border: 0;
+}
+
+.emptyMdlBody {
+  background-color: var(--whiteBg);
+  padding: 20px;
+  border: 1px solid var(--primaryBorder);
+  border-radius: 28px;
+}
+
+.emptyMdlCloseBtn {
+  color: var(--grayLightText);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.emptyMdlInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.emptyMdlInfo h4 {
+  font-size: 16px;
+  color: var(--grayDarkText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.24px;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .emptyMdlOuter>div {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .emptyMdlBody {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 991px) {
+  .emptyMdlBody {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .emptyMdlBody {
+    padding: 0;
+  }
+}

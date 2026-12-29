@@ -1,0 +1,189 @@
+.commonMdlOuter>div>div {
+    border-radius: 10px;
+    border: 0;
+}
+
+.welcomeMdlOuter>div>div {
+    background-color: var(--lightBg);
+    border: 3px solid var(--lightBorder);
+}
+
+.commonMdlBody {
+    padding: 40px;
+}
+
+
+.welcomeMdlTtl h3 {
+    font-size: 40px;
+    color: var(--vt-c-blue);
+    line-height: 46px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.welcomeMdlTtl p {
+    font-size: 18px;
+    color: var(--black);
+    font-weight: 500;
+    margin: 0;
+}
+
+.dclrtnMdlTtl h4 {
+    font-size: 30px;
+    color: var(--vt-c-blue);
+    line-height: 36px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.dclrtnMdlRule {
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid var(--disable);
+}
+
+.dclrtnMdlRule h5 {
+    font-size: 16px;
+    color: var(--gray);
+    font-weight: 600;
+    line-height: 24px;
+    margin-bottom: 20px;
+}
+
+.dclrtnMdlRule ul li {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.dclrtnMdlRule ul li+li {
+    margin-top: 12px;
+}
+
+.crtfctMdlTtl {
+    margin-bottom: 16px;
+}
+
+.crtfctMdlTtl h3 {
+    font-size: 36px;
+    color: var(--vt-c-blue);
+    line-height: 42px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.crtfctMdlTtl p {
+    font-size: 16px;
+    color: var(--vt-c-blueSkyLight2);
+    font-weight: 400;
+    margin: 0;
+}
+
+.crtfctMdlListOuter {
+    padding: 12px;
+    border: 2px solid var(--mute3);
+}
+
+.crtfctMdlList {
+    max-height: 250px;
+    overflow: auto;
+    padding-right: 15px;
+}
+
+/* width */
+.crtfctMdlList::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* Track */
+.crtfctMdlList::-webkit-scrollbar-track {
+    background: var(--vt-c-gray);
+    border-radius: 12px;
+}
+
+/* Handle */
+.crtfctMdlList::-webkit-scrollbar-thumb {
+    background: var(--vt-c-grayLight3);
+    border-radius: 12px;
+}
+
+/* Handle on hover */
+.crtfctMdlList::-webkit-scrollbar-thumb:hover {
+    background: var(--greyDark2);
+}
+
+@media (min-width: 1400px) {
+    .welcomeMdlOuter>div {
+        max-width: 1300px;
+    }
+}
+
+@media (max-width: 1699px) {
+    .welcomeMdlTtl h3 {
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .welcomeMdlTtl p {
+        font-size: 16px;
+    }
+
+    .dclrtnMdlTtl h4 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .crtfctMdlTtl h3 {
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .crtfctMdlTtl p {
+        font-size: 14px;
+    }
+}
+
+@media (min-width:992px) and (max-width:1300px) {
+    .commonMdlBody {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 991px) {
+    .commonMdlBody {
+        padding: 24px;
+    }
+
+    .welcomeMdlTtl h3 {
+        font-size: 28px;
+        line-height: 32px;
+    }
+
+    .welcomeMdlTtl p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 767px) {
+    .commonMdlBody {
+        padding: 16px;
+    }
+
+    .welcomeMdlOuter .commonMdlBody {
+        padding: 24px 24px 40px 24px;
+    }
+
+    .welcomeMdlTtl h3 {
+        font-size: 26px;
+        line-height: 30px;
+    }
+
+    .welcomeMdlTtl p {
+        font-size: 14px;
+    }
+
+    .welcomeFtr button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,526 @@
+/* ============================================================
+   FileClaimModal — 5-step claim filing wizard
+   Figma: 1026:19904 / 1026:19808 / 780:91763 / 780:92039 / 1026:20055
+   ============================================================ */
+
+/* ── react-bootstrap modal overrides ── */
+.dialog {
+  max-width: 545px;
+  width: 100%;
+  margin: 1.75rem auto;
+}
+
+.contentReset {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ── Card shell (gradient edge + soft shadow) ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #e8e2ff 0%,
+    #f4f1ff 4%,
+    #ffffff 10%,
+    #ffffff 50%,
+    #ffffff 85%,
+    #f4f1ff 98%,
+    #e8e2ff 100%
+  );
+  border: 1px solid #e8e2ff;
+  border-radius: 24px;
+  box-shadow: 0px 2px 16px 0px rgba(169, 172, 177, 0.24);
+  overflow: hidden;
+}
+
+/* ── Body (above footer) ── */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 0;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.title {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #4100cf;
+  margin: 0;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 8px;
+  border: 1px solid #e8e2ff;
+  border-radius: 8px;
+  background: #f4f1ff;
+  color: #4100cf;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.iconBtn:hover {
+  background: #e8e2ff;
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  background: #e6e8ea;
+}
+
+/* ── Step content ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.contentNoOverflow {
+  overflow: visible;
+  max-height: none;
+}
+
+/* ── Field ── */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.req {
+  color: #f10000;
+}
+
+.fieldWrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 0.5px solid rgba(169, 172, 177, 0.6);
+}
+
+.fieldWrap:focus-within {
+  border-bottom-color: #4100cf;
+}
+
+.fieldInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.fieldInput::placeholder {
+  color: rgba(169, 172, 177, 0.6);
+}
+
+/* hide number spinners */
+.fieldInput[type="number"]::-webkit-outer-spin-button,
+.fieldInput[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.fieldInput[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* suffix icons */
+.fieldSuffix {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.checkIcon {
+  display: inline-flex;
+  color: #34c759;
+}
+
+.checkIconMuted {
+  color: rgba(169, 172, 177, 0.6);
+}
+
+.infoIcon {
+  display: inline-flex;
+  color: #1869f4;
+}
+
+.suffixDivider {
+  width: 1px;
+  height: 16px;
+  background: #d2d5d8;
+}
+
+.fieldError {
+  padding: 6px 8px 0;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #f10000;
+}
+
+/* phone prefix */
+.phonePrefix {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.phonePrefixDivider {
+  width: 1px;
+  height: 16px;
+  background: #d2d5d8;
+}
+
+/* ── OTP sent message ── */
+.otpMsg {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #7e838b;
+  margin: 0;
+}
+
+.otpMsg b {
+  color: #4100cf;
+  font-weight: 600;
+}
+
+/* ── Success step ── */
+.successSub {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #7e838b;
+  margin: 0;
+  max-width: 499px;
+}
+
+.successCard {
+  padding: 12px;
+}
+
+.successImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.5px solid #d1c6ff;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #f4f1ff 0%, #ffffff 55%);
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px;
+  background: #ffffff;
+  border-top: 1px solid #dfe0e2;
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+/* ── Stepper ── */
+.stepper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px;
+}
+
+.stepPill {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 0.5px solid #e8e2ff;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+}
+
+.stepPillActive {
+  border-color: #ffe9d3;
+  background: linear-gradient(180deg, #ffffff 0%, #fff6ed 100%);
+}
+
+.stepPillDone {
+  border-color: #a9eaa2;
+  background: #ecfbea;
+}
+
+.stepDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  border: 0.53px solid #e6e8ea;
+  flex-shrink: 0;
+}
+
+.stepPillActive .stepDot {
+  border-color: #ffd2a8;
+}
+
+.stepPillDone .stepDot {
+  border-color: #a9eaa2;
+}
+
+.stepDotInner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(169, 172, 177, 0.48);
+}
+
+.stepPillActive .stepDotInner {
+  background: #ff7700;
+}
+
+.stepPillDone .stepDotInner {
+  background: #34c759;
+}
+
+.stepLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #ff7700;
+  white-space: nowrap;
+}
+
+.stepConnector {
+  width: 26px;
+  height: 0;
+  margin: 0 8px;
+  border-top: 1.5px dashed #cfd2d6;
+}
+
+/* ── Footer buttons ── */
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.btnPrimary {
+  border: 1px solid #4100cf;
+  background: linear-gradient(180deg, #4100cf 0%, #210069 100%);
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  filter: brightness(1.08);
+}
+
+.btnSecondary {
+  border: 1px solid #e8e2ff;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  color: #3e01c4;
+}
+
+.btnSecondary:hover {
+  background: linear-gradient(180deg, #f4f1ff 0%, #e8e2ff 100%);
+}
+
+.btnDisabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: fcm-spin 0.7s linear infinite;
+}
+
+@keyframes fcm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Policy search field (react-select-search overrides) ── */
+.policyField {
+  position: relative;
+}
+
+.policyField :global(.select-search-container) {
+  width: 100%;
+  position: static;
+}
+
+.policyField :global(.select-search-input) {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1;
+  color: #1c1c1c;
+  padding: 0;
+  height: auto;
+}
+
+.policyField :global(.select-search-input::placeholder) {
+  color: rgba(169, 172, 177, 0.6);
+}
+
+.policyField :global(.select-search-container:not(.select-search-is-multiple) .select-search-select) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  z-index: 9999;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e6e8ea;
+  border-radius: 12px;
+  box-shadow: 0px 8px 24px rgba(169, 172, 177, 0.4);
+}
+
+.policyField :global(.select-search-options) {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+
+.policyField :global(.select-search-row button) {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #1c1d1f;
+  cursor: pointer;
+}
+
+.policyField :global(.select-search-row button:hover),
+.policyField :global(.select-search-row button.select-search-is-selected) {
+  background: #f4f1ff;
+  color: #4100cf;
+}
+
+/* ── Responsive ── */
+@media (max-width: 575px) {
+  .dialog {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .content {
+    max-height: 60vh;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .stepLabel {
+    font-size: 11px;
+    display: none;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    padding: 10px 18px;
+    font-size: 16px;
+  }
+}

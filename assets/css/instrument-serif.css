@@ -1,0 +1,80 @@
+/* ============================================================
+   Instrument Serif utility classes
+   Font files: /public/instrumentserif/stylesheet.css
+   Loaded via: pages/_document.js
+
+   Usage:
+     Regular  → className="is-serif"
+     Italic   → className="is-serif-i"
+
+   With size helpers (mirrors Figma usage):
+     className="is-serif is-serif-64"
+     className="is-serif-i is-serif-48"
+   ============================================================ */
+
+/* --- Base font-family --- */
+.is-serif,
+.is-serif-i {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400;
+}
+
+.is-serif   { font-style: normal; }
+.is-serif-i { font-style: italic; }
+
+/* --- Size + line-height pairs (matching Figma specs) --- */
+
+/* 64px — section main headings */
+.is-serif-64 {
+  font-size: 64px;
+  line-height: 1;
+}
+
+/* 48px — sub-headings / story headings */
+.is-serif-48 {
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+/* 40px */
+.is-serif-40 {
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+/* 32px */
+.is-serif-32 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+/* 28px — card / panel headings */
+.is-serif-28 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+/* --- Responsive scale-downs --- */
+@media (max-width: 1199px) {
+  .is-serif-64 { font-size: 52px; }
+  .is-serif-48 { font-size: 40px; }
+  .is-serif-40 { font-size: 34px; }
+  .is-serif-32 { font-size: 28px; }
+  .is-serif-28 { font-size: 26px; }
+}
+
+@media (max-width: 991px) {
+  .is-serif-64 { font-size: 44px; }
+  .is-serif-48 { font-size: 36px; }
+  .is-serif-40 { font-size: 30px; }
+  .is-serif-32 { font-size: 26px; }
+  .is-serif-28 { font-size: 24px; }
+}
+
+@media (max-width: 767px) {
+  .is-serif-64 { font-size: 36px; }
+  .is-serif-48 { font-size: 28px; }
+  .is-serif-40 { font-size: 26px; }
+  .is-serif-32 { font-size: 22px; }
+  .is-serif-28 { font-size: 22px; }
+}

@@ -1,0 +1,191 @@
+.claimCard {
+  background: var(--whiteBg);
+  border: 1px solid var(--greyBg);
+  border-radius: 32px;
+  box-shadow: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease 0s;
+}
+
+.claimCard:hover {
+  background: linear-gradient(234.49deg, #E8E2FF 0%, #F4F1FF 5%, #FFFFFF 22.67%, #FFFFFF 45.81%, #FFFFFF 62.08%, #F4F1FF 81.38%, #E8E2FF 90.05%);
+  border-color: #D1C6FF;
+  box-shadow: 0 2px 16px 0 #A9ACB13D;
+}
+
+.claimCardHdr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-bottom: 1px solid var(--greyBg);
+}
+
+.claimCardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.claimCardIcon>i {
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.claimCardIcon>span {
+  background-color: var(--muteExtraLightBg);
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--greyBg);
+  border-radius: 12px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.claimStatusBadge {
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.claimStatusBadge i {
+  width: 4px;
+  height: 4px;
+  border-radius: 20px;
+}
+
+.statusDraft {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.statusDraft i {
+  background-color: #94a3b8;
+}
+
+.statusSettled {
+  background: #00AB821F;
+  border-color: var(--successLight);
+}
+
+.statusSettled i {
+  background: var(--success);
+}
+
+.statusRejected {
+  background: #FE5F551F;
+  border-color: var(--errorLight);
+}
+
+.statusRejected i {
+  background: var(--error);
+}
+
+.statusInProgress {
+  background: #1869F41F;
+  border-color: var(--BlueLight);
+}
+
+.statusInProgress i {
+  background: var(--Blue);
+}
+
+.statusFiled {
+  background-color: #FFB4001F;
+  border-color: var(--primaryLightBorder);
+}
+
+.statusFiled i {
+  background-color: var(--primaryBg);
+}
+
+.statusPaymentProcessing {
+  background: #f9f0ff;
+  border-color: #d3adf7;
+}
+
+.statusPaymentProcessing .statusDot {
+  background-color: #531dab;
+}
+
+.claimCardTtl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.claimCardTtl h3 {
+  line-height: 120%;
+  margin: 0;
+}
+
+.claimCardTtl p {
+  line-height: 150%;
+  margin: 0;
+}
+
+.claimCardBody {
+  padding: 24px 24px 12px 24px;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detailsGrid+.detailsGrid {
+  margin-top: 12px;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  line-height: 150%;
+  margin: 0;
+}
+
+.value {
+  line-height: 120%;
+  margin: 0;
+}
+
+.claimCardFtr {
+  padding: 24px;
+}
+
+@media (max-width: 640px) {
+  .claimCard {
+    padding: 0;
+  }
+
+  .claimCardHdr {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

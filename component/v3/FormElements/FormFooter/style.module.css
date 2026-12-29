@@ -1,0 +1,80 @@
+.cmmnFrmFtr {
+  position: relative;
+  max-width: 380px;
+  text-align: center;
+  border-top: 1px solid var(--formBorder);
+  margin: 56px auto 0 auto;
+  padding: 12px 24px;
+}
+
+.cmmnFrmFullFtr.cmmnFrmFtr {
+  width: calc(100% + 48px);
+  max-width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
+}
+
+.cmmnFrmSpamFtr {
+  margin: 44px auto 0 auto;
+}
+
+.spamDiv {
+  background-color: var(--muteText);
+  position: absolute;
+  top: -29px;
+  left: 50%;
+  padding: 6px 10px;
+  height: 28px;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--muteBorder);
+  border-bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spamDiv i {
+  color: var(--secondaryText);
+}
+
+.spamDiv span {
+  font-size: 12px;
+  color: var(--secondaryText);
+  font-weight: 500;
+  line-height: 20px;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+
+.cmmnFrmFtr p {
+  margin: 0;
+}
+
+.cmmnFrmFtr p a,
+.cmmnFrmFtr p span {
+  cursor: pointer;
+}
+
+.cmmnFrmFtr br {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cmmnFrmFtr {
+    margin: 32px auto 0 auto;
+    padding: 16px 16px 0 16px;
+  }
+
+  .cmmnFrmFullFtr.cmmnFrmFtr {
+    width: calc(100% + 32px);
+    max-width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+
+  .cmmnFrmFtr br {
+    display: block;
+  }
+}

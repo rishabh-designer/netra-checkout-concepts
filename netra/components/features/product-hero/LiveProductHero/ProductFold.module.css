@@ -1,0 +1,138 @@
+.fold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    184.35deg,
+    var(--color-brand-primary-subtle) 3.2%,
+    var(--color-card) 39.37%
+  );
+}
+
+/* Fill at least the screen height so the marquee sits at the bottom (see .ticker). */
+.foreground {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.body {
+  width: 100%;
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: var(--spacing-32) var(--spacing-32) var(--spacing-32);
+}
+
+
+.breadcrumbRow {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.breadcrumbLine {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Mobile shows the marks instead of the line. */
+.breadcrumbMarks.breadcrumbMarks {
+  display: none;
+  padding: 0;
+}
+
+@media (max-width: 999px) {
+  .breadcrumbLine.webOnly {
+    display: none;
+  }
+  .breadcrumbMarks.breadcrumbMarks {
+    display: flex;
+  }
+}
+
+.breadcrumbRow > :last-child {
+  flex-shrink: 0;
+  padding: 0 var(--spacing-12);
+}
+
+/*
+ * Desktop: two independent flex columns, so the stats sit right under the text
+ * whatever the media's height. On smaller screens this becomes a grid and the
+ * columns use display: contents so their children become grid areas.
+ */
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-32);
+  margin-top: var(--spacing-32);
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  width: 540px;
+  flex-shrink: 0;
+}
+
+.providersArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  overflow: hidden;
+}
+
+.providersHeading {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-label-basic);
+  white-space: nowrap;
+}
+
+.ticker {
+  position: relative;
+  /* Push to the bottom of the fold. */
+  margin-top: auto;
+  /* Delayed so it animates in after the hero. */
+  animation: ticker-in 700ms var(--ease-smooth) 760ms backwards;
+}
+
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}
+
+@media (max-width: 999px) {
+  .body {
+    padding: var(--spacing-16);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--spacing-20);
+    align-items: stretch;
+    grid-template-areas:
+      "text"
+      "form"
+      "stats";
+  }
+
+  .rightCol {
+    display: contents;
+  }
+
+  .providersArea {
+    align-items: center;
+  }
+}

@@ -1,0 +1,82 @@
+/* Disclaimer footer — Figma 5109:85834 */
+.disclaimer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 0 0 56px;
+}
+
+/* Header block (title + chevron, with bottom divider) */
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 0.5px solid rgba(14, 43, 114, 0.16);
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+}
+
+.title {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 120%;
+  color: #7E838B;
+}
+
+.chevronBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: #FFFFFF;
+  border: 1px solid #CDD8F0;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.chevronBoxOpen {
+  transform: rotate(180deg);
+}
+
+/* Body — disclaimer paragraphs */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 12px;
+}
+
+.note,
+.noteStrong {
+  margin: 0;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+}
+
+.noteStrong {
+  color: #1C1C1C;
+}
+
+.note {
+  color: #7B8BB3;
+}
+
+.note a {
+  color: #7B8BB3;
+  text-decoration: underline;
+}

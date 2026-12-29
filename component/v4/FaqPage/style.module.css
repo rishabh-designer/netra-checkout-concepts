@@ -1,0 +1,222 @@
+/* ── Hero (Figma 112:30794 — fold-hero) ── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+  padding: 160px 0 48px;
+  overflow: hidden;
+  text-align: left;
+}
+
+/* ── Row: text on left, shield icon on right ── */
+.heroRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.heroText {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Shield with rotating "Speed Service Savings" text + shadow ── */
+.shieldIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  padding: 10px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.shieldIcon::before {
+  content: '';
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSpeedServiceSavingsText.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  animation: shieldRotate 15s linear infinite;
+  z-index: -1;
+}
+
+.shieldIcon::after {
+  content: '';
+  background-image: url("https://images.bimakavach.com/v4/icons/shieldSpeedServiceSavingsShadow.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  width: 70px;
+  height: 70px;
+  z-index: -1;
+}
+
+.marqueeDot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+
+@keyframes shieldRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.shieldIcon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 37px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  transition: all 0.8s ease 0s;
+}
+
+.shieldIcon i :global(img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.breadcrumbLink {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #bec2c6;
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: #4100cf;
+}
+
+.breadcrumbSep {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(169, 172, 177, 0.48);
+}
+
+.breadcrumbCurrent {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 700 !important;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #6f7378 !important;
+}
+
+/* ── Title (Figma style_Q89J8D — Anek Latin 56px Medium violet) ── */
+.heroTitle {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: #4100cf;
+  margin: 0;
+  text-align: left;
+}
+
+/* ── Meta row (Figma Frame 2147239408 — border-top/bottom rgba(214,219,234,0.24)) ── */
+.heroMeta {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8px;
+  border-top: 1px solid rgba(214, 219, 234, 0.6);
+  border-bottom: 1px solid rgba(214, 219, 234, 0.6);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #7e838b;
+}
+
+.metaLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: rgba(169, 172, 177, 0.95);
+}
+
+.metaValue {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #7e838b;
+}
+
+/* ── FAQ body wrapper (reuses v3 FaqSection internals) ── */
+.faqBody {
+  background: #ffffff;
+  padding: 16px 0 80px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1699px) {
+  .hero { padding-top: 140px; }
+}
+
+@media (max-width: 1199px) {
+  .hero { padding-top: 130px; }
+  .heroTitle { font-size: 48px; }
+}
+
+@media (max-width: 991px) {
+  .hero { padding: 120px 0 36px; }
+  .heroTitle { font-size: 40px; }
+  .heroRow  { margin-bottom: 24px; }
+
+  .heroMeta { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 8px; }
+}
+
+@media (max-width: 767px) {
+  .hero { padding: 100px 0 32px; }
+  .heroTitle { font-size: 32px; }
+  .heroRow  { gap: 12px; margin-bottom: 20px; }
+  .breadcrumbCurrent { font-size: 11px; }
+
+  .shieldIcon { display: none; }
+
+  .metaLabel,
+  .metaValue { font-size: 11px; }
+}

@@ -1,0 +1,344 @@
+/* ── Overlay + positioning ── */
+.rcmndtnMdlOuter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999999;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+}
+
+.rcmndtnMdlOuter.active {
+  display: block;
+}
+
+.rcmndtnMdlInner {
+  position: relative;
+  width: auto;
+  margin: 0.5rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 1rem);
+  transition: transform 0.3s ease-out;
+  transform: translateY(-50px);
+}
+
+.rcmndtnMdlOuter.active .rcmndtnMdlInner {
+  transform: none;
+}
+
+.rcmndtnMdlOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999999;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  transition: opacity 0.15s linear;
+  opacity: 0.5;
+}
+
+/* ── Modal shell ── */
+.rcmndtnMdlContent {
+  background: #ffffff;
+  position: relative;
+  display: flex;
+  width: 100%;
+  pointer-events: auto;
+  border-radius: 32px;
+  box-shadow: 0px 0px 80px 0px rgba(65, 0, 207, 0.2);
+  border: none;
+  outline: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ── Left media panel ── */
+.rcmndtnMdlLft {
+  position: relative;
+  min-width: 480px;
+  width: 480px;
+  padding: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+  min-height: 640px;
+}
+
+.rcmndtnMdlLftImg {
+  position: absolute;
+  inset: 8px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0a1428;
+}
+
+.rcmndtnMdlLftImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Right form panel ── */
+.rcmndtnMdlRght {
+  position: relative;
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rcmndtnMdlRght::before {
+  content: "";
+  position: absolute;
+  top: -31px;
+  left: 0;
+  width: 100%;
+  height: 63px;
+  background: rgba(65, 0, 207, 0.24);
+  filter: blur(38px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Form wrap (centered 408px) ── */
+.rcmndtnMdlFrmWrap {
+  position: relative;
+  z-index: 1;
+  width: 408px;
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+.rcmndtnFrmFields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rcmndtnFrmFields :global(.mb-4) {
+  margin-bottom: 0;
+}
+
+/* ── Close button ── */
+.mdlClose {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #ffffff;
+  border: 0.89px solid #e6e8ea;
+  border-radius: 10.67px;
+  z-index: 9;
+  cursor: pointer;
+  color: #6f7378;
+}
+
+.mdlClose:hover,
+.mdlClose:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* ── Divider row ── */
+.rcmndtnDividerRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.rcmndtnDividerLine {
+  flex: 1;
+  height: 0.5px;
+  background: #d2d5d8;
+  display: block;
+}
+
+/* ── Business textarea ── */
+.rcmndtnTxtaraWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.rcmndtnTxtaraLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #1c1c1c;
+  padding: 12px 8px;
+  margin: 0;
+}
+
+.rcmndtnRequired {
+  color: #f10000;
+}
+
+.rcmndtnTxtara {
+  background: #ffffff;
+  border: 0.5px solid rgba(169, 172, 177, 0.6);
+  border-radius: 10px;
+  padding: 12px;
+  height: 150px;
+  resize: none;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #1c1d1f;
+  width: 100%;
+}
+
+.rcmndtnTxtara::placeholder {
+  color: rgba(169, 172, 177, 0.48);
+}
+
+.rcmndtnTxtara:focus {
+  outline: none;
+  border-color: rgba(169, 172, 177, 0.8);
+  box-shadow: none;
+}
+
+/* ── CTA areas ── */
+.rcmndtnFrmBtn {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.rcmndtnFrmSbmtBtn {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Loading overlay ── */
+.loadingDiv {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+/* ── Badge icon (loading) ── */
+.rcmndtnMdlBadgeIconCol {
+  position: relative;
+  width: 119px;
+  min-width: 119px;
+  height: 118px;
+  padding: 18px;
+  transition: all 0.4s ease 0s;
+  z-index: 1;
+}
+
+.rcmndtnMdlBadgeIconCol::before {
+  background-image: url("https://images.bimakavach.com/v3/BimaSalaah/biBadgeText.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 5s ease 0s;
+  animation: rotate 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  to { transform: rotate(1turn); }
+}
+
+.rcmndtnMdlBadgeIcon {
+  position: absolute;
+  left: 35px;
+  top: 30px;
+  right: 0;
+  bottom: 0;
+  width: 51px;
+  transition: all 0.8s ease 0s;
+}
+
+.error {
+  color: #ff3333;
+}
+
+/* ── Breakpoints ── */
+@media (min-width: 575px) {
+  .rcmndtnMdlInner {
+    max-width: 500px;
+    margin: 1.75rem auto;
+    min-height: calc(100% - 3.5rem);
+  }
+}
+
+@media (min-width: 992px) {
+  .rcmndtnMdlInner {
+    max-width: 1020px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .rcmndtnMdlInner {
+    max-width: 1120px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .rcmndtnMdlLft {
+    min-width: 380px;
+    width: 380px;
+  }
+}
+
+@media (max-width: 991px) {
+  .rcmndtnMdlContent {
+    flex-direction: column;
+  }
+
+  .rcmndtnMdlLft {
+    min-width: 100%;
+    width: 100%;
+    min-height: 220px;
+    padding: 8px;
+  }
+
+  .rcmndtnMdlFrmWrap {
+    width: 100%;
+    padding: 32px 24px;
+  }
+
+  .rcmndtnFrmBtn button {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .rcmndtnFrmSbmtBtn button,
+  .rcmndtnFrmSbmtBtn a {
+    width: 100% !important;
+  }
+}

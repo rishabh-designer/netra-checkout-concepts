@@ -1,0 +1,119 @@
+.claimCol {
+    position: relative;
+    padding: 40px 12px 40px 20px;
+    border: 1px solid var(--secondaryDarkBorder);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.claimCol::before {
+    background-color: var(--secondaryExtraLightBg);
+    position: absolute;
+    content: "";
+    width: 66.66%;
+    height: 3px;
+    left: 0;
+    bottom: 0;
+}
+
+.claimCol > span {
+    background-color: var(--secondaryBg);
+    font-size: 12px;
+    color: var(--whiteText);
+    font-weight: 600;
+    line-height: 20px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    padding: 10px 28px;
+    border-radius: 0px 14px 0px 7px;
+    display: inline-flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.claimHdng {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.claimHdng i svg {
+    width: 24px;
+    height: 24px;
+}
+
+.claimHdng h4 {
+    font-size: 24px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 32px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.claimCntnt + .claimCntnt {
+    margin-top: 12px;
+}
+
+.claimCntnt span {
+    font-size: 12px;
+    color: var(--grayLightText);
+    font-weight: 500;
+    line-height: 20px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    display: block;
+}
+
+.claimCntnt span b {
+    color: var(--grayText);
+    font-weight: 500;
+}
+
+.claimCntnt h5 {
+    font-size: 16px;
+    color: var(--secondaryLightText);
+    font-weight: 500;
+    line-height: 20px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    padding: 10px 24px;
+    border: 1px solid var(--secondaryMuteBorder);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px 0;
+}
+
+.claimCntnt h5.sucsLbl {
+    background-color: var(--muteBg1);
+    color: var(--greenText);
+    border-color: var(--greenLightBorder);
+}
+
+.claimCntnt h5 span {
+    background-color: var(--secondaryLightBg);
+    width: 10px;
+    min-width: 10px;
+    height: 10px;
+    border-radius: 10px;
+}
+
+.claimCntnt h5.sucsLbl span {
+    background-color: var(--greenBg);
+}
+
+.claimCntnt p {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px 0;
+}

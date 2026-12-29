@@ -1,0 +1,48 @@
+.loginRightInner {
+    background-color: var(--whiteBg);
+    padding: 20px;
+    box-shadow: 0px 0px 35px 0px rgba(0, 0, 0, 0.10);
+}
+
+.discription{
+    font-size: 16px;
+    color: var(--vt-c-gray);
+    font-weight: 500;
+}
+
+.loginRightInner > p {
+    font-size: 18px;
+    color: var(--black);
+    font-weight: 500;
+    margin: 0 0 28px 0;
+}
+
+@media only screen and (max-width:1699px) {
+    .loginRightInner {
+        padding: 32px;
+    }
+
+    .loginRightInner>p {
+        font-size: 16px;
+    }
+}
+   
+
+@media only screen and (max-width:1199px) {
+    .loginRightInner {
+        margin: auto;
+    }
+}
+
+
+@media only screen and (max-width:767px) {
+    .loginRightInner {
+        padding:32px;
+        min-height: auto;
+    }
+
+    .loginRightInner > p {
+        font-size: 15px;
+    }
+
+}

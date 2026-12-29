@@ -1,0 +1,21 @@
+.pymntIconCol {
+    background-color: var(--whiteBg);
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--greyBg);
+    border-radius: 16px;
+    height: 100%;
+}
+
+.pymntIconCol i {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.pymntInfoCol p {
+    margin: 20px 0 0 0;
+}

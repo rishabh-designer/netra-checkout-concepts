@@ -1,0 +1,257 @@
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  width: 320px;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+  padding: var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-16);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+}
+
+.tabs {
+  flex: 1;
+  display: flex;
+  gap: var(--spacing-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-24);
+  background: var(--color-card-sunken);
+}
+
+.tab {
+  position: relative;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: var(--spacing-8) 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.5;
+  color: var(--color-brand-primary-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--color-brand-primary);
+}
+
+/* When collapsed no tab content shows, so don't highlight the selected tab. */
+.panel[data-collapsed] .tab[aria-selected="true"]:not(:hover) {
+  color: var(--color-brand-primary-muted);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Sliding highlight behind the selected tab. */
+.ink {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-brand-primary-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-mid-raised);
+}
+
+.tabLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.tabIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.tabIcon > div {
+  display: flex;
+}
+
+.tabClose {
+  flex-shrink: 0;
+  margin-left: var(--spacing-2);
+  opacity: 0.7;
+}
+
+.collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-label-secondary);
+  cursor: pointer;
+}
+
+.pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pane[hidden] {
+  display: none;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-12);
+  overflow-y: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-8);
+  border-bottom: 1px solid var(--color-brand-primary-subtle-bold);
+}
+
+.title {
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: var(--track-600);
+  color: var(--color-brand-primary);
+}
+
+.edit {
+  padding: var(--spacing-8) var(--spacing-10);
+  line-height: 1;
+  border: var(--border-hairline) solid var(--color-brand-primary-subtle-bold);
+  border-radius: var(--radius-12);
+  background: var(--color-brand-primary-subtle);
+  color: var(--color-brand-primary);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.edit:hover {
+  background: var(--color-brand-primary-faint);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: 0 var(--spacing-12);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.label {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-secondary);
+}
+
+.value {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-primary);
+}
+
+/* Below the 2-column width the panel becomes a full-width accordion. */
+@media (max-width: 1100px) {
+  .panel {
+    width: 100%;
+    height: auto;
+  }
+  .panel[data-collapsed] {
+    gap: 0;
+  }
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  line-height: 1.2;
+}
+
+.verified {
+  display: inline-flex;
+  flex-shrink: 0;
+  /* Vertically centres the tick on the text line. */
+  padding-top: 2.5px;
+  cursor: help;
+}
+
+/* Phones: a fixed dock above the compare bar; when open, content grows upward. */
+@media (max-width: 999px) {
+  .panel {
+    position: fixed;
+    left: var(--spacing-16);
+    right: var(--spacing-16);
+    bottom: calc(var(--compare-sheet-h, 0px) + var(--spacing-12) + env(safe-area-inset-bottom));
+    z-index: var(--z-panel);
+    width: auto;
+    max-height: calc(100dvh - var(--nav-height) - 2 * var(--spacing-12));
+    flex-direction: column-reverse;
+    box-shadow: var(--shadow-raised);
+    transition: bottom 0.35s var(--ease-out);
+  }
+  .pane {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Profile alone (no tab strip to open a dock from): it stays in the page's flow over the feed. */
+  .panel[data-profile-only] {
+    position: static;
+    max-height: none;
+    flex-direction: column;
+    box-shadow: none;
+  }
+  /* Scrim behind the open dock. */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-panel) - 1);
+    touch-action: none;
+  }
+}

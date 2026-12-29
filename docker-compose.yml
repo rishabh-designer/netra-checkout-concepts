@@ -1,0 +1,24 @@
+version: '3'
+
+services:
+  frontend-service:
+    container_name: frontend-service
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3000/api/health',r=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    environment:
+      - NEXT_PUBLIC_FILE_URL=${NEXT_PUBLIC_FILE_URL}
+      - NEXT_PUBLIC_REST_URL=${NEXT_PUBLIC_REST_URL}
+      - NEXT_PUBLIC_IMAGE_BASE_URL=${NEXT_PUBLIC_IMAGE_BASE_URL}
+      - PORT=${PORT}
+    build: .
+    ports:
+      - '3000:3000'

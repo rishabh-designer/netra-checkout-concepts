@@ -1,0 +1,73 @@
+.whoCol {
+  background-color: var(--whiteBg);
+  border: 2px solid var(--muteBorder);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.whoMedia {
+  position: relative;
+}
+
+.whoMedia i {
+
+}
+
+.whoImg {
+  object-fit: cover;
+}
+
+.whoMedia h4 {
+  font-size: 18px;
+  color: var(--whiteText);
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.36px;
+  font-stretch: 100%;
+  margin: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+}
+
+.whoInfo {
+  text-align: center;
+  padding: 8px 16px 20px 16px;
+}
+
+.whoInfo h5 {
+  font-size: 16px;
+  color: var(--blackText);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+.whoInfo p {
+  font-size: 24px;
+  color: var(--primaryText);
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.48px;
+  font-stretch: 100%;
+  margin: 0;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  
+}
+
+@media (max-width: 767px) {
+  .whoImg {
+    width: 100%;
+    height: auto;
+  }
+}

@@ -1,0 +1,45 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-10);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: var(--radius-12);
+  background: transparent;
+  color: var(--color-brand-primary-muted);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.back:hover {
+  background: var(--color-brand-primary-subtle);
+  color: var(--color-brand-primary);
+}
+
+/* Medium: 14px label and arrow, 10/14 padding, one step rounder. */
+.back[data-size="md"] {
+  gap: var(--spacing-8);
+  padding: var(--spacing-10) 14px;
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+}
+
+/* Neutral: grey hairline and ink on white, for grey grounds (the report viewer). */
+.back[data-tone="neutral"] {
+  border-color: var(--color-border-neutral);
+  background: var(--color-card);
+  color: var(--color-label-secondary);
+}
+
+.back[data-tone="neutral"]:hover {
+  background: var(--color-card-sunken);
+  color: var(--color-label-primary);
+}

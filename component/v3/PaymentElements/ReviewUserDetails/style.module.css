@@ -1,0 +1,284 @@
+.reviewDtlCard {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+}
+
+.reviewDtlHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.reviewDtlTtl {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewDtlTtl i {
+    color: var(--secondaryText);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reviewDtlTtl i svg {
+    width: 16px;
+    height: 16px;
+}
+
+.reviewDtlTtl h4 {
+    font-size: 24px;
+    color: var(--blackText);
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.reviewDtlActionBtn {
+    background-color: var(--lightBg);
+    color: var(--blackText);
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lightBorder);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.reviewDtlActionBtn svg {
+    transform: rotate(180deg);
+}
+
+.reviewDtlCollapsedCard .reviewDtlActionBtn svg {
+    transform: rotate(0);
+}
+
+.reviewDtlBody {
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+.reviewDtlBody>ul {
+    overflow: hidden;
+    clear: both;
+    margin-top: -24px;
+    width: 100%;
+}
+
+.reviewDtlBody>ul>li {
+    float: left;
+    width: 50%;
+    margin-top: 24px;
+}
+
+.reviewDtlBody>ul li span {
+    font-size: 14px;
+    color: var(--grayExtraLightText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-block;
+}
+
+.reviewDtlBody>ul li span i {
+    color: var(--redText);
+    cursor: pointer;
+}
+
+.reviewDtlBody>ul li p {
+    font-size: 18px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.reviewDtlFtr {
+    text-align: right;
+    margin-top: 24px;
+}
+
+.reviewDtlCollapsedCard .reviewDtlBody,
+.reviewDtlCollapsedCard .reviewDtlFtr {
+    display: none;
+}
+
+/****Offcanvas Css Start***/
+.policyOffcanvasDiv {
+    width: 500px;
+}
+
+.policyOffcanvasHeaderDiv {
+    position: relative;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.policyOffcanvasHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.policyOffcanvasHeader h3 {
+    font-size: 32px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyOffcanvasClose {
+    color: var(--grayText);
+    cursor: pointer;
+}
+
+.policyOffcanvasBodyDiv {
+    padding: 12px 32px 0 32px;
+    height: calc(100% - 236px);
+    flex-grow: inherit;
+}
+
+.policyOffcanvasBody {}
+
+/****Offcanvas Css End***/
+
+.policyFormCard {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: max-content !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.policyFormBody {
+    margin: 0;
+}
+
+.policyFormProgress {
+    position: absolute;
+    left: 24px;
+    top: 76px;
+    right: 24px;
+}
+
+.policyFormBtns {
+    background-color: var(--whiteBg);
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    padding-bottom: 24px;
+    z-index: 9;
+}
+
+@media (max-width:1399px) {}
+
+@media (min-width: 991px) and (max-width:1199px) {
+    .reviewDtlBody ul {
+        margin-top: -16px;
+    }
+
+    .reviewDtlBody ul li {
+        float: left;
+        width: 100%;
+        margin-top: 16px;
+    }
+}
+
+@media (max-width:991px) {}
+
+@media (max-width:767px) {
+    .reviewDtlCard {
+        padding: 16px;
+    }
+
+    .reviewDtlTtl {
+        gap: 4px;
+    }
+
+    .reviewDtlTtl h4 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .reviewDtlActionBtn {
+        min-width: 24px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .reviewDtlBody>ul {
+        margin-top: -16px;
+    }
+
+    .reviewDtlBody>ul>li {
+        float: left;
+        width: 100%;
+        margin-top: 16px;
+    }
+
+    .reviewDtlBody>ul>li p {
+        font-size: 16px;
+    }
+
+    .reviewDtlFtr {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .policyOffcanvasHeaderDiv {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .policyOffcanvasHeaderDiv h3 {
+        font-size: 22px;
+        line-height: 30px;
+    }
+
+    .policyOffcanvasBodyDiv {
+        padding: 12px 16px 0 16px;
+        height: calc(100% - 161px);
+    }
+
+    .policyFormProgress {
+        left: 16px;
+        top: 62px;
+        right: 16px;
+    }
+
+    .policyFormBtns {
+        left: 16px;
+        right: 16px;
+        padding-bottom: 16px;
+    }
+
+    .policyFormBtns hr {
+        margin-bottom: 16px !important;
+    }
+}

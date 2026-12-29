@@ -1,0 +1,205 @@
+.mrnDclrtnCard {
+    position: relative;
+    background: linear-gradient(270deg, #E3EDFE 0%, #F7F9FF 24.88%, #FFFFFF 46.54%, #FFFFFF 79.49%, #FFFFFF 100%);
+    display: flex;
+    padding: 24px;
+    border: 1px solid #B9D1FF;
+    border-radius: 32px;
+    box-shadow: 0 2px 16px 0 rgba(169, 172, 177, 0.24);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.mrnDclrtnCard::before {
+    background-image: url("https://images.bimakavach.com/v4/dashboard/marineDeclarationBg.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.mrnDclrtnHrzntlCard.mrnDclrtnCard::before {
+    display: none;
+}
+
+.mrnDclrtnMedia {
+    position: absolute;
+    width: 367px;
+    min-width: 367px;
+    height: 376px;
+    right: 0;
+    bottom: 0;
+}
+
+/* ── Figma 5195:61352 (Bento/Big) — image left, fades into white, content right ── */
+.mrnDclrtnHrzntlCard {
+    background: #FFFFFF;
+    align-items: center;
+    min-height: 146px;
+}
+
+.mrnDclrtnHrzntlCard .mrnDclrtnMedia {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    height: 100%;
+    min-width: 0;
+}
+
+.mrnDclrtnImg {
+    object-fit: cover;
+    object-position: left center;
+}
+
+/* fade the right edge of the image into the white card */
+.mrnDclrtnFade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 35%, #FFFFFF 88%);
+    pointer-events: none;
+}
+
+.mrnDclrtnMedia img {
+    width: 100%;
+    height: auto;
+}
+
+.mrnDclrtnMblImg {
+    display: none;
+}
+
+.mrnDclrtnInfo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 160px;
+    max-width: 537px;
+    height: 100%;
+    z-index: 2;
+}
+
+.mrnDclrtnHrzntlCard .mrnDclrtnInfo {
+    margin-left: auto;
+    width: 48%;
+    max-width: 560px;
+    height: auto;
+    gap: 12px;
+    justify-content: center;
+}
+
+.mrnDclrtnHrzntlCard .mrnDclrtnTtl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mrnDclrtnTtl span {
+    background-color: var(--Blue);
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--Blue);
+    border-radius: 8px;
+}
+
+.mrnDclrtnHrzntlCard .mrnDclrtnTtl span {
+    height: 24px;
+    order: 2;
+}
+
+.mrnDclrtnTtl h3 {
+    margin: 12px 0 0 0;
+}
+
+.mrnDclrtnHrzntlCard .mrnDclrtnTtl h3 {
+    margin: 0;
+}
+
+.mrnDclrtnInfo p {
+    line-height: 150%;
+    margin: 0;
+}
+
+.mrnDclrtnInfo>div:last-child p {
+    margin-bottom: 11px;
+}
+
+@media (max-width: 991px) {
+    .mrnDclrtnCard {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .mrnDclrtnCard {
+        padding: 16px;
+    }
+
+    .mrnDclrtnMedia {
+        width: 296px;
+        min-width: 296px;
+        height: 256px;
+    }
+
+    /* image becomes a full-bleed faded backdrop behind the text on mobile */
+    .mrnDclrtnHrzntlCard .mrnDclrtnMedia {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .mrnDclrtnHrzntlCard .mrnDclrtnFade {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, #FFFFFF 78%);
+    }
+
+    .mrnDclrtnHrzntlCard .mrnDclrtnInfo {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .mrnDclrtnDsktpImg {
+        display: block;
+    }
+
+    .mrnDclrtnInfo {
+        gap: 24px;
+        max-width: 387px;
+    }
+
+    .mrnDclrtnTtl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mrnDclrtnTtl span {
+        height: 24px;
+        order: 2;
+    }
+
+    .mrnDclrtnTtl h3 {
+        margin: 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .mrnDclrtnInfo p {
+        font-size: 14px;
+        max-width: 250px;
+    }
+
+    .mrnDclrtnHrzntlCard .mrnDclrtnInfo p {
+        max-width: 100%;
+    }
+}

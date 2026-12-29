@@ -1,0 +1,12 @@
+.frmLdrDiv {
+  position: absolute;
+  left: 0;
+  top: 60px;
+  right: 0;
+  bottom: 121px;
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}

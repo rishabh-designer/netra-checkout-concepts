@@ -1,0 +1,156 @@
+/* ── Section ── */
+.section {
+  padding: 64px 0 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ── Banner card ── */
+.banner {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 320px;
+  padding: 40px 48px;
+  background-image: var(--bg-desktop);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* ── Left content column ── */
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 50%;
+  align-self: stretch;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tagline {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ff7700;
+  margin: 0;
+}
+
+.brand {
+  color: #1c1d1f !important;
+  margin: 0;
+}
+
+.divider {
+  width: 100%;
+  max-width: 260px;
+  height: 2px;
+  background-image: url("/images/bima-netra/icon-divider-dash.svg");
+  background-repeat: repeat-x;
+  background-size: 9.5px 2px;
+}
+
+/* ── Feature checklist ── */
+.featureList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Anek Latin", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #1c1d1f;
+}
+
+.featureItem img {
+  flex-shrink: 0;
+}
+
+.cta {
+  align-self: flex-start;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    gap: 24px;
+    text-align: left;
+    height: 540px;
+    min-height: 540px;
+    background-image: var(--bg-mobile);
+  }
+
+  .content {
+    align-items: flex-start;
+    max-width: 100%;
+  }
+
+  .top {
+    align-items: flex-start;
+  }
+
+  .stack {
+    align-items: flex-start;
+  }
+
+  .featureList {
+    justify-content: flex-start;
+  }
+
+  .cta {
+    align-self: stretch;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 40px 0;
+  }
+
+  .banner {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+
+  .featureList {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

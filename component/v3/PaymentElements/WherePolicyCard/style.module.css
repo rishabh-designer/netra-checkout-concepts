@@ -1,0 +1,205 @@
+.whrPlcyCard {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+}
+
+.whrPlcyHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.whrPlcyTtl h4 {
+    font-size: 20px;
+    color: var(--secondaryText);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.whrPlcyActionBtn {
+    background-color: var(--lightBg);
+    color: var(--blackText);
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lightBorder);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.whrPlcyActionBtn svg {
+    transform: rotate(180deg);
+}
+
+.whrPlcyCollapsedCard .whrPlcyActionBtn svg {
+    transform: rotate(0);
+}
+
+.whrPlcyBody {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+.whrPlcyBody>p {
+    font-size: 14px;
+    color: var(--grayExtraLightText);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.whrPlcyBody ul {
+    overflow: hidden;
+    clear: both;
+}
+
+.whrPlcyBody ul li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    z-index: 1;
+}
+
+.whrPlcyBody ul li+li::before {
+    background-color: #D6DBEA;
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 8px;
+    bottom: 24px;
+    width: 1px;
+    z-index: -1;
+}
+
+.whrPlcyBody ul li i {
+    position: relative;
+    background-color: var(--whiteBg);
+    display: inline-block;
+    color: var(--primaryText);
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    border: 2px solid var(--primaryBorder);
+    border-radius: 16px;
+}
+
+.whrPlcyBody ul li i svg {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: -2px;
+    top: -2px;
+    display: none;
+}
+
+.whrPlcyBody ul li.active i svg {
+    display: block;
+}
+
+.whrPlcyBody ul li p {
+    position: relative;
+    font-size: 16px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    padding-right: 80px;
+    margin: 0;
+    width: 100%;
+}
+
+.whrPlcyBody ul li p a {
+    color: var(--secondaryLightText);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.whrPlcyBody ul li p span {
+    background-color: var(--muteExtraLightBg);
+    font-size: 12px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 8px;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.whrPlcyFtr {
+    margin-top: 24px;
+}
+
+.whrPlcyFtr p {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0 0 8px 0;
+}
+
+.whrPlcyCollapsedCard .whrPlcyBody,
+.whrPlcyCollapsedCard .whrPlcyFtr {
+    display: none;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {}
+
+@media (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+    .whrPlcyCard {
+        padding: 16px;
+    }
+
+    .whrPlcyBody {
+        padding-top: 12px;
+        margin-top: 12px;
+    }
+
+    .whrPlcyBody ul li {
+        gap: 8px;
+    }
+
+    .whrPlcyBody ul li+li::before {
+        top: 0;
+        left: 8px;
+        bottom: 20px;
+    }
+
+    .whrPlcyBody ul li p {
+        font-size: 14px;
+        line-height: 20px;
+        padding-right: 55px;
+    }
+
+    .whrPlcyBody ul li p span {
+        font-size: 10px;
+        line-height: 16px;
+        padding: 4px 6px;
+        border-radius: 6px;
+    }
+}

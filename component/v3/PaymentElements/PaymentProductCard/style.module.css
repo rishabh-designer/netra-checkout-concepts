@@ -1,0 +1,69 @@
+.pymntprdctCol {
+    position: relative;
+    background-color: var(--whiteBg);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 14px;
+}
+
+.pymntprdctCol > p {
+    font-size: 16px;
+    color: var(--blackText1);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntprdctCol ul {
+    margin-top: 20px;
+}
+
+.pymntprdctCol ul li + li {
+    margin-top: 12px;
+}
+
+.pymntprdctCol ul li a {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--blackText1);
+    padding: 12px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 12px;
+}
+
+.pymntprdctCol ul li a h4 {
+    font-size: 16px;
+    color: var(--blackText1);
+    font-weight: 550;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pymntprdctCol ul li a span {
+    color: var(--secondaryText);
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {}
+
+@media (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+    .pymntprdctCol {
+        padding: 16px;
+    }
+}

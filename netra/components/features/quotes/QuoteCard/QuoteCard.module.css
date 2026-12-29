@@ -1,0 +1,456 @@
+/* One layout; each data-tone sets its own gradient, price-bar fill, rule colour and button. */
+.card {
+  --bar-fill: var(--color-brand-primary-subtle);
+  /* Container query: the card's own width decides if the logo fits beside two top tabs. */
+  container: quote-card / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-16);
+  background: linear-gradient(
+    239.43deg,
+    var(--color-success-subtle) 1.41%,
+    var(--color-card) 17.36%,
+    var(--color-card) 85.88%,
+    var(--color-brand-primary-subtle) 92.82%
+  );
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card[data-tone="priced"] {
+  background: linear-gradient(
+    239.43deg,
+    var(--color-brand-primary-subtle) 1.41%,
+    var(--color-card) 17.36%,
+    var(--color-card) 85.88%,
+    var(--color-brand-primary-subtle) 92.82%
+  );
+}
+
+.card[data-tone="quote"] {
+  --bar-fill: var(--color-card-sunken);
+  background: linear-gradient(
+    239.43deg,
+    var(--color-card-sunken) 1.41%,
+    var(--color-card) 17.36%,
+    var(--color-card) 85.88%,
+    var(--color-card-sunken) 92.82%
+  );
+}
+
+.card:hover {
+  border-color: var(--color-card);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.markClip {
+  position: absolute;
+  top: 80px;
+  right: var(--spacing-10);
+  width: 130px;
+  height: 67px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mark {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+/* Only Immediate Purchase cards keep the mark's orange; others go monochrome (luminosity blend). */
+.card:not([data-tone="immediate"]) .mark,
+.card:not([data-tone="immediate"]) .markShine {
+  mix-blend-mode: luminosity;
+}
+
+/* Hover shimmer over the mark; fades out before it unmounts. */
+.markShine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: mark-shine-in 0.28s ease both;
+}
+
+.card:not([data-tone="immediate"]) .markShine {
+  filter: grayscale(1);
+}
+
+.markShineOut {
+  animation: mark-shine-out 0.28s ease both;
+}
+
+@keyframes mark-shine-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mark-shine-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Keeps a tag's height even when the card has no tags. */
+.tabRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-height: calc(var(--spacing-6) + 12px + var(--spacing-8) + 2 * var(--border-hairline));
+  margin-top: calc(-1 * var(--border-hairline));
+  padding-right: var(--spacing-2);
+}
+
+.tabRow .tabs {
+  position: static;
+}
+
+.tabs {
+  position: absolute;
+  top: -0.5px;
+  right: 11.5px;
+  z-index: 1;
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-6) var(--spacing-8) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-success-border);
+  border-radius: 0 0 var(--radius-12) var(--radius-12);
+  background: var(--color-card);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-success-text);
+}
+
+.tab[data-tone="match"] {
+  border-color: var(--color-brand-primary-border);
+  color: var(--color-brand-primary);
+}
+
+.tabIcon {
+  width: 10px;
+  height: 10px;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) 0 var(--spacing-8);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-4);
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.logoSlot {
+  display: block;
+  height: 32px;
+}
+
+/* NetraBot in place of the logo (Gold Quote without an insurer yet). */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  align-self: stretch;
+  height: 32px;
+}
+
+.badges {
+  display: flex;
+  gap: var(--spacing-4);
+  margin-inline-end: auto;
+  min-width: 0;
+}
+
+.badge {
+  padding: var(--spacing-4) var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-brand-primary-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-brand-primary);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1.1;
+  color: var(--color-label-primary);
+}
+
+.nameLine {
+  display: block;
+}
+
+/* Sits above the mark, which tucks under the match box. */
+.body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-8);
+  background: var(--bar-fill);
+}
+
+.sum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  white-space: nowrap;
+}
+
+.sumLabel {
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1;
+  color: var(--color-label-muted-primary);
+}
+
+.sumValue {
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  color: var(--color-brand-primary);
+}
+
+.buttonFilled,
+.buttonOutline {
+  --btn: var(--color-brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  flex-shrink: 0;
+  padding: var(--spacing-12) var(--spacing-20);
+  border: var(--border-hairline) solid var(--btn);
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buttonFilled {
+  background: var(--btn);
+  color: var(--color-label-inverse);
+}
+
+.buttonOutline {
+  background: var(--color-card);
+  color: var(--btn);
+}
+
+.card:hover .buttonFilled {
+  background: var(--color-brand-primary-hover);
+  border-color: var(--color-brand-primary-subtle);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.buttonOutline {
+  border-color: var(--color-border-subtle);
+}
+
+.card:hover .buttonOutline {
+  background: var(--color-brand-primary-subtle);
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Price with no action (D&O assisted: an agent completes the purchase). */
+.priceOnly {
+  flex-shrink: 0;
+  padding: var(--spacing-12) var(--spacing-4);
+  font-size: var(--font-size-100);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-label-basic);
+}
+
+/* Ikkat rule: 4 in from the card's sides, 6×3 marks one per 15.5px. */
+.rule {
+  padding: 0 var(--spacing-4);
+}
+
+/* On the smallest phones, Add To Compare wraps under the chip. */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background: linear-gradient(
+    127deg,
+    var(--color-info-subtle) 0%,
+    var(--color-card) 6.5%,
+    var(--color-card) 93.2%,
+    var(--color-info-subtle) 100%
+  );
+}
+
+/* Request Quote cards stay monochrome: grey corners, not blue. */
+.card[data-tone="quote"] .foot {
+  background: linear-gradient(
+    127deg,
+    var(--color-card-sunken) 0%,
+    var(--color-card) 6.5%,
+    var(--color-card) 93.2%,
+    var(--color-card-sunken) 100%
+  );
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-6);
+  border: var(--border-hairline) solid var(--color-info-border);
+  border-radius: var(--radius-8);
+  background: var(--color-info-subtle);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--track-600);
+  white-space: nowrap;
+  color: var(--color-info);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--color-info-fill);
+}
+
+.chip svg {
+  transition: transform 0.15s ease;
+}
+
+.chip:hover svg {
+  transform: translateX(1px);
+}
+
+.compare,
+.compareOff {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--track-600);
+  white-space: nowrap;
+}
+
+.compare {
+  color: var(--color-info);
+  cursor: pointer;
+}
+
+/* Compare bar full: unpicked cards can't join until one is removed. */
+.compare:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.compareOff {
+  color: var(--color-label-disabled);
+}
+
+.checkbox,
+.checkboxOff {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.checkbox {
+  border: 0.75px solid var(--color-info-fill);
+  background: var(--color-card);
+}
+
+.checkbox[data-checked] {
+  background: var(--color-info-fill);
+}
+
+.checkboxOff {
+  border: 0.75px solid var(--color-input-stroke);
+  background: var(--color-card-sunken);
+  opacity: 0.5;
+}
+
+/* Checkout is being prepared for this quote. */
+.buttonFilled[aria-busy="true"],
+.buttonOutline[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.72;
+}

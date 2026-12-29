@@ -1,0 +1,128 @@
+.infrmtnCntntCol+.infrmtnCntntCol {
+  margin-top: 20px;
+}
+
+.infrmtnCntntCol h3 {
+  position: relative;
+  font-size: 28px;
+  color: var(--blackText1);
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  padding: 12px 28px 12px 0;
+  border-bottom: 1px solid var(--greyBg);
+  margin-bottom: 4px;
+}
+
+.infrmtnCntntCol i {
+  background-color: var(--whiteBg);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 12px;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--muteExtraLightBg2);
+  border-radius: 8px;
+}
+
+.infrmtnCntntCol p {
+  font-size: 18px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  margin: 16px 0 0 0;
+}
+
+.infrmtnCntntCol ol {
+  list-style: none;
+  counter-reset: item;
+  padding: 0;
+  margin: 16px 0 0 0;
+}
+
+.infrmtnCntntCol ol li {
+  position: relative;
+  font-size: 18px;
+  color: var(--blackText1);
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: 0;
+  font-stretch: 100%;
+  padding-left: 24px;
+  margin-top: 4px;
+  z-index: 1;
+}
+
+.infrmtnCntntCol ol li:before {
+  position: absolute;
+  content: counters(item, ".") ".";
+  counter-increment: item;
+  left: 0;
+  top: 0;
+  z-index: -1;
+}
+
+.infrmtnCntntCol p a,
+.infrmtnCntntCol ol li a {
+  color: var(--secondaryLightText);
+  font-weight: 600;
+}
+
+.cardHeader {
+  position: relative;
+}
+
+.cardBody {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.cardBody.hide {
+  display: none;
+}
+
+.cardBody.show {
+  display: block;
+}
+
+@media (min-width: 992px) {
+
+  /* On desktop, always show */
+  .cardBody {
+    display: block !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .infrmtnCntntCol h3 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 991px) {
+  .infrmtnCntntCol+.infrmtnCntntCol {
+    margin-top: 0;
+  }
+
+  .infrmtnCntntCol h3 {
+    font-size: 20px;
+    line-height: 24px;
+    padding: 12px 36px 12px 0;
+    margin-bottom: 0;
+  }
+
+  .infrmtnCntntCol p {
+    font-size: 16px;
+  }
+
+  .infrmtnCntntCol ol li {
+    font-size: 16px;
+  }
+}

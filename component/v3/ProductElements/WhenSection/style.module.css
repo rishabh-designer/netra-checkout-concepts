@@ -1,0 +1,22 @@
+.whenBlock {
+  background-color: var(--whiteBg);
+  padding: 80px 0;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .whenBlock {
+    padding: 60px 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .whenBlock {
+    padding: 50px 0;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .whenBlock {
+    padding: 40px 0;
+  }
+}

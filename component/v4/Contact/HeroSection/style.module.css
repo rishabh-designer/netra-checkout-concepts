@@ -1,0 +1,334 @@
+.section {
+  background: #ffffff;
+  padding: 120px 0 80px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+/* ── Left column ── */
+.leftCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 68px;
+  padding-top: 8px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumbLink {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #7e838b;
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: #4100cf;
+}
+
+.breadcrumbSep {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(169, 172, 177, 0.6);
+}
+
+.breadcrumbCurrent {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 700 !important;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #6f7378 !important;
+}
+
+/* Heading block */
+.headingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.headingItalic {
+  font-style: italic;
+  color: #4100cf;
+}
+
+.body {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+/* ── Right column ── */
+.rightCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Map frame — purple border wrap */
+.mapFrame {
+  background: #e8e2ff;
+  border-radius: 14px;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.mapIframe {
+  display: block;
+  width: 100%;
+  height: 350px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* Bottom block: tabs + address */
+.bottomBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+/* City pill tabs */
+.cityTabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px 8px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #f4f1ff;
+  border: 1px solid #d9ccf5;
+  border-radius: 24px;
+}
+
+.cityTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cityTab {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cityTabActive {
+  background: #ffffff;
+  border: 1px solid rgba(49, 2, 181, 0.16);
+  box-shadow: 0px 8px 24px 0px rgba(169, 172, 177, 0.6);
+}
+
+.cityTabLabel {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #7b8bb3;
+  white-space: nowrap;
+}
+
+.cityTabActive .cityTabLabel {
+  color: #3102b5;
+}
+
+/* Address block */
+.addressBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addressHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cityNameRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.cityName {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #4100cf;
+}
+
+.arrowRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrowBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #d1c6ff;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.arrowBtn:hover {
+  background: #f4f1ff;
+  border-color: #b9a8ff;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #cdd8f0;
+  margin: 0;
+}
+
+.address {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #7b8bb3;
+  margin: 0;
+  padding: 0 8px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .heading  { font-size: 52px; }
+  .inner    { gap: 48px; }
+}
+
+@media (max-width: 991px) {
+  .inner {
+    flex-direction: column;
+    gap: 48px;
+  }
+  .leftCol  { gap: 32px; }
+  .rightCol { width: 100%; }
+}
+
+@media (max-width: 767px) {
+  .section  { padding: 80px 0 48px; }
+  .inner    { padding: 0 20px; }
+
+  /* Center align left column content per Figma 1026:21931 */
+  .leftCol  {
+    gap: 24px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .breadcrumb {
+    justify-content: center;
+  }
+
+  .headingBlock {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heading {
+    font-size: 38px !important;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .body {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  /* City tabs scroll horizontally per Figma 1026:24174 */
+  .cityTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 4px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cityTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cityTab {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .cityName { font-size: 20px; }
+  .address  { font-size: 16px; }
+}

@@ -1,0 +1,28 @@
+.pymntRfrshBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--primaryBorder);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pymntRfrshBtn i {
+    color: var(--grayText);
+}
+
+.pymntRfrshBtn p {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 48px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntRfrshBtn p span {
+    color: var(--primaryText);
+    margin-left: 8px;
+}

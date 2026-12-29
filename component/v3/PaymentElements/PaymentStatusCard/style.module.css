@@ -1,0 +1,376 @@
+.paymentStatusBlock {
+    padding: 80px 0;
+}
+
+.pymntStatusCol {
+    position: relative;
+    background: linear-gradient(180deg, var(--extraLightBg) 0%, var(--whiteBg) 100%);
+    padding: 24px;
+    border: 1px solid var(--grayExtraLightBorder);
+    border-radius: 16px;
+    z-index: 9;
+}
+
+.pymntSuccessCol.pymntStatusCol {
+    background: linear-gradient(180deg, rgba(230, 247, 243, 1) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%);
+    border: 1px solid var(--greenLightBorder);
+    outline: 1px solid var(--greenLightBorder);
+}
+
+.pymntBlueCol.pymntStatusCol {
+    background: linear-gradient(180deg, #E8F0FE 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%);
+    border: 1px solid var(--muteDarkBorder1);
+    outline: 1px solid var(--muteDarkBorder1);
+}
+
+.pymntBlueCol.pymntGreenCol.pymntStatusCol {
+    background: linear-gradient(180deg, rgba(230, 247, 243, 1) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%);
+    border: 1px solid var(--greenLightBorder);
+    outline: 1px solid var(--greenLightBorder);
+}
+
+.pymntPendingCol.pymntStatusCol {
+    background: linear-gradient(180deg, rgba(245, 245, 245, 1) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%);
+    border: 1px solid var(--grayDarkBorder);
+    outline: 1px solid var(--grayDarkBorder);
+}
+
+.pymntFailedCol.pymntStatusCol {
+    background: linear-gradient(180deg, rgba(255, 239, 238, 1) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%);
+    border: 1px solid var(--redLightBorder);
+    outline: 1px solid var(--redLightBorder);
+}
+
+.pymntStatusHdr {
+    padding: 0;
+}
+
+.pymntStatusTtl {
+    text-align: center;
+}
+
+.pymntStatusTtl i {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.pymntStatusTtl p {
+    font-size: 16px;
+    color: var(--grayText);
+    font-weight: 550;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    text-align: left;
+    margin: 32px 0 0 0;
+}
+
+.pymntStatusTtl p span {
+    color: var(--blackText);
+}
+
+.pymntStatusAmnt {
+    margin-top: 32px;
+}
+
+.pymntStatusAmnt h3 {
+    font-size: 32px;
+    color: var(--grayText);
+    font-weight: 650;
+    line-height: 38px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.pymntSuccessCol .pymntStatusAmnt h3 {
+    color: var(--greenText);
+}
+
+.pymntPendingCol .pymntStatusAmnt h3 {
+    color: var(--grayText);
+}
+
+.pymntFailedCol .pymntStatusAmnt h3 {
+    color: var(--redText);
+}
+
+.pymntStatusAmnt p {
+    font-size: 16px;
+    color: var(--grayText);
+    font-weight: 550;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntStatusAmnt p span {
+    color: var(--blackText);
+}
+
+.pymntStatusRcpt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+.pymntStatusRcpt span {
+    font-size: 14px;
+    color: var(--grayText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.pymntStatusRcpt p {
+    font-size: 14px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pymntStatusRcpt p i {
+    color: var(--grayExtraLightText);
+    cursor: pointer;
+}
+
+.pymntStatusRcpt p i svg {
+    width: 14px;
+    height: 14px;
+}
+
+.pymntStatusDvdr {
+    margin: 0 -10px;
+}
+
+.pymntStatusDvdr svg {
+    width: 100%;
+    height: auto;
+    color: var(--extraLightBg);
+}
+
+.pymntSuccessCol .pymntStatusDvdr svg {
+    color: var(--greenLightBg);
+}
+
+.pymntPendingCol .pymntStatusDvdr svg {
+    color: var(--extraLightBg);
+}
+
+.pymntFailedCol .pymntStatusDvdr svg {
+    color: var(--redLightBg);
+}
+
+.pymntStatusInfo {
+    padding: 12px 8px 0 8px;
+}
+
+.pymntStatusPrdctInfo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.pymntStatusInsr {
+    width: 40%;
+    min-width: 40%;
+    text-align: right;
+}
+
+.pymntStatusInsr i img {
+    width: auto;
+    max-width: 100%;
+    height: 52px;
+    max-height: fit-content;
+}
+
+.pymntStatusPrdct {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pymntStatusPrdct h4 {
+    font-size: 16px;
+    color: var(--secondaryText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.pymntStatusList ul + ul {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+.pymntStatusList ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pymntStatusList ul li+li {
+    margin-top: 8px;
+}
+
+.pymntStatusList ul.totalList li.total {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--grayExtraLightBorder);
+}
+
+.pymntStatusList ul li span {
+    font-size: 14px;
+    color: var(--grayText2);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.pymntStatusList ul li i {
+    font-size: 14px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    font-style: normal;
+}
+
+.pymntStatusList ul li.total i {
+    font-size: 16px;
+    color: var(--blackText1);
+    font-weight: 700;
+}
+
+.pymntStatusDwnldBtn {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.pymntStatusDwnldBtn span {
+    font-size: 14px;
+    color: var(--secondaryLightText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.pymntStatusDwnldBtn span i {
+    color: var(--secondaryLightText);
+}
+
+.pymntStatusDwnldBtn span i svg {
+    width: 12px;
+    height: 12px;
+}
+
+.pymntSuccessIcon {
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .paymentStatusBlock {
+        padding: 60px 0;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .paymentStatusBlock {
+        padding: 50px 0;
+    }
+
+    .paymentStatusBlock>div>div>div:first-child {
+        order: 2;
+    }
+
+    .paymentStatusBlock>div>div>div:last-child {
+        order: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .paymentStatusBlock {
+        padding: 40px 0;
+        min-height: 600px;
+    }
+
+    .paymentStatusBlock>div>div>div:first-child {
+        order: 2;
+    }
+
+    .paymentStatusBlock>div>div>div:last-child {
+        order: 1;
+    }
+
+    .pymntStatusHdr {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pymntStatusTtl p {
+        margin: 20px 0 0 0;
+    }
+
+    .pymntStatusPrdctInfo {
+        order: 2;
+    }
+
+    .pymntStatusAmnt {
+        order: 3;
+        margin-top: 24px;
+    }
+
+    .pymntStatusAmnt p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .pymntStatusList ul {
+        padding-top: 20px;
+    }
+
+    .pymntStatusDwnldBtn {
+        margin-top: 24px;
+    }
+
+    .scrollUpAnimation {
+        animation: scrollUp 2s ease-out forwards;
+    }
+
+    /* Keyframes to animate from bottom */
+    @keyframes scrollUp {
+        from {
+            transform: translateY(100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+}

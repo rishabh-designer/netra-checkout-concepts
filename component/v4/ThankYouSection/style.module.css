@@ -1,0 +1,68 @@
+.thankYouBlock {
+    background: linear-gradient(180deg, var(--whiteBg) 0%, var(--muteExtraLightBg) 100%);
+}
+
+.thankYouContainer {
+    padding: 80px 0 24px;
+}
+
+.thankYouRow {
+    display: flex;
+}
+
+.thankYouLeftCol {
+    width: 290px;
+    min-width: 290px;
+}
+
+.thankYouRightCol {
+    width: calc(100% - 290px);
+    padding-left: 48px;
+}
+
+.thankYouRightColPadded {
+    padding-bottom: 48px;
+}
+
+@media (max-width: 1399px) {
+    .thankYouRightCol {
+        padding-left: 32px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .thankYouRightCol {
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 991px) {
+    .thankYouRightCol {
+        padding-left: 24px;
+    }
+
+    .thankYouRow {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .thankYouLeftCol {
+        width: 100%;
+        order: 2;
+    }
+
+    .thankYouRightCol {
+        width: 100%;
+        padding-left: 0;
+    }
+
+    .thankYouRightColPadded {
+        padding-bottom: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .thankYouBlockPadded {
+        padding-bottom: 102px;
+    }
+}

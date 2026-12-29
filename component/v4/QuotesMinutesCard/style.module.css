@@ -1,0 +1,79 @@
+.quoteMinCol {
+  position: relative;
+  background: linear-gradient(90deg, #FFF9EC 0%, rgba(253, 253, 255, 0.00) 100%);
+  width: 563px;
+  max-width: 100%;
+  padding: 28px 16px;
+  margin: 3px 0;
+  border-radius: 0px 16px 16px 0px;
+}
+
+.quoteMinCol::before,
+.quoteMinCol::after {
+  background: linear-gradient(90deg, #FFB400 0%, rgba(253, 253, 255, 0.00) 108.79%);
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 3px;
+  left: 0;
+  border-radius: 16px;
+}
+
+.quoteMinCol::before {
+  top: -3px;
+}
+
+.quoteMinCol::after {
+  bottom: -3px;
+}
+
+.quoteMinCol p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+@media (max-width: 991px) {
+  .quoteMinCol {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .quoteMinCol {
+    background: linear-gradient(90deg, rgba(253, 253, 255, 0.00) 0%, #FFF9EC 15.22%, #FFF9EC 49.1%, #FFF9EC 85%, rgba(253, 253, 255, 0.00) 100%);
+    width: calc(100% + 48px);
+    max-width: calc(100% + 48px);
+    padding: 12px;
+    margin: 2px -24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quoteMinCol::before {
+    background: linear-gradient(90deg, #FFB400 0%, rgba(253, 253, 255, 0.00) 108.79%);
+    height: 2px;
+  }
+
+  .quoteMinCol::after {
+    background: linear-gradient(-90deg, #FFB400 0%, rgba(253, 253, 255, 0.00) 108.79%);
+    height: 2px;
+  }
+
+  .quoteMinCol p {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .quoteMinCol p i {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

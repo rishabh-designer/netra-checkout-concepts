@@ -1,0 +1,87 @@
+.policyReviewCard {
+    padding: 20px;
+    border: 1px solid var(--muteBorder);
+    border-radius: 14px;
+}
+
+.policyReviewMedia {
+    position: relative;
+    background-color: var(--secondaryMuteBg);
+    width: 170px;
+    height: 170px;
+    border: 1px solid var(--secondaryLightBorder);
+    border-radius: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.policyReviewMedia span {
+    position: absolute;
+    color: var(--greenText);
+}
+
+.starIcon1 {
+    left: 13px;
+    top: 20px;
+}
+
+.starIcon2 {
+    right: 26px;
+    bottom: 10px;
+}
+
+.policyReviewMedia span svg {
+    width: 9px;
+    height: 8px;
+}
+
+.policyReviewMedia i {
+    width: 114px;
+    height: 114px;
+    border-radius: 114px;
+    overflow: hidden;
+}
+
+.policyReviewInfo {
+    margin: 12px 0;
+}
+
+.policyReviewInfo p {
+    font-size: 16px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyReviewName h4 {
+    font-size: 24px;
+    color: var(--grayText);
+    font-weight: 600;
+    line-height: 30px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+.policyReviewName p {
+    font-size: 14px;
+    color: var(--grayLightText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    margin: 0;
+}
+
+@media (max-width:1399px) {}
+
+@media (max-width:1199px) {}
+
+@media (max-width:991px) {}
+
+@media (max-width:767px) {}

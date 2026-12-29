@@ -1,0 +1,363 @@
+.quoteCompareBlock {
+    position: relative;
+    background-color: var(--lightBg);
+    padding: 80px 0 160px 0;
+}
+
+.quoteCompareBlock::before {
+    background-color: var(--lightDarkBg);
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    height: 80px;
+}
+
+.quoteCompareTable {
+    position: relative;
+    overflow: hidden;
+}
+
+.quoteCompareLeftCol {
+    float: left;
+}
+
+.quoteCompareRightCol {
+    float: left;
+    width: calc(100% - 380px);
+    position: relative;
+    z-index: 2;
+}
+
+.quoteCompareHeader {
+    display: flex;
+    width: 100%;
+    padding-right: 30px;
+}
+
+.quoteCompareLeftCol .quoteCompareHeader {
+    width: calc(100% - 30px);
+    margin-left: 30px;
+}
+
+.quoteCompareRightCol .quoteCompareHeader {
+    position: sticky;
+    top: 0;
+}
+
+.quoteCompareHeader>div {
+    padding: 0 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 300px;
+    height: 190px;
+}
+
+.quoteCompareLeftCol .quoteCompareHeader>div:first-child {
+    width: 320px;
+    min-width: 320px;
+    padding-left: 0;
+    padding-right: 0;
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+}
+
+.quoteCompareBackBtn {
+    text-align: center;
+}
+
+.accordianHeader {
+    background-color: var(--lightDarkBg);
+    padding-left: 30px;
+}
+
+.accordianHeader button::before {
+    display: none;
+}
+
+.accordianHeader button::after {
+    background-image: url(https://images.bimakavach.com/v3/icons/accordianArrow.svg) !important;
+    content: "";
+    display: block !important;
+    margin-left: 12px;
+    transform: rotate(0deg);
+}
+
+.quoteCompareRightCol .accordianItem {
+    padding-top: 55px;
+}
+
+.quoteCompareListCol {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    position: relative;
+    padding-right: 30px;
+}
+
+.quoteCompareLeftCol .quoteCompareListCol {
+    width: calc(100% - 30px);
+    margin-left: 30px;
+}
+
+.quoteCompareListCol+.quoteCompareListCol::before {
+    background-color: #D6DBEA;
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 30px;
+    top: 0;
+    height: 1px;
+    z-index: 1;
+}
+
+.quoteCompareLeftCol .quoteCompareListCol+.quoteCompareListCol::before {
+    right: 0;
+}
+
+.quoteCompareListCol>div {
+    font-size: 16px;
+    color: var(--blackText);
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+    padding: 8px 24px;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: left;
+    width: 100%;
+    min-width: 300px;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.quoteCompareListCol>div.cursor {
+    cursor: pointer;
+}
+
+.quoteCompareListCol>div.cursor span {
+    display: flex;
+    position: relative;
+    padding-right: 30px;
+    /*align-items: center;*/
+}
+
+.quoteCompareListCol>div.cursor span::after {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: auto;
+    margin-top: -10px;
+    content: "";
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000000'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    transform: rotate(-180deg);
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+    transition: transform 0.2s ease-in-out;
+}
+
+.quoteCompareListCol>div.cursor.inactive span::after {
+    top: 50%;
+    transform: rotate(0);
+}
+
+.quoteCompareListCol>div h2 {
+    font-size: 18px;
+    line-height: 27px;
+    color: var(--blackText);
+    font-weight: 500;
+    letter-spacing: -0.24px;
+    font-stretch: 100%;
+}
+
+.quoteCompareListCol>div h2 button {
+    font-weight: 500;
+}
+
+.quoteCompareListCol>div::before {
+    background-color: #D6DBEA;
+    position: absolute;
+    content: "";
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    z-index: 1;
+}
+
+.quoteCompareLeftCol .quoteCompareListCol>div::after {
+    background-color: #D6DBEA;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    z-index: 1;
+}
+
+.quoteCompareLeftCol .quoteCompareListCol>div:first-child {
+    width: 320px;
+    min-width: 320px;
+    text-align: left;
+    justify-content: start;
+}
+
+.quoteCompareListCol>div>span {
+    display: block;
+    overflow: auto;
+    max-height: 500px;
+}
+
+/* width */
+.quoteCompareListCol>div>span::-webkit-scrollbar {
+    width: 8px;
+}
+
+.quoteCompareListCol>div:last-child>span::-webkit-scrollbar {
+    width: 5px;
+}
+
+/* Track */
+.quoteCompareListCol>div>span::-webkit-scrollbar-track {
+    background: var(--mute3);
+}
+
+/* Handle */
+.quoteCompareListCol>div>span::-webkit-scrollbar-thumb {
+    background: var(--gray1);
+}
+
+/* Handle on hover */
+.quoteCompareListCol>div>span::-webkit-scrollbar-thumb:hover {
+    background: var(--gray);
+}
+
+.quoteCompareRightCol .quoteCompareListCol>div>span {
+    color: var(--grayLightText);
+}
+
+@media (max-width: 1399px) {}
+
+@media (max-width: 1199px) {
+    .quoteCompareBlock {
+        padding: 60px 0;
+    }
+
+    .quoteCompareBlock::before {
+        bottom: 0;
+        height: 60px;
+    }
+}
+
+@media (max-width: 991px) {
+    .quoteCompareBlock {
+        padding: 50px 0;
+    }
+
+    .quoteCompareBlock::before {
+        bottom: 0;
+        height: 50px;
+    }
+}
+
+@media (max-width: 767px) {
+    .quoteCompareBlock {
+        padding: 40px 0 30px 0;
+    }
+
+    .quoteCompareBlock::before {
+        display: none;
+    }
+
+    .quoteCompareLeftCol {
+        width: 100%;
+    }
+
+    .quoteCompareLeftCol .quoteCompareHeader {
+        width: 100%;
+        padding: 0 8px;
+        margin: 0 0 32px 0;
+        align-items: flex-start;
+    }
+
+    .quoteCompareLeftCol .quoteCompareHeader>div.quoteCompareBackBtn {
+        width: 180px !important;
+        min-width: auto !important;
+    }
+
+    .quoteCompareLeftCol .quoteCompareHeader>div {
+        width: 50% !important;
+        min-width: 50% !important;
+        height: auto !important;
+        padding: 0 8px !important;
+    }
+
+    .accordianHeader {
+        background-color: var(--lightBg);
+        padding-left: 0;
+        border: 1px solid var(--grayBorder);
+    }
+
+    .quoteCompareLeftCol .quoteCompareListCol {
+        width: 100%;
+        margin-left: 0;
+        padding-right: 0;
+    }
+
+    .quoteCompareLeftCol .quoteCompareListCol>div:first-child {
+        width: 100%;
+        min-width: 100%;
+        color: var(--secondaryText);
+        padding: 8px 16px;
+    }
+
+    .quoteCompareLeftCol .quoteCompareBodyData .quoteCompareListCol {
+        position: relative;
+        margin-bottom: 16px;
+        align-items: flex-start;
+    }
+
+    .quoteCompareLeftCol .quoteCompareBodyData .quoteCompareListCol::before {
+        background-color: #D6DBEA;
+        position: absolute;
+        content: "";
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        z-index: 1;
+    }
+
+    .quoteCompareLeftCol .quoteCompareBodyData .quoteCompareListCol>div {
+        font-size: 15px;
+        color: var(--blackText);
+        font-weight: 400;
+        line-height: 22px;
+        padding: 8px 16px;
+        justify-content: flex-start;
+        height: 100%;
+        min-width: 50%;
+    }
+
+    .quoteCompareLeftCol .quoteCompareBodyData .quoteCompareListCol>div:first-child {
+        width: 50%;
+        min-width: 50%;
+    }
+
+    .quoteCompareListCol>div::before,
+    .quoteCompareListCol>div::after {
+        display: none;
+    }
+}

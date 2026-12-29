@@ -1,0 +1,87 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Same height as the landing Navbar. */
+  box-sizing: border-box;
+  height: var(--nav-height);
+  padding: var(--spacing-12) var(--spacing-32);
+  background: var(--color-card);
+  border-bottom: var(--border-hairline) solid var(--color-border-neutral);
+}
+
+.logo {
+  display: inline-flex;
+}
+
+.logo img {
+  height: 20px;
+  width: auto;
+}
+
+/* Same size as the Navbar's Login button. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  height: var(--nav-button-height);
+  padding: 0 var(--spacing-10);
+  border: var(--border-hairline) solid var(--color-brand-primary);
+  border-radius: var(--radius-12);
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+  font-size: var(--font-size-75);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta:hover {
+  background: var(--color-brand-primary-hover);
+  box-shadow: var(--shadow-button-primary-hover);
+}
+
+.ctaIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.cta[data-tone="secondary"] {
+  border-color: var(--color-brand-secondary);
+  border-radius: var(--radius-16);
+  background: var(--color-brand-secondary);
+}
+
+.cta[data-tone="secondary"]:hover {
+  background: var(--color-brand-secondary);
+  border-color: var(--color-brand-secondary-subtle-bold);
+  box-shadow: var(--shadow-button-secondary-hover);
+  filter: brightness(0.96);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.cta[data-variant="outline"] {
+  border-color: var(--color-border-subtle);
+  background: var(--color-card);
+  color: var(--color-brand-primary);
+}
+
+.cta[data-variant="outline"]:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary-subtle);
+  box-shadow: none;
+}
+
+@media (max-width: 999px) {
+  .bar {
+    padding-inline: var(--spacing-16);
+  }
+}

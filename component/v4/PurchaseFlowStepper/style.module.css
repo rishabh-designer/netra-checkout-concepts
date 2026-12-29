@@ -1,0 +1,159 @@
+/* ── Stepper outer ── */
+.stepper {
+  font-family: "Anek Latin", sans-serif;
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0;
+}
+
+.stepper::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Inner row ── */
+.stepperInner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 2px 0;
+  border-radius: 12px;
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+/* ── Pill base ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 0.5px solid transparent;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* Active — orange */
+.pillActive {
+  background: linear-gradient(180deg, #ffffff 0%, #fff6ed 100%);
+  border-color: #ffe9d3;
+}
+
+.pillActive .pillLabel {
+  color: #ff7700;
+}
+
+.pillActive .pillIcon {
+  border-color: #ffd2a8;
+  background: transparent;
+}
+
+.pillActive .pillNum {
+  color: #ff7700;
+}
+
+/* Completed — green */
+.pillCompleted {
+  background: #ecfbea;
+  border-color: #a9eaa2;
+}
+
+.pillCompleted .pillLabel {
+  color: #007b00;
+}
+
+.pillCompleted .pillIcon {
+  border-color: #a9eaa2;
+  background: transparent;
+}
+
+/* Inactive — purple-grey */
+.pillInactive {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+  border-color: #e8e2ff;
+}
+
+.pillInactive .pillLabel {
+  color: #a9acb1;
+}
+
+.pillInactive .pillIcon {
+  border-color: #e6e8ea;
+  background: transparent;
+}
+
+.pillInactive .pillNum {
+  color: #a9acb1;
+}
+
+/* ── Icon container ── */
+.pillIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  border: 0.5px solid;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* ── Dot (inside icon) — color set per state below ── */
+.pillDot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pillActive .pillDot    { background: #ff7700; }
+.pillInactive .pillDot  { background: #a9acb1; }
+.pillCompleted .pillDot { background: #00b200; }
+
+/* ── Label ── */
+.pillLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ── Connector dashed line ── */
+.connector {
+  flex: 1;
+  min-width: 10px;
+  height: 0;
+  border-top: 1.5px dashed #d1c6ff;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .stepper {
+    padding: 0;
+    justify-content: flex-end;
+  }
+
+  .stepperInner {
+    width: 60%;
+    margin-left: auto;
+  }
+
+  .pill,
+  .pillActive,
+  .pillCompleted,
+  .pillInactive {
+    padding: 0;
+    background: transparent !important;
+    border-color: transparent !important;
+    border: 0 !important;
+  }
+
+  .pillLabel {
+    display: none;
+  }
+}

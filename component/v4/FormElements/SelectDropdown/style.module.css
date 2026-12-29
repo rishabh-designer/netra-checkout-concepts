@@ -1,0 +1,399 @@
+/* ═══════════════════════════════════════════════════════════
+   NEW design (default) — Figma node 645-47695
+   ═══════════════════════════════════════════════════════════ */
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Label row ── */
+.fieldLabel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+}
+
+.labelText {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.required {
+  color: #f10000;
+}
+
+.tooltipIcon {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+}
+
+/* ── Field wrapper — bottom border only ── */
+.fieldWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 0.5px solid rgba(169, 172, 177, 0.6);
+  background: #ffffff;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  position: relative;
+}
+
+.fieldWrapperError    { border-bottom-color: #f10000 !important; }
+.fieldWrapperValid    { border-bottom-color: rgba(169, 172, 177, 0.6); }
+.fieldWrapperDisabled {
+  background: rgba(169, 172, 177, 0.08) !important;
+  border-bottom-color: transparent !important;
+  pointer-events: none;
+}
+
+/* Hover state */
+.fieldWrapper:hover {
+  border-bottom-color: #4100cf;
+}
+
+/* Active/focused — when react-select-search input is focused */
+.fieldWrapper:focus-within {
+  background: rgba(65, 0, 207, 0.02);
+  border-bottom-color: #4100cf;
+}
+
+/* ── react-select-search overrides inside new design ── */
+.selectWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* container: full width, static so dropdown positions relative to fieldWrapper */
+.selectWrap :global(.select-search-container) {
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  position: static !important;
+  --select-search-background: transparent;
+  --select-search-border: none;
+  --select-search-selected: #4100cf;
+  --select-search-text: #1c1c1c;
+  --select-search-subtle-text: rgba(169, 172, 177, 0.6);
+  --select-search-inverted-text: #ffffff;
+  --select-search-highlight: #f4f1ff;
+  --select-search-font: "Anek Latin", sans-serif;
+}
+
+/* strip input border/padding */
+.selectWrap :global(.select-search-input) {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-family: "Anek Latin", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  color: #1c1c1c !important;
+  padding: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+.selectWrap :global(.select-search-input::placeholder) {
+  color: rgba(169, 172, 177, 0.6) !important;
+  font-weight: 500 !important;
+}
+
+/* Filled/selected value: purple text */
+.selectWrap :global(.select-search-input:not(:placeholder-shown)) {
+  color: #4100cf !important;
+}
+
+/* Disabled input */
+.fieldWrapperDisabled .selectWrap :global(.select-search-input) {
+  color: rgba(169, 172, 177, 0.48) !important;
+}
+
+/* ── Dropdown panel — Figma node 3313-20366 ── */
+.selectWrap :global(.select-search-select) {
+  top: 30px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  border: 1px solid #dfe0e2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0px 2px 16px 0px rgba(169, 172, 177, 0.24) !important;
+  margin-top: 4px !important;
+  max-height: 280px !important;
+  overflow-y: auto !important;
+  background: #ffffff !important;
+  /* scrollbar gutter so content doesn't shift when scrollbar appears */
+  scrollbar-gutter: stable !important;
+}
+
+/* 2px scrollbar matching Figma: #F4F1FF thumb, 1000px radius, transparent track */
+.selectWrap :global(.select-search-select::-webkit-scrollbar) {
+  width: 2px !important;
+}
+.selectWrap :global(.select-search-select::-webkit-scrollbar-track) {
+  background: transparent !important;
+  margin: 12px 0 !important;
+}
+.selectWrap :global(.select-search-select::-webkit-scrollbar-thumb) {
+  background: #e8e2ff !important;
+  border-radius: 1000px !important;
+}
+
+/* list wrapper — padding 12px 8px, gap 0 (items have their own bg) */
+.selectWrap :global(.select-search-options) {
+  padding: 12px 8px !important;
+  margin: 0 !important;
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+/* ── Custom renderOption button — all resets + layout on the element itself ── */
+.optionRow {
+  /* browser reset */
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  /* layout */
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  /* sizing */
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 8px !important;
+  border-radius: 8px !important;
+  /* typography */
+  font-family: "Anek Latin", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+  /* colors — default (unselected): white bg per Figma fill_YPU6WR */
+  background: #ffffff !important;
+  color: #6f7378 !important;
+  cursor: pointer !important;
+}
+
+/* disabled option */
+.optionRow:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: auto !important;
+}
+
+.optionRow:disabled:hover {
+  background: #ffffff !important;
+  color: #6f7378 !important;
+}
+
+/* hover state */
+.optionRow:hover {
+  background: #f4f1ff !important;
+  color: #1c1d1f !important;
+}
+
+/* highlighted via keyboard nav */
+.optionRow:global(.select-search-is-highlighted) {
+  background: #f4f1ff !important;
+  color: #1c1d1f !important;
+}
+
+/* selected state */
+.optionRow:global(.select-search-is-selected) {
+  background: #f4f1ff !important;
+  color: #1c1d1f !important;
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ticker icon: 17px wide, 4px vertical padding */
+.optionTickerDefault,
+.optionTickerSelected {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  padding: 4px 0;
+}
+
+.optionTickerDefault { color: rgba(169, 172, 177, 0.48); }
+.optionTickerSelected { color: #00b200; }
+
+
+/* group header */
+.selectWrap :global(.select-search-group-header) {
+  font-family: "Anek Latin", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: rgba(169, 172, 177, 0.8) !important;
+  padding: 8px 8px 4px !important;
+  background: #ffffff !important;
+}
+
+/* ── Suffix icons ── */
+.suffixDiv {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.statusIcon {
+  width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.statusIcon svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* ── Error text ── */
+.errorText {
+  text-align: left;
+  margin-top: 4px;
+  padding: 0 8px;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Filter inline variant — Figma node 5151-87106
+   ═══════════════════════════════════════════════════════════ */
+.fieldGroupFilter {
+  /* container is the bordered field itself; no label row above */
+}
+
+.fieldWrapperFilter {
+  padding: 16px 12px;
+  gap: 4px;
+  min-height: 48px;
+  height: 48px;
+  cursor: pointer;
+}
+
+.fieldWrapperFilter .filterPrefix,
+.fieldWrapperFilter .chevronIcon,
+.fieldWrapperFilter .suffixDiv {
+  cursor: pointer;
+}
+
+.fieldWrapperFilter .selectWrap :global(.select-search-input) {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  color: #1c1d1f !important;
+}
+
+.fieldWrapperFilter .selectWrap :global(.select-search-container) {
+  height: 16px !important;
+}
+
+.fieldWrapperFilter .selectWrap :global(.select-search-input::placeholder) {
+  color: #bec2c6 !important;
+  font-weight: 500 !important;
+}
+
+.fieldWrapperFilter .selectWrap :global(.select-search-input:not(:placeholder-shown)) {
+  color: #1c1d1f !important;
+}
+
+.filterPrefix {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #bec2c6;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chevronIcon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7e838b;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.chevronIcon svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+/* Vertical divider between chevron and sort icon — Figma Divider/0.21 */
+.suffixDivider {
+  width: 0.5px;
+  height: 16px;
+  background: rgba(169, 172, 177, 0.6);
+  flex-shrink: 0;
+}
+
+/* Sort / filter glyph — Figma node 5151-89495 */
+.sortIcon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1c1d1f;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.sortIcon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  .fieldLabel { padding: 10px 8px; }
+  .labelText  { font-size: 13px; }
+  .fieldWrapper { padding: 10px 12px; }
+
+  .selectWrap :global(.select-search-input) {
+    font-size: 16px !important;
+  }
+
+  .statusIcon,
+  .statusIcon svg { width: 14px; height: 14px; }
+}

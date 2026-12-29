@@ -1,0 +1,191 @@
+.quoteCardCol {
+    position: relative;
+    background: linear-gradient(180deg, var(--muteExtraLightBg) 0%, var(--whiteBg) 38.94%);
+    padding: 16px;
+    border: 1px solid var(--muteBorderNew3);
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.quoteCardCol2 {
+    background: linear-gradient(90deg, var(--whiteBg) 23.68%, var(--muteExtraLightBg) 67.52%);
+    padding: 0;
+}
+
+.quoteFolderBg {
+    position: absolute;
+    left: 0;
+    top: 52px;
+    right: -2px;
+    z-index: -1;
+}
+
+.quoteFolderBg svg {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+    height: auto;
+}
+
+.quoteCardHdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--muteBorderNew3);
+}
+
+.quoteCardCol2 .quoteCardHdr {
+    gap: 16px;
+    padding: 10px 16px;
+    margin: 0;
+    border: 0;
+    justify-content: flex-start;
+}
+
+.quoteCardHdr i img {
+    width: auto;
+    max-width: fit-content;
+}
+
+.quoteCardHdr span {
+    line-height: 100%;
+}
+
+.quoteCardCol2 .quoteCardHdr span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: 20px;
+    border-left: 1px solid var(--greyBg);
+}
+
+.quoteCardCol2 .quoteCardBody {
+    padding: 20px;
+}
+
+.quoteCardBody ul {
+    display: flex;
+}
+
+.quoteCardBody ul:nth-child(2) {
+    margin-top: 12px;
+}
+
+.quoteCardBody ul:nth-child(2) li {
+    width: 50%;
+}
+
+.quoteCardCol2 .quoteCardBody ul li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quoteCardBody ul li span {
+    display: block;
+}
+
+.quoteCardCol2 .quoteCardBody ul li span {
+    display: inline-block;
+}
+
+.quoteCardBody ul li span i {
+    background-color: var(--greenBgNew);
+    color: var(--whiteBg);
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    border: 1px solid var(--successLight);
+    border-radius: 5px;
+}
+
+.quoteCardBody ul li span i svg {
+    width: 8px;
+    height: 8px;
+}
+
+.quoteCardFtr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--greyBg);
+}
+
+.quoteCardFtr>div {
+    width: min-content;
+}
+
+.quoteCardFtr button {
+    background-color: var(--whiteBg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    width: 172px;
+    height: 48px;
+    border: 1px solid var(--secondaryBg);
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+.quoteCardFtr button:hover,
+.quoteCardFtr button:focus {
+    background-color: var(--whiteBg);
+    border-color: var(--secondaryBg);
+    box-shadow: none;
+}
+
+@media (max-width: 1399px) {
+    .quoteCardCol2 .quoteCardHdr {
+        gap: 16px;
+    }
+
+    .quoteCardCol2 .quoteCardHdr span {
+        font-size: 14px;
+        padding-left: 16px;
+    }
+}
+
+@media (max-width: 1299px) {
+    .quoteCardCol2 .quoteCardHdr {
+        gap: 12px;
+        padding: 10px 16px;
+    }
+
+    .quoteCardCol2 .quoteCardHdr span {
+        padding-left: 12px;
+    }
+
+    .quoteCardCol2 .quoteCardBody {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    .quoteCardCol2 .quoteCardHdr {
+        gap: 12px;
+        padding: 10px 16px;
+    }
+
+    .quoteCardCol2 .quoteCardHdr span {
+        padding-left: 12px;
+    }
+
+    .quoteCardCol2 .quoteCardBody {
+        padding: 16px;
+    }
+}

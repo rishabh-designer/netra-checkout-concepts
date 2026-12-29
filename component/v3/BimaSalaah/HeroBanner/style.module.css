@@ -1,0 +1,238 @@
+.bimaSalahBlock {
+  position: relative;
+  padding-top: 100px;
+  margin-top: 60px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bimaSalaahFldrBg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+.bimaSalaahFldrBg i {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+}
+
+.bimaSalaahFldrBg i svg {
+  width: auto;
+  height: auto;
+}
+
+.bimaSalaahRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.bimaSalaahInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+
+.bimaSalaaTop {
+  max-width: 580px;
+}
+
+.bimaSalaaTop h1 {
+  margin: 32px 0 0 0;
+}
+
+.bimaSalaaTop h1 span {
+  background: linear-gradient(180deg, #FFE9B5 0%, #FFC436 26.44%, #FFB400 89.42%, #E19F00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bimaSalaaTop p {
+  margin: 24px 0 56px 0;
+}
+
+.bimaSalaahRow button {
+  background: linear-gradient(180deg, var(--primaryBg) 0%, var(--primaryBg) 100%) !important;
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.bimaSalaahRow button:hover,
+.bimaSalaahRow button:focus {
+  background: linear-gradient(180deg, var(--secondaryBg) 0%, var(--secondaryDarkBg1) 100%) !important;
+  color: var(--whiteBg) !important;
+  border-color: var(--whiteBg) !important;
+  box-shadow: 0 4px 20px 0 var(--muteExtraDarkBorder) !important;
+}
+
+.bimaSalaahRow button:hover i,
+.bimaSalaahRow button:focus i {
+  color: var(--primaryBg) !important;
+}
+
+.bimaSalaahImg {
+  position: relative;
+  width: 550px;
+  min-width: 550px;
+  z-index: 1;
+}
+
+.bimaSalaahImg::before {
+  background-image: url("https://images.bimakavach.com/v4/BimaSalaah/bimaSalaahPattern.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  position: absolute;
+  content: "";
+  width: 645px;
+  height: 304px;
+  right: -40px;
+  bottom: 0;
+  z-index: -1;
+}
+
+.bimaSalaahImg i {
+  display: block;
+}
+
+.bimaSalaahImg i img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1669px) {
+  .bimaSalahBlock {
+    padding-top: 90px;
+  }
+
+  .bimaSalaahFldrBg i {
+    top: -11px;
+  }
+
+  .bimaSalaahInfo {
+    padding-top: 40px;
+  }
+
+  .bimaSalaahImg {
+    width: 500px;
+    min-width: 500px;
+  }
+}
+
+@media (max-width: 1399px) {
+  .bimaSalahBlock {
+    padding-top: 80px;
+  }
+
+  .bimaSalaaTop p {
+    margin: 24px 0 48px 0;
+  }
+
+  .bimaSalaahImg {
+    width: 480px;
+    min-width: 480px;
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .bimaSalahBlock {
+    padding-top: 70px;
+  }
+
+  .bimaSalaahInfo {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .bimaSalaaTop h1 {
+    margin: 24px 0 0 0;
+  }
+
+  .bimaSalaaTop p {
+    margin: 24px 0 40px 0;
+  }
+
+  .bimaSalaahImg {
+    width: 460px;
+    min-width: 460px;
+    padding-top: 30px;
+  }
+}
+
+@media (max-width: 991px) {
+  .bimaSalahBlock {
+    padding-top: 60px;
+    padding-bottom: 32px;
+  }
+
+  .bimaSalahBlock::before {
+    background-image: url("https://images.bimakavach.com/v4/BimaSalaah/bimaSalaahMblPatt.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center bottom;
+    position: absolute;
+    content: "";
+    height: 165px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+
+  .bimaSalaahRow {
+    flex-direction: column;
+  }
+
+  .bimaSalaahInfo {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .bimaSalaaTop {
+    max-width: 100%;
+  }
+
+  .bimaSalaaTop h1 {
+    margin: 20px 0 0 0;
+  }
+
+  .bimaSalaaTop p {
+    margin: 24px 0 0 0;
+  }
+
+  .bimaSalaahImg {
+    width: 100%;
+    min-width: inherit;
+    max-width: 375px;
+    padding-top: 0;
+    margin: 0 auto;
+  }
+
+  .bimaSalaahImg::before {
+    display: none;
+  }
+
+  .bimaSalaahImg i {
+    padding-right: 20px;
+  }
+
+  .bimaSalaahMblBtn button {
+    width: 100% !important;
+  }
+
+  .bimaSalaahBtm {
+    margin-top: -20px;
+  }
+}
+
+@media (max-width: 400px) {}

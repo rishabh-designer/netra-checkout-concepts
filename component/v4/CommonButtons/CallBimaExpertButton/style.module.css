@@ -1,0 +1,106 @@
+.whtsapBtn {
+  background-color: var(--whiteBg);
+  color: var(--secondaryText);
+  padding: 3px 4px;
+  border: 1px solid #0e2b7229;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.whtsapBtn:hover {
+  box-shadow: 0px 0px 20px 0px rgba(176, 176, 176, 0.4);
+}
+
+.whtsapLdrBtn.whtsapBtn,
+.whtsapLdrBtn.whtsapBtn:hover {
+  border-color: rgba(0, 171, 130, 0.16);
+  box-shadow: none;
+}
+
+.whtsapBtn>i {
+  display: inline-flex;
+  padding: 8px;
+}
+
+.whtsapBtnInr {
+  background-color: var(--secondaryBg);
+  font-size: 13px;
+  color: var(--whiteText);
+  font-weight: 550;
+  line-height: 34px;
+  letter-spacing: -0.2px;
+  padding: 0 12px;
+  border: 1px solid var(--secondaryBg);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.whtsapLdrBtn .whtsapBtnInr {
+  background-color: var(--secondaryExtraLightBg);
+  color: var(--whiteText);
+  border-color: var(--secondaryBg);
+}
+
+.whtsapBtnInr>i {
+  display: inline-flex;
+}
+
+.spinner {
+  border: 2px solid rgba(0, 171, 130, 0.24);
+  border-top: 2px solid var(--whiteBorder);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .whtsapMblBtn.whtsapBtn {
+    padding: 3px;
+    border-color: var(--muteBorderNew3);
+    height: 40px;
+  }
+
+  .whtsapLdrBtn .whtsapBtnInr {
+    background-color: var(--secondaryExtraLightBg);
+    color: var(--whiteText);
+    border-color: var(--secondaryLightBg1);
+  }
+
+  .whtsapMblBtn .whtsapBtnInr {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    justify-content: center;
+  }
+
+  .whtsapMblBtn .whtsapBtnInr span {
+    display: none;
+  }
+
+  .whtsapBtnInr>i {
+    display: inline-flex;
+  }
+
+  .spinner {
+    border: 2px solid var(--whiteBorder);
+    border-top: 2px solid var(--blackBorder);
+  }
+}

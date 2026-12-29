@@ -1,0 +1,124 @@
+.quoteCompareBlock {
+  padding-top: 76px;
+}
+
+.quoteBreadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  list-style: none;
+  padding: 0;
+}
+
+.breadcrumbItem {
+  font-family: "Anek Latin", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #BEC2C6;
+  text-decoration: none;
+}
+
+.breadcrumbSep {
+  font-size: 12px;
+  color: rgba(169, 172, 177, 0.48);
+  line-height: 100%;
+}
+
+.breadcrumbCurrent {
+  font-weight: 700 !important;
+  color: #6f7378 !important;
+}
+
+.quoteCompareHeading {
+  font-family: "Anek Latin", sans-serif;
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.28px;
+  color: #4100CF;
+  margin: 0;
+}
+
+.quoteCompareDesc {
+  font-family: "Anek Latin", sans-serif;
+  font-size: clamp(14px, 1.4vw, 18px);
+  font-weight: 500;
+  line-height: 150%;
+  color: #6F7378;
+  margin: 8px 0 0 0;
+}
+
+.quoteCompareRow {
+  display: flex;
+}
+
+.quoteCompareLeft {
+  padding: 48px 60px 24px 0;
+  width: 100%;
+}
+
+.quoteCompareImg img {
+  width: 100%;
+  height: auto;
+}
+
+.quoteCompareForm {
+  margin-top: 24px;
+}
+
+.quoteCompareForm p {
+  margin: 8px 0 0 0;
+}
+
+.quoteCompareForm form {
+  margin-top: 48px;
+}
+
+.quoteCompareRight {
+  width: 320px;
+  min-width: 320px;
+  padding: 48px 0 24px 40px;
+  border-left: 1px solid var(--greyBg);
+}
+
+@media (max-width: 1299px) {
+  .quoteCompareLeft {
+    padding-right: 48px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .quoteCompareLeft {
+    padding-right: 32px;
+  }
+
+  .quoteCompareRight {
+    padding-left: 32px;
+    width: 310px;
+    min-width: 310px;
+  }
+}
+
+@media (max-width: 991px) {
+  .quoteCompareRow {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .quoteCompareLeft {
+    padding: 0;
+  }
+
+  .quoteCompareRight {
+    width: 100%;
+    min-width: 100%;
+    padding: 0;
+    border-left: 0;
+  }
+}

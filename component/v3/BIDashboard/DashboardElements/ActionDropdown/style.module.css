@@ -1,0 +1,78 @@
+.actions {
+  position: relative;
+  display: inline-flex;
+}
+
+.actionButton {
+  background-color: transparent;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  box-shadow: none;
+}
+
+.actionCntnt {
+  background-color: var(--whiteBg);
+  min-width: 220px;
+  padding: 4px;
+  border: 1px solid var(--greyBg);
+  border-radius: 16px;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 9;
+}
+
+tr:last-child .actionCntnt {
+  top: inherit;
+  bottom: 100%;
+}
+
+.link,
+.linkDanger {
+  background-color: transparent;
+  font-size: 14px;
+  color: var(--blackText1);
+  font-weight: 500;
+  padding: 8px;
+  border: none;
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.linkDanger {
+  color: var(--error);
+}
+
+.link:hover,
+.linkDanger:hover {
+  background-color: var(--muteExtraLightBg);
+}
+
+.link i,
+.linkDanger i {
+  color: #A9ACB199;
+}
+
+.link:disabled,
+.linkDanger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .actionButton {
+    width: 100%;
+  }
+}
