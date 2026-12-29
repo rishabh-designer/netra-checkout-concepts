@@ -234,4 +234,22 @@ export const mockProducts = {
       cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
     },
   },
+  cgl: {
+    name: "Commercial General Liability Insurance",
+    short: "CGL",
+    metaTitle: "Commercial General Liability (CGL) Insurance | BimaKavach",
+    metaDescription: "Protects businesses when operations cause third-party injury or damage",
+    // BimaNetra researches the business in the onboarding; the quotes page
+    // is unscored, with no chat or risk report yet.
+    features: {
+      netra: true,
+      personalisedQuote: false,
+      chat: false,
+      riskReport: false,
+      scoreIntro: false,
+      instantQuotes: true,
+      detailsTabs: false,
+      cardMeta: { key: "coverage", fallback: "₹25 Lakh" },
+    },
+  },
 } as const;
