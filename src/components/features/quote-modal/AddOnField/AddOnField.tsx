@@ -17,7 +17,8 @@ export interface AddOnFieldProps {
 
 /**
  * AddOnField — the DSL "add.on-input" card (Figma 3316:81949): a picture,
- * name and line with a switch; switched on, it opens onto its rupee amount.
+ * name and line with a switch; switched on, it opens onto its rupee amount (or, with `options`, a
+ * list of limits).
  * Clicking anywhere on the card's head flips it.
  * Usage: <AddOnField field={f} on={on} onToggle={t} value={v} onChange={c} />
  */
@@ -41,17 +42,19 @@ export function AddOnField({ field, on, onToggle, value, onChange, onEnter }: Ad
         <InteractiveInput
           label={field.addon?.amountLabel}
           mandatory
+          control={field.options ? "select" : "text"}
+          options={field.options}
           prefix={field.prefix}
           placeholder={field.placeholder}
           inputMode="numeric"
           maxLength={field.maxLength}
           value={value}
-          onChange={(v) => onChange(formatINR(v))}
+          onChange={(v) => onChange(field.options ? v : formatINR(v))}
           onSubmit={onEnter}
           infoTooltip={field.infoTooltip}
           status={value ? "success" : "empty"}
           helpText={words || undefined}
-          clearable
+          clearable={!field.options}
           showHelp
         />
       )}
