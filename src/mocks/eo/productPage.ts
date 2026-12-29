@@ -56,7 +56,6 @@ const coverFields = (a: Answers): QuoteModalField[] => {
   return [
     yesNo("existingPolicy", "Do You Have an Existing Professional Indemnity Policy?"),
     { ...select("currentInsurer", "Current Insurance Company", INSURERS, "Select Your Insurer"), declared: true, showIf: { key: "existingPolicy", equals: "Yes" } },
-    yesNo("claims5y", "Any Claims or Incidents in the Last 5 Years?"),
     a.coverage ? { ...found(coverage, a.coverage), helpText: "Typical for businesses your size", helpTone: "success" } : coverage,
   ];
 };

@@ -14,6 +14,8 @@
 - The customer can give two answers that conflict.
 - The time bands differ: 3 years against 5 years.
 
+**Status (29 Dec 2026):** the L1 question "Any Claims or Incidents in the Last 5 Years?" is now hidden in the E&O prototype. Only the engine's Prior Claims is asked. Nothing derives the 5-year answer yet, and the live site still asks both.
+
 **Suggestion:** drop the 5-year question and derive it from Prior Claims.
 
 | Prior Claims answer | 5-year answer |

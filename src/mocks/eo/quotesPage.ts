@@ -216,7 +216,6 @@ const ROWS: QuotesPageContent["detailsPanel"]["rows"] = [
   { label: "Nature of Your Company", value: "Limited Liability Partnership (LLP)", key: "nature" },
   { label: "Existing Professional Indemnity Policy", value: "No", key: "existingPolicy" },
   { label: "Current Insurance Company", value: "Other", key: "currentInsurer", optional: true, showIf: { key: "existingPolicy", equals: "Yes" } },
-  { label: "Claims in Last 5 Years", value: "No", key: "claims5y" },
   { label: "Coverage", value: "₹25 Lakh", key: "coverage" },
 ];
 
