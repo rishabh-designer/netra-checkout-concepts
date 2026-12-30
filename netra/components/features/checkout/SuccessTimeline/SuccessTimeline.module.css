@@ -186,6 +186,11 @@
     flex-wrap: nowrap;
     gap: min(var(--spacing-16), 3cqi);
   }
+  /* Five while the mandate is unsigned (Due Diligence): the last goes on a second line. */
+  .steps:has(> :nth-child(5)) {
+    flex-wrap: wrap;
+    row-gap: var(--spacing-8);
+  }
   .pill {
     gap: 0.3em;
     padding: 0.45em 0.55em;

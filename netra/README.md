@@ -51,32 +51,43 @@ Fire LOP and Machinery LOP ask the Fill Form's questions (no existing policy) in
 The site's location and subsidiary counts (Product Liability's Buy drawer) are `L1LocationCounts`
 (`controls.LocationCounts`).
 
-Every product hero shows its cover chips from its own page's cover section ("What Does … Cover?", "What Is
-Covered Under/In …?", "Inclusions Under …"), and its mark behind the page: the site's product card image where
-there is one, else the product's own image.
+A product hero's ticks are the design's (see "The product page's words and pictures"); a product with none there
+takes them from its own page's cover section ("What Does … Cover?", "Inclusions Under …").
 
 ### Onboarding steps per product
 
-The step pills, title and panel tasks come from `netra/lib/live/product-steps.ts`: per product
-route, each step's name and the L1 sections (`bk_l1_question.section`) it asks. The questions
-API names steps only for D&O, so the others are named from their questions. Fire's are the design's (Business, Cover, Location, Claims). A section not
-listed falls into the last step; a product not listed gets "Business", then "Final Details".
+The design's steps come from `netra/lib/live/product-steps.ts`: per product route, each step's name, the
+L1 sections (`bk_l1_question.section`) or questions it asks, their order, and where the coverage question
+goes. `question-plan.ts` lays the site's questions out over them. A step may ask several sections (saved
+together, with one Continue) or part of one (saved once, from its last screen). Question ids, options and
+answers never change. A section not listed falls into the last step; a product not listed gets "Business",
+then "Final Details".
+
+- `question-copy.ts`: the design's labels, placeholders and tooltips, for display only.
+- `project-value.ts`: CAR, EAR and CPM's covers. Terrorism starts on at the project value and follows it until the customer types an amount.
+- The email is on the last step, or in the company popup when the product has no questions (Marine, Office Package, E&O). It is filled in there only for a signed-in customer.
 
 ### Products without the underwriting engine
 
 `netra/lib/uw/products.ts` lists what the engine does per product (D&O: prefill and report).
 A product not listed gets the same form, without research claims in the onboarding: no Intelligence Engine panel beside the form (the design's WC: the form panel alone), no predicted
-sum insured, and the Risk email after the questions. Adding a product there switches those on
+sum insured. Adding a product there switches those on
 once its partner API and answer mapping exist.
+
+How a product looks is separate (`netra/lib/live/product-ui.ts`): D&O has BimaNetra's parts; every other
+product has the standard look. E&O and CGL's BimaNetra look is built and off. To turn it on, once the engine
+covers them: `NEXT_PUBLIC_NETRA_UI_PRODUCTS=eo,cgl`, then build. `NETRA_LIVE_ROUTES` (`netra/lib/ui-flag.ts`)
+lists the products whose quotes, checkout, thank-you and payment pages are new; take one off to send it back
+to the classic pages after the form.
 
 ## What is swapped
 
 | URL (unchanged) | New page | What's new / what's reused |
 |---|---|---|
-| Every product page (`/directors-and-officers-insurance/`, `/cyber-insurance/`, … all 23 in `config/productRoutes.js` + E&O) | `pages/netra-ui/product/<route>.tsx` | New hero and navbar. The classic page renders as is (head, canonical, JSON-LD, SEO sections, FAQ, footer) with its `ProductBannerSection` swapped through `ProductBannerOverride`, and its site header hidden through `HomeHeaderOverride` (the hero draws the prototype's `Navbar`, wired by `LiveNavbar` to the product list, login and dashboard; its Login opens `LoginModal`, "Welcome Back" (`PhoneOtpModal`): phone number, then OTP, through `useLoginFlow`, the flow the site's login popup runs). The hero's `LeadForm` takes the legal company name (MCA type-ahead on `company/get-probe-companies-list`, `useCompanySearch`) and opens the onboarding (`LiveOnboarding`, the prototype's `QuoteModal`): Profile (contact details, then the OTP in the "Welcome Back" popup over it, `PhoneOtpModal` on its code step: an addition, as the site verifies the number before it saves the company), then Business and Risk, the product's L1 questions (`L1QuestionForm` through its `Layout` and `controls` props: its answers, validation and saving, drawn with the onboarding's own fields by `L1Controls`; a question type with no control there, such as fire, machinery or file, stays classic in an island; the modal's button presses theirs; the sections the classic flow leaves to the quotes page are asked here too, as Risk, through its `askQuotePageSections` prop; the coverage question, `limitOfLiability`, moves from Business to the end of Risk, where its cover is predicted as in the design (`SumInsuredPrediction`: the "New" badge, "Approximating…" until Risk's research has played, then the cover with "Typical for businesses your size"; Skip leaves it to pick; a returning customer's own answer stands). The predicted cover is the D&O prefill's suggested sum insured (below); without one the question is left to pick; D&O's questions read in the design's words (labels, and no tooltip on the Yes/No ones), by `leadSchemaName`, from the onboarding content's Business and Risk fields: `questionCopy` in `netra/lib/api/pages.ts`, by route; other products keep the API's). Behind the modal, the Quotes page's skeleton (`QuotesBackdrop`). The steps and APIs are the classic form's, through `useLeadFlow`. |
-| `/quotes/` | `pages/netra-ui/quotes/` | New quotes feed on real quotes (`useLiveQuotes`). When the quote fetch needs the visitor's number verified, `VerifyPhoneModal` draws the classic `ReviewConfirmModal`'s flow (`useReviewConfirmFlow`) in the same "Welcome Back" popup (`PhoneOtpModal`). Buy/Request reuses the classic actions (`useQuoteActions`: UpdateQuotes, L2 questions modal, routing). The left panel: Score first, then Profile; "Ready to Upgrade?" counts to 100%, then "You're Upgraded!" (the popup, then the medal in the Score tab) with the business's predicted Business Health and its key features (coverages only: the API lists no exclusions). The copy is the design's. The feed has no Gold Quote (no data for one). The score is a stand-in on the saved answers (claims, existing policy, turnover: `netra/lib/live/predictBusinessScore.ts`) until its API exists. The key features are worked out (`netra/lib/live/key-features.ts`): key coverages from the quotes' star features and key exclusions from the insurers' own exclusion lists (the covers API), most shared first, up to six of each, each quote scored against them (a coverage it leads with ticks green, an exclusion its policy lists shows red, the rest grey). The card reads "View 4 Key Features" with a Coverage Match tag (the quote API's `coverageMatchPercent` where sent, else the key features met; the feed sorts by it) and the popup ticks the ones it has. Compare is built from the same covers as the classic compare page (`liveCompareView`): Key Facts from the quotes, then a row per cover in each insurer's wording. Ask BimaNetra reads the business's own details, company and key features; its chips never name an insurer the page doesn't have. The popup's tabs are the classic "View All Features" data (`insurer-covers/v2/insurer-cover-group`, one request for the priced insurers, products with `viewAllFeatures` only: `netra/lib/live/insurer-covers.ts`); a quote with none shows the design's unavailable note. |
-| `/quotes/purchase-flow/` | `pages/netra-ui/checkout/` | New layout, stepper and purchase summary; the step forms are the classic ones (`usePurchaseFlowPage`) in a classic island. On arrival or a reload a skeleton of the page (`CheckoutSkeleton`) holds for 1.2s; moving between steps doesn't show it. |
-| `/quotes/risk-report/` (new, no classic page) | `pages/netra-ui/risk-report/` | The D&O company report in its own tab, as a document page (`RiskReportView`): opened by View Report on the quotes page with `?journey=<id>&back=<quotes path>`. Download is the UW engine's PDF. The prototype's Send to Inbox and Send to WhatsApp are left out until there's an API to send the report. |
+| Every product page (`/directors-and-officers-insurance/`, `/cyber-insurance/`, … all 23 in `config/productRoutes.js` + E&O) | `pages/netra-ui/product/<route>.tsx` | New hero and navbar. The classic page renders as is (head, canonical, JSON-LD, SEO sections, FAQ, footer) with its `ProductBannerSection` swapped through `ProductBannerOverride`, and its site header hidden through `HomeHeaderOverride` (the hero draws the prototype's `Navbar`, wired by `LiveNavbar` to the product list, login and dashboard; its Login opens `LoginModal`, "Welcome Back" (`PhoneOtpModal`): phone number, then OTP, through `useLoginFlow`, the flow the site's login popup runs). The hero's `LeadForm` takes the legal company name (MCA type-ahead on `company/get-probe-companies-list`, `useCompanySearch`) and opens the onboarding (`LiveOnboarding`, the prototype's `QuoteModal`): Profile (contact details, then the OTP in the "Welcome Back" popup over it, `PhoneOtpModal` on its code step: an addition, as the site verifies the number before it saves the company), then the product's own steps (see "Onboarding steps per product"): its L1 questions, through `L1QuestionForm`'s `Layout` and `controls` props (its answers, validation and saving), drawn with the onboarding's own fields by `L1Controls`. The modal's buttons press the form's. D&O's coverage question comes last, where its cover is predicted (`SumInsuredPrediction`): the prefill's suggested sum insured; without one the question is left to pick, and a returning customer's own answer stands. Behind the modal, the Quotes page's skeleton (`QuotesBackdrop`). The steps and APIs are the classic form's, through `useLeadFlow`. |
+| `/quotes/` | `pages/netra-ui/quotes/` | New quotes feed on real quotes (`useLiveQuotes`). When the quote fetch needs the visitor's number verified, `VerifyPhoneModal` draws the classic `ReviewConfirmModal`'s flow (`useReviewConfirmFlow`) in the same "Welcome Back" popup (`PhoneOtpModal`). Buy/Request reuses the classic actions (`useQuoteActions`: UpdateQuotes, L2 questions modal, routing). The left panel: Score first, then Profile; "Ready to Upgrade?" counts to 100%, then "You're Upgraded!" (the popup, then the medal in the Risk Report tab; only when the company's report is ready, otherwise the words say the score is an estimate) with the business's predicted report score and its key features (coverages only: the API lists no exclusions). The copy is the design's. The feed has no Gold Quote (no data for one). The score is a stand-in on the saved answers (claims, existing policy, turnover: `netra/lib/live/predictBusinessScore.ts`) until its API exists. The key features are worked out (`netra/lib/live/key-features.ts`): key coverages from the quotes' star features and key exclusions from the insurers' own exclusion lists (the covers API), most shared first, up to six of each, each quote scored against them (a coverage it leads with ticks green, an exclusion its policy lists shows red, the rest grey). The card reads "View 4 Key Features" with a Coverage Match tag (the quote API's `coverageMatchPercent` where sent, else the key features met; the feed sorts by it) and the popup ticks the ones it has. Compare is built from the same covers as the classic compare page (`liveCompareView`): Key Facts from the quotes, then a row per cover in each insurer's wording. Ask NetraBot reads the business's own details, company and key features; its chips never name an insurer the page doesn't have. The popup's tabs are the classic "View All Features" data (`insurer-covers/v2/insurer-cover-group`, one request for the priced insurers, products with `viewAllFeatures` only: `netra/lib/live/insurer-covers.ts`); a quote with none shows the design's unavailable note. |
+| `/quotes/purchase-flow/` | `pages/netra-ui/checkout/` | New layout, stepper and purchase summary; the step forms are the design's, on the classic state and saves (`usePurchaseFlowPage`); only a sole proprietor with no GSTIN still gets the classic forms, in a classic island. On arrival or a reload a skeleton of the page (`CheckoutSkeleton`) holds for 1.2s; moving between steps doesn't show it. |
+| `/quotes/risk-report/` (new, no classic page) | `pages/netra-ui/risk-report/` | The D&O company report in its own tab, as a document page (`RiskReportView`): opened by View Risk Report on the quotes page with `?journey=<id>&back=<quotes path>`. Download is the UW engine's PDF. The prototype's Send to Inbox and Send to WhatsApp are left out until there's an API to send the report. |
 | `/thank-you/` | `pages/netra-ui/thank-you/` | New inquiry screen on the selected quote; payment link and rating reuse the classic logic. |
 | `/payment-status/` | `pages/netra-ui/payment-status/` | The new screen on the real order (`usePaymentStatus`) for paid, pending (orange) and failed (red) payments: pending and failed swap the RM card for a note (`PaymentNote`), skip the suggestions and open the disclaimer; failed offers Speak to an Expert (the classic WhatsApp link). No Retry Payment on pending (a retry could charge twice). A pending or failed payment with no quote to show keeps the classic screen. |
 
@@ -133,9 +144,9 @@ keeps the company-first start described above.
 |---|---|---|
 | Full name + phone in the hero | `LeadForm` | Get My Quote opens `LiveOnboarding` with `contact`; it saves the lead through `useLeadFlow.postData(undefined, given)` (`user-company/create-user-and-send-otp-website`, no email). If the site asks for a code (no `user` in the answer), the "Welcome Back" OTP popup shows; ‹ there goes back to the hero |
 | Company popup | `CompanyPopup` | A returning customer picks one of `user.companies` or "Add a New Company"; a new customer types or picks the legal name (MCA type-ahead). Continue saves it through `useLeadFlow.handleStepTwoContinue` (`user-company/create-or-update-company`). ‹ goes back to the hero |
-| Business, Risk | `LiveOnboarding` → `QuoteModal` (`firstStep={1}`, `dismissible={false}`) | No Profile step; no ×, Esc or scrim close (‹ steps back to the popup). The D&O prefill runs as before (an own company uses its stored CIN) |
-| Email on Risk | `LiveOnboarding` (`L1BeforeCoverageContext`, just above the sum insured) | Never prefilled. Saved on the company when Risk is submitted (`create-or-update-company` with the company id and email: the site keeps it only when the customer has no email yet) |
-| "Before You Insure" | `useLiveQuotes` (`phone-check.ts`) | The onboarding marks the hand-off; the quotes page keeps the skeleton and asks for the OTP (`VerifyPhoneModal`: `auth/send-mobile-otp`, `auth/otp-verify`) while the visitor has no login. ‹ goes back to the product page. Already signed in (e.g. verified for the D&O prefill): no check |
+| The product's steps | `LiveOnboarding` → `QuoteModal` (`firstStep={1}`, `dismissible={false}`) | No Profile step; no ×, Esc or scrim close (‹ steps back to the popup). The D&O prefill runs as before (an own company uses its stored CIN) |
+| Email on the last step | `LiveOnboarding`; `CompanyPopup` for a product with no questions | Required, except Workmen's Compensation. Saved on the company when that step is submitted (`create-or-update-company` with the company id and email: the site keeps it only when the customer has no email yet) |
+| "Before You Insure" | `useLiveQuotes` (`phone-check.ts`) | The onboarding marks the hand-off; the quotes page keeps the skeleton and asks for the OTP (`VerifyPhoneModal`: `auth/send-mobile-otp`, `auth/otp-verify`) while the visitor has no login. ‹ goes back to the product page. Already signed in (e.g. verified for the D&O prefill): no check. The thank-you page waits for this check too, and the words change for a product our experts quote (`markExpertQuote`) |
 
 Your Details on the quotes page lists Full Name, Phone Number and Email Address (from the
 customer) above the answers.
@@ -154,7 +165,7 @@ the engine's per-clientRef caps and daily budget. After the OTP the quotes page 
 customer's own journey (`POST /netra/{product}/journeys`), which reuses the company report the
 prefill fetched, and reads the report with the login.
 
-Known gaps: the email from Risk skips the site's email domain check and verification mail, and
+Known gaps: the email from the last step skips the site's email domain check and verification mail, and
 isn't saved for a customer who already has one.
 
 Shared with the classic pages (extracted so nothing is copied):
@@ -163,15 +174,22 @@ Shared with the classic pages (extracted so nothing is copied):
 `policyActions` (`openPolicyDocument`, `mandateSignHref`), `RELATIONSHIP_MANAGER`,
 `PRODUCT_TRUST_STATS`, `productBreadcrumbs`.
 
+## The product page's words and pictures
+
+- The line under the headline and the ticks: `netra/lib/api/heroCopy.ts`, by route (not the CMS). A tick is
+  there only if the product page's own content backs it.
+- The product's mark: `public/bimanetra/media/products`; Cyber uses the site's card picture.
+- Price, stats, insurers, product name and the Immediate Purchase tag: the site's data.
+
 ## Quotes page extras
 
 - **Mail Quotes** (`useMailQuotes`): the email is checked by OTP with the classic flow
   (`useReviewConfirmFlow`: `sendOTPToMail`, `verifyMailOTP`), once: an address already verified on
   the account skips the check. The quotes go out with `sendPricingQuoteEmail`, then the popup shows
   "sent" (`MailQuotesSent`; its video isn't exported yet, so the poster shows, dithered).
-- **Notify Me** (Score tab, D&O, while the company's report is still being prepared, in place of
-  View Report): **UI only for the WhatsApp step**. The popup says the quotes were sent to WhatsApp,
-  but nothing is sent: there's no API for it yet. Its Send to Mail is real (the Mail Quotes path).
+- **Notify Me** (Risk Report tab, D&O, while the company's report is still being prepared, in place of
+  View Risk Report): there's no API to notify anyone yet, so the popup says to come back later and offers
+  to mail the quotes. Send to Mail is real (the Mail Quotes path).
 - **Welcome popup** (score or NetraBot): once per quote flow (`intro-seen.ts`, per quote_uuid in
   this tab's session), not again on a return, a reload or Edit Details.
 
@@ -182,8 +200,8 @@ Only what the site has no backend for yet stays dummy:
 
 - the BimaNetra research scan, risk score, Gold Quote and NetraBot chat (its answers are worked out on the page from the live quotes),
 - "Your Personalised Suggestions" on the success screen (link to real product pages),
-- the features drawer and score tab copy (written for D&O),
-- the product hero's "Personalise my quote with BimaNetra" banner, its Know More copy and the onboarding's Intelligence Engine panel (its research scan plays, but nothing is researched: the questions are the site's own), and the coverage chips and artwork (D&O only).
+- the features drawer and Risk Report tab copy (written for D&O),
+- the product hero's "Personalise my quote with BimaNetra" banner, its Know More copy and the onboarding's Intelligence Engine panel (its research scan plays, but nothing is researched: the questions are the site's own), and the artwork.
 
 Mail Quotes is the site's Email Quotes (`useEmailQuote`, shared with the
 classic `EmailQuoteButton`, on the journey's quote_uuid).
@@ -199,7 +217,7 @@ gateway's `/netra/{product}/...` routes (`netra/lib/dno/api.ts`):
 | Company save (lead) | `useLeadFlow` | Sent with `netraProduct` (the product's engine key from `lib/uw/products.ts`); the response's `netra` is the pre-OTP token, or null when the prefill can't run. The journey id is the lead's `lead_prospect_id` |
 | Business, before the questions show | `useDnoPrefill` | `POST pre/journeys`, then `GET pre/journeys/{id}/prefill` with the token, every 5 s for up to 2 min (picks read "Fetching…" and the research scan loops). Company type, type of business and turnover fill the L1 answers that are still empty (`prefillAnswers` maps the partner values to the L1 options by their text); the suggested sum insured becomes the Risk step's predicted cover. Anything unknown is left for the user. |
 | Quotes page, after the OTP | `useLiveQuotes` | `POST journeys` with the company_uuid (the customer's journey; it reuses the prefill's report), when this tab saw the company's journey |
-| Quotes page, Score tab → `/quotes/risk-report/` (new tab) | `RiskReportView` | `GET report` and `GET report/pdf` with the login (View Report opens the report as a document page with Download); "still being prepared" until the underwriting engine has generated it |
+| Quotes page, Risk Report tab → `/quotes/risk-report/` (new tab) | `RiskReportView` | `GET report` and `GET report/pdf` with the login (View Risk Report opens the report as a document page with Download); "still being prepared" until the underwriting engine has generated it |
 
 - Only for a company picked from the MCA search, or a returning customer's company
   with a stored CIN. If the prefill fails or times out, the questions show empty,
