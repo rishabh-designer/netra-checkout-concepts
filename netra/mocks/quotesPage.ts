@@ -234,7 +234,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     sendLabel: "Send OTP",
     verifyLabel: "Verify OTP",
     body: "Hey {name}. Before you can view your customised quotes, verify your phone number so we know it's you.",
-    expertBody: "Hey {name}. Before we work on your quotes, verify your phone number so we know it's you.",
+    expertBody: "Hey {name}. Before we send your details to our experts, verify your phone number so we know it's you.",
   },
   header: {
     logoSrc: LOGOTYPE_SRC,

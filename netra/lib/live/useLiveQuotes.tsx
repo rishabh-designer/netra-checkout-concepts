@@ -16,7 +16,7 @@ import PendingL1QuestionModal from "@/component/v3/Modal/PendingL1QuestionModal"
 import type { FeatureTab, MailQuotesContent, NotifyReportContent, QuoteCardData, QuoteDetailRow, QuotesPhoneVerifyContent, ReportState } from "@netra/types/quotesPage";
 import type { LoginContent } from "@netra/types/productPage";
 import type { EditDetailsDrawerCopy } from "@netra/components/features/quotes/EditDetailsDrawer";
-import { clearPhoneCheck, needsPhoneCheck } from "./phone-check";
+import { clearPhoneCheck, isExpertQuote, needsPhoneCheck } from "./phone-check";
 import { formatPhone } from "@netra/lib/utils";
 import { productDisplayName, withFirstName } from "@netra/lib/format";
 import { PRODUCT_ROUTE_BY_SHORT_NAME } from "@/config/productRoutes";
@@ -254,7 +254,8 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
     }
     if (data) track(data, quoteUuid);
     if (data?.quotes?.length || data?.noQuotes?.length) loaded(data);
-    else router.push("/thank-you");
+    // The number is verified first; the quotes are then asked for again.
+    else if (!needsPhoneCheck()) router.push("/thank-you");
   };
 
   const loadForClient = async (accessToken = "") => {
@@ -289,7 +290,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
         if (company) params.set("company_uuid", company);
         router.push(`/quotes?${params.toString()}`);
       }
-    } else {
+    } else if (!needsPhoneCheck()) {
       router.push("/thank-you");
     }
   };
@@ -563,7 +564,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
           setPendingL1Open(!!l1Flow);
         }}
         onVerified={otpVerified}
-        content={phoneCheck && phoneVerify ? phoneCheckContent(login, phoneVerify, state.currentClient?.name, product?.immediate_purchase !== false) : login}
+        content={phoneCheck && phoneVerify ? phoneCheckContent(login, phoneVerify, state.currentClient?.name, !isExpertQuote()) : login}
         quoteUuid={quoteUuid || ""}
       />
       <PendingL1QuestionModal

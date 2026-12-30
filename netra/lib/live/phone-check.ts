@@ -7,6 +7,26 @@ import { readToken } from "@/services/clientService";
  */
 const KEY = "netra_phone_check";
 
+const EXPERT_KEY = "netra_expert_quote";
+
+/** The product page: whether its quotes come from our experts, not online. The quotes page words the check by it. */
+export function markExpertQuote(expert: boolean): void {
+  try {
+    if (expert) window.sessionStorage.setItem(EXPERT_KEY, "1");
+    else window.sessionStorage.removeItem(EXPERT_KEY);
+  } catch {
+    // Storage blocked: worded as for online quotes.
+  }
+}
+
+export function isExpertQuote(): boolean {
+  try {
+    return window.sessionStorage.getItem(EXPERT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** The onboarding is handing off to the quotes page (lead flow). */
 export function markPhoneCheck(): void {
   try {

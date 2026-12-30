@@ -8,6 +8,7 @@ import type { L1QuestionCopy, LiveOnboardingContent } from "@netra/components/fe
 import type { ProductStep } from "@netra/lib/live/product-steps";
 import { useCompanySearch, type CompanyRecord } from "@netra/lib/live/useCompanySearch";
 import { emitHeroPulse } from "@netra/lib/heroPulse";
+import { markExpertQuote } from "@netra/lib/live/phone-check";
 import { IndicatorBadge } from "@netra/components/ui/IndicatorBadge";
 import { CtaButton } from "@netra/components/ui/CtaButton";
 import { InteractiveInput } from "@netra/components/ui/InteractiveInput";
@@ -120,6 +121,7 @@ export function LeadForm({ copy, login, showBadge, isEmailFieldHide, isEmailOpti
       setPhoneError(!phoneOk);
       if (!nameOk || !phoneOk) return;
       setContact({ name: fullName.trim(), phone, website });
+      markExpertQuote(!instant);
       setOnboardingOpen(true);
       return;
     }
