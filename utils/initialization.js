@@ -1,6 +1,9 @@
 const GOOGLE_TAG_MANAGER_ID = "GTM-PNXFZLT";
+// Local testing only (.env.local): "off" loads no trackers, so test runs aren't counted. Not set: they load.
+const TRACKING_OFF = process.env.NEXT_PUBLIC_TRACKING === "off";
 
 export const initializationGTA = () => {
+  if (TRACKING_OFF) return;
   const loadGTM = () => {
     (function (w, d, s, l, i) {
       w[l] = w[l] || [];
@@ -28,6 +31,7 @@ export const initializationGTA = () => {
 
 // /LeadSquared Tracking Code
 export const initializationLeadTracker = () => {
+  if (TRACKING_OFF) return;
   setTimeout(() => {
     var j = document.createElement("script");
     j.defer = true;
