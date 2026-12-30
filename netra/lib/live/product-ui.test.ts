@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { productUi, productUiFor } from "./product-ui";
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe("productUi", () => {
   it("gives D&O all of BimaNetra and the classic L2 popup", () => {
@@ -21,6 +23,21 @@ describe("productUi", () => {
   it("reads a landing href as its route", () => {
     expect(productUi("/workmens-compensation-insurance/").chat).toBe(false);
     expect(productUi("/directors-and-officers-insurance/").chat).toBe(true);
+  });
+
+  it("keeps BimaNetra off for Professional Indemnity and CGL until their switch is on", () => {
+    vi.stubEnv("NEXT_PUBLIC_NETRA_UI_PRODUCTS", "");
+    for (const route of ["professional-indemnity-insurance", "errors-and-omissions-insurance", "general-liability-insurance"]) {
+      expect(productUi(route)).toEqual(productUi("workmens-compensation-insurance"));
+    }
+    vi.stubEnv("NEXT_PUBLIC_NETRA_UI_PRODUCTS", " EO ");
+    expect(productUi("professional-indemnity-insurance").chat).toBe(true);
+    expect(productUi("general-liability-insurance").chat).toBe(false);
+  });
+
+  it("has no BimaNetra switch for Cyber", () => {
+    vi.stubEnv("NEXT_PUBLIC_NETRA_UI_PRODUCTS", "eo,cgl,cyber");
+    expect(productUi("cyber-insurance").chat).toBe(false);
   });
 
   it("treats a product not known yet as D&O", () => {

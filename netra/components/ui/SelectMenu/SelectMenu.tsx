@@ -80,7 +80,7 @@ export function SelectMenu({
   searchable = false,
   filter = matchAnywhere,
   searchPlaceholder = "Search by Keyword",
-  emptyLabel = "No matches",
+  emptyLabel = "No Matches",
 }: SelectMenuProps) {
   const allOptions = groups ? groups.flatMap((g) => g.options) : flatOptions;
   const [query, setQuery] = useState("");

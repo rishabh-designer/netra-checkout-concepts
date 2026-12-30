@@ -358,6 +358,12 @@
   scrollbar-color: var(--color-brand-primary-subtle) transparent;
 }
 
+/* The page's own bar, while a new-UI page is showing (the tokens don't reach <html>, so this is --color-brand-primary-subtle's value). */
+html:has(.root) {
+  scrollbar-width: thin;
+  scrollbar-color: #f4f1ff transparent;
+}
+
 .root [data-classic] {
   font-family: "Anek Latin", sans-serif;
   font-size: 1rem;

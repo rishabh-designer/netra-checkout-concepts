@@ -42,6 +42,9 @@ export interface InteractiveInputProps {
   searchable?: boolean;
   /** Which options a typed filter keeps (see SelectMenu). */
   filterOptions?: (query: string, options: string[]) => string[];
+  /** Search box placeholder and no-results line of a searchable select (see SelectMenu). */
+  searchPlaceholder?: string;
+  emptyLabel?: string;
   value: string;
   onChange?: (value: string) => void;
   onClear?: () => void;
@@ -109,6 +112,8 @@ export function InteractiveInput({
   optionGroups,
   searchable,
   filterOptions,
+  searchPlaceholder,
+  emptyLabel,
   value,
   onChange,
   onClear,
@@ -275,6 +280,8 @@ export function InteractiveInput({
             groups={optionGroups}
             searchable={searchable}
             filter={filterOptions}
+            searchPlaceholder={searchPlaceholder}
+            emptyLabel={emptyLabel}
             placeholder={placeholder}
             onChange={onChange}
             disabled={loading}

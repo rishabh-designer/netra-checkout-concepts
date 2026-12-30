@@ -37,7 +37,8 @@ describe("netraUiTarget", () => {
 
   it("knows a live product by its short name", () => {
     expect(isNetraProduct({ shortName: "D&O" })).toBe(true);
-    expect(isNetraProduct({ shortName: "Cyber" })).toBe(false);
+    for (const shortName of ["PII", "CGL", "Cyber"]) expect(isNetraProduct({ shortName })).toBe(true);
+    expect(isNetraProduct({ shortName: "GHI" })).toBe(false);
     expect(isNetraProduct(null)).toBe(false);
   });
 });

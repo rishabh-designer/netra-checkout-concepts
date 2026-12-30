@@ -59,6 +59,11 @@ export const NETRA_LIVE_ROUTES: string[] = [
   "machinery-loss-of-profit-insurance",
   "office-package-insurance",
   "marine-insurance",
+  // 30 Dec: BimaNetra comes later for Professional Indemnity (E&O) and CGL (see lib/live/product-ui.ts); Cyber has none.
+  "professional-indemnity-insurance",
+  "errors-and-omissions-insurance",
+  "general-liability-insurance",
+  "cyber-insurance",
 ];
 
 /** Whether a product (StateContext's currentProduct) is on the new UI. */

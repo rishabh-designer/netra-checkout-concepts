@@ -7,6 +7,12 @@
   background-color: var(--ikkat-color);
   -webkit-mask: no-repeat center / contain;
   mask: no-repeat center / contain;
+  /* 1px of slack above and below (no effect on layout), so a mark that lands on a half pixel keeps both its tips. */
+  box-sizing: content-box;
+  padding-block: 1px;
+  margin-block: -1px;
+  -webkit-mask-origin: content-box;
+  mask-origin: content-box;
 }
 
 .mark[data-pattern="1"] {
