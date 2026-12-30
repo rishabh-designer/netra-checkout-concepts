@@ -1,10 +1,13 @@
 "use client";
 
-import { createContext, useContext, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, type KeyboardEvent, type ReactNode } from "react";
 import { ToWords } from "to-words";
 import { InteractiveInput, type FieldStatus, type HelpTone } from "@netra/components/ui/InteractiveInput";
 import { SegmentedField } from "@netra/components/ui/SegmentedField";
 import type { SelectOptionGroup } from "@netra/components/ui/SelectMenu";
+import { ADDON_COPY } from "@netra/lib/live/copy";
+import { displayText, fieldCopy, noteInTooltip, type FieldCopy } from "@netra/lib/live/question-copy";
+import { groupRupees, rupeesInWords } from "@netra/lib/live/rupees";
 import { cn } from "@netra/lib/utils";
 import { PredictedSumInsured, useSumInsuredPrediction } from "./SumInsuredPrediction";
 import styles from "./L1Controls.module.css";
@@ -36,10 +39,38 @@ export interface L1Prefill {
 }
 export const L1PrefillContext = createContext<L1Prefill | null>(null);
 
-/** Shown just above the Risk step's coverage question (the lead flow's email). */
-export const L1BeforeCoverageContext = createContext<ReactNode>(null);
+/** Shown just above the coverage question when it ends the form (the lead flow's email). */
+export const L1BeforeCoverageContext = createContext<{ questionId: string; content: ReactNode } | null>(null);
+/** The form passes some controls the question's id as `id`, others as `name`. */
+function useBeforeCoverage(...ids: unknown[]): ReactNode {
+  const before = useContext(L1BeforeCoverageContext);
+  return before && ids.some((id) => id != null && String(id) === before.questionId) ? before.content : null;
+}
+
+/** Holds the step's Continue: for what the form doesn't check itself (an amount inside a composite answer). */
+export const L1HoldContext = createContext<((key: string, hold: boolean) => void) | null>(null);
+export function useHoldContinue(hold: boolean) {
+  const report = useContext(L1HoldContext);
+  const key = useId();
+  useEffect(() => {
+    if (!hold) return;
+    report?.(key, true);
+    return () => report?.(key, false);
+  }, [report, key, hold]);
+}
+
 /** Select lists longer than this open with a filter box. */
 const SEARCH_AFTER = 8;
+/** A list's placeholder, search and empty line, in the design's words. */
+const listCopy = (copy: FieldCopy, size: number) => {
+  const searchable = size > SEARCH_AFTER || (!!copy.empty && size > 0);
+  return {
+    searchable,
+    placeholder: (searchable ? copy.placeholder : copy.placeholder?.replace(/^Search\b/, "Select")) ?? "Select",
+    searchPlaceholder: searchable && copy.placeholder?.startsWith("Search") ? copy.placeholder : undefined,
+    emptyLabel: copy.empty,
+  };
+};
 
 const toWords = new ToWords({
   localeCode: "en-IN",
@@ -54,7 +85,7 @@ function submitOnEnter(e: KeyboardEvent<HTMLInputElement>, submit: () => void) {
 }
 
 const labelOf = (option: L1Option, field: string = "name") =>
-  String(option[field] ?? option.name ?? option.displayValue ?? option.value ?? option.fullName ?? "");
+  displayText(String(option[field] ?? option.name ?? option.displayValue ?? option.value ?? option.fullName ?? ""));
 
 const statusOf = (error: unknown, filled: boolean): FieldStatus => (error ? "error" : filled ? "success" : "empty");
 
@@ -106,25 +137,29 @@ export function L1Text({
   showNumberInWords,
 }: TextProps) {
   const submit = useContext(L1SubmitContext);
+  const shownLabel = label && displayText(label);
+  const copy = fieldCopy(shownLabel);
   const isNumber = type === "number";
   const text = value == null ? "" : String(value);
-  const amount = isNumber && showNumberInWords ? parseInt(text, 10) : NaN;
-  const words = Number.isNaN(amount) ? undefined : toWords.convert(amount);
+  // Rupees read with Indian commas, and in lakh and crore under the field; the answer stays plain digits.
+  const rupees = isNumber && (prefix === "₹" || !!copy.rupees);
+  const amount = isNumber && !rupees && showNumberInWords ? parseInt(text, 10) : NaN;
+  const words = rupees ? rupeesInWords(text) || undefined : Number.isNaN(amount) ? undefined : toWords.convert(amount);
   return (
     <div data-field="">
       <InteractiveInput
-        label={label}
+        label={shownLabel}
         mandatory={!!required}
         control={as === "textarea" ? "textarea" : "text"}
-        value={text}
+        value={rupees ? groupRupees(text) : text}
         onChange={(v) => {
           // As FloatInput: no leading spaces; a number takes digits only.
           const next = isNumber ? v.replace(/\D/g, "") : v.replace(/^\s+/, "");
           onChange?.({ target: { name, value: next } });
         }}
-        prefix={prefix}
+        prefix={rupees ? "₹" : prefix}
         // The form's floating-label placeholder is a lone &nbsp;.
-        placeholder={placeholder?.trim() ? placeholder : undefined}
+        placeholder={placeholder?.trim() ? placeholder : (copy.placeholder ?? (rupees ? ADDON_COPY.placeholder : undefined))}
         inputMode={isNumber ? "numeric" : undefined}
         maxLength={maxLength}
         locked={disabled}
@@ -133,7 +168,7 @@ export function L1Text({
         helpText={errors || words}
         helpTone={errors ? "error" : "neutral"}
         showHelp
-        infoTooltip={tooltip || undefined}
+        infoTooltip={copy.tooltip ?? (tooltip || undefined)}
         onKeyDown={(e) => {
           onKeyDown?.(e);
           if (!e.defaultPrevented) submitOnEnter(e, submit);
@@ -161,17 +196,25 @@ interface ChoiceProps {
   onPick: (option: L1Option) => void;
   groups?: SelectOptionGroup[];
   forceSelect?: boolean;
-  /** A few short options show as chips that wrap, rather than a dropdown (products without the engine prefill, whose picks show what was fetched). */
-  chips?: boolean;
+  /** The question's id, under either name. */
+  id?: string | number;
+  name?: string | number;
 }
 
-/** Chips fit a handful of short options; longer lists stay a dropdown. */
-const MAX_CHIPS = 6;
-const MAX_CHIP_LABEL = 28;
+/** A pick, with the email above it when it's the coverage question that ends the form. */
+function L1Choice(props: ChoiceProps) {
+  const before = useBeforeCoverage(props.id, props.name);
+  return (
+    <>
+      {before}
+      <ChoiceField {...props} />
+    </>
+  );
+}
 
-function L1Choice({
-  label,
-  tooltip,
+function ChoiceField({
+  label: siteLabel,
+  tooltip: siteTooltip,
   required,
   error,
   helpText,
@@ -183,20 +226,22 @@ function L1Choice({
   onPick,
   groups,
   forceSelect = false,
-  chips = false,
 }: ChoiceProps) {
   const prefill = useContext(L1PrefillContext);
   const labels = byLabel(options, field);
+  const label = siteLabel && displayText(siteLabel);
+  const copy = fieldCopy(label);
+  const tooltip = copy.tooltip ?? siteTooltip;
   const pick = (l: string) => {
     const option = labels.get(l);
     if (option && !disabled) onPick(option);
   };
   const help = error || helpText;
   const tone: HelpTone = error ? "error" : "neutral";
-  const pills = !forceSelect && (labels.size === 2 || (chips && !prefill && labels.size <= MAX_CHIPS && [...labels.keys()].every((l) => l.length <= MAX_CHIP_LABEL)));
+  const pills = !forceSelect && labels.size === 2;
   // A two-way pick whose options carry a line (Fire's Owner / Tenant) shows it under each.
-  const lines = [...labels.values()].map((o) => (typeof o.description === "string" ? o.description.trim() : ""));
-  const notes = labels.size === 2 && lines.every(Boolean) ? lines : undefined;
+  const lines = [...labels.values()].map((o) => (typeof o.description === "string" ? displayText(o.description) : ""));
+  const notes = lines.every(Boolean) ? lines : undefined;
   if (prefill?.waiting && !pills) {
     return (
       <div data-field="">
@@ -209,7 +254,6 @@ function L1Choice({
     return (
       <div data-field="">
         <SegmentedField
-          wrap={labels.size !== 2}
           label={label}
           showLabel={showLabel}
           mandatory={!!required}
@@ -235,10 +279,9 @@ function L1Choice({
         control="select"
         options={[...labels.keys()]}
         optionGroups={groups}
-        searchable={labels.size > SEARCH_AFTER}
+        {...listCopy(copy, labels.size)}
         value={selected}
         onChange={pick}
-        placeholder="Select"
         locked={disabled}
         status={fetched ? "fuzzy" : statusOf(error && !selected, selected !== "")}
         helpText={help || (fetched ? prefill?.fetchedHelp : undefined)}
@@ -261,6 +304,8 @@ interface RadioProps {
   error?: string | false;
   helpText?: string;
   disabled?: boolean;
+  /** The question's id. */
+  name?: string | number;
 }
 
 /** The selected option's label (options keep their answer text in `value`). */
@@ -290,7 +335,6 @@ export function L1ChipRadio({ options = [], selectedValue, optionField = "name",
       field={optionField}
       selected={radioSelected(options, selectedValue, optionField)}
       onPick={onChange}
-      chips
     />
   );
 }
@@ -305,13 +349,15 @@ interface SelectProps {
   error?: string | false;
   disabled?: boolean;
   hideLabel?: boolean;
+  /** The question's id. */
+  id?: string | number;
   /** The question's optionType. */
   name?: string;
 }
 
 export function L1Select({ options = [], value, onChange, hideLabel, name, ...rest }: SelectProps) {
   const prediction = useSumInsuredPrediction();
-  const beforeCoverage = useContext(L1BeforeCoverageContext);
+  const beforeCoverage = useBeforeCoverage(rest.id);
   // As SelectDropdown: the value is the option's id, or an answer object.
   const id =
     value && typeof value === "object" ? ((value as L1Option).value ?? (value as L1Option).name) : value;
@@ -324,7 +370,7 @@ export function L1Select({ options = [], value, onChange, hideLabel, name, ...re
       {beforeCoverage}
       <PredictedSumInsured
         prediction={prediction}
-        label={hideLabel ? undefined : rest.label}
+        label={hideLabel ? undefined : rest.label && displayText(rest.label)}
         tooltip={rest.tooltip}
         required={rest.required}
         error={rest.error}
@@ -362,6 +408,8 @@ interface ChipDropdownProps {
   onChange: (option: L1Option) => void;
   required?: boolean;
   error?: string | false;
+  /** The question's id. */
+  name?: string | number;
 }
 
 export function L1ChipRadioWithDropDown({ options = [], value, onChange, ...rest }: ChipDropdownProps) {
@@ -388,8 +436,9 @@ export function L1ChipRadioWithDropDown({ options = [], value, onChange, ...rest
   );
 }
 
-/** A question's note (admin-provided HTML). */
+/** A question's note (admin-provided HTML), unless the design has it in the field's tooltip. */
 export function L1QuestionInfo({ text }: { text: string }) {
+  if (noteInTooltip(text)) return null;
   return <div className={styles.note} dangerouslySetInnerHTML={{ __html: text }} />;
 }
 

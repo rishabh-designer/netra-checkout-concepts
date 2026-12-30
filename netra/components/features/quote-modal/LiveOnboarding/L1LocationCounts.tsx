@@ -1,5 +1,6 @@
 "use client";
 
+import { displayText } from "@netra/lib/live/question-copy";
 import { SquareCheckbox } from "@netra/components/ui/SquareCheckbox";
 import styles from "./L1LocationCounts.module.css";
 
@@ -36,7 +37,7 @@ export function L1LocationCounts({ question, value, handleChange, error }: Locat
   return (
     <div className={styles.field} data-field="">
       <p className={styles.label}>
-        {question.questionLabel}
+        {displayText(question.questionLabel)}
         <span className={styles.req}>*</span>
       </p>
       {(question.options ?? []).map((option) => {

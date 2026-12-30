@@ -9,7 +9,8 @@ import { QUESTION_DATA as STOCK_DATA } from "@/component/L1QuestionForm/FLOPStoc
 import { QUESTION_DATA } from "@/component/L1QuestionForm/SectionContent";
 import { SegmentedField } from "@netra/components/ui/SegmentedField";
 import { ADDON_COPY, FIRE_DETAILS_COPY } from "@netra/lib/live/copy";
-import { L1Select, L1Text } from "./L1Controls";
+import { displayText } from "@netra/lib/live/question-copy";
+import { L1Select, L1Text, useHoldContinue } from "./L1Controls";
 
 /* FLOP and MLOP's Fill Form (classic FireForm), asked inside the Policy step when there's no existing policy:
    the same questions, saved section by section with the same call. */
@@ -42,6 +43,13 @@ export interface FireDetailsHandle {
 const REQUIRED = "This field is required!";
 const sectionsFor = (shortName: string) =>
   ((FIRE_FORM_SECTIONS as Record<string, FormQuestion[][]>)[shortName] ?? []) as FormQuestion[][];
+/** In the design's order: custom duty before air freight. */
+const inOrder = (questions: FormQuestion[]) => {
+  const duty = questions.findIndex((q) => /custom duty/i.test(q.questionLabel));
+  const freight = questions.findIndex((q) => /air freight/i.test(q.questionLabel));
+  if (freight < 0 || duty < freight) return questions;
+  return questions.map((q, i) => (i === freight ? questions[duty] : i === duty ? questions[freight] : q));
+};
 const text = (v: unknown) => (v == null ? "" : String(v));
 const valuesOf = (a?: Answer): Values => (a?.name && typeof a.name === "object" ? a.name : {});
 
@@ -106,6 +114,8 @@ export const L1FireDetails = forwardRef<FireDetailsHandle>(function L1FireDetail
     }
   };
   const all = sections.flat();
+  // Anything still to be filled in holds Continue; a pincode of the wrong length is said when it's pressed.
+  useHoldContinue(all.some((q) => Object.values(problems(q)).includes(REQUIRED)));
   const errorOf = (q: FormQuestion, key: string) => (checked ? problems(q)[key] : undefined);
 
   useImperativeHandle(ref, () => ({
@@ -200,7 +210,7 @@ export const L1FireDetails = forwardRef<FireDetailsHandle>(function L1FireDetail
         return (
           <div key={q.id} data-field="">
             <SegmentedField
-              label={q.questionLabel}
+              label={displayText(q.questionLabel)}
               mandatory
               options={q.options.map((o) => o.value)}
               value={picked}
@@ -221,5 +231,5 @@ export const L1FireDetails = forwardRef<FireDetailsHandle>(function L1FireDetail
     }
   };
 
-  return <>{all.map(render)}</>;
+  return <>{inOrder(all).map(render)}</>;
 });

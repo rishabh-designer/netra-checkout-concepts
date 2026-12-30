@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { displayText } from "@netra/lib/live/question-copy";
 import { ToggleSwitch } from "@netra/components/ui/ToggleSwitch";
 import styles from "./L1AddOn.module.css";
 
@@ -15,7 +16,8 @@ export interface AddOnCardProps {
 }
 
 /** The design's add-on card (Figma 3316:81949): picture, name and line with a switch; clicking the card flips it. */
-export function AddOnCard({ title, body, image, on, onToggle, children }: AddOnCardProps) {
+export function AddOnCard({ title: siteTitle, body, image, on, onToggle, children }: AddOnCardProps) {
+  const title = displayText(siteTitle);
   return (
     <div className={styles.card} data-field="" data-open={on || undefined}>
       <div className={styles.head} onClick={() => onToggle(!on)}>
@@ -25,7 +27,7 @@ export function AddOnCard({ title, body, image, on, onToggle, children }: AddOnC
         )}
         <div className={styles.text}>
           <p className={styles.title}>{title}</p>
-          {body && <p className={styles.body}>{body}</p>}
+          {body && <p className={styles.body}>{displayText(body)}</p>}
         </div>
         {/* The switch handles its own click. */}
         <span onClick={(e) => e.stopPropagation()}>

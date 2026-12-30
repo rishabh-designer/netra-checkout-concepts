@@ -50,6 +50,8 @@ export interface QuoteModalFooter {
   label: string;
   tone?: "primary" | "secondary";
   disabled?: boolean;
+  /** Tooltip while disabled, saying why. */
+  blockedTip?: string;
   busy?: boolean;
   onClick: () => void;
 }
@@ -208,6 +210,12 @@ export function QuoteModal({ open, onClose, content, companyName, backdrop, step
   );
   const research = useMemo<ResearchView>(() => ({ instant, done: ready, assessed, onStreamDone: tl.onStreamDone }), [instant, ready, assessed, tl.onStreamDone]);
 
+  // Each step starts at its top (the fields keep their scroller, so it would keep its place).
+  const fieldsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (fieldsRef.current) fieldsRef.current.scrollTop = 0;
+  }, [stepIndex]);
+
   const panelRef = useRef<HTMLDivElement>(null);
   useDialog({ open, onClose, panelRef, closeOnEscape: dismissible });
 
@@ -320,6 +328,7 @@ export function QuoteModal({ open, onClose, content, companyName, backdrop, step
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={screen}
+                    ref={fieldsRef}
                     className={styles.fields}
                     data-screen={screen}
                     {...morphView(reduced)}
@@ -346,6 +355,7 @@ export function QuoteModal({ open, onClose, content, companyName, backdrop, step
                     block
                     tone={footer.tone}
                     disabled={footer.disabled || footer.busy}
+                    blockedTip={footer.busy ? undefined : footer.blockedTip}
                     aria-busy={footer.busy || undefined}
                     onClick={footer.onClick}
                   >

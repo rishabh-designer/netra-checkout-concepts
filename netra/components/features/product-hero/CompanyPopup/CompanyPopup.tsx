@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { CompanyPopupContent, CompanySearchContent } from "@netra/types/productPage";
 import { useCompanySearch, type CompanyRecord } from "@netra/lib/live/useCompanySearch";
@@ -33,6 +33,8 @@ export interface CompanyPopupProps {
   saving: boolean;
   /** The company is being saved. */
   busy: boolean;
+  /** The email, when no questions follow and this is the last form. `ready`: it can be saved. */
+  email?: { field: (onSubmit: () => void) => ReactNode; ready: boolean };
   /** ‹: back to the hero (there's no ×, Esc or scrim close). */
   onBack: () => void;
   onContinue: (choice: CompanyChoice) => void;
@@ -42,9 +44,9 @@ export interface CompanyPopupProps {
  * The lead flow's company popup (Figma 2074:26812), after the hero's name and number.
  * A returning customer picks one of their companies or adds a new one (an empty field
  * with the MCA type-ahead, routed as a new customer's); a new customer types or picks
- * the legal name.
+ * the legal name. For a product with no questions it asks the email too.
  */
-export function CompanyPopup({ open, content, search, companies, saving, busy, onBack, onContinue }: CompanyPopupProps) {
+export function CompanyPopup({ open, content, search, companies, saving, busy, email, onBack, onContinue }: CompanyPopupProps) {
   const reduced = useReducedMotion();
   const [picked, setPicked] = useState("");
   const [adding, setAdding] = useState(false);
@@ -75,6 +77,7 @@ export function CompanyPopup({ open, content, search, companies, saving, busy, o
       if (!returning) setNameError(true);
       return;
     }
+    if (email && !email.ready) return;
     if (returning && own) onContinue({ kind: "own", company: own });
     else onContinue({ kind: "new", name: record?.legalName ?? name.trim(), record });
   };
@@ -94,63 +97,67 @@ export function CompanyPopup({ open, content, search, companies, saving, busy, o
           </div>
         </header>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={returning ? "returning" : "new"}
-            className={styles.body}
-            initial={reduced ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: EASE_OUT }}
-          >
-            {returning ? (
-              <InteractiveInput
-                size="lg"
-                label={content.returning.companyLabel}
-                mandatory
-                showHelp
-                control="select"
-                // Their companies, then a new one.
-                options={[...companies.map((c) => c.companyName), content.returning.addLabel]}
-                placeholder={content.returning.companyPlaceholder}
-                value={picked}
-                onChange={(v) => {
-                  if (v === content.returning.addLabel) {
-                    // We can't know which company they'll add: an empty field, nothing carried over.
-                    setAdding(true);
-                    setPicked("");
-                    setName("");
-                    setAccepted(false);
-                    setRecord(undefined);
-                  } else setPicked(v);
-                }}
-                status={own ? "success" : "empty"}
-                clearable
-                infoTooltip={content.returning.companyTooltip}
-              />
-            ) : (
-              <CompanyField
-                label={content.newCustomer.companyLabel}
-                placeholder={content.newCustomer.companyPlaceholder}
-                tooltip={content.newCustomer.companyTooltip}
-                content={search}
-                value={name}
-                records={records}
-                searching={searching}
-                accepted={accepted}
-                onChange={(v, a, r) => {
-                  setName(v);
-                  setAccepted(a);
-                  setRecord(r);
-                  setNameError(false);
-                }}
-                onSubmit={next}
-                error={nameError ? content.newCustomer.emptyError : undefined}
-                reserveHelp
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
+        {/* The email follows the company as the onboarding's fields do: their help rows space them. */}
+        <div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={returning ? "returning" : "new"}
+              className={styles.body}
+              initial={reduced ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: EASE_OUT }}
+            >
+              {returning ? (
+                <InteractiveInput
+                  size="lg"
+                  label={content.returning.companyLabel}
+                  mandatory
+                  showHelp
+                  control="select"
+                  // Their companies, then a new one.
+                  options={[...companies.map((c) => c.companyName), content.returning.addLabel]}
+                  placeholder={content.returning.companyPlaceholder}
+                  value={picked}
+                  onChange={(v) => {
+                    if (v === content.returning.addLabel) {
+                      // We can't know which company they'll add: an empty field, nothing carried over.
+                      setAdding(true);
+                      setPicked("");
+                      setName("");
+                      setAccepted(false);
+                      setRecord(undefined);
+                    } else setPicked(v);
+                  }}
+                  status={own ? "success" : "empty"}
+                  clearable
+                  infoTooltip={content.returning.companyTooltip}
+                />
+              ) : (
+                <CompanyField
+                  label={content.newCustomer.companyLabel}
+                  placeholder={content.newCustomer.companyPlaceholder}
+                  tooltip={content.newCustomer.companyTooltip}
+                  content={search}
+                  value={name}
+                  records={records}
+                  searching={searching}
+                  accepted={accepted}
+                  onChange={(v, a, r) => {
+                    setName(v);
+                    setAccepted(a);
+                    setRecord(r);
+                    setNameError(false);
+                  }}
+                  onSubmit={next}
+                  error={nameError ? content.newCustomer.emptyError : undefined}
+                  reserveHelp
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+          {email?.field(next)}
+        </div>
 
         {/* Divider, bead, divider (as the onboarding's footer), then Continue. */}
         <div className={styles.foot}>
@@ -159,7 +166,7 @@ export function CompanyPopup({ open, content, search, companies, saving, busy, o
             <IkkatMark pattern={3} width={12} className={styles.sepMark} />
             <span className={styles.sepLine} />
           </div>
-          <Button arrow block className={styles.cta} disabled={!ready || saving || busy} aria-busy={saving || busy || undefined} onClick={next}>
+          <Button arrow block className={styles.cta} disabled={!ready || saving || busy || (!!email && !email.ready)} aria-busy={saving || busy || undefined} onClick={next}>
             {content.continueLabel}
           </Button>
         </div>

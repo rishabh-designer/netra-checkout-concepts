@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { ADDON_COPY } from "@netra/lib/live/copy";
+import { displayText, fieldCopy } from "@netra/lib/live/question-copy";
 import { AddOnCard } from "./AddOnCard";
-import { L1Text } from "./L1Controls";
+import { L1Text, useHoldContinue } from "./L1Controls";
 
 /** The props the classic FireInput takes (Fire's Building, Contents and Stock values). */
 export interface L1AddOnProps {
@@ -29,7 +30,7 @@ export interface L1AddOnProps {
  * message says it).
  */
 export function L1AddOn({
-  title,
+  title = "",
   description,
   image,
   name,
@@ -42,19 +43,27 @@ export function L1AddOn({
   showNumberInWords,
   defaultVisible = false,
 }: L1AddOnProps) {
-  const [on, setOn] = useState(defaultVisible || (value != null && String(value) !== ""));
+  const filled = value != null && String(value) !== "";
+  // Until it's touched, on when it has an amount (a returning customer's may arrive late).
+  const [open, setOpen] = useState<boolean>();
+  const on = open ?? (defaultVisible || filled);
+  useHoldContinue(on && !Number(value));
   const toggle = (next: boolean) => {
-    setOn(next);
+    setOpen(next);
     if (!next) onChange?.({ target: { name, value: "" } });
   };
   return (
-    <AddOnCard title={title?.trim() ?? ""} body={description} image={image} on={on} onToggle={toggle}>
+    <AddOnCard title={title} body={description} image={image} on={on} onToggle={toggle}>
       <L1Text
         label={ADDON_COPY.amountLabel}
-        tooltip={tooltip}
+        tooltip={fieldCopy(displayText(title)).tooltip ?? tooltip}
         type="number"
         value={value}
-        onChange={onChange}
+        onChange={(e) => {
+          // Emptied while typing, it stays open.
+          setOpen(true);
+          onChange?.(e);
+        }}
         errors={errors}
         prefix={prefix}
         placeholder={ADDON_COPY.placeholder}

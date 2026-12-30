@@ -42,8 +42,10 @@
   color: var(--color-brand-primary);
 }
 
-/* The field keeps its help row under it. */
+/* The field keeps its help row under it; its list opens over the email below. */
 .body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
 }

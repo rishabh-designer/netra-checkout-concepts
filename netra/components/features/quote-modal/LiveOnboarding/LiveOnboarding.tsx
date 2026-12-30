@@ -7,31 +7,32 @@ import { usePurchaseFlow } from "@/ContextAPI/PurchaseFlowContext";
 import L1QuestionContext from "@/ContextAPI/L1Question";
 import useLeadFlow from "@/component/v3/ProductElements/ProductBannerForm/useLeadFlow";
 import L1QuestionForm from "@/component/L1QuestionForm";
-import { saveUserCompany } from "@/services/clientService";
+import { readToken, saveUserCompany } from "@/services/clientService";
 import { validateEmail } from "@/utils";
 import type { CompanyPopupContent, CompanySearchContent, EmailOnRiskContent, LoginContent, QuoteModalContent, QuoteModalField } from "@netra/types/productPage";
 import type { CompanyRecord } from "@netra/lib/live/useCompanySearch";
 import { markPhoneCheck } from "@netra/lib/live/phone-check";
 import { isNetraProduct } from "@netra/lib/ui-flag";
 import { productUiFor } from "@netra/lib/live/product-ui";
-import { DEFAULT_STEPS, stepOfSection, type ProductStep } from "@netra/lib/live/product-steps";
+import { DEFAULT_STEPS, type ProductStep } from "@netra/lib/live/product-steps";
+import { displayText } from "@netra/lib/live/question-copy";
 import type { CompanyChoice } from "@netra/components/features/product-hero/CompanyPopup";
 import { byLastUsed, type OwnCompany } from "@netra/lib/live/own-companies";
 import type { QuotesPreview } from "@netra/types/quotesPage";
 import { QuotesBackdrop } from "@netra/components/features/quotes/QuotesBackdrop";
 import { PhoneOtpModal } from "@netra/components/features/login/PhoneOtpModal";
-import { InteractiveInput, type FieldStatus } from "@netra/components/ui/InteractiveInput";
+import { InteractiveInput, type FieldStatus, type InteractiveInputProps } from "@netra/components/ui/InteractiveInput";
 import { formatPhone } from "@netra/lib/utils";
 import { completionsFor } from "@netra/lib/completions";
 import { QuoteModal, type QuoteModalProps } from "../QuoteModal/QuoteModal";
 import { DNO_COPY } from "@netra/lib/dno/copy";
 import { prefillAnswers, type L1Question } from "@netra/lib/dno/l1-prefill";
-import { L1BeforeCoverageContext, L1PrefillContext, L1SubmitContext, type L1Prefill } from "./L1Controls";
+import { L1BeforeCoverageContext, L1HoldContext, L1PrefillContext, L1SubmitContext, type L1Prefill } from "./L1Controls";
 import { L1_CONTROLS } from "./controls";
 import { useDnoPrefill, type DnoPrefillTarget } from "./useDnoPrefill";
 import { netraGrantOf } from "@netra/lib/dno/journey";
 import { SumInsuredPredictionContext, type SumInsuredCopy } from "./SumInsuredPrediction";
-import { useOnboardingQuestions, useSumInsuredPrediction, type L1QuestionCopy } from "./useOnboardingQuestions";
+import { useHasQuestions, useOnboardingQuestions, useSumInsuredPrediction, type L1QuestionCopy } from "./useOnboardingQuestions";
 import styles from "./LiveOnboarding.module.css";
 
 export type { L1QuestionCopy };
@@ -51,7 +52,8 @@ export type LiveOnboardingContent = Pick<
   profileFields: QuoteModalField[];
   /** Help text under the company name when it was picked from the MCA registry. */
   mcaNameHelp: string;
-  /** The lead flow's email, asked on Risk just before the sum insured. */
+  /** The lead flow's email, asked on the last step (before the coverage question, when that's there), or in the
+   *  company popup when the product has no questions. */
   emailOnRisk: EmailOnRiskContent;
   /** The panel for products the underwriting engine doesn't cover yet (a guide, no research claims). */
   engineGuide: QuoteModalContent["engine"];
@@ -112,12 +114,12 @@ export interface LiveOnboardingProps {
    * instead of the research panel, and no predicted sum insured. Default: as `dno`.
    */
   research?: boolean;
-  /** The product's onboarding steps (lib/live/product-steps.ts): pill and title per step, by L1 section. */
+  /** The product's onboarding steps (lib/live/product-steps.ts): pill and title per step, and what it asks. */
   steps?: ProductStep[];
   /**
    * The lead flow: the hero's name and number. Opening saves them as the lead, then the company
    * popup asks for the company and the onboarding starts on Business (no Profile step); the email
-   * is asked on Risk, and the number is verified on the quotes page. Without it, the company-first
+   * is asked on the last step, and the number is verified on the quotes page. Without it, the company-first
    * flow: Profile (with `company` from the hero), then Business and Risk.
    */
   contact?: OnboardingContact;
@@ -178,8 +180,9 @@ function QuestionsLayout({ handleBackButton, actions, children }: { handleBackBu
  * BimaNetra onboarding on the site's lead APIs. It reuses the classic form's steps, so leads,
  * tracking and session data match.
  * - Lead flow (`contact`, the default): the hero's name and number are saved as the lead, the
- *   company popup saves the company, then the product's L1 questions (Business, Risk) with the
- *   email on Risk; the number is verified on the quotes page.
+ *   company popup saves the company, then the product's L1 questions step by step, with the email
+ *   on the last; the number is verified on the quotes page. A product with no questions ends on
+ *   the company popup, which asks the email too.
  * - Company-first: Profile (contact details + OTP), then the company is saved, then Business and Risk.
  */
 const NO_COPY: L1QuestionCopy = {};
@@ -193,7 +196,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   const newQuotesPage = isNetraProduct(currentProduct);
   // The skeleton behind the modal draws the product's own quotes page (no Ask Netra or Score tab without Netra).
   const features = productUiFor(currentProduct);
-  const { currentSection, sectionWiseQuestion, setFormL1AnswerData, L1Answer: savedAnswers } = useContext(L1QuestionContext);
+  const { sectionWiseQuestion, setFormL1AnswerData, L1Answer: savedAnswers } = useContext(L1QuestionContext);
   const lead = !!contact;
   const startScreen: Screen = lead ? "company" : "profile";
   const [screen, setScreen] = useState<Screen>(startScreen);
@@ -211,7 +214,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
     if (!dnoTarget.current) return;
     void dno.start(dnoTarget.current);
   };
-  // The saved company (the lead flow saves the email on it from Risk).
+  // The saved company (the lead flow saves the email on it from the last step).
   const savedCompany = useRef<{ id?: number | string; companyName?: string }>();
   // Asked of the company save only for a product the engine prefills.
   const prefillProduct = dnoProduct ? netraProduct : undefined;
@@ -227,7 +230,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
     dnoTarget.current = cin && grant ? { companyId: String(saved?.company?.id ?? ""), cin, grant } : null;
     startPrefill();
   };
-  // The lead flow asks the email on Risk, not with the contact details.
+  // The lead flow asks the email last, not with the contact details.
   const flow = useLeadFlow({
     setShowL1Question: showQuestions,
     isEmailFieldHide: lead || isEmailFieldHide,
@@ -239,13 +242,23 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   const questionsBack = useRef<() => void>();
   const questionsSubmit = useRef<() => void>();
   const bridge = useMemo<QuestionsBridge>(() => ({ back: questionsBack, submit: questionsSubmit, setState: setL1State }), []);
-  const lastSection = currentSection === sectionWiseQuestion.length;
-  // The product's steps: which one asks the current L1 section (by its section number), and the
-  // pills, title and panel tasks for them (Profile first, skipped by the lead flow).
-  const sectionNumber = (sectionWiseQuestion as { section?: number }[][])[currentSection - 1]?.[0]?.section;
-  const questionStep = stepOfSection(steps, sectionNumber);
+  // What the form doesn't check itself (an amount to fill in): Continue waits for it.
+  const [holds, setHolds] = useState<ReadonlySet<string>>(new Set());
+  const hold = useCallback((key: string, on: boolean) => {
+    setHolds((was) => {
+      if (was.has(key) === on) return was;
+      const next = new Set(was);
+      if (on) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }, []);
+  // The product's questions over its steps, and the pills, title and panel tasks for them (Profile first,
+  // skipped by the lead flow).
+  const questions = useOnboardingQuestions(steps, questionCopy);
+  const stepLabels = questions.labels.join("|");
   const modalContent = useMemo(() => {
-    const labels = steps.map((s) => s.label);
+    const labels = stepLabels.split("|");
     const stepperLabels = [content.stepperLabels[0], ...labels];
     // The research panel (D&O) has a task per step already; it's used only when they line up.
     if (research && content.engine.tasks.length === stepperLabels.length) return { ...content, stepperLabels };
@@ -259,12 +272,11 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
         tasks: [guide.tasks[0], ...labels.map((label) => ({ activeLabel: label, doneLabel: `${label} Confirmed`, hasSearch: false }))],
       },
     };
-  }, [content, steps, research]);
-  const coverage = useOnboardingQuestions(questionCopy);
+  }, [content, stepLabels, research]);
   // A predicted cover only where the engine runs; elsewhere the coverage question is asked as is.
   const prediction = useSumInsuredPrediction(
     content.sumInsured,
-    research ? coverage : undefined,
+    research ? questions.coverage : undefined,
     cinOf(company) ?? company.name,
     dno.prefill?.suggestedSumInsuredInr,
     dno.answerIds?.limits,
@@ -291,7 +303,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   const prefillView = useMemo<L1Prefill>(
     () => ({
       waiting: dno.waiting,
-      fetched: new Set(prefilled.filter((p) => !p.confirmed).map((p) => p.answer.name)),
+      fetched: new Set(prefilled.filter((p) => !p.confirmed).map((p) => displayText(p.answer.name))),
       fetchingLabel: DNO_COPY.business.fetching,
       fetchedHelp: DNO_COPY.business.fetched,
     }),
@@ -368,24 +380,34 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
         : choice.record
           ? { name: choice.record.legalName, value: choice.record.cin }
           : { name: choice.name, value: "0" };
-    void flow.handleStepTwoContinue(undefined, saved);
+    void flow.handleStepTwoContinue(undefined, saved).then(() => {
+      // As the last step does: the thank-you page has the email too.
+      const address = email.trim().toLowerCase();
+      if (!emailInPopup || !address) return;
+      setCurrentClient((client: typeof currentClient) => ({ ...client, email: client?.email || address }));
+      if (!currentClient?.email) purchase.handleStep1Change("email", { target: { value: address } });
+    });
   };
 
-  // Lead flow: the email, asked on Risk just before the sum insured (the customer's to type).
+  // Lead flow: the email, asked on the last step (the customer's to type).
   const askEmail = lead && !isEmailFieldHide;
   const [email, setEmail] = useState("");
   const emailError =
     !email.trim() ? (isEmailOptional ? null : content.emailOnRisk.error) : validateEmail(email) ? null : content.emailOnRisk.error;
-  const emailBlocked = askEmail && lastSection && !!emailError;
-  const emailField = askEmail && lastSection && (
+  const emailBlocked = askEmail && questions.last && !!emailError;
+  const emailInput = (props?: Pick<ProfileFieldProps, "size" | "onSubmit">) => (
     <ProfileField
       field={{ key: "email", label: content.emailOnRisk.label, mandatory: !isEmailOptional, control: "text", placeholder: content.emailOnRisk.placeholder, inputMode: "email" }}
       value={email}
       error={emailError}
       help={content.emailOnRisk.help}
       onChange={setEmail}
+      {...props}
     />
   );
+  const emailField = askEmail && questions.last && emailInput();
+  // Just above the coverage question when that ends the form, as in the design; otherwise after the questions.
+  const beforeCoverage = emailField && questions.coverage ? { questionId: String(questions.coverage.id), content: emailField } : null;
   // Saved on the user, through the company save as the classic business name step sends it (the site
   // keeps it only when the customer has no email yet). Not awaited: the quotes don't wait on it.
   const saveEmail = () => {
@@ -405,9 +427,24 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
       leadId,
     }).catch(() => {});
   };
+  // A product with no questions ends on the company popup, so the email is asked there and goes with the company
+  // save, as the classic form sends it. `hasQuestions` is undefined until the question list is in.
+  const hasQuestions = useHasQuestions(currentProduct?.id);
+  const emailInPopup = askEmail && hasQuestions === false;
+  // Filled in when it's known, for a signed-in customer only: anyone else hasn't verified the number yet.
+  const knownEmail: string | undefined = emailInPopup && flow.isStepTwoActive && readToken() ? currentClient?.email : undefined;
+  useEffect(() => {
+    if (knownEmail) setEmail((typed) => typed || knownEmail);
+  }, [knownEmail]);
+  useEffect(() => {
+    if (emailInPopup && formData.emailAddress !== email) flow.setField("emailAddress", email);
+  });
+  const continueBlocked = questions.missing || holds.size > 0 || dno.waiting || emailBlocked;
   const submitQuestions = () => {
-    if (dno.waiting || emailBlocked) return;
-    if (lastSection && lead) {
+    if (continueBlocked) return;
+    // More of this section on the next screen: it's saved from its last one.
+    if (questions.next()) return;
+    if (questions.last && lead) {
       saveEmail();
       // The number is verified on the quotes page, before the quotes show (the classic page does its own).
       if (newQuotesPage) markPhoneCheck();
@@ -497,22 +534,23 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
       footer: {
         label: content.continueLabel,
         disabled: !profileComplete,
+        blockedTip: content.submitBlocked.fields,
         busy: flow.loading,
         onClick: submitProfile,
       },
     },
     questions: {
-      // The product's step for this L1 section (Profile is step 0).
-      step: 1 + questionStep,
-      onBack: () => questionsBack.current?.(),
+      // The product's own steps (Profile is step 0).
+      step: 1 + questions.step,
+      onBack: () => questions.back() || questionsBack.current?.(),
       body: (
         <QuestionsBridgeContext.Provider value={bridge}>
           <L1PrefillContext.Provider value={research ? prefillView : null}>
           <SumInsuredPredictionContext.Provider value={prediction}>
             {/* Question types without a custom control (fire, machinery, file) keep their classic look. */}
-            <div className={styles.questions} data-email-after={(!prediction && !!emailField) || undefined}>
-              {/* With a predicted cover (D&O), the email sits just above it; otherwise after the questions. */}
-              <L1BeforeCoverageContext.Provider value={prediction ? emailField : null}>
+            <div className={styles.questions} data-email-after={(!beforeCoverage && !!emailField) || undefined}>
+              <L1HoldContext.Provider value={hold}>
+              <L1BeforeCoverageContext.Provider value={beforeCoverage}>
               <L1QuestionForm
                 setShowL1Question={showQuestions}
                 showBadge={showBadge}
@@ -523,8 +561,8 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
                 controls={L1_CONTROLS}
               />
               </L1BeforeCoverageContext.Provider>
-              {/* No coverage question on Risk: the email goes last. */}
-              {!prediction && emailField}
+              </L1HoldContext.Provider>
+              {!beforeCoverage && emailField}
             </div>
           </SumInsuredPredictionContext.Provider>
           </L1PrefillContext.Provider>
@@ -532,9 +570,10 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
       ),
       // The L1 form draws no button of its own here; this one submits it.
       footer: {
-        label: lastSection ? content.ctaLabel : content.continueLabel,
-        tone: lastSection ? "secondary" : "primary",
-        disabled: l1State.disabled || dno.waiting || emailBlocked,
+        label: questions.last ? content.ctaLabel : content.continueLabel,
+        tone: questions.last ? "secondary" : "primary",
+        disabled: l1State.disabled || continueBlocked,
+        blockedTip: dno.waiting ? content.submitBlocked.researching : content.submitBlocked.fields,
         busy: l1State.loading,
         onClick: submitQuestions,
       },
@@ -566,13 +605,15 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
       />
       {lead && companyPopup && companySearch && (
         <CompanyPopup
-          open={open && screen === "company" && !otpOpen}
+          // Opens once the question list is in, so the email never appears late (it has loaded with the page).
+          open={open && screen === "company" && !otpOpen && hasQuestions !== undefined}
           content={companyPopup}
           search={companySearch}
           companies={ownCompanies}
           // The lead is still being saved (its answer says whether they're a returning customer).
           saving={!flow.isStepTwoActive}
           busy={flow.loading}
+          email={emailInPopup ? { field: (onSubmit) => emailInput({ size: "lg", onSubmit }), ready: !emailError } : undefined}
           // Back to the hero; the lead stays saved (changed details are saved again on the next open).
           onBack={onClose}
           onContinue={pickCompany}
@@ -604,6 +645,18 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   );
 }
 
+interface ProfileFieldProps {
+  field: QuoteModalField;
+  value: string;
+  status?: FieldStatus;
+  error?: string | null;
+  readOnly?: boolean;
+  help?: string;
+  size?: InteractiveInputProps["size"];
+  onChange?: (value: string) => void;
+  onSubmit?: () => void;
+}
+
 /** Profile field: neutral while typing, shows its error on blur, green when valid. */
 function ProfileField({
   field,
@@ -612,23 +665,16 @@ function ProfileField({
   error = null,
   readOnly = false,
   help,
+  size,
   onChange,
   onSubmit,
-}: {
-  field: QuoteModalField;
-  value: string;
-  status?: FieldStatus;
-  error?: string | null;
-  readOnly?: boolean;
-  help?: string;
-  onChange?: (value: string) => void;
-  onSubmit?: () => void;
-}) {
+}: ProfileFieldProps) {
   const [touched, setTouched] = useState(value !== "");
   const shown = touched ? error : null;
   return (
     <div data-field={field.key}>
       <InteractiveInput
+        size={size}
         label={field.label}
         mandatory={field.mandatory}
         name={field.key}
@@ -642,7 +688,7 @@ function ProfileField({
         status={status ?? (shown ? "error" : value && !error ? "success" : "empty")}
         helpText={shown ?? help}
         helpTone={shown ? "error" : help ? "neutral" : undefined}
-        helpAlign={help && !shown ? "end" : "start"}
+        helpAlign={help && readOnly && !shown ? "end" : "start"}
         showHelp
         onFocus={() => !error && setTouched(false)}
         onBlur={() => setTouched(true)}

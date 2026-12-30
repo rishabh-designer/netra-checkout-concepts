@@ -1,122 +1,127 @@
 "use client";
 
-import { useCallback, useContext, useEffect, useMemo, useRef } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import L1QuestionContext from "@/ContextAPI/L1Question";
+import { getL1QuestionsByProductId } from "@/services/questionService";
+import { filterEnableData } from "@/utils";
 import { suggestedCoverId } from "@netra/lib/dno/l1-prefill";
 import type { NetraAnswerIds } from "@netra/lib/dno/types";
+import { useIsomorphicLayoutEffect } from "@netra/lib/hooks/useIsomorphicLayoutEffect";
+import type { ProductStep } from "@netra/lib/live/product-steps";
+import { answersInPlace, needsAnswers, placesOf, planQuestions, sameQuestions, sameSections, type L1QuestionCopy, type PlanAnswers, type PlanQuestion } from "@netra/lib/live/question-plan";
 import type { PredictionMemo, SumInsuredCopy, SumInsuredPrediction } from "./SumInsuredPrediction";
 
-/** Custom label, tooltip and place in its step (from the design) by the question's schema name. */
-export type L1QuestionCopy = Record<string, { label?: string; tooltip?: string; order?: number }>;
-
-/** The parts of an L1 question needed to move it between sections. */
-export interface L1Question {
-  id: number;
-  section: number;
-  sequence: number;
-  questionLabel?: string;
-  toolTip?: string | null;
-  leadSchemaName?: string;
-  optionType?: string;
-  options?: { id: number; sequence?: number }[];
-}
-type L1Answers = Record<string, Record<string, unknown> | undefined>;
+export type { L1QuestionCopy };
 
 const COVERAGE = "limitOfLiability";
 
-/** Moves the coverage question from Business (first section) to the end of Risk (last section).
- *  Returns null when there's nothing to move. */
-function coverageOnRisk(sections: L1Question[][]): L1Question[][] | null {
-  const last = sections.length - 1;
-  if (last < 1) return null;
-  const business = sections[0];
-  const i = business.findIndex((q) => q.optionType === COVERAGE);
-  if (i < 0 || business.length < 2) return null;
-  const risk = sections[last];
-  // The form keys a section's answers by its place (1-based) and sorts by sequence.
-  const moved = { ...business[i], section: last + 1, sequence: Math.max(0, ...risk.map((q) => q.sequence)) + 1 };
-  return sections.map((s, k) => (k === 0 ? s.filter((_, j) => j !== i) : k === last ? [...s, moved] : s));
+interface QuestionsContext {
+  L1QuestionList: PlanQuestion[];
+  sectionWiseQuestion: PlanQuestion[][];
+  setSectionWiseQuestion: (s: PlanQuestion[][]) => void;
+  currentSection: number;
+  L1Questions: PlanQuestion[];
+  setL1Questions: (q: PlanQuestion[]) => void;
+  formL1AnswerData: PlanAnswers;
+  setFormL1AnswerData: (update: (prev: PlanAnswers) => PlanAnswers) => void;
 }
 
-/** Applies the custom label/tooltip to a question, if it has one. */
-function inDesignWords(q: L1Question, copy: L1QuestionCopy): L1Question {
-  const words = q.leadSchemaName ? copy[q.leadSchemaName] : undefined;
-  if (!words) return q;
-  const questionLabel = words.label ?? q.questionLabel;
-  const toolTip = words.tooltip ?? q.toolTip;
-  return questionLabel === q.questionLabel && toolTip === q.toolTip ? q : { ...q, questionLabel, toolTip };
-}
-
-/** Puts a section's design questions in the design's order, in the places they take up;
- *  the others keep theirs. The form sorts by sequence, so the sequences are swapped too. */
-function inDesignOrder(section: L1Question[], copy: L1QuestionCopy): L1Question[] {
-  const orderOf = (q: L1Question) => (q.leadSchemaName ? copy[q.leadSchemaName]?.order : undefined);
-  const byPlace = [...section].sort((a, b) => a.sequence - b.sequence);
-  const slots = byPlace.filter((q) => orderOf(q) !== undefined);
-  const wanted = [...slots].sort((a, b) => (orderOf(a) ?? 0) - (orderOf(b) ?? 0));
-  if (wanted.every((q, i) => q === slots[i])) return section;
-  const seqs = slots.map((q) => q.sequence);
-  const placed = new Map(wanted.map((q, i) => [q, { ...q, sequence: seqs[i] }]));
-  return section.map((q) => placed.get(q) ?? q);
-}
-
-/** Applies custom wording and order and moves coverage to Risk; null when already arranged. */
-export function arrangeQuestions(sections: L1Question[][], copy: L1QuestionCopy): L1Question[][] | null {
-  let changed = false;
-  const arranged = sections.map((s) => {
-    const worded = s.map((q) => inDesignWords(q, copy));
-    const ordered = inDesignOrder(worded, copy);
-    if (ordered.some((q, i) => q !== s[i])) changed = true;
-    return ordered;
-  });
-  const moved = coverageOnRisk(arranged);
-  return moved ?? (changed ? arranged : null);
+export interface OnboardingQuestions {
+  /** The steps that ask something. */
+  labels: string[];
+  /** The step on screen (0-based). */
+  step: number;
+  /** The last screen: the email, and the button that ends the form. */
+  last: boolean;
+  /** The coverage question, when it's on the last screen. */
+  coverage: PlanQuestion | undefined;
+  /** A required question on this screen is still to be answered. */
+  missing: boolean;
+  /** Shows the section's next / previous screen; false when the form itself has to move (and save). */
+  next: () => boolean;
+  back: () => boolean;
 }
 
 /**
- * Shows the product's questions with custom wording and asks the coverage question on Risk
- * instead of Business, carrying over a returning customer's earlier answer. Returns the moved question, if any.
+ * Asks the product's questions step by step as the design does (lib/live/question-plan.ts). The form still
+ * validates and saves its sections; a section asked over several screens is saved from the last of them.
  */
-export function useOnboardingQuestions(copy: L1QuestionCopy): L1Question | undefined {
+export function useOnboardingQuestions(steps: ProductStep[], copy: L1QuestionCopy): OnboardingQuestions {
   const {
+    L1QuestionList: list,
     sectionWiseQuestion: sections,
     setSectionWiseQuestion,
-    currentSection,
+    currentSection: place,
+    L1Questions: shown,
     setL1Questions,
     formL1AnswerData: answers,
     setFormL1AnswerData,
-  } = useContext(L1QuestionContext) as {
-    sectionWiseQuestion: L1Question[][];
-    setSectionWiseQuestion: (s: L1Question[][]) => void;
-    currentSection: number;
-    setL1Questions: (q: L1Question[]) => void;
-    formL1AnswerData: L1Answers;
-    setFormL1AnswerData: (update: (prev: L1Answers) => L1Answers) => void;
-  };
+  } = useContext(L1QuestionContext) as QuestionsContext;
 
-  useEffect(() => {
-    const arranged = arrangeQuestions(sections, copy);
-    if (!arranged) return;
-    setSectionWiseQuestion(arranged);
-    const shown = arranged[currentSection - 1];
-    if (shown) setL1Questions([...shown].sort((a, b) => a.sequence - b.sequence));
+  const plan = useMemo(() => planQuestions(sections, steps, copy), [sections, steps, copy]);
+  const places = useMemo(() => placesOf(plan.sections), [plan]);
+  useIsomorphicLayoutEffect(() => {
+    if (!sameSections(sections, plan.sections)) setSectionWiseQuestion(plan.sections);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- whenever the questions (re)load
-  }, [sections, copy]);
-
-  const coverage = sections.length > 1 ? sections[sections.length - 1].find((q) => q.optionType === COVERAGE) : undefined;
-  useEffect(() => {
-    if (!coverage) return;
-    const at = String(coverage.section);
-    const from = Object.keys(answers).find((k) => k !== at && answers[k]?.[coverage.id]);
-    if (!from) return;
-    setFormL1AnswerData((prev) => {
-      const { [coverage.id]: answer, ...rest } = prev[from] ?? {};
-      return { ...prev, [from]: rest, [at]: { [coverage.id]: answer, ...prev[at] } };
-    });
+  }, [plan]);
+  // A returning customer's answers load under the site's own section numbers.
+  useIsomorphicLayoutEffect(() => {
+    if (answersInPlace(answers, places) !== answers) setFormL1AnswerData((prev) => answersInPlace(prev, places));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- setter is stable
-  }, [coverage, answers]);
+  }, [answers, places]);
 
-  return coverage;
+  // Which of the section's screens is up: its first, or its last when stepping back into it.
+  const [at, setAt] = useState({ list, place, part: 0 });
+  const here = plan.screens.filter((s) => s.place === place);
+  const end = Math.max(0, here.length - 1);
+  const part = at.list !== list ? 0 : at.place === place ? Math.min(at.part, end) : at.place > place ? end : 0;
+  useIsomorphicLayoutEffect(() => {
+    if (at.list !== list || at.place !== place || at.part !== part) setAt({ list, place, part });
+  });
+
+  const screen = here[part];
+  const questions = screen?.questions;
+  useIsomorphicLayoutEffect(() => {
+    if (questions && !sameQuestions(shown, questions)) setL1Questions(questions);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setter is stable
+  }, [questions, shown]);
+
+  const last = !!screen && screen === plan.screens[plan.screens.length - 1];
+  const go = (to: number) => {
+    if (!here[to]) return false;
+    setAt({ list, place, part: to });
+    return true;
+  };
+  return {
+    labels: plan.labels,
+    step: screen?.step ?? 0,
+    last,
+    coverage: last ? questions?.find((q) => q.optionType === COVERAGE) : undefined,
+    missing: !!questions && needsAnswers(questions, answers[place]),
+    next: () => go(part + 1),
+    back: () => go(part - 1),
+  };
+}
+
+/**
+ * Whether the product asks any questions; undefined until its list is in (the page has asked for it already,
+ * and the answer is kept). A list that can't load counts as none, as the company save takes it.
+ */
+export function useHasQuestions(productId: number | undefined): boolean | undefined {
+  const [known, setKnown] = useState<{ productId: number; asks: boolean }>();
+  useEffect(() => {
+    if (!productId) return;
+    let live = true;
+    getL1QuestionsByProductId(productId)
+      .then((list: unknown) => !!filterEnableData(list)?.length)
+      .catch(() => false)
+      .then((asks: boolean) => live && setKnown({ productId, asks }));
+    return () => {
+      live = false;
+    };
+  }, [productId]);
+  if (!productId) return true;
+  return known?.productId === productId ? known.asks : undefined;
 }
 
 /**
@@ -126,7 +131,7 @@ export function useOnboardingQuestions(copy: L1QuestionCopy): L1Question | undef
  */
 export function useSumInsuredPrediction(
   copy: SumInsuredCopy,
-  coverage: L1Question | undefined,
+  coverage: PlanQuestion | undefined,
   companyKey: string,
   suggestedInr: number | null | undefined,
   limits: NetraAnswerIds["limits"] | undefined,
