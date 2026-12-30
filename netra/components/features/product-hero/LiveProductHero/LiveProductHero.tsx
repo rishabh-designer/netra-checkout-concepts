@@ -23,6 +23,8 @@ import styles from "./LiveProductHero.module.css";
 export interface HeroArt {
   media: MediaContent;
   flourishSrc?: string;
+  /** The line under the headline; without one, the site's description. */
+  subtitle?: string;
   coverage?: { items: string[]; iconSrc: string };
   coverageFromPage?: boolean;
 }
@@ -113,7 +115,7 @@ export function LiveProductHero({ content, route, ...banner }: LiveProductHeroPr
               eyebrowAs="h1"
               tags={banner.immediatePurchase ? [IMMEDIATE_TAG] : undefined}
               title={headline}
-              subtitle={banner.description ?? ""}
+              subtitle={art?.subtitle ?? banner.description ?? ""}
               stats={PRODUCT_TRUST_STATS}
               coverage={coverage}
             />

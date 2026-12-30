@@ -13,6 +13,7 @@ import { netraImage, productMarkSrc } from "@netra/lib/images";
 import { getCheckoutContent } from "./checkout";
 import { getFieldTips } from "./fieldTips";
 import { getGoldInquiryContent } from "./goldInquiry";
+import { HERO_COPY } from "./heroCopy";
 import { getQuotesPageContent } from "./quotesPage";
 import { getProductPageContent } from "./productPage";
 import type { HeroArt, LiveHeroContent } from "@netra/components/features/product-hero/LiveProductHero";
@@ -179,16 +180,6 @@ const PRODUCT_MARKS: Record<string, string> = {
   "cyber-insurance": productMarkSrc("cyber"),
 };
 
-/** Cover chips for a page whose cover section is written in sentences too long for a chip: the design's, where that page backs them. */
-const PRODUCT_CHIPS: Record<string, string[]> = {
-  "machinery-breakdown-insurance": [
-    "Covers electrical breakdown",
-    "Covers mechanical breakdown",
-    "Covers short circuits",
-    "Covers repair and replacement",
-  ],
-};
-
 /** The cover's name in Know More, by route. */
 const COVER_NAMES: Record<string, string> = {
   "directors-and-officers-insurance": "D&O cover",
@@ -200,7 +191,7 @@ const COVER_NAMES: Record<string, string> = {
 /** Only the copy the hero uses, to keep each product page's HTML small. */
 export async function loadProductHero(): Promise<ProductHeroProps> {
   const [shell, page, quotes] = await Promise.all([loadShell(), getProductPageContent(), getQuotesPageContent()]);
-  // A product other than D&O: the same media as D&O until it has its own, and its cover chips from its own page's
+  // A product without its own words in the design: the same media as D&O, and its cover chips from its own page's
   // "What does it cover?" section (no chips without one).
   const pageArt: HeroArt = { media: page.media, coverage: { items: [], iconSrc: page.focusHero.coveredIconSrc }, coverageFromPage: true };
   return toProps({
@@ -228,13 +219,19 @@ export async function loadProductHero(): Promise<ProductHeroProps> {
         "directors-and-officers-insurance": {
           media: page.media,
           flourishSrc: page.flourishSrc,
+          subtitle: page.subtitle,
           coverage: { items: page.focusHero.coveredChips, iconSrc: page.focusHero.coveredIconSrc },
         },
         ...Object.fromEntries(
           Object.entries(PRODUCT_MARKS).map(([route, flourishSrc]) => [
             route,
-            PRODUCT_CHIPS[route]
-              ? { media: page.media, flourishSrc, coverage: { items: PRODUCT_CHIPS[route], iconSrc: page.focusHero.coveredIconSrc } }
+            HERO_COPY[route]
+              ? {
+                  media: page.media,
+                  flourishSrc,
+                  subtitle: HERO_COPY[route].subtitle,
+                  coverage: { items: HERO_COPY[route].chips, iconSrc: page.focusHero.coveredIconSrc },
+                }
               : { ...pageArt, flourishSrc },
           ]),
         ),

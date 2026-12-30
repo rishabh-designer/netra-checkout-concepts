@@ -10,7 +10,7 @@ import style from './style.module.css';
 /** The trust stats every product hero shows. */
 export const PRODUCT_TRUST_STATS = [
   { value: "5,000", label: "Companies Covered" },
-  { value: "80%", label: "Claim Settled in 40 Days" },
+  { value: "80%", label: "Claims Settled in 40 Days" },
   { value: "98%", label: "Client Retention" },
 ];
 
