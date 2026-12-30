@@ -10,15 +10,19 @@ import styles from "./QuoteModal.module.css";
 export function PersonalizeIntro({
   personalize,
   fetched,
+  badge = true,
   onSkip,
 }: {
   personalize: QuotePersonalize;
   fetched: boolean;
+  /** Off, the divider shows alone. */
+  badge?: boolean;
   onSkip: () => void;
 }) {
   return (
     <>
       <IkkatDivider className={styles.fieldsDivider} />
+      {badge && (
       <div className={cn(styles.personalize, fetched && styles.personalizeDone)}>
         <IndicatorBadge label="New" />
         <span className={styles.personalizeLabel}>
@@ -30,6 +34,7 @@ export function PersonalizeIntro({
           </button>
         )}
       </div>
+      )}
     </>
   );
 }

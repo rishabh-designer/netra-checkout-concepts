@@ -241,7 +241,7 @@ export const mockProductPageContent: ProductPageContent = {
         key: "insurance",
         title: "Risk",
         fields: RISK_FIELDS,
-        personalize: { pendingLabel: "Your quote is being personalised", doneLabel: "Your quote is personalised!", skipLabel: "Skip" },
+        personalize: { pendingLabel: "Your sum insured is being personalised", doneLabel: "Your sum insured is personalised!", skipLabel: "Skip" },
       },
     ],
   },

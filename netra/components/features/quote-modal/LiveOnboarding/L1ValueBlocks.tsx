@@ -5,9 +5,8 @@ import StateContext from "@/StateContext";
 import { getLimitOfLiabilityByProductId } from "@/services/questionService";
 import { PROJECT_VALUE_COVERS, QuestionData } from "@/component/L1QuestionForm/ProjectValue";
 import { QUESTION_DATA } from "@/component/L1QuestionForm/SectionContent";
-import { SegmentedField } from "@netra/components/ui/SegmentedField";
 import { netraImage } from "@netra/lib/images";
-import { ADDON_COPY, PROJECT_COVER_COPY } from "@netra/lib/live/copy";
+import { ADDON_COPY } from "@netra/lib/live/copy";
 import { AddOnCard } from "./AddOnCard";
 import { L1Select, L1Text } from "./L1Controls";
 
@@ -22,7 +21,6 @@ interface BlockProps {
   handleChangeAnswer: (question: null, id: number | string, answer: { value: null; name: Values }) => void;
 }
 
-const YES_NO = ["Yes", "No"] as const;
 const text = (v: Values[string]) => (v == null ? "" : String(v));
 const amountOf = (v: Values[string]) => parseInt(text(v) || "0", 10) || 0;
 
@@ -36,8 +34,8 @@ export function L1ProjectValue({ question, questionAnswer, handleChangeAnswer }:
   const [thirdParty, setThirdParty] = useState(!!answer.thirdPartyLimitLiability);
   const [surrounding, setSurrounding] = useState(!!answer.surroundingPropertyValue);
   const [plant, setPlant] = useState(!!answer.plantAndMachineryValue);
-  // On by default, as the classic block; a saved "" means it was switched off.
-  const [terrorism, setTerrorism] = useState(answer.terrorismValue !== "");
+  // Off until the customer switches it on, as in the design.
+  const [terrorism, setTerrorism] = useState(!!answer.terrorismValue);
 
   useEffect(() => {
     if (!currentProduct?.id) return;
@@ -70,36 +68,35 @@ export function L1ProjectValue({ question, questionAnswer, handleChangeAnswer }:
     />
   );
   const terrorismValue = amountOf(answer.constructionProjectValue) + amountOf(answer.plantAndMachineryValue);
-  const yesNo = (label: string, tooltip: string, on: boolean, flip: (on: boolean) => void) => (
-    <div data-field="">
-      <SegmentedField
-        label={label}
-        mandatory
-        infoTooltip={tooltip}
-        options={[...YES_NO]}
-        value={on ? YES_NO[0] : YES_NO[1]}
-        onChange={(v) => flip(v === YES_NO[0])}
-        status="success"
-        showHelp
-      />
-    </div>
-  );
-
   return (
     <>
       {amount("constructionProjectValue", copy.title, copy.description)}
-      {yesNo(PROJECT_COVER_COPY.terrorism, PROJECT_VALUE_COVERS.terrorism.body, terrorism, (on) => {
-        setTerrorism(on);
-        set("terrorismValue", on ? terrorismValue : "");
-      })}
-      {yesNo(PROJECT_COVER_COPY.thirdParty, PROJECT_VALUE_COVERS.thirdParty.body, thirdParty, (on) => {
-        setThirdParty(on);
-        if (!on) {
-          setSurrounding(false);
-          set("thirdPartyLimitLiability", "");
-        }
-      })}
-      {thirdParty && (
+      {/* Opens on the classic figure (project plus plant value); the customer may change it. */}
+      <AddOnCard
+        title={PROJECT_VALUE_COVERS.terrorism.title}
+        body={PROJECT_VALUE_COVERS.terrorism.body}
+        image={netraImage("media/engineering/product-icon.svg")}
+        on={terrorism}
+        onToggle={(on) => {
+          setTerrorism(on);
+          set("terrorismValue", on ? terrorismValue || "" : "");
+        }}
+      >
+        {amount("terrorismValue", ADDON_COPY.amountLabel)}
+      </AddOnCard>
+      <AddOnCard
+        title={PROJECT_VALUE_COVERS.thirdParty.title}
+        body={PROJECT_VALUE_COVERS.thirdParty.body}
+        image={netraImage("media/engineering/product-icon.svg")}
+        on={thirdParty}
+        onToggle={(on) => {
+          setThirdParty(on);
+          if (!on) {
+            setSurrounding(false);
+            set("thirdPartyLimitLiability", "");
+          }
+        }}
+      >
         <L1Select
           label="Limit of Liability"
           name="thirdPartyLimitLiability"
@@ -108,7 +105,7 @@ export function L1ProjectValue({ question, questionAnswer, handleChangeAnswer }:
           onChange={(value) => set("thirdPartyLimitLiability", (value as number | string | null) ?? "")}
           required
         />
-      )}
+      </AddOnCard>
       {/* The surrounding property goes with third party liability, as on the classic block. */}
       {thirdParty && (
         <AddOnCard

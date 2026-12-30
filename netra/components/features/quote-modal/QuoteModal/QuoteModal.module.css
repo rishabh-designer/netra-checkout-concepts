@@ -100,6 +100,8 @@
 }
 
 .fieldsDivider {
+  /* The email's help line sits right above it. */
+  margin-top: var(--spacing-20);
   margin-bottom: var(--spacing-20);
 }
 

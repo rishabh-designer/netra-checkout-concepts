@@ -114,7 +114,8 @@ export function PredictedSumInsured({
   const shownError = error && !selected ? error : undefined;
   return (
     <>
-      {intro && <PersonalizeIntro personalize={copy} fetched={!pending} onSkip={skip} />}
+      {/* Always leads the sum insured, as in the design. Without a prediction, the badge waits for a chosen cover. */}
+      <PersonalizeIntro personalize={copy} fetched={!pending} badge={intro || !!selected} onSkip={skip} />
       <div data-field="">
         <InteractiveInput
           label={label}

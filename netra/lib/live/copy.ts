@@ -19,12 +19,6 @@ export const NON_INSTANT_COPY = {
   ctaLabel: "Get My Quotes",
 };
 
-/** CAR, EAR and CPM's two extra covers asked as Yes / No (the site's lines show in the tooltip). */
-export const PROJECT_COVER_COPY = {
-  terrorism: "Add Terrorism Cover?",
-  thirdParty: "Add Third Party Liability?",
-};
-
 /** FLOP and MLOP's Fill Form fields asked inside the Policy step (the site's own labels elsewhere). */
 export const FIRE_DETAILS_COPY = {
   pincodePlaceholder: "Enter Pincode",
