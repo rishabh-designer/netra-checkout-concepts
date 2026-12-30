@@ -135,7 +135,7 @@ const MailIcon = forwardRef<MailIconHandle, MailIconProps>(function MailIcon({ o
     onMouseEnter={handleEnter}
     onMouseLeave={handleLeave}
     {...props}
-    style={{ display: "block", color, ...props.style }}
+    style={{ display: "grid", color, ...props.style }}
     initial="normal"
     animate={containerControls}
     variants={containerVariants}

@@ -109,7 +109,7 @@ const ChevronRightIcon = forwardRef<ChevronRightIconHandle, ChevronRightIconProp
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
         {...props}
-        style={{ display: "block", color, ...props.style }}
+        style={{ display: "grid", color, ...props.style }}
       >
         <m.svg
           xmlns="http://www.w3.org/2000/svg"
