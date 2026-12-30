@@ -97,7 +97,7 @@ export function useLivePaymentStatus() {
     startDate: dateOf(policy.policyStartDate),
     endDate: dateOf(policy.policyEndDate),
     periodLabel: months ? `${months} Months` : undefined,
-    amounts: amountsFrom({ premium: (paymentStatus as Any)?.premium, gst: (paymentStatus as Any)?.gst, stampDuty: (paymentStatus as Any)?.stamp_duty, total: amount }) ?? splitGst(Number(amount) || 0),
+    amounts: amountsFrom({ premium: (paymentStatus as Any)?.premium, gst: (paymentStatus as Any)?.gst, stampDuty: (paymentStatus as Any)?.stamp_duty, total: amount || undefined }) ?? splitGst(Number(amount) || 0),
     signHref: signHref ?? undefined,
     onRiskLetter: policy.riskLetter ? () => void downloadPolicyDocument(policy.riskLetter, RISK_LETTER_FILE) : undefined,
     onPolicyCopy: policy.policyCopy ? () => void downloadPolicyDocument(policy.policyCopy, POLICY_COPY_FILE) : undefined,
