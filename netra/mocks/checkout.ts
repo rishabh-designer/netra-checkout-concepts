@@ -27,6 +27,7 @@ export const mockCheckoutContent: CheckoutContent = {
     detailsHideLabel: "Hide purchase details",
     premiumLabel: "Premium",
     gstLabel: "GST (18%)",
+    stampDutyLabel: "Stamp Duty",
     totalLabel: "Total Cost",
     insurerInfoLabel: "About this insurer",
     tips: { immediate: TAG_TIPS.immediate, insurer: "{insurer} issues this policy and settles its claims" },
@@ -218,3 +219,21 @@ export const mockCheckoutContent: CheckoutContent = {
     links: { [SUPPORT_PHONE]: SUPPORT_PHONE_LINK, "namaste@bimakavach.com": "mailto:namaste@bimakavach.com" },
   },
 };
+
+/** The standard checkout's words (products without D&O's layout): Primary in place of Billing, no Risk Held Letter. */
+export function standardCheckout(content: CheckoutContent): CheckoutContent {
+  const review = content.steps.review;
+  return {
+    ...content,
+    stepperLabels: { ...content.stepperLabels, billing: "Primary" },
+    stepperFinal: { ...content.stepperFinal, tip: "After payment: a few small tasks before your policy is issued" },
+    steps: {
+      ...content.steps,
+      review: {
+        ...review,
+        sectionTitles: { ...review.sectionTitles, billing: "Primary Details" },
+        lockedEditTip: "Primary details are locked once saved",
+      },
+    },
+  };
+}

@@ -63,7 +63,6 @@ export function CheckoutEditDrawer({ open, content, onClose }: { open: boolean; 
       title={content.steps.review.sectionTitles.verification}
       closeLabel={content.drawer.closeLabel}
       width={480}
-      sheetOnMobile
       footer={
         <Button block disabled={invalid || saving || !!p.isLoading} aria-busy={saving || undefined} onClick={() => void save()}>
           {saving ? "Please wait…" : content.drawer.saveLabel}

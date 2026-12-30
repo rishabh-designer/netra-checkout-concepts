@@ -5,14 +5,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import type { CheckoutContent } from "@netra/types/checkout";
 import StateContext from "@/StateContext";
 import usePurchaseFlowPage from "@/component/PurchaseFlow/usePurchaseFlowPage";
-import { SHORT_LABELS } from "@/component/v4/PurchaseFlowStepper";
 import { SUPPORT_PHONE_LINK } from "@/constant";
 import { isValidGST, isValidPAN } from "@/utils/validation";
 import { QuotesHeader } from "@netra/components/features/quotes/QuotesHeader";
 import { AgentProgress } from "@netra/components/ui/AgentProgress";
 import { BackButton } from "@netra/components/ui/BackButton";
 import { formatInr } from "@netra/lib/format";
-import { checkoutAmounts, productLines, quoteCard } from "@netra/lib/live/selected-quote";
+import { productUiFor } from "@netra/lib/live/product-ui";
+import { PRODUCT_FALLBACK, checkoutAmounts, productLines, quoteCard } from "@netra/lib/live/selected-quote";
 import { CheckoutStepper } from "../CheckoutStepper";
 import { CheckoutSkeleton, type CheckoutSkeletonForm } from "../CheckoutSkeleton";
 import { PurchaseSummary } from "../PurchaseSummary";
@@ -23,11 +23,12 @@ import { FormCard } from "../FormCard";
 import { CheckoutEditDrawer } from "../CheckoutEditDrawer";
 import { LiveReviewStep } from "../ReviewStep";
 import { BillingStep } from "../LiveSteps/BillingStep";
-import { VerificationStep } from "../LiveSteps/VerificationStep";
+import { UPLOAD_LABELS, VerificationStep } from "../LiveSteps/VerificationStep";
 import { ProjectStep } from "../LiveSteps/ProjectStep";
 import { usePurchase, type Any } from "../LiveSteps/purchase";
 import { useCheckoutMobile } from "../useCheckoutMobile";
 import { useCheckoutClock } from "../useCheckoutClock";
+import { standardCheckout } from "@netra/mocks/checkout";
 import styles from "./CheckoutLayout.module.css";
 import live from "./LiveCheckoutView.module.css";
 
@@ -44,9 +45,10 @@ const filled = (v: unknown) => v != null && String(v).trim() !== "";
  * its state, saves, OCR, insurer rules and payment, drawn as the prototype's Billing,
  * Verification and Review.
  */
-export function LiveCheckoutView({ content }: { content: CheckoutContent }) {
+export function LiveCheckoutView({ content: base }: { content: CheckoutContent }) {
   const flow = usePurchaseFlowPage();
-  const { p, S, sole } = usePurchase();
+  const { p, S, sole, standard, isGoDigit, isChola } = usePurchase();
+  const content = standard ? standardCheckout(base) : base;
   const state = useContext(StateContext) as Any;
   const mobile = useCheckoutMobile();
   const [editing, setEditing] = useState(false);
@@ -66,7 +68,7 @@ export function LiveCheckoutView({ content }: { content: CheckoutContent }) {
   const keys: string[] = flow.steps.map((s: Any) => s.key);
   const views = [...new Set(keys.map(viewOf))];
   const view = viewOf(flow.currentStep);
-  const labels: Record<View, string> = { ...content.stepperLabels, project: (SHORT_LABELS as Record<string, string>)[S.PROJECT_DETAILS] ?? "Project Details" };
+  const labels: Record<View, string> = { ...content.stepperLabels, project: "Project" };
   const at = Math.max(0, views.indexOf(view));
   const onReview = view === "review";
   const amounts = checkoutAmounts(state.selectedQuote, p.orderSummaryData, onReview);
@@ -123,7 +125,8 @@ export function LiveCheckoutView({ content }: { content: CheckoutContent }) {
       if (onReview) clock.stop();
       flow.continueButton.onClick();
     },
-    tone: (onReview ? "secondary" : "primary") as "primary" | "secondary",
+    // Orange is BimaNetra's: a product without Netra pays on the plain primary.
+    tone: (onReview && productUiFor(product).chat ? "secondary" : "primary") as "primary" | "secondary",
   };
   const consent: StepConsentData | undefined = onReview
     ? {
@@ -149,17 +152,24 @@ export function LiveCheckoutView({ content }: { content: CheckoutContent }) {
 
   const summary = {
     ...content.summary,
-    productIconSrc: product?.image || content.summary.productIconSrc,
-    productLines: productLines(product?.name, content.summary.productLines),
+    // Never another product's mark or name.
+    productIconSrc: product?.image || "",
+    productLines: productLines(product?.name, PRODUCT_FALLBACK),
   };
   const company = state.currentClient?.companyName || p.userDetails?.company_name;
   const chrome = content.steps[view];
-  // The skeleton's form, roughly the step's shape (its fields come from the classic flow).
+  // The skeleton's form, shaped like the step's (same fields, uploads, cells).
+  const area = isChola ? [false] : [];
   const skeletonForm: CheckoutSkeletonForm =
     view === "review"
-      ? { step: "review", sections: [[false, false, false, false], [false, false, false, true]] }
+      ? { step: "review", sections: [[false, false, false, false], [...Array(isGoDigit ? 6 : 7).fill(false), ...area, true]] }
       : view === "verification"
-        ? { step: "verification", uploads: [content.steps.verification.sectionTitle], company: [false, false, false, true] }
+        ? {
+            step: "verification",
+            uploads: isGoDigit ? [UPLOAD_LABELS.gst] : [UPLOAD_LABELS.gst, UPLOAD_LABELS.pan],
+            company: standard ? [true, false, false, false, ...area] : [false, false, true, false, ...area],
+            trio: standard,
+          }
         : { step: "billing", fields: 4 };
 
   return (

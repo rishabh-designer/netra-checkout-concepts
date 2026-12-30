@@ -60,10 +60,12 @@ export interface SuggestionsProps {
   delay?: number;
   /** Lets the page make the bot react to things outside the section too. */
   botRef?: RefObject<NetraBotHandle>;
+  /** NetraBot beside the title. Off for a product without Netra. */
+  showBot?: boolean;
 }
 
 /** Suggested products on the success page. */
-export function Suggestions({ suggestions, delay = 0, botRef }: SuggestionsProps) {
+export function Suggestions({ suggestions, delay = 0, botRef, showBot = true }: SuggestionsProps) {
   const rise = riseFrom(useReducedMotion(), delay);
   const router = useRouter();
   const open = (href: string) => void router.push(href);
@@ -76,7 +78,7 @@ export function Suggestions({ suggestions, delay = 0, botRef }: SuggestionsProps
     <section className={styles.suggest}>
       <motion.div className={styles.suggestHead} {...rise(0)}>
         <h2 className={styles.suggestTitle}>{suggestions.title}</h2>
-        <NetraBot ref={bot} state="idle" follow="page" size={44} />
+        {showBot && <NetraBot ref={bot} state="idle" follow="page" size={44} />}
       </motion.div>
       <ul className={styles.grid}>
         {suggestions.items.map((item, i) => (

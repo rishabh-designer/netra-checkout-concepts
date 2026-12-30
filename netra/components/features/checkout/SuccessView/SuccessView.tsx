@@ -7,7 +7,7 @@ import { SUPPORT_PHONE_LINK } from "@/constant";
 import type { CheckoutContent } from "@netra/types/checkout";
 import type { QuoteCardData } from "@netra/types/quotesPage";
 import { formatInr } from "@netra/lib/format";
-import { productLines } from "@netra/lib/live/selected-quote";
+import { PRODUCT_FALLBACK, productLines } from "@netra/lib/live/selected-quote";
 import { productUi } from "@netra/lib/live/product-ui";
 import { QuotesHeader } from "@netra/components/features/quotes/QuotesHeader";
 import { IkkatDivider } from "@netra/components/ui/IkkatDivider";
@@ -62,9 +62,6 @@ export interface SuccessViewProps {
   quotesHref: string;
   live: LiveSuccess;
 }
-
-/** Summary product lines used until the product is known. */
-const PRODUCT_FALLBACK: [string, string] = ["Your", "Policy"];
 
 /** Fill `{token}`s; each filled value is highlighted (a <mark>, or <u> for links). */
 function fill(template: string, vars: Record<string, string>, links: string[] = []): ReactNode {
@@ -133,9 +130,12 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
   const folded = (open: boolean) => bot.current?.react(open ? "softSmile" : "tuckAway");
 
   // No signHref means the mandate is already signed; the next action is the Risk Held Letter, where the product
-  // has one (not Workmen's Compensation). Until the product is known, as D&O.
+  // has one (not Workmen's Compensation) or the insurer has shared one. Until the product is known, as D&O.
   const signed = !live.signHref;
-  const riskLetter = productUi(live.product?.href).riskLetter;
+  const ui = productUi(live.product?.href);
+  // The policy copy is in: nothing left to wait for.
+  const issued = !!live.onPolicyCopy;
+  const riskLetter = !!live.onRiskLetter || (ui.riskLetter && !issued);
   const downloadRiskHeld = live.onRiskLetter;
   // Pending or failed: still at Checkout, with Policy Issuance ahead.
   const status: PaymentStatus = live.status ?? "success";
@@ -147,7 +147,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
         { label: s.stepLabels[1], state: "done" },
         { label: s.stepLabels[2], state: "done" },
         ...(signed ? [] : [{ label: s.stepLabels[3], state: "active" as const }]),
-        { label: s.stepLabels[4], state: signed ? "active" : "pending" },
+        { label: s.stepLabels[4], state: issued ? "done" : signed ? "active" : "pending" },
       ]
     : [
         { label: s.stepLabels[0], state: "done" },
@@ -156,7 +156,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
         { label: s.stepLabels[4], state: "pending" },
       ];
   const riskHeldNow: SuccessTimelineItem[] =
-    riskLetter && !signed && live.onRiskLetter
+    !signed && live.onRiskLetter
       ? [{ label: s.next.ready ?? s.next.now, state: "active", title: s.riskHeldStep.title, body: s.riskHeldStep.body, action: { label: s.riskHeldLabel, onClick: live.onRiskLetter, download: true } }]
       : [];
   // Now: sign the mandate, then the Risk Held Letter (where the product has one).
@@ -176,8 +176,8 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
   const paidNext: SuccessTimelineItem[] = [
     ...(now ? [now] : []),
     {
-      label: s.next.after.replace("{days}", String(s.upNext.issueWorkingDays)),
-      state: live.onPolicyCopy ? "active" : "pending",
+      label: issued ? (now && s.next.ready) || s.next.now : s.next.after.replace("{days}", String(s.upNext.issueWorkingDays)),
+      state: issued ? "active" : "pending",
       title: s.issuance.title,
       body: s.issuance.body?.replace("{issueDate}", issueDate),
       action: live.onPolicyCopy
@@ -209,7 +209,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
     reduced ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay: d, ease: EASE } };
   const summaryContent = {
     ...content.summary,
-    productIconSrc: live.product?.iconSrc || content.summary.productIconSrc,
+    productIconSrc: live.product?.iconSrc || "",
     productLines: productLines(live.product?.name, PRODUCT_FALLBACK),
   };
   // Don't suggest the product just bought.
@@ -237,7 +237,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
           onToggle: folded,
         }}
         // Not paid: a note on the payment in place of the RM card.
-        below={shown ? <PaymentNote note={shown.note} delay={0.9} /> : <RmCard rm={live.rm ? { ...s.rm, ...live.rm } : s.rm} delay={0.9} />}
+        below={shown ? <PaymentNote key={status} note={shown.note} /> : <RmCard rm={live.rm ? { ...s.rm, ...live.rm } : s.rm} delay={0.9} />}
       />
     </motion.div>
   );
@@ -284,7 +284,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
                               </motion.div>
                             ))}
                           </dl>
-                          {signed && isPaid && (
+                          {signed && isPaid && !issued && (
                             <motion.div className={styles.upNextText} {...rise(0.3)}>
                               <p className={styles.upNextBody}>
                                 <strong className={styles.upNextLead}>{s.upNext.lead}</strong>{" "}
@@ -358,7 +358,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
                   <IkkatDivider height={4} unit={22} />
                 </motion.div>
 
-                <Suggestions suggestions={suggestions} delay={1.2} botRef={bot} />
+                <Suggestions suggestions={suggestions} delay={1.2} botRef={bot} showBot={ui.chat} />
               </div>
               )}
 

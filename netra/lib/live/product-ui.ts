@@ -21,7 +21,7 @@ export interface ProductUi {
   /** Buy asks the product's L2 questions in the design's drawer ("Just a Few More Details"); off, in the classic
    *  popup. D&O keeps the popup while its L2 design is decided. */
   buyDrawer: boolean;
-  /** Checkout's company details: Pincode, Place of Incorporation and Incorporation Date in one row. */
+  /** Checkout's standard look (labels, field order, company details in one row); off, D&O's own. */
   companyRow: boolean;
   /** Quote cards' Key Features and Coverage Match; off, cards show their Top Coverages. */
   keyFeatures: boolean;

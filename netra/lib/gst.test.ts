@@ -13,6 +13,13 @@ describe("amountsFrom", () => {
     expect(amountsFrom({ premium: 10000, total: 11800, gst: "" })).toEqual({ premium: 10000, gst: 1800, total: 11800 });
   });
 
+  it("keeps stamp duty as its own part of the total", () => {
+    expect(amountsFrom({ premium: 10000, gst: 1800, stampDuty: "1", total: 11801 })).toEqual({ premium: 10000, gst: 1800, stampDuty: 1, total: 11801 });
+    expect(amountsFrom({ premium: 10000, gst: 1800, stampDuty: 1 })).toEqual({ premium: 10000, gst: 1800, stampDuty: 1, total: 11801 });
+    expect(amountsFrom({ total: 11801, stampDuty: 1 })).toEqual({ premium: 10000, gst: 1800, stampDuty: 1, total: 11801 });
+    expect(amountsFrom({ premium: 10000, gst: 1800, stampDuty: 0, total: 11800 })).toEqual({ premium: 10000, gst: 1800, total: 11800 });
+  });
+
   it("returns null with no amount", () => {
     expect(amountsFrom({ premium: "", gst: null })).toBeNull();
   });

@@ -160,6 +160,10 @@
   column-gap: var(--spacing-24);
 }
 
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .full {
   grid-column: 1 / -1;
 }
@@ -565,7 +569,8 @@
 }
 
 @media (max-width: 760px) {
-  .grid {
+  .grid,
+  .trio {
     grid-template-columns: minmax(0, 1fr);
   }
 }

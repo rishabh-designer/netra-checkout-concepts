@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 import { getAreaCodeList } from "@/services/marineService";
 import { isValidGST, isValidPAN } from "@/utils/validation";
@@ -11,10 +11,14 @@ import type { CheckoutContent } from "@netra/types/checkout";
 import { CheckoutField } from "../CheckoutField";
 import grid from "../StepForm/StepForm.module.css";
 import { usePurchase, type Any } from "./purchase";
-import StateContext from "@/StateContext";
-import { productUiFor } from "@netra/lib/live/product-ui";
 
 type FileKey = "gst_file" | "pan_card";
+
+/** The uploads' labels (the skeleton draws them too). */
+export const UPLOAD_LABELS = {
+  gst: "Upload a PDF of Your Company GST Certificate",
+  pan: "Upload a PDF or an Image of Your Company PAN Card",
+};
 
 /** dayjs-readable date to DD/MM/YYYY, "" if none. */
 const shown = (v: unknown) => (v && dayjs(v as string).isValid() ? dayjs(v as string).format("DD/MM/YYYY") : "");
@@ -40,10 +44,8 @@ function isoOf(text: string): string {
  * without a GSTIN gets the classic forms.
  */
 export function VerificationStep({ content, stacked = false }: { content: CheckoutContent; stacked?: boolean }) {
-  const { p, sole, isFutureGenerali, isGoDigit, isChola } = usePurchase();
-  const { currentProduct } = useContext(StateContext) as Any;
-  // The WC design: Pincode, Place of Incorporation and Incorporation Date in one row, under the address.
-  const trio = productUiFor(currentProduct).companyRow;
+  // The standard layout: Pincode, Place of Incorporation and Incorporation Date in one row, under the address.
+  const { p, sole, standard: trio, isFutureGenerali, isIcici, isGoDigit, isChola } = usePurchase();
   const copy = content.upload;
   const c = p.companyDetails ?? {};
   const files = p.fileName ?? {};
@@ -186,7 +188,7 @@ export function VerificationStep({ content, stacked = false }: { content: Checko
       <div className={grid.grid} data-stacked={stacked || undefined} data-kyc>
         <div className={grid.kycColumn}>
           <UploadField
-            label="Upload a PDF of Your Company GST Certificate"
+            label={UPLOAD_LABELS.gst}
             title="Upload Company GST"
             mandatory
             fileName={files.gst_file ?? ""}
@@ -200,9 +202,9 @@ export function VerificationStep({ content, stacked = false }: { content: Checko
         <div className={grid.kycColumn}>
           {!isGoDigit && (
             <UploadField
-              label="Upload a PDF or an Image of Your Company PAN Card"
+              label={UPLOAD_LABELS.pan}
               title="Upload Company PAN Card"
-              mandatory={isFutureGenerali}
+              mandatory={isFutureGenerali || isIcici}
               fileName={files.pan_card ?? ""}
               onFile={(f) => void upload(f, "pan_card")}
               busy={reading === "pan_card"}

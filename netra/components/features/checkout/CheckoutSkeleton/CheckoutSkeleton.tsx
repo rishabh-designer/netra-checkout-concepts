@@ -8,8 +8,9 @@ export type CheckoutSkeletonForm =
   | { step: "billing"; fields: number }
   /** Verification: a document column per upload (its real label, so the
    *  label wraps as the real one does, over a drop zone and its number), then
-   *  the Company grid; `true` marks a full-width (address) field. */
-  | { step: "verification"; uploads: string[]; company: boolean[] }
+   *  the Company grid; `true` marks a full-width (address) field, `trio` sets
+   *  the rest three in a row (the standard checkout). */
+  | { step: "verification"; uploads: string[]; company: boolean[]; trio?: boolean }
   /** Review: each section's strip over its label/value cells; `true` marks a
    *  full-row (address) cell. */
   | { step: "review"; sections: boolean[][] };
@@ -127,7 +128,7 @@ export function CheckoutSkeleton({ label, form, stepCount, current, mobile, othe
             <Skeleton width={180} height={14} delay={next()} />
           </div>
           <hr className={styles.divider} />
-          <div className={styles.grid}>{form.company.map((full, k) => field(k + form.uploads.length, full))}</div>
+          <div className={form.trio ? `${styles.grid} ${styles.trio}` : styles.grid}>{form.company.map((full, k) => field(k + form.uploads.length, full))}</div>
         </div>
       </div>
     ) : (

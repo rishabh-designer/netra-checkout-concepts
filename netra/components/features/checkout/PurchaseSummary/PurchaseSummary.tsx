@@ -20,7 +20,7 @@ import styles from "./PurchaseSummary.module.css";
 export interface PurchaseSummaryProps {
   content: CheckoutSummaryContent;
   quote: QuoteCardData;
-  /** The order's premium, GST and total; if absent, split from the quote's GST-inclusive price. */
+  /** The order's premium, GST, any stamp duty and total; if absent, split from the quote's GST-inclusive price. */
   amounts: Amounts;
   /** Success page coverages. Object items are scored lines, greyed when not met. */
   coverages?: {
@@ -49,7 +49,7 @@ export function PurchaseSummary({ content, quote, amounts, coverages, paid, comp
   const bagRef = useRef<ShoppingBagIconHandle>(null);
   const tone = quote.immediate ? "immediate" : "neutral";
   const [line1, line2] = splitName(quote.insurer);
-  const productIcon = (
+  const productIcon = content.productIconSrc && (
     <span className={styles.productIconCrop} aria-hidden>
       <img src={content.productIconSrc} alt="" className={styles.productIcon} />
     </span>
@@ -70,6 +70,12 @@ export function PurchaseSummary({ content, quote, amounts, coverages, paid, comp
         <dt>{content.gstLabel}</dt>
         <dd>{formatInr(amounts.gst)}</dd>
       </div>
+      {!!amounts.stampDuty && (
+        <div className={styles.row}>
+          <dt>{content.stampDutyLabel}</dt>
+          <dd>{formatInr(amounts.stampDuty)}</dd>
+        </div>
+      )}
       <div className={styles.row} data-total>
         <dt>{content.totalLabel}</dt>
         <dd>{formatInr(amounts.total)}</dd>

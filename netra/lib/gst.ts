@@ -4,6 +4,8 @@ export const GST_RATE = 0.18;
 export interface Amounts {
   premium: number;
   gst: number;
+  /** Only when the insurer charges it: already in the total, with a row of its own. */
+  stampDuty?: number;
   total: number;
 }
 
@@ -29,9 +31,15 @@ export const splitGst = (total: number): Amounts => {
 /**
  * Premium, GST and total from whatever the API gave: both parts as given
  * (GST may be 0), else the missing one worked out at GST_RATE. Null when
- * there is no amount at all.
+ * there is no amount at all. Stamp duty, when charged, is its own part of the total.
  */
-export function amountsFrom(given: { premium?: unknown; gst?: unknown; total?: unknown }): Amounts | null {
+export function amountsFrom(given: { premium?: unknown; gst?: unknown; total?: unknown; stampDuty?: unknown }): Amounts | null {
+  const duty = amountOf(given.stampDuty) ?? 0;
+  if (duty > 0) {
+    const total = amountOf(given.total);
+    const rest = amountsFrom({ premium: given.premium, gst: given.gst, total: total === undefined ? undefined : round2(total - duty) });
+    return rest && { ...rest, stampDuty: duty, total: total ?? round2(rest.total + duty) };
+  }
   const premium = amountOf(given.premium);
   const gst = amountOf(given.gst);
   const total = amountOf(given.total);

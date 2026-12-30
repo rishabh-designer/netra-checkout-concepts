@@ -207,7 +207,7 @@
   color: var(--color-label-secondary);
 }
 
-/* Cropped to the icon's top half so it rests on the card's foot. */
+/* The whole mark, resting on the card's foot. */
 .mark {
   position: absolute;
   right: var(--spacing-8);
@@ -215,8 +215,8 @@
   width: 96px;
   height: 48px;
   flex-shrink: 0;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: bottom;
   transition: transform 0.3s var(--ease-out);
 }
 

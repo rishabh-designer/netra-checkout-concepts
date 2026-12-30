@@ -24,10 +24,13 @@ export function quoteCard(selected: Any, product: Any): QuoteCardData | null {
 export function checkoutAmounts(selected: Any, order: Any, onReview: boolean): Amounts {
   const fromOrder =
     onReview && order
-      ? amountsFrom({ premium: amountOf(order.net_premium) ?? order.premium, gst: order.gst, total: order.total_premium })
+      ? amountsFrom({ premium: amountOf(order.net_premium) ?? order.premium, gst: order.gst, stampDuty: order.stamp_duty ?? order.stampDuty, total: order.total_premium })
       : null;
   return fromOrder ?? addGst(amountOf(selected?.premium) ?? 0);
 }
+
+/** The product lines until the product is known. */
+export const PRODUCT_FALLBACK: [string, string] = ["Your", "Policy"];
 
 /** "Directors and Officers Insurance" → ["Directors and Officers", "Insurance"]. */
 export function productLines(name: string | undefined, fallback: [string, string]): [string, string] {

@@ -15,6 +15,7 @@ export interface CheckoutSummaryContent {
   detailsHideLabel: string;
   premiumLabel: string;
   gstLabel: string;
+  stampDutyLabel: string;
   totalLabel: string;
   insurerInfoLabel: string;
   /** Tooltips for the tags and the insurer info icon (`{insurer}` is filled in). */

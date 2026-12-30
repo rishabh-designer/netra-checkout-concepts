@@ -75,7 +75,7 @@ export function ProjectStep({ content, stacked = false }: { content: CheckoutCon
   };
 
   const salary = parseInt(String(w.totalSalary ?? ""), 10);
-  const salaryWords = Number.isNaN(salary) ? undefined : toWords.convert(salary);
+  const salaryWords = Number.isNaN(salary) ? undefined : `Rupees ${toWords.convert(salary)}`;
   const salaryError = invalid.totalSalary || (missing && !w.totalSalary) ? copy.salaryRequired : !Number.isNaN(salary) && salary < 5000 ? copy.salaryMin : null;
 
   // ICICI's cashless facility needs medical expenses cover, from the onboarding answer.

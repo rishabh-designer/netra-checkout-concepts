@@ -10,9 +10,12 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Name as the classic form takes it: letters and spaces, each word capitalised. */
 const asName = (v: string) => v.replace(/[^a-zA-Z\s]/g, "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
-/** Billing (Primary Policy Details) on the classic purchase flow's state. */
+/**
+ * Billing (Primary Policy Details) on the classic purchase flow's state. The standard checkout calls it Primary:
+ * the name first, and the live site's labels.
+ */
 export function BillingStep({ stacked = false }: { stacked?: boolean }) {
-  const { p, sole } = usePurchase();
+  const { p, sole, standard } = usePurchase();
   const other = !!p.alternateContactPerson;
   const user = p.userDetails ?? {};
   const alt = p.alternateContactPersonDetails ?? {};
@@ -27,32 +30,36 @@ export function BillingStep({ stacked = false }: { stacked?: boolean }) {
   const phoneError = errors.buyer_mobile || (other && phone && !/^\d{10}$/.test(phone) ? "Enter a 10-digit mobile number" : null);
   const emailError = errors[other ? "buyer_email" : "email"] || (email && !EMAIL.test(email) ? "Enter a valid email address" : null);
 
+  const companyField = !sole && (
+    <CheckoutField
+      label={p.isSoleProprietor ? "Trade Name As Per GSTIN" : standard ? "Company Name As Per PAN Or GSTIN" : "Company Name"}
+      // The standard labels already say it.
+      tooltip={standard ? undefined : "As on your PAN or GST certificate"}
+      mandatory
+      value={company}
+      // Locked: it's the company being insured, saved at the lead step.
+      locked
+      onChange={(v) => set("company_name", v.replace(/[^a-zA-Z0-9.\s]/g, ""))}
+      error={errors.company_name || null}
+      placeholder="Company Name"
+    />
+  );
+
   return (
     <div className={grid.grid} data-stacked={stacked || undefined}>
-      {!sole && (
-        <CheckoutField
-          label={p.isSoleProprietor ? "Trade Name As Per GSTIN" : "Company Name"}
-          tooltip="As on your PAN or GST certificate"
-          mandatory
-          value={company}
-          // Locked: it's the company being insured, saved at the lead step.
-          locked
-          onChange={(v) => set("company_name", v.replace(/[^a-zA-Z0-9.\s]/g, ""))}
-          error={errors.company_name || null}
-          placeholder="Company Name"
-        />
-      )}
+      {!standard && companyField}
       <CheckoutField
-        label={other ? "Full Name" : "Your Full Name"}
-        tooltip="As on the PAN card"
+        label={standard ? "Full Name As Per PAN" : other ? "Full Name" : "Your Full Name"}
+        tooltip={standard ? undefined : "As on the PAN card"}
         mandatory
         value={name}
         onChange={(v) => set(other ? "buyer_name" : "user_name", asName(v))}
         error={nameError}
         placeholder="Enter Full Name"
       />
+      {standard && companyField}
       <CheckoutField
-        label={other ? "Phone Number" : "Your Phone Number"}
+        label={standard ? "Mobile Number" : other ? "Phone Number" : "Your Phone Number"}
         mandatory
         prefix="+91"
         inputMode="tel"
@@ -63,7 +70,7 @@ export function BillingStep({ stacked = false }: { stacked?: boolean }) {
         placeholder="0000 000 000"
       />
       <CheckoutField
-        label={other ? "Email Address" : "Your Email Address"}
+        label={standard || other ? "Email Address" : "Your Email Address"}
         mandatory
         inputMode="email"
         value={email}
