@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import useReviewConfirmFlow from "@/component/v3/PaymentElements/ReviewConfirmForm/useReviewConfirmFlow";
 import type { LoginContent } from "@netra/types/productPage";
-import { PhoneOtpModal } from "../PhoneOtpModal";
-
-/** Matches the classic form: a new code can be requested 5 minutes after the last. */
-const RESEND_AFTER_MS = 5 * 60 * 1000;
+import { PhoneOtpModal, useResendIn } from "../PhoneOtpModal";
 
 type VerifiedUser = Record<string, unknown> & { authToken?: string; isMobileVerified?: boolean };
 
 export interface VerifyPhoneModalProps {
   open: boolean;
   onClose: () => void;
+  /** Off: only ‹ leaves it (no ×, Esc or scrim close), as the check before the quotes show. */
+  dismissible?: boolean;
   /** Called with the verified user (token already stored). */
   onVerified: (user: VerifiedUser) => void;
   content: LoginContent;
@@ -21,7 +19,7 @@ export interface VerifyPhoneModalProps {
 }
 
 /** Asks a returning visitor to verify their number before the Quotes page loads their quotes. */
-export function VerifyPhoneModal({ open, onClose, onVerified, content, quoteUuid = "" }: VerifyPhoneModalProps) {
+export function VerifyPhoneModal({ open, onClose, dismissible, onVerified, content, quoteUuid = "" }: VerifyPhoneModalProps) {
   const flow = useReviewConfirmFlow({
     open,
     isMobileVerify: true,
@@ -31,18 +29,13 @@ export function VerifyPhoneModal({ open, onClose, onVerified, content, quoteUuid
     handleSubmit: onVerified,
   });
 
-  const [canResend, setCanResend] = useState(false);
-  useEffect(() => {
-    setCanResend(false);
-    if (!flow.otpSentAt) return;
-    const id = window.setTimeout(() => setCanResend(true), Math.max(0, flow.otpSentAt + RESEND_AFTER_MS - Date.now()));
-    return () => window.clearTimeout(id);
-  }, [flow.otpSentAt]);
+  const resendIn = useResendIn(flow.otpSentAt);
 
   return (
     <PhoneOtpModal
       open={open}
       onClose={onClose}
+      dismissible={dismissible}
       content={content}
       flow={{
         step: flow.step === "otp" ? "otp" : "phone",
@@ -57,7 +50,8 @@ export function VerifyPhoneModal({ open, onClose, onVerified, content, quoteUuid
         otpError: flow.verifyError,
         verifyOtp: flow.verifyCode,
         editNumber: flow.goBack,
-        canResend,
+        canResend: !!flow.otpSentAt && !resendIn,
+        resendIn,
         resendOtp: flow.sendCode,
         loading: flow.loading,
       }}

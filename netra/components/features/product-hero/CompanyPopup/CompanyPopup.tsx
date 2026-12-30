@@ -66,7 +66,8 @@ export function CompanyPopup({ open, content, search, companies, saving, busy, o
   const returning = companies.length > 0 && !adding;
   const own = companies.find((c) => c.companyName === picked);
   const ready = returning ? !!own : !!record || companyReady(name, accepted);
-  const title = returning ? content.returning.title : content.newCustomer.title;
+  // A returning customer keeps their title while adding a company.
+  const title = companies.length ? content.returning.title : content.newCustomer.title;
 
   const next = () => {
     if (saving || busy) return;
@@ -82,7 +83,7 @@ export function CompanyPopup({ open, content, search, companies, saving, busy, o
 
   return (
     // No ×, Esc or scrim click before the quotes page: ‹ goes back instead.
-    <SideDrawer open={open} onClose={() => {}} title={title} closeLabel={content.closeLabel} width={474} placement="center" sheetOnMobile bare className={styles.panel}>
+    <SideDrawer open={open} onClose={() => {}} title={title} closeLabel={content.closeLabel} width={474} placement="center" bare className={styles.panel}>
       <div className={styles.modal}>
         <header className={styles.head}>
           <div className={styles.lead}>

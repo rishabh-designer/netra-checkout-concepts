@@ -1,10 +1,15 @@
+/* Figma 2075:32855: a soft orange hairline and glow, the white face warmed at its top and foot. */
 .panel.panel[data-bare] {
-  border: var(--border-hairline) solid var(--color-brand-secondary-subtle-bold);
+  border: var(--border-hairline) solid var(--color-brand-secondary-border);
   border-radius: var(--radius-32);
-  box-shadow: var(--shadow-modal-lilac);
-  background:
-    linear-gradient(to bottom, transparent, var(--color-card) var(--spacing-48)),
-    linear-gradient(to right, var(--color-card) 10%, var(--color-brand-secondary-subtle) 75%);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--color-brand-secondary) 12%, transparent);
+  background: linear-gradient(
+    189deg,
+    var(--color-brand-secondary-subtle) 5%,
+    var(--color-card) 17%,
+    var(--color-card) 81%,
+    var(--color-brand-secondary-subtle) 93%
+  );
 }
 
 .modal {
@@ -12,19 +17,26 @@
   flex-direction: column;
 }
 
-.head {
+.main {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-12);
+  flex-direction: column;
+  gap: var(--spacing-24);
   padding: var(--spacing-20) var(--spacing-20) 0;
 }
 
-.lead {
+/* "Sent" has no footer under it. */
+.main[data-done] {
+  padding-bottom: var(--spacing-20);
+}
+
+.head {
   display: flex;
   align-items: center;
   gap: var(--spacing-12);
-  min-width: 0;
+}
+
+.close {
+  margin-left: auto;
 }
 
 .title {
@@ -40,65 +52,79 @@
   color: var(--color-label-primary);
 }
 
-.body {
+.step {
   display: flex;
   flex-direction: column;
-  padding: calc(var(--spacing-24) + var(--spacing-2)) var(--spacing-20) var(--spacing-8);
-  --field-prefix-ink: var(--color-label-disabled);
 }
 
-/* Typed number keeps a plain background. Doubled class to beat the field's own status style. */
-.body.body [data-status="userFilled"] {
-  background: var(--color-card);
+/* The site's own messages can be long: they wrap instead of being cut. */
+.step [data-tone="error"] {
+  height: auto;
+  min-height: 28px;
+  padding-block: var(--spacing-6);
 }
 
-.otp input {
-  letter-spacing: 0.2em;
+.step [data-tone="error"] p {
+  white-space: normal;
 }
 
-.note,
-.resend {
-  padding: var(--spacing-8) var(--spacing-32) 0 var(--spacing-8);
-  font-size: var(--font-size-75);
-  font-weight: 500;
-  letter-spacing: var(--track-500);
-  line-height: 1.4;
-  color: var(--color-label-tertiary);
+.code input {
+  letter-spacing: 0.3em;
 }
 
-.note[data-tone="error"] {
-  color: var(--color-error);
+.code input::placeholder {
+  letter-spacing: 0;
 }
 
 .resend {
-  padding-top: var(--spacing-4);
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--spacing-12) var(--spacing-8);
+  font-size: var(--font-size-50);
+  font-weight: 600;
+  letter-spacing: var(--track-600);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-label-primary);
 }
 
-.resendBtn {
+.resendLink {
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
-  color: var(--color-info);
-  text-decoration: underline;
-  text-underline-position: from-font;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--color-brand-primary);
   cursor: pointer;
+}
+
+.resendLink:hover {
+  text-decoration: underline;
+}
+
+.note {
+  padding: var(--spacing-8);
+  font-size: var(--font-size-75);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.3;
+  color: var(--color-label-tertiary);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .foot {
   padding: var(--spacing-16) var(--spacing-20);
-  border-top: var(--border-hairline) solid var(--color-border-neutral);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-brand-secondary-subtle) 50%, var(--color-card)), var(--color-card) var(--spacing-24));
-}
-
-.cta {
-  padding-block: var(--spacing-20);
-  font-size: var(--font-size-300);
-}
-
-/* Intro and "sent" (Mail Quotes, Notify Me): the node under the title, 20 all round. */
-.still {
-  padding: var(--spacing-24) var(--spacing-20) var(--spacing-20);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: 0 0 var(--radius-32) var(--radius-32);
 }
 
 /* Two buttons, 12 apart, sharing the width. */
@@ -107,31 +133,28 @@
   gap: var(--spacing-12);
 }
 
+/* The larger button: 20/36 and an 18 label. */
+.cta {
+  padding: var(--spacing-20) calc(var(--spacing-32) + var(--spacing-4));
+  font-size: var(--font-size-300);
+}
+
 .pair > .cta {
   flex: 1 1 0;
   min-width: 0;
   padding-inline: var(--spacing-12);
 }
 
-/* Phones: show as a bottom sheet. */
-@media (max-width: 900px) {
-  .panel.panel[data-bare] {
-    border-radius: var(--radius-24) var(--radius-24) 0 0;
-  }
-  .foot {
-    padding-bottom: calc(var(--spacing-16) + env(safe-area-inset-bottom));
-  }
-}
-
 @media (max-width: 700px) {
-  .head {
+  .main {
     padding: var(--spacing-16) var(--spacing-16) 0;
   }
-  .body,
-  .still {
-    padding-inline: var(--spacing-16);
+
+  .main[data-done] {
+    padding-bottom: var(--spacing-16);
   }
+
   .foot {
-    padding-inline: var(--spacing-16);
+    padding: var(--spacing-16);
   }
 }

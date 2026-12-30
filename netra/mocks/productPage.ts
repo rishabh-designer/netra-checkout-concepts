@@ -1,5 +1,5 @@
 import type { ProductPageContent, QuoteModalField } from "@netra/types/productPage";
-import { netraImage, LOGOTYPE_SRC, DO_MARK_SRC } from "@netra/lib/images";
+import { netraImage, LOGOTYPE_SRC } from "@netra/lib/images";
 import { mockLoginContent } from "./login";
 
 const COMPANY_TYPE_OPTIONS = [
@@ -83,7 +83,7 @@ export const mockProductPageContent: ProductPageContent = {
     ],
     loginLabel: "Login",
     accountLabel: "Account",
-    login: mockLoginContent,
+    login: { ...mockLoginContent, note: "Verify your phone number so we know it's you." },
   },
   breadcrumbs: [
     { label: "HOME", href: "/" },
@@ -115,7 +115,7 @@ export const mockProductPageContent: ProductPageContent = {
         "BimaNetra is the research assistant behind your quote. It reads public records about your company, so you answer fewer questions and get a price that fits your business.",
       points: [
         { title: "Looks Up Your Company", body: "Company type, PAN and registration details from sources like the MCA registry and the GST network." },
-        { title: "Reads Your Risk", body: "News, court records and filings that shape what your cover should cost." },
+        { title: "Reads Your Risk", body: "News, court records and filings that shape what {cover} should cost you." },
         { title: "Fills In the Form for You", body: "Everything it finds is filled in for you to check. You can change any of it." },
       ],
       closeLabel: "Close",
@@ -246,7 +246,7 @@ export const mockProductPageContent: ProductPageContent = {
     ],
   },
   tickerPhrases: ["quotes in minutes", "coverage in minutes"],
-  flourishSrc: DO_MARK_SRC,
+  flourishSrc: netraImage("media/products/do.webp"),
   focusHero: {
     eyebrow: "Directors & Officers Insurance",
     plpIconSrc: netraImage("media/plp-icon.svg"),

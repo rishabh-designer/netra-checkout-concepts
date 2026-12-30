@@ -10,6 +10,7 @@ import { InteractiveInput } from "@netra/components/ui/InteractiveInput";
 import { Button } from "@netra/components/ui/Button";
 import { EASE_OUT } from "@netra/lib/motion";
 import { formatPhone } from "@netra/lib/utils";
+import { OTP_COPY } from "./copy";
 import styles from "./PhoneOtpModal.module.css";
 
 /** State and actions from a phone + OTP flow hook (login, quote verification). */
@@ -29,6 +30,8 @@ export interface PhoneOtpFlow {
   verifyOtp: () => void;
   editNumber: () => void;
   canResend: boolean;
+  /** Seconds until a new code can be sent, when known: shown as a countdown. */
+  resendIn?: number;
   resendOtp: () => void;
   loading: boolean;
 }
@@ -36,6 +39,8 @@ export interface PhoneOtpFlow {
 export interface PhoneOtpModalProps {
   open: boolean;
   onClose: () => void;
+  /** Off: no ×, Esc or scrim close (‹ goes back instead), as before the quotes show. */
+  dismissible?: boolean;
   /** `emailPlaceholder` is used in email mode. */
   content: LoginContent & { emailPlaceholder?: string };
   flow: PhoneOtpFlow;
@@ -47,8 +52,14 @@ export interface PhoneOtpModalProps {
   intro?: { node: ReactNode; dismissLabel: string; nextLabel: string; onNext: () => void };
 }
 
-/** Phone + OTP popup (a bottom sheet on phones); renders whichever flow it is given. */
-export function PhoneOtpModal({ open, onClose, content, flow, mode = "phone", done, intro }: PhoneOtpModalProps) {
+/** "Resend OTP in 5 minutes", then the last minute in seconds. */
+function resendWait(seconds: number): string {
+  if (seconds > 60) return OTP_COPY.resendInMinutes.replace("{minutes}", String(Math.ceil(seconds / 60)));
+  return seconds === 1 ? OTP_COPY.resendInOne : OTP_COPY.resendIn.replace("{seconds}", String(seconds));
+}
+
+/** Phone + OTP popup (Figma 2075:32855, then 2076:35695); renders whichever flow it is given. */
+export function PhoneOtpModal({ open, onClose, dismissible = true, content, flow, mode = "phone", done, intro }: PhoneOtpModalProps) {
   const reduced = useReducedMotion();
   const email = mode === "email";
   // Intro and "sent": the title and × only, then the node.
@@ -63,30 +74,33 @@ export function PhoneOtpModal({ open, onClose, content, flow, mode = "phone", do
   };
   const error = (otpStep ? flow.otpError : flow.phoneError) || "";
 
-  return (
-    <SideDrawer open={open} onClose={onClose} title={content.title} closeLabel={content.closeLabel} width={474} placement="center" sheetOnMobile bare className={styles.panel}>
-      <div className={styles.modal}>
-        <header className={styles.head}>
-          <div className={styles.lead}>
-            {!still && (
-              <IconButton label={content.backLabel} onClick={otpStep ? flow.editNumber : onClose}>
-                <Chevron dir="left" />
-              </IconButton>
-            )}
-            <h2 className={styles.title}>{content.title}</h2>
-          </div>
-          <CloseButton label={content.closeLabel} onClick={onClose} />
-        </header>
+  const errorHelp = { helpText: error || undefined, helpTone: "error" as const, showHelp: !!error };
+  const head = (
+    <header className={styles.head}>
+      {!still && (
+        <IconButton label={content.backLabel} onClick={otpStep ? flow.editNumber : onClose}>
+          <Chevron dir="left" />
+        </IconButton>
+      )}
+      <h2 className={styles.title}>{content.title}</h2>
+      {dismissible && <CloseButton className={styles.close} label={content.closeLabel} onClick={onClose} />}
+    </header>
+  );
 
+  return (
+    <SideDrawer open={open} onClose={dismissible ? onClose : () => {}} title={content.title} closeLabel={content.closeLabel} width={456} placement="center" bare className={styles.panel}>
+      <div className={styles.modal}>
         {still ? (
           <>
             <motion.div
               key={done ? "done" : "intro"}
-              className={styles.still}
+              className={styles.main}
+              data-done={done ? "" : undefined}
               initial={reduced ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22, ease: EASE_OUT }}
             >
+              {head}
               {still}
             </motion.div>
             {!done && intro && (
@@ -101,99 +115,113 @@ export function PhoneOtpModal({ open, onClose, content, flow, mode = "phone", do
             )}
           </>
         ) : (
-        <>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={flow.step}
-            className={styles.body}
-            initial={reduced ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: EASE_OUT }}
-          >
-            {otpStep ? (
-              <div className={styles.otp}>
-                <InteractiveInput
-                  size="lg"
-                  label={content.otpLabel}
-                  mandatory
-                  name="otp"
-                  inputMode="numeric"
-                  // Lets iOS/Android suggest the texted code above the keyboard.
-                  autoComplete="one-time-code"
-                  maxLength={6}
-                  value={flow.otp}
-                  onChange={flow.setOtp}
-                  status={error ? "error" : ready ? "success" : "empty"}
-                  clearable
-                  infoTooltip={content.otpTooltip}
-                  autoFocusDesktop
-                  onSubmit={submit}
-                />
-              </div>
-            ) : email ? (
-              <InteractiveInput
-                size="lg"
-                label={content.phoneLabel}
-                mandatory
-                name="email"
-                inputMode="email"
-                autoComplete="email"
-                placeholder={content.emailPlaceholder}
-                value={flow.phone}
-                onChange={(v) => flow.setPhone(v.trim())}
-                status={error ? "error" : ready ? "userFilled" : "empty"}
-                clearable
-                infoTooltip={content.phoneTooltip}
-                autoFocusDesktop
-                onSubmit={submit}
-              />
-            ) : (
-              <InteractiveInput
-                size="lg"
-                label={content.phoneLabel}
-                mandatory
-                prefix={content.prefix}
-                name="phone"
-                inputMode="tel"
-                value={formatPhone(flow.phone)}
-                // formatPhone drops a pasted +91 / 0 before the digits are kept.
-                onChange={(v) => flow.setPhone(formatPhone(v).replace(/\s/g, ""))}
-                locked={flow.phoneLocked}
-                status={error ? "error" : ready ? "userFilled" : "empty"}
-                clearable={!flow.phoneLocked}
-                infoTooltip={content.phoneTooltip}
-                autoFocusDesktop={!flow.phoneLocked}
-                onSubmit={submit}
-              />
-            )}
-            <p className={styles.note} data-tone={error ? "error" : undefined} role={error ? "alert" : undefined}>
-              {error || content.note}
-            </p>
-            {/* No countdown; Resend appears once it's allowed. */}
-            {otpStep && flow.canResend && (
-              <p className={styles.resend}>
-                <button type="button" className={styles.resendBtn} onClick={flow.resendOtp}>
-                  {content.resendLabel}
-                </button>
-              </p>
-            )}
-          </motion.div>
-        </AnimatePresence>
+          <>
+            <div className={styles.main}>
+              {head}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={flow.step}
+                  className={styles.step}
+                  initial={reduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: EASE_OUT }}
+                >
+                  {otpStep ? (
+                    <div className={styles.code}>
+                      <InteractiveInput
+                        size="lg"
+                        label={content.otpLabel}
+                        mandatory
+                        placeholder={OTP_COPY.placeholder}
+                        name="otp"
+                        inputMode="numeric"
+                        // Lets iOS/Android suggest the texted code above the keyboard.
+                        autoComplete="one-time-code"
+                        maxLength={6}
+                        value={flow.otp}
+                        onChange={flow.setOtp}
+                        status={error ? "error" : ready ? "success" : "empty"}
+                        {...errorHelp}
+                        clearable
+                        infoTooltip={content.otpTooltip}
+                        autoFocusDesktop
+                        onSubmit={submit}
+                      />
+                    </div>
+                  ) : email ? (
+                    <InteractiveInput
+                      size="lg"
+                      label={content.phoneLabel}
+                      mandatory
+                      name="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder={content.emailPlaceholder}
+                      value={flow.phone}
+                      onChange={(v) => flow.setPhone(v.trim())}
+                      status={error ? "error" : ready ? "userFilled" : "empty"}
+                      {...errorHelp}
+                      clearable
+                      infoTooltip={content.phoneTooltip}
+                      autoFocusDesktop
+                      onSubmit={submit}
+                    />
+                  ) : (
+                    <InteractiveInput
+                      size="lg"
+                      label={content.phoneLabel}
+                      mandatory
+                      prefix={content.prefix}
+                      name="phone"
+                      inputMode="tel"
+                      value={formatPhone(flow.phone)}
+                      // formatPhone drops a pasted +91 / 0 before the digits are kept.
+                      onChange={(v) => flow.setPhone(formatPhone(v).replace(/\s/g, ""))}
+                      locked={flow.phoneLocked}
+                      status={error ? "error" : ready ? "userFilled" : "empty"}
+                      {...errorHelp}
+                      clearable={!flow.phoneLocked}
+                      infoTooltip={content.phoneTooltip}
+                      autoFocusDesktop={!flow.phoneLocked}
+                      onSubmit={submit}
+                    />
+                  )}
+                  {/* Read out when it appears; the field's help row shows it. */}
+                  {error && (
+                    <p className={styles.srOnly} role="alert">
+                      {error}
+                    </p>
+                  )}
+                  {otpStep && (flow.canResend || !!flow.resendIn) && (
+                    <div className={styles.resend}>
+                      {flow.canResend ? (
+                        <button type="button" className={styles.resendLink} onClick={flow.resendOtp}>
+                          {content.resendLabel}
+                        </button>
+                      ) : (
+                        <span>{resendWait(flow.resendIn ?? 0)}</span>
+                      )}
+                    </div>
+                  )}
+                  <p className={styles.note}>{content.note}</p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-        <div className={styles.foot}>
-          <Button
-            block
-            className={styles.cta}
-            disabled={!ready || flow.loading}
-            aria-busy={flow.loading || undefined}
-            blockedTip={ready ? undefined : otpStep ? content.otpBlocked : content.phoneBlocked}
-            onClick={submit}
-          >
-            {otpStep ? content.verifyLabel : content.sendLabel}
-          </Button>
-        </div>
-        </>
+            <div className={styles.foot}>
+              <Button
+                block
+                className={styles.cta}
+                disabled={!ready || flow.loading}
+                aria-busy={flow.loading || undefined}
+                blockedTip={ready ? undefined : otpStep ? content.otpBlocked : content.phoneBlocked}
+                onClick={submit}
+              >
+                {otpStep ? content.verifyLabel : content.sendLabel}
+              </Button>
+            </div>
+          </>
         )}
       </div>
     </SideDrawer>

@@ -42,6 +42,8 @@ export interface LiveHeroContent {
   defaultArt?: HeroArt;
   /** Custom onboarding question wording, keyed by product route. */
   questionCopy: Record<string, L1QuestionCopy>;
+  /** The cover's name in Know More ("D&O cover"), keyed by product route; "your cover" without one. */
+  coverNames: Record<string, string>;
   /** The product page's own cover points (the titles under its "What does … cover?" section), when it has them. */
   pageCover?: string[];
 }
@@ -78,8 +80,18 @@ export function LiveProductHero({ content, route, ...banner }: LiveProductHeroPr
   const flourish = art?.flourishSrc ?? banner.icon;
   // What the underwriting engine does for this product (D&O only for now): prefill and research claims.
   const uw = uwFor(route);
+  const { personalise } = productUi(route);
+  // The standard look says "Starting at" (the design's WC and Fire); the BimaNetra look, "at".
   const headline =
-    banner.cover && banner.startingPrice ? `Get [₹${banner.cover}] Cover at\n[₹${banner.startingPrice}/Year].` : `Compare Quotes from\n[Top Insurers].`;
+    banner.cover && banner.startingPrice
+      ? `Get [₹${banner.cover}] Cover ${personalise ? "at" : "Starting at"}\n[₹${banner.startingPrice}/Year].`
+      : `Compare Quotes from\n[Top Insurers].`;
+  const { knowMore } = content.leadForm;
+  const coverName = content.coverNames[route] ?? "your cover";
+  const leadForm: LeadFormCopy = {
+    ...content.leadForm,
+    knowMore: { ...knowMore, points: knowMore.points.map((p) => ({ ...p, body: p.body.replace("{cover}", coverName) })) },
+  };
 
   return (
     // The page's "get a quote" buttons scroll to #productFormBlock.
@@ -108,8 +120,8 @@ export function LiveProductHero({ content, route, ...banner }: LiveProductHeroPr
             <div className={landing.rightCol}>
               <div className={styles.form}>
                 <LeadForm
-                  topSlot={art && <MediaComposition media={art.media} />}
-                  copy={content.leadForm}
+                  topSlot={art && <MediaComposition media={{ ...art.media, stillAlt: `Dithered halftone artwork for ${banner.title}` }} />}
+                  copy={leadForm}
                   login={content.nav.login}
                   questionCopy={content.questionCopy[route]}
                   showBadge={banner.showBadge}
@@ -118,7 +130,7 @@ export function LiveProductHero({ content, route, ...banner }: LiveProductHeroPr
                   dno={!!uw?.prefill}
                   netraProduct={uw?.prefill ? uw.product : undefined}
                   research={!!uw}
-                  personalise={productUi(route).personalise}
+                  personalise={personalise}
                   instant={banner.immediatePurchase !== false}
                   steps={productSteps(route)}
                 />

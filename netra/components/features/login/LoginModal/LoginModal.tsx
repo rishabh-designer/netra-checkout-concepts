@@ -31,6 +31,7 @@ export function LoginModal({ open, onClose, content }: LoginModalProps) {
         verifyOtp: flow.submitOtp,
         editNumber: flow.editNumber,
         canResend: !flow.isLinkDisabled,
+        resendIn: flow.remainingTime,
         resendOtp: flow.resendOtp,
         loading: flow.loading,
       }}

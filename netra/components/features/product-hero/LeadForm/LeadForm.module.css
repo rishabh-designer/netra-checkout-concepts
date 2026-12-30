@@ -61,6 +61,21 @@
   position: relative;
 }
 
+/* The hero field's own states (Peetal DSL 4749:769), where they differ from the shared field:
+   a brand stroke on hover, dark ink while typing and on an error. Doubled class to beat its rules. */
+.leadFields .nameField.nameField [data-status="empty"]:hover {
+  border-bottom-color: var(--color-brand-primary);
+}
+
+.leadFields .nameField.nameField [data-status="empty"]:hover input::placeholder {
+  color: var(--color-label-placeholder);
+}
+
+.leadFields .nameField.nameField [data-status="empty"]:focus-within,
+.leadFields .nameField.nameField [data-status="error"] {
+  --field-ink: var(--color-label-primary);
+}
+
 /* Hidden from people; autofill bots fill it in (as the classic form's). */
 .honeypot {
   position: absolute;

@@ -8,6 +8,8 @@
   border: var(--border-hairline) solid transparent;
   border-radius: var(--radius-12);
   background: var(--color-card);
+  /* Never wider than the page: a long label on a small phone ends in "…". */
+  max-width: 100%;
 }
 
 .check {
@@ -44,6 +46,15 @@
   line-height: 1;
   white-space: nowrap;
   color: var(--color-label-primary);
+}
+
+.window .label {
+  top: 0;
+  max-width: 100%;
+  /* As the window's own offset, so descenders aren't clipped. */
+  padding: 0.1em 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Hidden copy used to measure label widths. */

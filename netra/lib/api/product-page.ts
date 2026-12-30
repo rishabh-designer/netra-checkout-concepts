@@ -20,22 +20,36 @@ export function netraProductStaticProps(classic: GetStaticProps): GetStaticProps
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- the classic pages' props are untyped JS */
 
-/** The pages' names for their cover section: "What Does … Cover?", "What Is Covered Under/In …?", "Inclusions Under …". */
-const COVER_TITLE = /^(what does .*\bcover\??|what is covered (under|in) .*|inclusions under .*)$/i;
+/** The pages' names for their cover section: "What Does … Cover?", "What Is Covered Under/In …?", "Inclusions Under …", "Risks Covered Under …". */
+const COVER_TITLE = /^(what does .*\bcover\??|what is covered (under|in) .*|inclusions under .*|risks covered under .*)$/i;
+/** The longest cover point shown on a chip (one line). */
+const CHIP_MAX = 50;
+/** What a longer one can lose and still name the same cover, tried in turn: a closing aside, "Compensation for", "of Third-Party …". */
+const CHIP_TRIMS = [/ - .*$/, /\s*\([^()]*\)$/, /^compensation for /i, / of third[- ]party.*$/i];
+
+/** A cover point as a chip; a sentence that can't be shortened is left out. */
+function chipLabel(title: string): string {
+  let text = title.replace(/\s*[–—]\s*/g, " - ").replace(/\s+/g, " ").trim();
+  for (const trim of CHIP_TRIMS) if (text.length > CHIP_MAX) text = text.replace(trim, "").trim();
+  return text.length <= CHIP_MAX ? text : "";
+}
 
 /**
  * The product's cover points from its page content: the item titles of its cover section
- * (the CMS's productMeta.meta, sent as seoContent). Not the exclusions or add-ons sections.
+ * (the CMS's productMeta.meta, sent as seoContent), each once. Not the exclusions or add-ons sections.
+ * A policy's "Section I - …" is a heading, so its own list is used.
  */
 export function coverPoints(seoContent: any): string[] {
   if (!Array.isArray(seoContent)) return [];
   const section = seoContent.find((s: any) => typeof s?.title === "string" && COVER_TITLE.test(s.title.trim()));
   const blocks: any[] = Array.isArray(section?.answerBlocks) ? section.answerBlocks : [];
-  return blocks
+  const points = blocks
     .filter((b) => b?.type === "list" && Array.isArray(b.content))
     .flatMap((b) => b.content)
-    .map((item: any) => (typeof item?.title === "string" ? item.title.trim() : ""))
+    .flatMap((item: any) => (/^section\s+[ivx\d]+\b/i.test(item?.title ?? "") && Array.isArray(item.unorderList) ? item.unorderList : [item?.title]))
+    .map((title: unknown) => (typeof title === "string" ? chipLabel(title) : ""))
     .filter(Boolean);
+  return Array.from(new Set(points));
 }
 
 /** Only the lead category fields ProductAudienceSection uses. */

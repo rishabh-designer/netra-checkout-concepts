@@ -9,7 +9,7 @@ import type { FieldTips } from "@netra/types/fieldTips";
 import type { GoldInquiryContent } from "@netra/types/goldInquiry";
 import type { QuotesFeedContent, QuotesPageContent, QuotesPreview } from "@netra/types/quotesPage";
 import { netraUiMode } from "@netra/lib/ui-flag";
-import { productMarkSrc } from "@netra/lib/images";
+import { netraImage, productMarkSrc } from "@netra/lib/images";
 import { getCheckoutContent } from "./checkout";
 import { getFieldTips } from "./fieldTips";
 import { getGoldInquiryContent } from "./goldInquiry";
@@ -157,15 +157,44 @@ function onboardingContent(qm: QuoteModalContent, quotes: QuotesPageContent): Li
   };
 }
 
-/** Products with a card image on the site's home page (2026/home/products-cards), by route. */
+/** The large product mark behind the hero (public/bimanetra/media/products), by route. */
+const heroMark = (id: string) => netraImage(`media/products/${id}.webp`);
 const PRODUCT_MARKS: Record<string, string> = {
-  "workmens-compensation-insurance": "wc",
-  "general-liability-insurance": "cgl",
-  "contractor-all-risk-policy": "car",
-  "erection-all-risk-insurance": "ear",
-  "professional-indemnity-insurance": "pii",
-  "cyber-insurance": "cyber",
-  "product-liability-insurance": "pl",
+  "professional-indemnity-insurance": heroMark("eo"),
+  "errors-and-omissions-insurance": heroMark("eo"),
+  "general-liability-insurance": heroMark("cgl"),
+  "product-liability-insurance": heroMark("pl"),
+  "commercial-crime-insurance": heroMark("crime"),
+  "workmens-compensation-insurance": heroMark("wc"),
+  "fire-and-burglary-insurance": heroMark("fire"),
+  "fire-loss-of-profit-insurance-policy": heroMark("flop"),
+  "machinery-breakdown-insurance": heroMark("mbd"),
+  "machinery-loss-of-profit-insurance": heroMark("mlop"),
+  "office-package-insurance": heroMark("office"),
+  "contractor-all-risk-policy": heroMark("car"),
+  "erection-all-risk-insurance": heroMark("ear"),
+  "contractor-plant-and-machinery-insurance": heroMark("cpm"),
+  "marine-insurance": heroMark("marine"),
+  // The design has no large one: the site's product card image.
+  "cyber-insurance": productMarkSrc("cyber"),
+};
+
+/** Cover chips for a page whose cover section is written in sentences too long for a chip: the design's, where that page backs them. */
+const PRODUCT_CHIPS: Record<string, string[]> = {
+  "machinery-breakdown-insurance": [
+    "Covers electrical breakdown",
+    "Covers mechanical breakdown",
+    "Covers short circuits",
+    "Covers repair and replacement",
+  ],
+};
+
+/** The cover's name in Know More, by route. */
+const COVER_NAMES: Record<string, string> = {
+  "directors-and-officers-insurance": "D&O cover",
+  "professional-indemnity-insurance": "Professional Indemnity cover",
+  "errors-and-omissions-insurance": "Professional Indemnity cover",
+  "general-liability-insurance": "General Liability cover",
 };
 
 /** Only the copy the hero uses, to keep each product page's HTML small. */
@@ -201,11 +230,16 @@ export async function loadProductHero(): Promise<ProductHeroProps> {
           flourishSrc: page.flourishSrc,
           coverage: { items: page.focusHero.coveredChips, iconSrc: page.focusHero.coveredIconSrc },
         },
-        // The site's product card image behind the page where it has one.
         ...Object.fromEntries(
-          Object.entries(PRODUCT_MARKS).map(([route, slug]) => [route, { ...pageArt, flourishSrc: productMarkSrc(slug) }]),
+          Object.entries(PRODUCT_MARKS).map(([route, flourishSrc]) => [
+            route,
+            PRODUCT_CHIPS[route]
+              ? { media: page.media, flourishSrc, coverage: { items: PRODUCT_CHIPS[route], iconSrc: page.focusHero.coveredIconSrc } }
+              : { ...pageArt, flourishSrc },
+          ]),
         ),
       },
+      coverNames: COVER_NAMES,
       // Every other product: its own image from the site behind the page.
       defaultArt: pageArt,
     },
