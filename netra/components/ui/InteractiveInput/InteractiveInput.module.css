@@ -43,6 +43,11 @@
   transform: rotate(180deg);
 }
 
+/* A calendar (or any other mark) in place of the chevron does not flip. */
+.wrapper[data-open] .chevron[data-icon] {
+  transform: none;
+}
+
 .searchMark {
   display: inline-flex;
 }

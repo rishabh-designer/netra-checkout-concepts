@@ -24,9 +24,11 @@ export interface InsurerCovers {
   tabs: FeatureTab[];
   /** Per insurer id: each tab's items, by tab key. */
   byInsurer: Map<string, Record<string, FeatureItem[]>>;
+  /** The request failed (or answered with something else than cover groups): nothing is known, not "no covers". */
+  failed?: boolean;
 }
 
-export const NO_COVERS: InsurerCovers = { tabs: [], byInsurer: new Map() };
+export const NO_COVERS: InsurerCovers = { tabs: [], byInsurer: new Map(), failed: true };
 
 const bySequence = <T extends { sequence?: number }>(list: T[]) =>
   [...list].sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));

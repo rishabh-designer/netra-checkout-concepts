@@ -11,7 +11,8 @@ import { QuotesHeader } from "@netra/components/features/quotes/QuotesHeader";
 import { AgentProgress } from "@netra/components/ui/AgentProgress";
 import { BackButton } from "@netra/components/ui/BackButton";
 import { formatInr, productDisplayName } from "@netra/lib/format";
-import { productUiFor } from "@netra/lib/live/product-ui";
+import { productUiFor, showsLimitOfLiabilityFor } from "@netra/lib/live/product-ui";
+import { limitLine } from "@netra/lib/live/limit";
 import { PRODUCT_FALLBACK, checkoutAmounts, productLines, quoteCard } from "@netra/lib/live/selected-quote";
 import { CheckoutStepper } from "../CheckoutStepper";
 import { CheckoutSkeleton, type CheckoutSkeletonForm } from "../CheckoutSkeleton";
@@ -157,6 +158,8 @@ export function LiveCheckoutView({ content: base }: { content: CheckoutContent }
     productLines: productLines(productDisplayName(product?.name), PRODUCT_FALLBACK),
   };
   const company = state.currentClient?.companyName || p.userDetails?.company_name;
+  // The cover amount, from the chosen quote, for the liability products only; no amount, no line.
+  const limit = quote && showsLimitOfLiabilityFor(product) ? limitLine([{ value: quote.sumInsured }], summary.limitLabel) : undefined;
   const chrome = content.steps[view];
   // The skeleton's form, shaped like the step's (same fields, uploads, cells).
   const area = isChola ? [false] : [];
@@ -287,6 +290,7 @@ export function LiveCheckoutView({ content: base }: { content: CheckoutContent }
                 quote={quote}
                 amounts={amounts}
                 company={company}
+                limit={limit}
                 footer={
                   <>
                     {consent && <StepConsent consent={consent} variant="summary" />}
@@ -308,7 +312,7 @@ export function LiveCheckoutView({ content: base }: { content: CheckoutContent }
           cta={cta}
           consent={consent}
         >
-          {quote && <PurchaseSummary content={summary} quote={quote} amounts={amounts} compact />}
+          {quote && <PurchaseSummary content={summary} quote={quote} amounts={amounts} limit={limit} compact />}
         </CheckoutFooter>
       )}
       </motion.div>

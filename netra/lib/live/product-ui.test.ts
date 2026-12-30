@@ -1,13 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { productUi, productUiFor } from "./product-ui";
+import { productUi, productUiFor, showsLimitOfLiability, showsLimitOfLiabilityFor } from "./product-ui";
 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("productUi", () => {
-  it("gives D&O all of BimaNetra and the classic L2 popup", () => {
+  it("gives D&O all of BimaNetra", () => {
     const ui = productUi("directors-and-officers-insurance");
     expect(ui).toMatchObject({ personalise: true, enginePanel: true, chat: true, intro: true, detailsTabs: true, riskLetter: true });
-    expect(ui.buyDrawer).toBe(false);
     expect(ui.companyRow).toBe(false);
     expect(ui.keyFeatures).toBe(true);
   });
@@ -15,7 +14,6 @@ describe("productUi", () => {
   it("gives Workmen's Compensation the no-Netra layout", () => {
     const ui = productUi("workmens-compensation-insurance");
     expect(ui).toMatchObject({ personalise: false, enginePanel: false, chat: false, intro: false, detailsTabs: false, riskLetter: false });
-    expect(ui.buyDrawer).toBe(true);
     expect(ui.companyRow).toBe(true);
     expect(ui.keyFeatures).toBe(false);
   });
@@ -43,6 +41,22 @@ describe("productUi", () => {
   it("treats a product not known yet as D&O", () => {
     expect(productUi(undefined).chat).toBe(true);
     expect(productUi("").detailsTabs).toBe(true);
+  });
+});
+
+describe("showsLimitOfLiability", () => {
+  it("is on for D&O, E&O and CGL, and off for the other products", () => {
+    vi.stubEnv("NEXT_PUBLIC_NETRA_UI_PRODUCTS", "");
+    for (const route of ["directors-and-officers-insurance", "professional-indemnity-insurance", "errors-and-omissions-insurance", "general-liability-insurance"]) {
+      expect(showsLimitOfLiability(route)).toBe(true);
+    }
+    for (const route of ["workmens-compensation-insurance", "fire-insurance", "cyber-insurance"]) expect(showsLimitOfLiability(route)).toBe(false);
+  });
+
+  it("by short name: D&O yes, WC no, not known yet as D&O", () => {
+    expect(showsLimitOfLiabilityFor({ shortName: "D&O" })).toBe(true);
+    expect(showsLimitOfLiabilityFor({ shortName: "WC" })).toBe(false);
+    expect(showsLimitOfLiabilityFor(null)).toBe(true);
   });
 });
 

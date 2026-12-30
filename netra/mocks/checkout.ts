@@ -29,6 +29,7 @@ export const mockCheckoutContent: CheckoutContent = {
     gstLabel: "GST (18%)",
     stampDutyLabel: "Stamp Duty",
     totalLabel: "Total Cost",
+    limitLabel: "Limit of Liability",
     insurerInfoLabel: "About this insurer",
     tips: { immediate: TAG_TIPS.immediate, insurer: "{insurer} issues this policy and settles its claims" },
   },

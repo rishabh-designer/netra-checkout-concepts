@@ -6,7 +6,7 @@ import StateContext from "@/StateContext";
 import { trackL2QuestionsViewed } from "@/utils/analytics/mixpanel";
 import { SideDrawer } from "@netra/components/ui/SideDrawer";
 import { Button } from "@netra/components/ui/Button";
-import { L1BooleanRadio } from "@netra/components/features/quote-modal/LiveOnboarding/L1Controls";
+import { L1BooleanRadio, L1Date } from "@netra/components/features/quote-modal/LiveOnboarding/L1Controls";
 import { L1_CONTROLS } from "@netra/components/features/quote-modal/LiveOnboarding/controls";
 import onboarding from "@netra/components/features/quote-modal/LiveOnboarding/LiveOnboarding.module.css";
 import styles from "./BuyDetailsDrawer.module.css";
@@ -39,6 +39,7 @@ function QuestionsLayout({ submit, children }: { submit: L2Submit; children?: Re
 const L2_CONTROLS = {
   ...L1_CONTROLS,
   BooleanRadio: (props: Parameters<typeof L1BooleanRadio>[0]) => <L1BooleanRadio {...props} required />,
+  DateField: L1Date,
 };
 
 export interface BuyDetailsDrawerCopy {

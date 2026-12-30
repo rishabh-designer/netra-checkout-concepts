@@ -38,6 +38,8 @@ export interface SelectMenuProps {
   searchPlaceholder?: string;
   /** Shown when the search has no matches. */
   emptyLabel?: string;
+  /** Opens this in place of the options (a date picker): it calls `pick` with the value to set, which closes it. */
+  panel?: (api: { pick: (value: string) => void }) => ReactNode;
 }
 
 /** Lists longer than this scroll inside the card. */
@@ -81,6 +83,7 @@ export function SelectMenu({
   filter = matchAnywhere,
   searchPlaceholder = "Search by Keyword",
   emptyLabel = "No Matches",
+  panel,
 }: SelectMenuProps) {
   const allOptions = groups ? groups.flatMap((g) => g.options) : flatOptions;
   const [query, setQuery] = useState("");
@@ -152,12 +155,13 @@ export function SelectMenu({
     } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!open) return setOpen(true);
-      if (!options.length) return;
+      if (panel || !options.length) return;
       const step = e.key === "ArrowDown" ? 1 : -1;
       setActive((i) => (i + step + options.length) % options.length);
     } else if (e.key === "Enter" || (e.key === " " && !inSearch)) {
       e.preventDefault();
-      if (open && options[active] !== undefined) pick(options[active]);
+      if (panel) setOpen(!open);
+      else if (open && options[active] !== undefined) pick(options[active]);
       else if (!open) setOpen(true);
     }
   };
@@ -215,7 +219,9 @@ export function SelectMenu({
         {adornment}
       </button>
 
-      {open && (
+      {open && panel && <div className={styles.panel}>{panel({ pick })}</div>}
+
+      {open && !panel && (
         <div
           ref={listRef}
           className={cn(styles.list, searchable && styles.searchList, listClassName)}

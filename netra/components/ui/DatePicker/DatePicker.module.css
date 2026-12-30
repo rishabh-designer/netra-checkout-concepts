@@ -1,0 +1,168 @@
+/* The design system's Date Picker (Peetal): 320 wide, 336 high, r16. */
+.picker {
+  display: flex;
+  flex-direction: column;
+  /* As wide as the field it opens from; the day and year columns share the width. */
+  width: 100%;
+  height: 336px;
+  overflow: hidden;
+  background: var(--color-card);
+  border-radius: var(--radius-16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  color: var(--color-label-primary);
+  user-select: none;
+}
+
+.picker button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.picker button:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 1px;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 12px 12px 4px 24px;
+  background: var(--color-card);
+}
+
+.picker[data-view="years"] .header {
+  box-shadow: 0 8px 12px rgba(65, 0, 207, 0.12);
+}
+
+.picker .title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  border-radius: var(--radius-6);
+  font-size: var(--font-size-200);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.control {
+  display: flex;
+  padding: 4px;
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background: var(--color-card);
+  color: var(--color-label-secondary);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.small {
+  padding: 3px;
+  border-radius: var(--radius-6);
+}
+
+.title:hover .control,
+.control[data-open],
+.picker .arrow:enabled:hover .control {
+  border-color: var(--color-brand-primary-border);
+  background: var(--color-brand-primary-subtle);
+  color: var(--color-brand-primary);
+}
+
+.months {
+  display: flex;
+}
+
+.picker .arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-20);
+}
+
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 12px;
+}
+
+.weekdays span {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  font-size: var(--font-size-75, 12px);
+  color: var(--color-brand-primary-muted);
+}
+
+.weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.week > span {
+  display: flex;
+  justify-content: center;
+  height: 36px;
+}
+
+.picker .day {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.picker .day[aria-current="date"] {
+  background: var(--color-brand-primary-subtle);
+  color: var(--color-brand-primary);
+}
+
+.picker .day:hover,
+.picker .day[aria-pressed="true"] {
+  width: 40px;
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+}
+
+.scroll {
+  height: 280px;
+  overflow-y: auto;
+}
+
+.years {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 8px;
+  padding: 6px 12px;
+}
+
+.picker .year {
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-12);
+  font-size: var(--font-size-200);
+  line-height: 1.9;
+}
+
+.picker .year:hover {
+  background: var(--color-brand-primary-subtle);
+}
+
+.picker .year[aria-pressed="true"] {
+  background: var(--color-brand-primary);
+  color: var(--color-label-inverse);
+}

@@ -61,7 +61,20 @@ export interface CardOptions {
   covers?: InsurerCovers | null;
   /** Netra quotes: kept in the engine's rank order, never re-sorted. */
   netra?: boolean;
+  /** Covers still loading ("pending"), loaded or not asked for because the product has none ("ready"), or the request failed. */
+  coversStatus?: "pending" | "ready" | "failed";
 }
+
+/** A cover row that says the insurer does not cover it (an empty answer is not one: the row is still a feature). */
+const isNotCovered = (body: string) => /^not covered\.?$/i.test(body.trim());
+
+/** An unpriced insurer has features when some row is more than "Not Covered". No rows, or only those, is empty. */
+const hasFeatures = (tabs: Record<string, { title: string; body: string }[]> | undefined) =>
+  !!tabs && Object.values(tabs).some((items) => items.some((item) => !isNotCovered(item.body)));
+
+/** An insurer's cover tabs have at least one item. */
+const hasItems = (tabs: Record<string, { title: string; body: string }[]> | undefined) =>
+  !!tabs && Object.values(tabs).some((items) => items.length);
 
 /**
  * Same order as the classic page: Immediate Purchase, other priced quotes, then unpriced insurers. Netra quotes keep
@@ -93,12 +106,16 @@ export function toQuoteCards(quotes: ApiQuote[], noQuotes: ApiInsurer[], options
       matchPercent: matchOf(q.netra?.coverageMatchPercent ?? q.coverageMatchPercent),
       coverages: top.length ? top : undefined,
       policy: { top, overview: [], coverages: [], exclusions: [], tabs: tabs ?? {}, compare: tabs && compareValues(tabs) },
-      detailsUnavailable: !tabs || !Object.values(tabs).some((items) => items.length),
+      detailsUnavailable: !hasItems(tabs),
     });
   }
   for (const i of noQuotes) {
     const id = unpricedId(i);
     raw.set(id, { kind: "unpriced", insurer: i });
+    // The insurer's covers, when the API has them for an insurer that has no price. Once they have loaded (not while
+    // pending, so the label doesn't flicker; not after a failure, which says nothing), no covers means no features.
+    const tabs = options.covers?.byInsurer.get(String(i.insurer?.id ?? i.id));
+    const has = hasFeatures(tabs);
     cards.push({
       id,
       insurer: i.fullName || i.name || "",
@@ -107,7 +124,9 @@ export function toQuoteCards(quotes: ApiQuote[], noQuotes: ApiInsurer[], options
       sumInsuredLabel: i.helpText || undefined,
       productIconSrc: options.productIconSrc,
       comparable: false,
-      detailsUnavailable: true,
+      policy: has ? { top: [], overview: [], coverages: [], exclusions: [], tabs: tabs!, compare: compareValues(tabs!) } : undefined,
+      detailsUnavailable: !has,
+      noFeatures: !has && options.coversStatus === "ready" ? true : undefined,
     });
   }
   return { cards, raw };

@@ -207,3 +207,12 @@
   letter-spacing: var(--track-500);
   color: var(--color-label-tertiary);
 }
+
+/* A panel (the date picker) opens under the field, in place of the list. */
+.panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+}

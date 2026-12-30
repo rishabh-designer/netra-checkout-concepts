@@ -17,6 +17,7 @@ import {
   getReport,
   pollNetraQuotes,
   pollPrefill,
+  pollReport,
   sendNetraChat,
   startPrefillJourney,
   syncAnswersFromForm,
@@ -106,6 +107,49 @@ describe("after OTP", () => {
   it("report_pending passes through as its code", async () => {
     fetchMock.mockResolvedValue(json(409, { error: "report_pending" }));
     await expect(getReport(LEAD, "dno")).rejects.toMatchObject({ status: 409, code: "report_pending" });
+  });
+
+  describe("pollReport", () => {
+    const pending = () => json(409, { error: "report_pending" });
+    const full = () => json(200, { status: "ready", reportStatus: "Good", company: { name: "Acme" } });
+
+    it("pending, then ready: says pending once, returns the full report", async () => {
+      fetchMock.mockResolvedValueOnce(pending()).mockResolvedValueOnce(pending()).mockResolvedValueOnce(full());
+      const onPending = vi.fn();
+      const out = await pollReport(LEAD, "dno", { everyMs: 1, onPending });
+      expect(out).toMatchObject({ status: "ready", healthTier: "Good" });
+      expect(onPending).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it("always pending: gives up with a timeout, not an error", async () => {
+      fetchMock.mockImplementation(async () => pending());
+      expect(await pollReport(LEAD, "dno", { everyMs: 5, forMs: 1 })).toBe("timeout");
+    });
+
+    it("an assisted report is returned as it is", async () => {
+      fetchMock.mockResolvedValueOnce(pending()).mockResolvedValueOnce(json(200, { message: "assisted" }));
+      expect(await pollReport(LEAD, "dno", { everyMs: 1 })).toEqual({ status: "ready", message: "assisted" });
+    });
+
+    it("a different error stops the poll", async () => {
+      fetchMock.mockResolvedValueOnce(pending()).mockResolvedValueOnce(json(404, { error: "journey_not_found" }));
+      await expect(pollReport(LEAD, "dno", { everyMs: 1 })).rejects.toMatchObject({ status: 404 });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("waits out a rate limit", async () => {
+      fetchMock.mockResolvedValueOnce(json(429, { code: "rate_limited" }, { "retry-after": "1" })).mockResolvedValueOnce(full());
+      expect(await pollReport(LEAD, "dno", { everyMs: 1 })).toMatchObject({ status: "ready" });
+    });
+
+    it("stops when the page leaves", async () => {
+      fetchMock.mockImplementation(async () => pending());
+      const ctl = new AbortController();
+      const run = pollReport(LEAD, "dno", { everyMs: 20, signal: ctl.signal });
+      setTimeout(() => ctl.abort(), 5);
+      await expect(run).rejects.toMatchObject({ name: "AbortError" });
+    });
   });
 
   it("retries a 5xx, then gives up with its code", async () => {

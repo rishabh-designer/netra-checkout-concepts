@@ -131,6 +131,23 @@
   background: linear-gradient(to bottom, var(--color-info-subtle), var(--color-card));
 }
 
+/* No features data: the box and its title go grey. */
+.coverages[data-empty] {
+  background: linear-gradient(to bottom, var(--color-card-sunken), var(--color-card));
+}
+
+.coverages[data-empty] .coveragesTitle {
+  color: var(--color-label-secondary);
+}
+
+.noFeatures {
+  font-size: var(--font-size-100);
+  font-weight: 500;
+  letter-spacing: var(--track-500);
+  line-height: 1.3;
+  color: var(--color-label-secondary);
+}
+
 .coveragesTitle {
   font-size: var(--font-size-400);
   font-weight: 600;

@@ -1,8 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useId, type KeyboardEvent, type ReactNode } from "react";
+import dayjs from "dayjs";
 import { ToWords } from "to-words";
 import { InteractiveInput, type FieldStatus, type HelpTone } from "@netra/components/ui/InteractiveInput";
+import { CalendarIcon, DatePicker } from "@netra/components/ui/DatePicker";
 import { SegmentedField } from "@netra/components/ui/SegmentedField";
 import type { SelectOptionGroup } from "@netra/components/ui/SelectMenu";
 import { ADDON_COPY } from "@netra/lib/live/copy";
@@ -173,6 +175,47 @@ export function L1Text({
           onKeyDown?.(e);
           if (!e.defaultPrevented) submitOnEnter(e, submit);
         }}
+      />
+    </div>
+  );
+}
+
+/* ---- Date questions: the dropdown field, with the design system's date picker ---- */
+
+interface DateProps {
+  label?: string;
+  tooltip?: string;
+  /** The saved answer (anything dayjs reads), if any. */
+  value?: unknown;
+  /** The answer as YYYY-MM-DD. */
+  onChange: (iso: string) => void;
+  error?: string | false;
+  required?: boolean;
+  disabled?: boolean;
+}
+
+export function L1Date({ label, tooltip, value, onChange, error, required, disabled }: DateProps) {
+  const iso = value && dayjs(value as string).isValid() ? dayjs(value as string).format("YYYY-MM-DD") : "";
+  return (
+    <div data-field="">
+      <InteractiveInput
+        label={label && displayText(label)}
+        mandatory={!!required}
+        control="select"
+        value={iso ? dayjs(iso).format("DD/MM/YYYY") : ""}
+        placeholder="Select a date"
+        selectIcon={<CalendarIcon />}
+        panel={({ pick }) => <DatePicker value={iso} onPick={(d) => pick(dayjs(d).format("DD/MM/YYYY"))} />}
+        onChange={(shown) => {
+          const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(shown);
+          if (m) onChange(`${m[3]}-${m[2]}-${m[1]}`);
+        }}
+        locked={disabled}
+        status={statusOf(error, !!iso)}
+        helpText={error || undefined}
+        helpTone="error"
+        showHelp
+        infoTooltip={tooltip || undefined}
       />
     </div>
   );

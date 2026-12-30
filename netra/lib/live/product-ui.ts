@@ -18,17 +18,14 @@ export interface ProductUi {
   detailsTabs: boolean;
   /** The success page's Risk Held Letter step (D&O's, while its policy is being issued). */
   riskLetter: boolean;
-  /** Buy asks the product's L2 questions in the design's drawer ("Just a Few More Details"); off, in the classic
-   *  popup. D&O keeps the popup while its L2 design is decided. */
-  buyDrawer: boolean;
   /** Checkout's standard look (labels, field order, company details in one row); off, D&O's own. */
   companyRow: boolean;
   /** Quote cards' Key Features and Coverage Match; off, cards show their Top Coverages. */
   keyFeatures: boolean;
 }
 
-const NETRA: ProductUi = { personalise: true, enginePanel: true, chat: true, intro: true, detailsTabs: true, riskLetter: true, buyDrawer: false, companyRow: false, keyFeatures: true };
-const NO_NETRA: ProductUi = { personalise: false, enginePanel: false, chat: false, intro: false, detailsTabs: false, riskLetter: false, buyDrawer: true, companyRow: true, keyFeatures: false };
+const NETRA: ProductUi = { personalise: true, enginePanel: true, chat: true, intro: true, detailsTabs: true, riskLetter: true, companyRow: false, keyFeatures: true };
+const NO_NETRA: ProductUi = { personalise: false, enginePanel: false, chat: false, intro: false, detailsTabs: false, riskLetter: false, companyRow: true, keyFeatures: false };
 
 const BY_ROUTE: Readonly<Record<string, ProductUi>> = {
   "directors-and-officers-insurance": NETRA,
@@ -59,6 +56,23 @@ export function productUi(route: string | null | undefined): ProductUi {
   const key = (route ?? "").replace(/^\/+|\/+$/g, "");
   if (!key) return NETRA;
   return BY_ROUTE[key] ?? (netraUiTurnedOn(key) ? NETRA : NO_NETRA);
+}
+
+/**
+ * Checkout and the success page add a "Limit of Liability" line for the liability products: D&O, and Professional
+ * Indemnity (E&O) and CGL whether or not their BimaNetra look is on. Every other product keeps its summary as it was.
+ * No route (the product isn't known yet): as D&O.
+ */
+export function showsLimitOfLiability(route: string | null | undefined): boolean {
+  const key = (route ?? "").replace(/^\/+|\/+$/g, "");
+  return !key || key in BY_ROUTE || key in NETRA_LATER;
+}
+
+/** The same, for StateContext's currentProduct (by its short name). */
+export function showsLimitOfLiabilityFor(product: { shortName?: string } | null | undefined): boolean {
+  if (!product?.shortName) return true;
+  const route = (PRODUCT_ROUTE_BY_SHORT_NAME as Record<string, string>)[product.shortName];
+  return route ? showsLimitOfLiability(route) : false;
 }
 
 /** The UI for StateContext's currentProduct (by its short name); none known yet: as D&O. */

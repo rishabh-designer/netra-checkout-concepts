@@ -11,6 +11,7 @@ import { SquareCheckbox } from "@netra/components/ui/SquareCheckbox";
 import { Cross, Tick } from "@netra/components/features/quotes/RiskScore";
 import { formatInr } from "@netra/lib/format";
 import type { Amounts } from "@netra/lib/gst";
+import type { LimitLine } from "@netra/lib/live/limit";
 import { splitName } from "@netra/lib/utils";
 import { EASE_OUT as EASE } from "@netra/lib/motion";
 import { IconButton } from "@netra/components/ui/IconButton";
@@ -31,6 +32,8 @@ export interface PurchaseSummaryProps {
    *  `amount` overrides the displayed figure (e.g. a count-up). */
   paid?: { label: string; amount?: ReactNode; invoice?: { label: string; onClick: () => void; onHover?: () => void }; onToggleHover?: () => void; onToggle?: (open: boolean) => void };
   company?: string;
+  /** The cover amount ("Limit of Liability"), for the liability products. Left out: no line. */
+  limit?: LimitLine;
   /** Animated border beam. Turned off on the success page. */
   beam?: boolean;
   /** Smaller layout for checkout's mobile footer. */
@@ -45,7 +48,7 @@ const RULE_COLOR = {
 } as const;
 
 /** Order summary card for checkout and the success page. */
-export function PurchaseSummary({ content, quote, amounts, coverages, paid, company, beam = true, compact = false, footer, below }: PurchaseSummaryProps) {
+export function PurchaseSummary({ content, quote, amounts, coverages, paid, company, limit, beam = true, compact = false, footer, below }: PurchaseSummaryProps) {
   const bagRef = useRef<ShoppingBagIconHandle>(null);
   const tone = quote.immediate ? "immediate" : "neutral";
   const [line1, line2] = splitName(quote.insurer);
@@ -79,6 +82,15 @@ export function PurchaseSummary({ content, quote, amounts, coverages, paid, comp
       <div className={styles.row} data-total>
         <dt>{content.totalLabel}</dt>
         <dd>{formatInr(amounts.total)}</dd>
+      </div>
+    </dl>
+  );
+
+  const limitRow = limit && (
+    <dl className={`${styles.rows} ${styles.limit}`}>
+      <div className={styles.row}>
+        <dt>{limit.label}</dt>
+        <dd>{limit.value}</dd>
       </div>
     </dl>
   );
@@ -205,6 +217,7 @@ export function PurchaseSummary({ content, quote, amounts, coverages, paid, comp
                   </ul>
                 </div>
               )}
+              {limitRow}
               <div className={styles.prices}>
                 <div className={styles.priceHead}>
                   <p className={styles.priceTitle}>{content.priceTitle}</p>
@@ -272,6 +285,7 @@ export function PurchaseSummary({ content, quote, amounts, coverages, paid, comp
             </ul>
           </div>
         )}
+        {limitRow}
         <div className={styles.prices}>
           <p className={styles.priceTitle}>{content.priceTitle}</p>
           {rows}

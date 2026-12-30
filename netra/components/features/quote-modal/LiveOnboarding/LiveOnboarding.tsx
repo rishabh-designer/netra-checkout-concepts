@@ -14,6 +14,7 @@ import type { CompanyRecord } from "@netra/lib/live/useCompanySearch";
 import { markPhoneCheck } from "@netra/lib/live/phone-check";
 import { isNetraProduct } from "@netra/lib/ui-flag";
 import { productUiFor } from "@netra/lib/live/product-ui";
+import { riskComplete, riskFormFor, savedRiskAnswers, saveRiskAnswers, type RiskAnswers } from "@netra/lib/live/risk-questions";
 import { DEFAULT_STEPS, type ProductStep } from "@netra/lib/live/product-steps";
 import { displayText } from "@netra/lib/live/question-copy";
 import type { CompanyChoice } from "@netra/components/features/product-hero/CompanyPopup";
@@ -29,6 +30,7 @@ import { DNO_COPY } from "@netra/lib/dno/copy";
 import { prefillAnswers, type L1Question } from "@netra/lib/dno/l1-prefill";
 import { L1BeforeCoverageContext, L1HoldContext, L1PrefillContext, L1SubmitContext, type L1Prefill } from "./L1Controls";
 import { L1_CONTROLS } from "./controls";
+import { RiskStep } from "./RiskStep";
 import { useDnoPrefill, type DnoPrefillTarget } from "./useDnoPrefill";
 import { netraGrantOf } from "@netra/lib/dno/journey";
 import { SumInsuredPredictionContext, type SumInsuredCopy } from "./SumInsuredPrediction";
@@ -135,8 +137,11 @@ const FLOW_FIELD: Record<string, "name" | "phoneNumber" | "emailAddress"> = {
   email: "emailAddress",
 };
 
-type Screen = "profile" | "company" | "questions";
+type Screen = "profile" | "company" | "risk" | "questions";
 type LeadCompany = { name: string; value: string | number };
+
+/** The engine questions' step: its pill and title. */
+const RISK_LABEL = "Risk";
 
 /** What the business name step saves: an MCA record (by CIN), one of the user's companies (by id), or a new name. */
 function leadCompany(company: OnboardingCompany, client: { companies?: OwnCompany[] } | null): LeadCompany {
@@ -180,8 +185,8 @@ function QuestionsLayout({ handleBackButton, actions, children }: { handleBackBu
  * BimaNetra onboarding on the site's lead APIs. It reuses the classic form's steps, so leads,
  * tracking and session data match.
  * - Lead flow (`contact`, the default): the hero's name and number are saved as the lead, the
- *   company popup saves the company, then the product's L1 questions step by step, with the email
- *   on the last; the number is verified on the quotes page. A product with no questions ends on
+ *   company popup saves the company, then the Risk step (E&O / PI and CGL with BimaNetra) and the
+ *   product's L1 questions step by step, with the email on the last; the number is verified on the quotes page. A product with no questions ends on
  *   the company popup, which asks the email too.
  * - Company-first: Profile (contact details + OTP), then the company is saved, then Business and Risk.
  */
@@ -196,6 +201,9 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   const newQuotesPage = isNetraProduct(currentProduct);
   // The skeleton behind the modal draws the product's own quotes page (no Ask Netra or Score tab without Netra).
   const features = productUiFor(currentProduct);
+  // E&O / PI and CGL with BimaNetra: the engine's own questions come first, before the site's.
+  const riskForm = features.enginePanel ? riskFormFor(currentProduct) : undefined;
+  const [riskAnswers, setRiskAnswers] = useState<RiskAnswers>({});
   const { sectionWiseQuestion, setFormL1AnswerData, L1Answer: savedAnswers } = useContext(L1QuestionContext);
   const lead = !!contact;
   const startScreen: Screen = lead ? "company" : "profile";
@@ -221,9 +229,11 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   // After the company is saved: the questions, pre-filled for a company with a CIN when the save
   // returned a pre-OTP token (`netra`: null when the gateway can't run the prefill for it).
   const showQuestions = (show: boolean, saved?: SavedCompanyResponse) => {
-    if (!show) return setScreen(startScreen);
-    setScreen("questions");
+    // ‹ on the first of the site's questions.
+    if (!show) return setScreen(riskForm ? "risk" : startScreen);
+    setScreen(riskForm ? "risk" : "questions");
     savedCompany.current = saved?.company;
+    if (riskForm) setRiskAnswers(savedRiskAnswers(riskForm.product, saved?.company?.id ?? ""));
     const picked = lead ? leadPickRef.current : company;
     const cin = prefillProduct ? cinOf(picked) : undefined;
     const grant = netraGrantOf(saved, prefillProduct);
@@ -256,7 +266,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
   // The product's questions over its steps, and the pills, title and panel tasks for them (Profile first,
   // skipped by the lead flow).
   const questions = useOnboardingQuestions(steps, questionCopy);
-  const stepLabels = questions.labels.join("|");
+  const stepLabels = [...(riskForm ? [RISK_LABEL] : []), ...questions.labels].join("|");
   const modalContent = useMemo(() => {
     const labels = stepLabels.split("|");
     const stepperLabels = [content.stepperLabels[0], ...labels];
@@ -312,7 +322,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
 
   // OTP sent: show the "Welcome Back" popup over Profile (or the company popup) until it's verified
   // or the number changes. The lead flow only gets one if the site asks for the code.
-  const otpOpen = open && screen !== "questions" && !flow.isStepOneActive && !flow.isStepTwoActive;
+  const otpOpen = open && screen !== "questions" && screen !== "risk" && !flow.isStepOneActive && !flow.isStepTwoActive;
   // Closing stops waiting for the prefill.
   useEffect(() => {
     if (open || !dno.waiting) return;
@@ -452,6 +462,15 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
     questionsSubmit.current?.();
   };
 
+  const riskReady = !!riskForm && riskComplete(riskForm.questions, riskAnswers);
+  const leaveRisk = (to: Screen) => {
+    if (riskForm) saveRiskAnswers(riskForm.product, savedCompany.current?.id ?? "", riskAnswers);
+    setScreen(to);
+  };
+  const submitRisk = () => {
+    if (riskReady) leaveRisk("questions");
+  };
+
   const fields = content.profileFields.filter((f) => !(isEmailFieldHide && f.key === "email"));
   const errorOf = (f: QuoteModalField): string | null => {
     const key = FLOW_FIELD[f.key];
@@ -539,9 +558,29 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
         onClick: submitProfile,
       },
     },
+    risk: {
+      step: 1,
+      onBack: () => leaveRisk(startScreen),
+      body: riskForm && (
+        <div className={styles.questions}>
+          <RiskStep
+            questions={riskForm.questions}
+            answers={riskAnswers}
+            onAnswer={(key, value) => setRiskAnswers((was) => ({ ...was, [key]: value }))}
+            onSubmit={submitRisk}
+          />
+        </div>
+      ),
+      footer: {
+        label: content.continueLabel,
+        disabled: !riskReady,
+        blockedTip: content.submitBlocked.fields,
+        onClick: submitRisk,
+      },
+    },
     questions: {
-      // The product's own steps (Profile is step 0).
-      step: 1 + questions.step,
+      // The product's own steps (Profile is step 0, then Risk where there is one).
+      step: (riskForm ? 2 : 1) + questions.step,
       onBack: () => questions.back() || questionsBack.current?.(),
       body: (
         <QuestionsBridgeContext.Provider value={bridge}>
@@ -592,7 +631,7 @@ export function LiveOnboarding({ open, onClose, content, login, company: heroCom
         engine={features.enginePanel}
         companyName={company.name}
         backdrop={<QuotesBackdrop preview={content.quotesPreview} tabs={features.detailsTabs} assist={features.chat} />}
-        {...views[screen === "company" ? "questions" : screen]}
+        {...views[screen === "company" ? (riskForm ? "risk" : "questions") : screen]}
         screen={screen}
         profileComplete={lead || profileComplete}
         // Keep the Business research animation running until the company's records are in.

@@ -121,6 +121,7 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
     iconSrc: netraImage("media/badge-question-mark.svg"),
     note: "We can't show these details right now. Please try again later.",
   },
+  noFeaturesLabel: "No Features Available",
   tabs: [
     {
       key: "overview",
@@ -214,12 +215,16 @@ export const mockQuotesPageContent: QuotesPageContent = {
     },
   },
   notifyReport: {
-    ctaLabel: "Notify Me",
+    ctaLabel: "Report Status",
     title: "Your Customised Risk Report",
     body: "{name}, verify your email address and we'll send the quotes on this page to it.",
     waiting: {
       title: "We're still preparing your report",
-      body: "Reload this page in a few minutes to check. Meanwhile, we can mail you these quotes.",
+      body: "This page updates by itself when it's ready. If it takes longer than a few minutes, reload the page. Meanwhile, we can mail you these quotes.",
+    },
+    ready: {
+      title: "Your report is ready",
+      body: "Close this and tap View Risk Report to read it. We can still mail you these quotes.",
     },
     dismissLabel: "Close",
     sendToMailLabel: "Send to Mail",
@@ -472,6 +477,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     viewCoveragesLabel: "View Coverages",
     keyFeaturesLabel: "Key Features",
     viewKeyFeaturesLabel: "View Key Features",
+    viewFeatureLabel: "View Feature",
     coverageCountLabel: "{count} Top Coverages",
     riskFitLabel: "{met} Key Features",
     riskFitChipLabel: "View {met} Key Features",

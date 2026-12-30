@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { insurerIdOf, toQuoteCards, type ApiQuote, detailRows } from "./quote-cards";
+import { NO_COVERS, type InsurerCovers } from "./insurer-covers";
 
 const quote = (id: number, premium: number, immediate: boolean, netra?: ApiQuote["netra"]): ApiQuote => ({
   quote_item_uuid: `qi-${id}`,
@@ -25,6 +26,65 @@ describe("toQuoteCards", () => {
     expect(cards.map((c) => c.matchPercent)).toEqual([92, 70, undefined]);
     const first = raw.get("qi-1");
     expect(first?.kind === "priced" && first.quote.netra?.insurerKey).toBe("tata_aig");
+  });
+});
+
+describe("an unpriced quote's features", () => {
+  const covers = (byId: Record<string, Record<string, { title: string; body: string }[]>>): InsurerCovers => ({ tabs: [], byInsurer: new Map(Object.entries(byId)) });
+  const unpriced = [{ id: 9, fullName: "ICICI Lombard" }, { id: 8, fullName: "Generali Central" }];
+  const loaded = covers({ "8": { "cover-1": [{ title: "Court fees", body: "Covered" }] } });
+
+  it("has none once the details loaded and none came back", () => {
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: loaded, coversStatus: "ready" });
+    expect(cards.map((c) => c.noFeatures)).toEqual([true, undefined]);
+  });
+
+  it("keeps today's look, with its details, when they came back", () => {
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: loaded, coversStatus: "ready" });
+    expect(cards[1].detailsUnavailable).toBe(false);
+    expect(cards[1].policy?.tabs).toEqual(loaded.byInsurer.get("8"));
+  });
+
+  it("counts an insurer with only Not Covered rows as empty", () => {
+    const onlyNo = covers({ "9": { "cover-1": [{ title: "Court fees", body: "Not Covered" }, { title: "Fines", body: "not covered." }] } });
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: onlyNo, coversStatus: "ready" });
+    expect(cards[0].noFeatures).toBe(true);
+    expect(cards[0].detailsUnavailable).toBe(true);
+  });
+
+  it("one real row among Not Covered rows is enough", () => {
+    const some = covers({ "9": { "cover-1": [{ title: "Court fees", body: "Not Covered" }, { title: "Defence", body: "Up to the limit" }] } });
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: some, coversStatus: "ready" });
+    expect(cards[0].noFeatures).toBeUndefined();
+    expect(cards[0].detailsUnavailable).toBe(false);
+  });
+
+  it("waits for the details, so the label doesn't flicker", () => {
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: null, coversStatus: "pending" });
+    expect(cards.map((c) => c.noFeatures)).toEqual([undefined, undefined]);
+  });
+
+  it("a failed request says nothing about features", () => {
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: NO_COVERS, coversStatus: "failed" });
+    expect(cards.map((c) => c.noFeatures)).toEqual([undefined, undefined]);
+    expect(NO_COVERS.failed).toBe(true);
+  });
+
+  it("a product with no cover groups has no features", () => {
+    const { cards } = toQuoteCards([], unpriced, { comparable: false, covers: null, coversStatus: "ready" });
+    expect(cards.map((c) => c.noFeatures)).toEqual([true, true]);
+  });
+
+  it("never marks a quote with a price, whatever came back", () => {
+    const { cards } = toQuoteCards([quote(1, 9000, false)], [], { comparable: false, covers: NO_COVERS, coversStatus: "failed" });
+    expect(cards[0].noFeatures).toBeUndefined();
+    expect(cards[0].detailsUnavailable).toBe(true);
+  });
+
+  it("finds an unpriced quote item's covers by its insurer", () => {
+    const { cards } = toQuoteCards([], [{ id: 103, fullName: "Generali Central", insurer: { id: 8 } }], { comparable: false, covers: loaded, coversStatus: "ready" });
+    expect(cards[0].noFeatures).toBeUndefined();
+    expect(cards[0].detailsUnavailable).toBe(false);
   });
 });
 

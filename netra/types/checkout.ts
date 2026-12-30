@@ -17,6 +17,8 @@ export interface CheckoutSummaryContent {
   gstLabel: string;
   stampDutyLabel: string;
   totalLabel: string;
+  /** The cover amount's line (D&O, E&O, CGL), when an amount is known. */
+  limitLabel: string;
   insurerInfoLabel: string;
   /** Tooltips for the tags and the insurer info icon (`{insurer}` is filled in). */
   tips: { immediate: string; insurer: string };

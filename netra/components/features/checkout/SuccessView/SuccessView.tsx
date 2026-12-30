@@ -8,7 +8,8 @@ import type { CheckoutContent } from "@netra/types/checkout";
 import type { QuoteCardData } from "@netra/types/quotesPage";
 import { formatInr, productDisplayName } from "@netra/lib/format";
 import { PRODUCT_FALLBACK, productLines } from "@netra/lib/live/selected-quote";
-import { productUi } from "@netra/lib/live/product-ui";
+import { productUi, showsLimitOfLiability } from "@netra/lib/live/product-ui";
+import { limitLine } from "@netra/lib/live/limit";
 import { QuotesHeader } from "@netra/components/features/quotes/QuotesHeader";
 import { IkkatDivider } from "@netra/components/ui/IkkatDivider";
 import { DitherBurst } from "@netra/components/ui/DitherBurst";
@@ -46,6 +47,8 @@ export interface LiveSuccess {
   /** e.g. "12 Months"; falls back to the content's period. */
   periodLabel?: string;
   amounts: { premium: number; gst: number; total: number };
+  /** The cover amount the backend sends for the policy, e.g. "₹5 Cr". */
+  limitOfLiability?: string | null;
   /** Set only while the mandate still needs signing. */
   signHref?: string;
   /** Set once the insurer has shared the Risk Held Letter. */
@@ -227,6 +230,11 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
         quote={quote}
         amounts={live.amounts}
         company={company}
+        limit={
+          showsLimitOfLiability(live.product?.href)
+            ? limitLine([{ value: live.limitOfLiability }, { value: quote.sumInsured }], summaryContent.limitLabel)
+            : undefined
+        }
         beam={false}
         coverages={coverageItems.length ? { label: countLabel, items: coverageItems } : undefined}
         paid={{

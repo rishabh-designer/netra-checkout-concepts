@@ -38,6 +38,10 @@ export interface InteractiveInputProps {
   options?: string[];
   /** Select options grouped under headers. */
   optionGroups?: SelectOptionGroup[];
+  /** A select that opens this in place of its options (a date picker); `value` is what the field shows. */
+  panel?: (api: { pick: (value: string) => void }) => ReactNode;
+  /** The select's mark in place of the chevron (a calendar). */
+  selectIcon?: ReactNode;
   /** Show a filter box in the select's list (for long lists). */
   searchable?: boolean;
   /** Which options a typed filter keeps (see SelectMenu). */
@@ -111,6 +115,8 @@ export function InteractiveInput({
   options,
   optionGroups,
   searchable,
+  panel,
+  selectIcon,
   filterOptions,
   searchPlaceholder,
   emptyLabel,
@@ -279,6 +285,7 @@ export function InteractiveInput({
             options={options ?? []}
             groups={optionGroups}
             searchable={searchable}
+            panel={panel}
             filter={filterOptions}
             searchPlaceholder={searchPlaceholder}
             emptyLabel={emptyLabel}
@@ -294,8 +301,8 @@ export function InteractiveInput({
                   <SearchIcon />
                 </span>
               ) : (
-                <span className={styles.chevron}>
-                  <ChevronDown />
+                <span className={styles.chevron} data-icon={selectIcon ? true : undefined}>
+                  {selectIcon ?? <ChevronDown />}
                 </span>
               )
             }

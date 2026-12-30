@@ -39,6 +39,8 @@ export interface QuoteCardLabels {
   topCoverages: string;
   /** Coverages chip text on offline quotes. */
   viewCoverages?: string;
+  /** Coverages chip on a quote with no features data. */
+  viewFeature?: string;
   /** `{count}` is replaced with the number of coverages. */
   coverageCount: string;
   /** Used once the risk is scored; `{met}` is the number of key features met. */
@@ -223,7 +225,11 @@ export function QuoteCard({ quote, labels, onViewFeatures, onSelect, busy = fals
             <>
               <div className={styles.foot} data-reveal="coverage">
                 <button type="button" className={styles.chip} onClick={onViewFeatures} aria-haspopup="dialog" aria-describedby={nameId}>
-                  {!quote.coverages?.length && !quote.riskFit && labels.viewCoverages ? labels.viewCoverages : coverageChipLabel(quote, labels, true)}
+                  {quote.noFeatures && labels.viewFeature
+                    ? labels.viewFeature
+                    : !quote.coverages?.length && !quote.riskFit && labels.viewCoverages
+                      ? labels.viewCoverages
+                      : coverageChipLabel(quote, labels, true)}
                   <ChipChevron />
                 </button>
                 {compare}

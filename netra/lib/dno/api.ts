@@ -15,6 +15,7 @@ import type {
   CreateJourneyResponse,
   DnoErrorCode,
   NetraAnswerIds,
+  ClientReport,
   NetraBuyResponse,
   NetraChatIntro,
   NetraChatReply,
@@ -206,8 +207,8 @@ export const ensureJourney = (product: string, companyUuid: string, signal?: Abo
 const productOf = (id: string) => findJourney(id)?.product ?? DEFAULT_NETRA_PRODUCT;
 
 /** The underwriting engine's company report (a report_pending error until it's generated). Needs the login. */
-export const getReport = (id: string, product = productOf(id)) =>
-  read(() => journeyPath(product, id, "report"), parseClientReport, { login: true });
+export const getReport = (id: string, product = productOf(id), signal?: AbortSignal) =>
+  read(() => journeyPath(product, id, "report"), parseClientReport, { signal, login: true });
 
 /** Downloads the report PDF (it needs the login header, so a plain link won't do). */
 export async function downloadReportPdf(id: string, product = productOf(id)): Promise<void> {
@@ -283,6 +284,37 @@ export interface PollOptions {
   /** Give up (resolve "timeout") after this long. */
   forMs?: number;
   signal?: AbortSignal;
+}
+
+/**
+ * The company report, asked every 5s while it is being prepared (report_pending), for up to 2 minutes
+ * (then "timeout"). `onPending` runs once, when the first answer is "pending". Rate limits are waited out;
+ * any other error ends the wait. The API contract says never poll faster than every 3s.
+ */
+export async function pollReport(
+  id: string,
+  product = productOf(id),
+  { everyMs = 5_000, forMs = 120_000, signal, onPending }: PollOptions & { onPending?: () => void } = {},
+): Promise<ClientReport | "timeout"> {
+  const until = Date.now() + forMs;
+  let told = false;
+  for (;;) {
+    if (signal?.aborted) throw aborted();
+    try {
+      return await getReport(id, product, signal);
+    } catch (e) {
+      const pending = e instanceof DnoError && e.code === "report_pending";
+      const limited = e instanceof DnoError && e.code === "rate_limited";
+      if (!pending && !limited) throw e;
+      if (pending && !told) {
+        told = true;
+        onPending?.();
+      }
+      const pause = limited ? ((e as DnoError).retryAfter ?? 5) * 1000 : everyMs;
+      if (Date.now() + pause > until) return "timeout";
+      await wait(pause, signal);
+    }
+  }
 }
 
 /**

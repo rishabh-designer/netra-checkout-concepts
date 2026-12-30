@@ -43,7 +43,7 @@ export default function L2QuestionForm(props) {
     onImmediatePurchaseSubmit,
     enableMixpanelTracking = false,
     // Optional: the new UI draws the questions with its own controls (same props as the classic ones) and its own
-    // layout; the answers, validation and saving stay here. Question types it has no control for (dates, locations)
+    // layout; the answers, validation and saving stay here. Question types it has no control for (locations; dates unless it gives a DateField)
     // render classic inside its Island.
     controls,
     Layout,
@@ -525,6 +525,17 @@ export default function L2QuestionForm(props) {
                 )}
               </>
             )
+          ) : question.questionType === "date" && Controls.DateField ? (
+            <Controls.DateField
+              label={question.questionLabel}
+              tooltip={question.tool_tip}
+              required={!question.is_optional}
+              value={formData[question.id]?.name}
+              onChange={(iso) => {
+                handleChange(question.id, { value: null, name: iso });
+              }}
+              error={errors[question.id]}
+            />
           ) : question.questionType === "date" ? (
             <Island>
               <Form.Group className="dateFormGroup mb-4">

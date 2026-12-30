@@ -131,6 +131,9 @@ export interface QuoteCardData {
   comparable?: boolean;
   /** Policy details not available yet: the features tabs show `FeaturesDrawerContent.unavailable`. */
   detailsUnavailable?: boolean;
+  /** No price and no features or policy details came back (once they have loaded): the card says "View Feature" and the
+   *  popup says "No Features Available". Quotes with a price never set it: a failed load keeps "try again later". */
+  noFeatures?: boolean;
   /** "Top Coverages" chips; not set on unpriced cards. */
   coverages?: string[];
   /** Where the policy covers you (shown as a tag). */
@@ -245,6 +248,8 @@ export interface FeaturesDrawerContent {
   tabs: FeatureTab[];
   /** Shown instead of each tab's list when `detailsUnavailable` is set. */
   unavailable: { iconSrc: string; note: string };
+  /** A quote with `noFeatures`: inside the summary's grey Key Features box, and instead of `unavailable.note`. */
+  noFeaturesLabel: string;
 }
 
 /** "all", or an insurer's name. */
@@ -305,6 +310,8 @@ export interface QuotesFeedContent {
   /** Once scored, for a quote with no key features to count: popup title and card chip. */
   keyFeaturesLabel?: string;
   viewKeyFeaturesLabel?: string;
+  /** Card chip on a quote with `noFeatures`. */
+  viewFeatureLabel: string;
   /** `{count}` is the number of coverages. */
   coverageCountLabel: string;
   /** Popup title once scored: "{met} Key Features" ({total} also available). */
@@ -413,7 +420,7 @@ export interface MailQuotesContent {
   sent: MailQuotesSentContent;
 }
 
-/** Notify Me (Score tab, while the company's report is being prepared). */
+/** The "Report Status" button, the design's Notify Me (Score tab, while the company's report is being prepared). */
 export interface NotifyReportContent {
   ctaLabel: string;
   title: string;
@@ -421,6 +428,8 @@ export interface NotifyReportContent {
   body: string;
   /** The first step. Nothing is sent yet (there's no API to notify), so it must not say so. */
   waiting: { title: string; body: string };
+  /** In place of `waiting` if the report arrives while the popup is open. */
+  ready?: { title: string; body: string };
   dismissLabel: string;
   sendToMailLabel: string;
 }

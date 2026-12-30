@@ -29,7 +29,7 @@ export interface MailQuotes {
  * on the account goes straight to sending. The quotes go out with the classic API
  * (sendPricingQuoteEmail), then the popup shows "sent".
  */
-export function useMailQuotes({ quoteUuid, content, notify }: { quoteUuid?: string; content?: MailQuotesContent; notify?: NotifyReportContent }): MailQuotes {
+export function useMailQuotes({ quoteUuid, content, notify, reportReady }: { quoteUuid?: string; content?: MailQuotesContent; notify?: NotifyReportContent; reportReady?: boolean }): MailQuotes {
   const state = useContext(StateContext) as Any;
   const client = state.currentClient;
   const [kind, setKind] = useState<Kind | null>(null);
@@ -123,7 +123,7 @@ export function useMailQuotes({ quoteUuid, content, notify }: { quoteUuid?: stri
       intro={
         view === "intro" && notifying
           ? {
-              node: <MailQuotesSent content={content.sent} copy={notify.waiting} />,
+              node: <MailQuotesSent content={content.sent} copy={reportReady && notify.ready ? notify.ready : notify.waiting} />,
               dismissLabel: notify.dismissLabel,
               nextLabel: notify.sendToMailLabel,
               onNext: toMail,

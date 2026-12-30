@@ -92,6 +92,7 @@ export function QuotesFeed({ content, quotes, assist, bare = false, onChoose, bu
     // Once scored, quotes without key features (missing details) still use the key-features wording.
     topCoverages: (scored && content.keyFeaturesLabel) || content.topCoveragesLabel,
     viewCoverages: (scored && content.viewKeyFeaturesLabel) || content.viewCoveragesLabel,
+    viewFeature: content.viewFeatureLabel,
     coverageCount: content.coverageCountLabel,
     riskFit: content.riskFitLabel,
     riskFitChip: content.riskFitChipLabel,

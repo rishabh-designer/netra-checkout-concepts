@@ -12,9 +12,7 @@ import { UpdateQuotes } from "@/services/productService";
 import { getL2QuestionsByProductId } from "@/services/questionService";
 import { filterEnableData, resolveCompanyUuid, resolveQuoteUuid, saveQuoteSession } from "@/utils";
 import { trackQuoteSelected } from "@/utils/analytics/mixpanel";
-import L2QuestionModal from "@/component/v3/PolicyElements/L2QuestionModal";
 import { BuyDetailsDrawer } from "@netra/components/features/quotes/BuyDetailsDrawer";
-import { productUiFor } from "./product-ui";
 import { BUY_DETAILS_COPY } from "./copy";
 import { insurerIdOf, type ApiInsurer, type ApiQuote, type RawQuote } from "./quote-cards";
 import { CLASSIC_KEYS, writeClassic } from "@netra/lib/storage";
@@ -137,13 +135,8 @@ export function useQuoteActions(netra?: MutableRefObject<NetraBuyContext | null>
     }
   };
 
-  // The product's L2 questions: the design's drawer, or the classic popup (D&O, for now).
-  const drawer = productUiFor(state.currentProduct).buyDrawer;
-  const modals = drawer ? (
-    <BuyDetailsDrawer open={l2Open} onClose={() => setL2Open(false)} copy={BUY_DETAILS_COPY} />
-  ) : (
-    <L2QuestionModal show={l2Open} handleClose={() => setL2Open(false)} enableMixpanelTracking />
-  );
+  // The product's L2 questions, in the design's drawer.
+  const modals = <BuyDetailsDrawer open={l2Open} onClose={() => setL2Open(false)} copy={BUY_DETAILS_COPY} />;
 
   return { choose, busyId, modals };
 }

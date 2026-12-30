@@ -32,7 +32,7 @@ import {
   ensureJourney,
   getNetraChatHistory,
   getNetraChatIntro,
-  getReport,
+  pollReport,
   pollNetraQuotes,
   sendNetraChat,
   syncAnswersFromForm,
@@ -163,7 +163,11 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
   const details = state.insurerQuoteDetails;
   const query = router.isReady ? router.query : {};
   const quoteUuid = resolveQuoteUuid(queryValue(query.quote_uuid), details?.quote_uuid);
-  const mail = useMailQuotes({ quoteUuid, content: mailQuotes, notify: notifyReport });
+  // Whether its report is still being prepared (Notify Me, not View Risk Report). Asked every 5s, for up to 2 minutes.
+  const [reportPending, setReportPending] = useState(false);
+  // The full report has come back: the business is verified. (Not the assisted one, which has no findings.)
+  const [reportReady, setReportReady] = useState(false);
+  const mail = useMailQuotes({ quoteUuid, content: mailQuotes, notify: notifyReport, reportReady });
   const oFlow = queryValue(query.o_flow);
   const l1Flow = queryValue(query.l1_flow);
   const userUuid = queryValue(query.user_uuid);
@@ -330,8 +334,11 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
 
   const product = state.currentProduct;
 
-  // Covers for the quote popup: all priced insurers in one request (only for products that have them).
-  const insurerIds: unknown[] = (state.insurerQuote || []).map((q: { insurer?: { id?: unknown } }) => q?.insurer?.id);
+  // Covers for the quote popup: every insurer, priced or not, in one request (only for products that have them).
+  const insurerIds: unknown[] = [
+    ...(state.insurerQuote || []).map((q: { insurer?: { id?: unknown } }) => q?.insurer?.id),
+    ...(state.insurerNoQuotes || []).map((i: { id?: unknown; insurer?: { id?: unknown } }) => i?.insurer?.id ?? i?.id),
+  ];
   // As a string, so the effect runs again only when the insurers change.
   const coverIds = JSON.stringify([...new Set(insurerIds.filter((id) => id !== undefined && id !== null && id !== ""))]);
   const coverProduct = product?.viewAllFeatures ? product.id : undefined;
@@ -356,9 +363,10 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
         productIconSrc: product?.image,
         comparable: Number(details?.product) <= LAST_COMPARABLE_PRODUCT_ID,
         covers,
+        coversStatus: coverProduct && !covers ? "pending" : covers?.failed ? "failed" : "ready",
         netra: netra === "on",
       }),
-    [state.insurerQuote, state.insurerNoQuotes, product?.image, details?.product, covers, netra],
+    [state.insurerQuote, state.insurerNoQuotes, product?.image, details?.product, covers, coverProduct, netra],
   );
 
   const otpVerified = (user: any = {}) => { // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -398,10 +406,6 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
     };
   }, [l1.L1Answer]);
 
-  // Whether its report is still being prepared (Notify Me, not View Risk Report). Asked once per journey.
-  const [reportPending, setReportPending] = useState(false);
-  // The full report has come back: the business is verified. (Not the assisted one, which has no findings.)
-  const [reportReady, setReportReady] = useState(false);
   // The signed-in customer's journey (its lead id), once started; the report needs it and the login.
   const [reportJourney, setReportJourney] = useState<string | null>(null);
   const journeyId = journey?.journeyId;
@@ -445,6 +449,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
     // After the OTP only: the report and quotes are the logged-in customer's.
     if (!journey || phoneCheck || !reportCompany) return;
     let current = true;
+    const ctl = new AbortController();
     const product = journeyProduct;
     // Starts (or resumes) the customer's journey; it reuses the company report the prefill fetched.
     ensureJourney(product, reportCompany)
@@ -452,19 +457,22 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
         if (!current) return;
         if (id !== journey.journeyId) saveJourney({ ...journey, journeyId: id });
         setReportJourney(id);
-        getReport(id, product)
+        // Asks again while the report is being prepared, so "You're Upgraded!" needs no reload. Out of time, or any
+        // other error: the screen stays as it is. An assisted report has no findings: it never upgrades.
+        pollReport(id, product, { signal: ctl.signal, onPending: () => current && setReportPending(true) })
           .then((report) => {
-            if (current && !("message" in report)) setReportReady(true);
+            if (!current || report === "timeout") return;
+            setReportPending(false);
+            if (!("message" in report)) setReportReady(true);
           })
-          .catch((e) => {
-            if (current && e instanceof DnoError && e.code === "report_pending") setReportPending(true);
-          });
+          .catch(() => undefined);
         void loadNetra(product, id);
       })
       // No journey for the customer (not signed in, no mobile, no lead, product off): no View Risk Report, classic quotes.
       .catch(() => current && setNetra("off"));
     return () => {
       current = false;
+      ctl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the journey is read by its id
   }, [journeyId, phoneCheck, reportCompany, netraRun]);

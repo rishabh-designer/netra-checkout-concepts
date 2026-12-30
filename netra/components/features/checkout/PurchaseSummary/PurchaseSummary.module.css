@@ -230,6 +230,15 @@
   padding: 0 var(--spacing-12);
 }
 
+/* The cover amount: a row like the prices below it, with their side padding. */
+.limit {
+  padding: 0 var(--spacing-12);
+}
+
+.card[data-compact] .limit {
+  padding: 0 var(--spacing-12);
+}
+
 .priceHead {
   display: flex;
   align-items: center;

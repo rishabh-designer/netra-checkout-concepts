@@ -84,7 +84,10 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
     return () => window.clearTimeout(id);
   }, [open]);
 
-  const tab = content.tabs.find((t) => t.key === active) ?? content.tabs[0];
+  // A quote with no features data hides its Coverages and Exclusions tabs (they have nothing to list).
+  const noFeatures = !!quote?.noFeatures;
+  const visibleTabs = noFeatures ? content.tabs.filter((t) => t.tone !== "covered" && t.tone !== "excluded") : content.tabs;
+  const tab = visibleTabs.find((t) => t.key === active) ?? visibleTabs[0] ?? content.tabs[0];
   // Show a short skeleton whenever the list changes (open, tab switch, paging).
   const view = `${session}|${tab.key}|${quote ? quote.id : ""}`;
   const [shownView, setShownView] = useState<string | null>(null);
@@ -124,12 +127,12 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
 
   // Arrow keys move between tabs (WAI-ARIA tabs pattern).
   const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = content.tabs.findIndex((t) => t.key === active);
+    const i = visibleTabs.findIndex((t) => t.key === tab.key);
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = (i + step + content.tabs.length) % content.tabs.length;
-    setActive(content.tabs[next].key);
+    const next = (i + step + visibleTabs.length) % visibleTabs.length;
+    setActive(visibleTabs[next].key);
     tabRefs.current[next]?.focus();
   };
 
@@ -187,9 +190,11 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
                 <p className={styles.insurer}>{quote.insurer}</p>
               </div>
 
-              <div className={styles.coverages}>
+              <div className={styles.coverages} data-empty={noFeatures || undefined}>
                 <p className={styles.coveragesTitle}>{coverageChipLabel(quote, labels)}</p>
-                {fit ? (
+                {noFeatures ? (
+                  <p className={styles.noFeatures}>{content.noFeaturesLabel}</p>
+                ) : fit ? (
                   // Scored: show every key line, greyed where not met.
                   <ul className={styles.coverageList} data-fit>
                     {fit.lines.map((l) => (
@@ -224,8 +229,9 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
           </aside>
 
           <div className={styles.panel}>
+            {visibleTabs.length > 0 && (
             <div className={styles.tabs} role="tablist" aria-label={content.title} onKeyDown={onTabKey}>
-              {content.tabs.map((t, i) => (
+              {visibleTabs.map((t, i) => (
                 <button
                   key={t.key}
                   ref={(el) => {
@@ -244,6 +250,7 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
                 </button>
               ))}
             </div>
+            )}
 
             <div
               id={`${baseId}-panel`}
@@ -276,7 +283,7 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
                   transition={{ duration: 0.2, ease: EASE_OUT }}
                 >
                   <img src={content.unavailable.iconSrc} alt="" aria-hidden width={32} height={32} />
-                  <p className={styles.unavailableNote}>{content.unavailable.note}</p>
+                  <p className={styles.unavailableNote}>{noFeatures ? content.noFeaturesLabel : content.unavailable.note}</p>
                 </motion.div>
               ) : (
                 <motion.ul
