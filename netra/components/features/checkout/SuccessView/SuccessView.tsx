@@ -6,7 +6,7 @@ import { useRouter } from "next/router";
 import { SUPPORT_PHONE_LINK } from "@/constant";
 import type { CheckoutContent } from "@netra/types/checkout";
 import type { QuoteCardData } from "@netra/types/quotesPage";
-import { formatInr } from "@netra/lib/format";
+import { formatInr, productDisplayName } from "@netra/lib/format";
 import { PRODUCT_FALLBACK, productLines } from "@netra/lib/live/selected-quote";
 import { productUi } from "@netra/lib/live/product-ui";
 import { QuotesHeader } from "@netra/components/features/quotes/QuotesHeader";
@@ -210,7 +210,7 @@ export function SuccessView({ content, quotesHref, live }: SuccessViewProps) {
   const summaryContent = {
     ...content.summary,
     productIconSrc: live.product?.iconSrc || "",
-    productLines: productLines(live.product?.name, PRODUCT_FALLBACK),
+    productLines: productLines(productDisplayName(live.product?.name), PRODUCT_FALLBACK),
   };
   // Don't suggest the product just bought.
   const bought = live.product?.href;

@@ -10,7 +10,7 @@ import { isValidGST, isValidPAN } from "@/utils/validation";
 import { QuotesHeader } from "@netra/components/features/quotes/QuotesHeader";
 import { AgentProgress } from "@netra/components/ui/AgentProgress";
 import { BackButton } from "@netra/components/ui/BackButton";
-import { formatInr } from "@netra/lib/format";
+import { formatInr, productDisplayName } from "@netra/lib/format";
 import { productUiFor } from "@netra/lib/live/product-ui";
 import { PRODUCT_FALLBACK, checkoutAmounts, productLines, quoteCard } from "@netra/lib/live/selected-quote";
 import { CheckoutStepper } from "../CheckoutStepper";
@@ -154,7 +154,7 @@ export function LiveCheckoutView({ content: base }: { content: CheckoutContent }
     ...content.summary,
     // Never another product's mark or name.
     productIconSrc: product?.image || "",
-    productLines: productLines(product?.name, PRODUCT_FALLBACK),
+    productLines: productLines(productDisplayName(product?.name), PRODUCT_FALLBACK),
   };
   const company = state.currentClient?.companyName || p.userDetails?.company_name;
   const chrome = content.steps[view];

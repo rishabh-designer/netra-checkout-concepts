@@ -93,6 +93,8 @@ export function CompareView({ open, content, quotes, columns, labels, onClose, o
         return q.territory && labels.territory ? labels.territory[q.territory] : content.notIncludedLabel;
       case "top":
         return (q.coverages ?? q.policy?.top ?? []).join("|");
+      case "purchase":
+        return q.price ? content.purchaseLabels[q.immediate ? "immediate" : "expert"] : content.onRequestLabel;
       default:
         return q.policy?.compare?.[row.key] ?? content.notIncludedLabel;
     }

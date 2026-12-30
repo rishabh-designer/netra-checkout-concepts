@@ -23,6 +23,8 @@ const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (
 const list = (items: string[], and: string) =>
   items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")}${and}${items[items.length - 1]}`;
 
+/** A bulleted list, one "• " line per item: the chat shows it as bullets. */
+const bullets = (items: string[]) => items.map((item) => `\n• ${item}`).join("");
 
 /* Words that don't identify an insurer on their own. */
 const STOP = new Set(["general", "insurance", "company", "your", "personalised", "quote"]);
@@ -77,12 +79,12 @@ export function answerQuotesQuestion(question: string, ctx: QuotesChatContext, r
       const fit = (x.riskFit?.lines ?? []).filter((l) => l.kind === kind);
       const met = fit.filter((l) => l.met).map((l) => l.title);
       const missing = fit.filter((l) => !l.met).map((l) => l.title);
-      const v = { insurer: x.insurer, count: String(lines.length), met: String(met.length), matched: list(met, r.and), missing: list(missing, r.or) };
+      const v = { insurer: x.insurer, count: String(lines.length), met: String(met.length), matched: bullets(met), missing: bullets(missing) };
       if (!missing.length) return fill(exclAsked ? r.keyExclusionsAll : r.keyCoveragesAll, v);
       if (!met.length) return fill(exclAsked ? r.keyExclusionsNone : r.keyCoveragesNone, v);
       return fill(exclAsked ? r.keyExclusionsSome : r.keyCoveragesSome, v);
     }
-    return fill(exclAsked ? r.keyExclusions : r.keyCoverages, { count: String(lines.length), list: list(lines, r.and) });
+    return fill(exclAsked ? r.keyExclusions : r.keyCoverages, { count: String(lines.length), list: bullets(lines) });
   }
 
   // Coverage match for one quote, or all quotes ranked.
@@ -96,7 +98,7 @@ export function answerQuotesQuestion(question: string, ctx: QuotesChatContext, r
     }
     const ranked = [...scored].sort((a, b) => pct(b) - pct(a)).map((x) => `${x.insurer} ${pct(x)}%`);
     const total = scored.find((x) => x.riskFit)?.riskFit?.total ?? (ctx.keyLines ? ctx.keyLines.coverages.length + ctx.keyLines.exclusions.length : 0);
-    return fill(r.match, { total: String(total), list: list(ranked, r.and) });
+    return fill(r.match, { total: String(total), list: bullets(ranked) });
   }
 
   if (insurers.length >= 2 || (has(q, /compare|differ|\bvs\b|versus/) && priced.length >= 2)) {
@@ -108,13 +110,13 @@ export function answerQuotesQuestion(question: string, ctx: QuotesChatContext, r
     const x = insurers[0];
     if (has(q, /not cover|exclu|doesn't|does not|won't|isn't covered/)) {
       const ex = exclusionsOf(x, ctx.exclusionTabs).slice(0, 3);
-      return ex.length ? fill(r.exclusions, { insurer: x.insurer, list: list(ex, r.and) }) : r.fallback;
+      return ex.length ? fill(r.exclusions, { insurer: x.insurer, list: bullets(ex) }) : r.fallback;
     }
     if (has(q, /price|premium|cost|how much|₹|rate/))
       return fill(x.price ? r.price : r.priceOffline, { insurer: x.insurer, price: x.price ?? "", sum: ctx.sumInsured });
     const top = x.policy?.top ?? x.coverages ?? [];
     return top.length
-      ? fill(r.coverages, { insurer: x.insurer, list: list(top, r.and) })
+      ? fill(r.coverages, { insurer: x.insurer, list: bullets(top) })
       : fill(r.priceOffline, { insurer: x.insurer });
   }
 
@@ -147,10 +149,10 @@ export function answerQuotesQuestion(question: string, ctx: QuotesChatContext, r
   if (has(q, /sum insured|how much cover|cover amount|limit|coverage amount/)) return fill(r.sumInsured, { sum: ctx.sumInsured });
   if (has(q, /claims made|claims basis|claims-made/)) return r.claimsBasis;
   if (has(q, /my details|my company|\bpan\b|turnover|business type|about me|details/))
-    return fill(all.length ? r.details : r.detailsNoQuotes, { company: ctx.company, list: list(ctx.details.map((d) => `${d.label.toLowerCase()} ${d.value}`), r.and) });
-  if (has(q, /what is d|what's d|d&o|d and o|directors and officers|directors & officers|what does this insurance/)) return r.whatIsDo;
+    return fill(all.length ? r.details : r.detailsNoQuotes, { company: ctx.company, list: bullets(ctx.details.map((d) => `${d.label}: ${d.value}`)) });
+  if (r.whatIsTerms.some((t) => q.includes(t)) || has(q, /what does this insurance/)) return r.whatIsDo;
   if (has(q, /how many|number of quotes|count|all (the )?quotes|list/))
-    return fill(r.count, { count: String(all.length), list: names(all) });
+    return fill(r.count, { count: String(all.length), list: bullets(all.map((x) => x.insurer)) });
   if (has(q, /help|call|expert|phone|human|agent|talk to|contact/)) return fill(r.help, { phone: ctx.phone });
   if (has(q, /thank|thanks|great|cool|ok\b|okay/)) return r.thanks;
   if (has(q, /^(hi|hello|hey|namaste)\b/)) return r.greet;

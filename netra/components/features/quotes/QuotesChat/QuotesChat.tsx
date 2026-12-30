@@ -19,7 +19,7 @@ export interface QuotesChatProps {
   open?: boolean;
 }
 
-/** "Ask BimaNetra" chat in the Quotes page's drawer (SideDrawer supplies the title bar
+/** "Ask NetraBot" chat in the Quotes page's drawer (SideDrawer supplies the title bar
  *  and surface). Answers come from the page's own data; it compares quotes but never
  *  recommends an insurer. */
 export function QuotesChat({ content, session, suggestions, open = true }: QuotesChatProps) {
@@ -74,7 +74,7 @@ export function QuotesChat({ content, session, suggestions, open = true }: Quote
           >
             {m.cards ? (
               <div className={styles.answer}>
-                <p className={styles.bubble}>{m.from === "bot" ? <BotText text={m.text} /> : m.text}</p>
+                <Bubble text={m.text} bot={m.from === "bot"} />
                 <ul className={styles.cards}>
                   {m.cards.map((c) => (
                     <li key={c.insurer} className={styles.card}>
@@ -85,7 +85,7 @@ export function QuotesChat({ content, session, suggestions, open = true }: Quote
                 </ul>
               </div>
             ) : (
-              <p className={styles.bubble}>{m.from === "bot" ? <BotText text={m.text} /> : m.text}</p>
+              <Bubble text={m.text} bot={m.from === "bot"} />
             )}
           </motion.div>
         ))}
@@ -131,6 +131,51 @@ export function QuotesChat({ content, session, suggestions, open = true }: Quote
         </button>
       </form>
     </section>
+  );
+}
+
+/** A list line: the page's own "• ", or Netra Bot's "- " or "* ". */
+const POINT = /^\s*[•*-]\s+/;
+
+/** One message. A bot reply's list lines show as bullets between its sentences. */
+function Bubble({ text, bot }: { text: string; bot: boolean }) {
+  if (!bot) return <p className={styles.bubble}>{text}</p>;
+  if (!text.includes("\n")) {
+    return (
+      <p className={styles.bubble}>
+        <BotText text={text} />
+      </p>
+    );
+  }
+  // A run of list lines becomes one list; other lines stay sentences.
+  const blocks: (string | string[])[] = [];
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    const prev = blocks[blocks.length - 1];
+    if (POINT.test(line)) {
+      const point = line.replace(POINT, "");
+      if (Array.isArray(prev)) prev.push(point);
+      else blocks.push([point]);
+    } else blocks.push(line);
+  }
+  return (
+    <div className={styles.bubble}>
+      {blocks.map((b, i) =>
+        Array.isArray(b) ? (
+          <ul key={i} className={styles.points}>
+            {b.map((item, j) => (
+              <li key={j}>
+                <BotText text={item} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>
+            <BotText text={b} />
+          </p>
+        ),
+      )}
+    </div>
   );
 }
 

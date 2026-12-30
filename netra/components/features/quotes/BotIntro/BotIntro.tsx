@@ -18,7 +18,7 @@ export interface BotIntroProps {
   /** Continue: closes it (the chat stays shut until the customer asks). */
   onContinue: () => void;
   content: QuotesPageContent["detailsPanel"]["botIntro"];
-  /** The page as Ask BimaNetra sees it: fills the answers' few details. */
+  /** The page as NetraBot sees it: fills the answers' few details. */
   context: QuotesChatContext;
 }
 

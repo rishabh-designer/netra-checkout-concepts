@@ -34,12 +34,12 @@ export interface QuotesViewProps {
 
 /* Starting value for the banner's verification counter. */
 const VERIFY_FROM = 89;
-/* Delay between the feed's shimmer and the sidebar's "You're Upgraded!" banner. */
+/* Delay between the feed's shimmer and the sidebar's upgraded banner. */
 const PANEL_AFTER_MS = 250;
 
-/** The Quotes page: Your Details panel, quote feed, score welcome popup and the Ask BimaNetra drawer. */
-export function QuotesView({ content, live }: QuotesViewProps) {
-  const { scoreValue, scoreReady, quotes, feed, panel, keyLines, chatContext, askSuggestions, drawerSuggestions } = useQuotesPageModel(content, live);
+/** The Quotes page: Your Details panel, quote feed, score welcome popup and the Ask NetraBot drawer. */
+export function QuotesView({ content: base, live }: QuotesViewProps) {
+  const { content, scoreValue, scoreReady, quotes, feed, panel, keyLines, chatContext, askSuggestions, drawerSuggestions } = useQuotesPageModel(base, live);
   const phone = useAtMost("mobile");
   // What of BimaNetra this product shows (none of it for a product without Netra).
   const features = productUi(live.productHref);
@@ -58,8 +58,7 @@ export function QuotesView({ content, live }: QuotesViewProps) {
   const [introOpen, setIntroOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const introShown = useRef(false);
-  // Once per quote flow: seen already (a return, a reload, Edit Details), no popup, and the
-  // Gold reveal needn't wait for it.
+  // Once per quote flow: seen already (a return, a reload, Edit Details), no popup.
   const [introSeen, setIntroSeen] = useState(false);
   useEffect(() => setIntroSeen(isIntroSeen(live.introKey)), [live.introKey]);
 

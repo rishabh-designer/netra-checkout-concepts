@@ -18,26 +18,28 @@ export interface QuoteDetailRow {
   key?: string;
 }
 
-/** The "Ready to Upgrade?" banner (progress + Notify Me). */
+/** The "Ready to Upgrade?" banner, while the score is worked out. `{name}`, `{company}`. */
 export interface UpgradeBannerContent {
   title: string;
   body: string;
   percent: number;
   timeLeft: string;
-  ctaLabel: string;
-  /** Toast shown after Notify Me is pressed. */
-  notifyToast: { title: string; description: string };
   /** Time-left labels shown at each third of the simulated progress. */
   timeSteps: string[];
 }
 
-/** The banner shown once the business is scored: its Business Health. */
+/** The banner shown once the business is scored: its Report Score. `{name}`, `{company}`. */
 export interface UpgradedBannerContent {
   title: string;
   body: string;
-  /** Button beside the title (D&O: View Report), shown when the page has an action for it. */
+  /** Its words while the company report is being prepared, and once it's ready (only then is the business verified). */
+  byReport?: Record<ReportState, { title: string; body: string }>;
+  /** Button beside the title (D&O: View Risk Report), shown when the page has an action for it. */
   titleCtaLabel?: string;
 }
+
+/** The company report (D&O): being prepared, or ready to read. */
+export type ReportState = "pending" | "ready";
 
 export interface DetailsPanelContent {
   title: string;
@@ -173,7 +175,7 @@ export interface CompareRow {
   title: string;
   /** Explainer shown when the row is expanded. */
   body?: string;
-  source?: "premium" | "sumInsured" | "territory" | "top";
+  source?: "premium" | "sumInsured" | "territory" | "top" | "purchase";
 }
 
 export interface CompareSection {
@@ -198,6 +200,8 @@ export interface CompareViewContent {
   notIncludedLabel: string;
   /** Premium cell for a quote without a price. */
   onRequestLabel: string;
+  /** How You Buy: a quote bought online, and one an expert finishes. */
+  purchaseLabels: { immediate: string; expert: string };
   tabs: { key: string; label: string }[];
   sections: CompareSection[];
 }
@@ -371,14 +375,14 @@ export interface QuotesChatContent {
     match: string;
     matchOne: string;
     matchNone: string;
-    /** Joins a list of what's missing: "a, b or c". */
-    or: string;
     sumInsured: string;
     details: string;
     /** `details` when there are no quotes for them yet. */
     detailsNoQuotes: string;
     noRecommend: string;
+    /** What the product covers, and the questions (lower case, any part of one) that ask it. */
     whatIsDo: string;
+    whatIsTerms: string[];
     claimsBasis: string;
     help: string;
     thanks: string;
@@ -415,10 +419,16 @@ export interface NotifyReportContent {
   title: string;
   /** Under the email field. `{name}`: the first name. */
   body: string;
-  /** The first step: sent to WhatsApp. UI only for now: there's no API to send it. */
-  whatsapp: { title: string; body: string };
+  /** The first step. Nothing is sent yet (there's no API to notify), so it must not say so. */
+  waiting: { title: string; body: string };
   dismissLabel: string;
   sendToMailLabel: string;
+}
+
+/** "Before You Insure". */
+export interface QuotesPhoneVerifyContent extends PhoneVerifyContent {
+  /** In place of `body` for a product not bought online (Immediate Purchase off): quotes may not follow. */
+  expertBody: string;
 }
 
 export interface QuotesPageContent {
@@ -427,7 +437,7 @@ export interface QuotesPageContent {
   /** "Welcome Back" popup that verifies the number before quotes load. */
   login: LoginContent;
   /** The lead flow's check before quotes show ("Before You Insure"): the same popup, its own words. */
-  phoneVerify: PhoneVerifyContent;
+  phoneVerify: QuotesPhoneVerifyContent;
   header: QuotesHeaderContent;
   detailsPanel: DetailsPanelContent;
   feed: QuotesFeedContent;

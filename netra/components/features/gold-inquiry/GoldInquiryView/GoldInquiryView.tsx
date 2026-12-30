@@ -64,7 +64,7 @@ const quotesCrumbHref = "/quotes/";
 
 /** Thank You page shown after a quote request. */
 export function GoldInquiryView({ content: baseContent, header, feed, quotesHref, live }: GoldInquiryViewProps) {
-  // Fill the product name into the breadcrumb and the request summary.
+  // Fill the product name into the breadcrumb.
   const content = {
     ...baseContent,
     breadcrumb: baseContent.breadcrumb.map((b) => ({
@@ -72,7 +72,6 @@ export function GoldInquiryView({ content: baseContent, header, feed, quotesHref
       label: b.label.replace("{product}", live.productName),
       href: b.href?.replace("{productHref}", live.productHref),
     })),
-    inquiry: { ...baseContent.inquiry, policyValue: live.productName || baseContent.inquiry.policyValue },
   };
   const requested = live.requested ?? undefined;
   const quotes = requested ? live.quotes.filter((q) => q.id !== requested.id) : live.quotes;
@@ -123,10 +122,9 @@ export function GoldInquiryView({ content: baseContent, header, feed, quotesHref
   const { inquiry, quoteRequest } = content;
   // No quotes at all (an expert sends them): back to the product page, and no Live Quotes crumb.
   const home = !requested && !live.quotes.length;
-  const breadcrumb = content.breadcrumb
-    .filter((b) => !(home && b.href === quotesCrumbHref))
-    .map((b, i, all) => (i === all.length - 1 ? { label: quoteRequest.breadcrumbCurrent } : b));
-  const sumInsured = requested?.sumInsured || quotes[0]?.sumInsured;
+  const breadcrumb = content.breadcrumb.filter((b) => !(home && b.href === quotesCrumbHref));
+  // The request's Sum Insured under the quote's own name for it (WC's Policy Period, a liability limit).
+  const figure = requested?.sumInsured ? requested : quotes[0];
   const steps = (requested?.price ? quoteRequest.pricedSteps : requested ? quoteRequest.steps : quoteRequest.expertSteps).map(fill);
   // A priced request needs only payment, unless our team finishes the purchase with the customer.
   const paymentLink = requested?.price ? live.onPaymentLink : undefined;
@@ -193,14 +191,16 @@ export function GoldInquiryView({ content: baseContent, header, feed, quotesHref
                     <dd className={styles.statValue}>{requested.insurer}</dd>
                   </div>
                 )}
-                <div className={styles.stat}>
-                  <dt className={styles.statLabel}>{inquiry.policyLabel}</dt>
-                  <dd className={styles.statValue}>{inquiry.policyValue}</dd>
-                </div>
-                {sumInsured && (
+                {live.productName && (
                   <div className={styles.stat}>
-                    <dt className={styles.statLabel}>{inquiry.sumInsuredLabel}</dt>
-                    <dd className={styles.statValue}>{sumInsured}</dd>
+                    <dt className={styles.statLabel}>{inquiry.policyLabel}</dt>
+                    <dd className={styles.statValue}>{live.productName}</dd>
+                  </div>
+                )}
+                {figure?.sumInsured && (
+                  <div className={styles.stat}>
+                    <dt className={styles.statLabel}>{figure.sumInsuredLabel ?? inquiry.sumInsuredLabel}</dt>
+                    <dd className={styles.statValue}>{figure.sumInsured}</dd>
                   </div>
                 )}
                 {requested?.price && (

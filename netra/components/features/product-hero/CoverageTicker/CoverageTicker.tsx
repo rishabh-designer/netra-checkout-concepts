@@ -29,11 +29,11 @@ export function CoverageTicker({ items, iconSrc, interval = 2200, delay = 0, ste
   const sizerRef = useRef<HTMLSpanElement>(null);
 
   // Measure each item before first paint and again on resize (fonts loading,
-  // or the page starting hidden) so the width can animate to exact values.
+  // or the page starting hidden) so the width can animate to exact values. 1px over: a rounded-down width would end in "…".
   useIsomorphicLayoutEffect(() => {
     const sizer = sizerRef.current;
     if (!sizer) return;
-    const measure = () => setWidths(Array.from(sizer.children, (n) => (n as HTMLElement).offsetWidth));
+    const measure = () => setWidths(Array.from(sizer.children, (n) => (n as HTMLElement).offsetWidth + 1));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(sizer);

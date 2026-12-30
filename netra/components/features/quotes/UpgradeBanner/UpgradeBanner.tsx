@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -13,7 +13,6 @@ import {
 import type { NoRecordsBannerContent, UpgradeBannerContent, UpgradedBannerContent } from "@netra/types/quotesPage";
 import { DitherWash } from "@netra/components/ui/DitherWash";
 import { Sparks } from "@netra/components/ui/Sparks";
-import { Toast } from "@netra/components/ui/Toast";
 import styles from "./UpgradeBanner.module.css";
 import { EASE_OUT as EASE } from "@netra/lib/motion";
 
@@ -26,7 +25,7 @@ export interface UpgradeBannerProps {
   /** Verification progress, 0–100. */
   progress: MotionValue<number>;
   company?: ReactNode;
-  /** Optional button beside the upgraded title (e.g. View Report, Notify Me). */
+  /** Optional button beside the upgraded title (e.g. View Risk Report, Notify Me). */
   notify?: { label: string; onClick: () => void };
   /** Change this to replay the upgraded banner's entrance animation. */
   replayKey?: number;
@@ -60,8 +59,6 @@ export function UpgradeBanner({ stage, content, upgraded, progress, company, not
   const width = useTransform(progress, (v) => `${v}%`);
   const [step, setStep] = useState(-1);
   const [full, setFull] = useState(false);
-  const [notified, setNotified] = useState(false);
-  const closeNotified = useCallback(() => setNotified(false), []);
 
   // Step the time-left text as progress passes each threshold.
   useMotionValueEvent(progress, "change", (v) => {
@@ -75,7 +72,6 @@ export function UpgradeBanner({ stage, content, upgraded, progress, company, not
   const verifying = stage === "verifying";
 
   return (
-    <>
     <AnimatePresence mode="wait" initial={false}>
       {stage === "upgraded" ? (
         <motion.div
@@ -168,30 +164,10 @@ export function UpgradeBanner({ stage, content, upgraded, progress, company, not
                 </motion.span>
               </AnimatePresence>
             </span>
-            <button
-              type="button"
-              className={styles.cta}
-              onClick={() => {
-                setNotified(false);
-                // Reset first so a repeat press shows the alert again.
-                requestAnimationFrame(() => setNotified(true));
-              }}
-            >
-              {content.ctaLabel}
-            </button>
           </div>
         </motion.div>
       )}
     </AnimatePresence>
-    {/* Kept outside the animated banner: its transform would break the toast's fixed position. */}
-    <Toast
-      open={notified}
-      tone="success"
-      title={content.notifyToast.title}
-      description={content.notifyToast.description}
-      onClose={closeNotified}
-    />
-    </>
   );
 }
 

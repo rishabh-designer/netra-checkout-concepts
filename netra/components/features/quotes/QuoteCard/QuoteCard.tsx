@@ -11,7 +11,6 @@ import { ShoppingBagIcon } from "@netra/components/icons/ShoppingBagIcon";
 import { BookOpenIcon } from "@netra/components/icons/BookOpenIcon";
 import styles from "./QuoteCard.module.css";
 import { Chevron } from "@netra/components/icons/Chevron";
-import { DO_MARK_SRC } from "@netra/lib/images";
 
 /** Splits the name over two lines; a two-word name stays on one line, with a blank second line to keep card heights equal. */
 const nameLines = (name: string): [string, string] =>
@@ -95,7 +94,7 @@ export function QuoteCard({ quote, labels, onViewFeatures, onSelect, busy = fals
 
   const tone = quote.immediate ? "immediate" : quote.price ? "priced" : "quote";
   const filled = !!quote.price;
-  const productIcon = quote.productIconSrc || DO_MARK_SRC;
+  const productIcon = quote.productIconSrc;
 
   const match = quoteMatch(quote);
   const tags = [
@@ -160,7 +159,7 @@ export function QuoteCard({ quote, labels, onViewFeatures, onSelect, busy = fals
     </span>
   );
 
-  // Hover shimmer on the D&O mark. The canvas only mounts while hovered and fades out before unmounting.
+  // Hover shimmer on the product's mark. The canvas only mounts while hovered and fades out before unmounting.
   const [shine, setShine] = useState<"off" | "on" | "leaving">("off");
   const shineEnergy = useRef(0);
   const shineTimer = useRef<number | undefined>(undefined);
@@ -188,8 +187,8 @@ export function QuoteCard({ quote, labels, onViewFeatures, onSelect, busy = fals
       {...hover}
     >
       <span className={styles.markClip} aria-hidden>
-        <img loading="lazy" decoding="async" src={productIcon} alt="" className={styles.mark} />
-        {shine !== "off" && (
+        {productIcon && <img loading="lazy" decoding="async" src={productIcon} alt="" className={styles.mark} />}
+        {productIcon && shine !== "off" && (
           <DitherImage
             src={productIcon}
             width={130}

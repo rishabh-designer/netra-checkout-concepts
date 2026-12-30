@@ -2,7 +2,7 @@
  * Live data and actions for the BimaNetra Thank You page: the chosen insurer, other quotes,
  * Get Payment Link, Rate Your Experience and choosing another quote (with analytics).
  */
-import { formatInr } from "@netra/lib/format";
+import { formatInr, productDisplayName } from "@netra/lib/format";
 import { useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useRouter } from "next/router";
 import StateContext from "@/StateContext";
@@ -73,7 +73,7 @@ export function useLiveThankYou(): { live: LiveInquiry; quotesHref: string; moda
   const live: LiveInquiry = {
     requested,
     quotes: cards,
-    productName: product?.name || "",
+    productName: productDisplayName(product?.name),
     productHref: (PRODUCT_ROUTE_BY_SHORT_NAME as Record<string, string>)[product?.shortName] || "/",
     onChoose: (card) => {
       const rawQuote = card.id ? raw.get(card.id) : undefined;

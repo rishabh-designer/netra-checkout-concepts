@@ -173,7 +173,7 @@ export function QuotesFeed({ content, quotes, assist, bare = false, onChoose, bu
               </div>
             )}
             <h1 className={styles.title}>
-              <img src={content.titleIconSrc} alt="" aria-hidden className={styles.titleIcon} />
+              {content.titleIconSrc && <img src={content.titleIconSrc} alt="" aria-hidden className={styles.titleIcon} />}
               {none ? (
                 <span>{content.availableNoneLabel}</span>
               ) : (

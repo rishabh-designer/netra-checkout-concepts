@@ -20,7 +20,7 @@ export interface ApiCoverGroup {
 }
 
 export interface InsurerCovers {
-  /** Tabs in API order. Items list every row any insurer has; per-insurer text is in byInsurer. */
+  /** Tabs in the design's order. Items list every row any insurer has; per-insurer text is in byInsurer. */
   tabs: FeatureTab[];
   /** Per insurer id: each tab's items, by tab key. */
   byInsurer: Map<string, Record<string, FeatureItem[]>>;
@@ -46,6 +46,13 @@ function toneOf(label: string): FeatureTab["tone"] {
   if (/exclu/i.test(label)) return "excluded";
   if (/deductib|territor|jurisdic|overview|condition|term/i.test(label)) return "info";
   return "covered";
+}
+
+/** The design's tab order: overview, coverages, exclusions, deductibles, territory; the rest keep the API's order after. */
+const TAB_ORDER = [/overview/i, /^(?!.*exclu).*cover/i, /exclu/i, /deductib/i, /territor|jurisdic/i];
+function tabRank(label: string): number {
+  const at = TAB_ORDER.findIndex((re) => re.test(label));
+  return at < 0 ? TAB_ORDER.length : at;
 }
 
 /** Turns the API's cover groups into popup tabs with each insurer's items. Groups no insurer has are left out. */
@@ -78,6 +85,7 @@ export function coverTabs(groups: ApiCoverGroup[] | undefined, insurerIds: unkno
     }
     if (rows.length) tabs.push({ key, label, tone: toneOf(label), items: rows });
   });
+  tabs.sort((a, b) => tabRank(a.label) - tabRank(b.label));
   return { tabs, byInsurer };
 }
 
@@ -85,14 +93,29 @@ export function coverTabs(groups: ApiCoverGroup[] | undefined, insurerIds: unkno
 export const coverRowKey = (tabKey: string, title: string) => `${tabKey}:${title}`;
 
 /** Key Facts rows that read the quote itself (the rest are the demo's policy lines). */
-const QUOTE_FACTS = new Set(["premium", "sumInsured", "top"]);
+const QUOTE_FACTS = new Set(["premium", "sumInsured", "top", "purchase"]);
 
-/** Builds the compare table from the insurers' covers: Key Facts from the quotes, then a section per cover group. */
-export function liveCompareView(base: CompareViewContent, tabs: FeatureTab[]): CompareViewContent {
+/** What the row the quote calls its Sum Insured means, when it has another name (WC's Policy Period, a liability limit). */
+function sumInsuredBody(label: string, fallback: string | undefined): string | undefined {
+  if (/period/i.test(label)) return "How long the policy runs from its start date.";
+  if (/limit/i.test(label)) return "The most the policy pays.";
+  return fallback;
+}
+
+/**
+ * Builds the compare table from the insurers' covers: Key Facts from the quotes, then a section per cover group.
+ * `sumInsuredLabel`: what these quotes call their Sum Insured.
+ */
+export function liveCompareView(base: CompareViewContent, tabs: FeatureTab[], sumInsuredLabel?: string): CompareViewContent {
   const [coveredTab, excludedTab = coveredTab] = base.tabs.map((t) => t.key);
   const facts = base.sections
     .filter((s) => s.rows.some((r) => r.source && QUOTE_FACTS.has(r.source)))
-    .map((s) => ({ ...s, rows: s.rows.filter((r) => r.source && QUOTE_FACTS.has(r.source)) }));
+    .map((s) => ({
+      ...s,
+      rows: s.rows
+        .filter((r) => r.source && QUOTE_FACTS.has(r.source))
+        .map((r) => (r.source === "sumInsured" && sumInsuredLabel ? { ...r, title: sumInsuredLabel, body: sumInsuredBody(sumInsuredLabel, r.body) } : r)),
+    }));
   const sections = [
     ...facts,
     ...tabs.map((t) => ({

@@ -43,7 +43,7 @@ export interface DetailsPanelProps {
   scoreLists?: { coverages: string[]; exclusions: string[] };
   /** The business's score; the badge reads `score.unscored` without one. */
   scoreValue?: string;
-  /** Shows the upgraded banner's title button (View Report) when set. */
+  /** Shows the upgraded banner's title button (View Risk Report) when set. */
   onTitleCta?: () => void;
   /** The Score | Profile tab strip (default on). Off, for a product without Netra: Profile alone, with no strip,
    *  never folded and, on phones, in the page's flow rather than a dock. */

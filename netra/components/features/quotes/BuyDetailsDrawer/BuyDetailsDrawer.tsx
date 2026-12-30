@@ -79,7 +79,6 @@ export function BuyDetailsDrawer({ open, onClose, copy }: BuyDetailsDrawerProps)
       title={copy.title}
       closeLabel={copy.closeLabel}
       width={480}
-      sheetOnMobile
       footer={
         <Button block arrow disabled={disabled} onClick={() => submit.current?.()}>
           {copy.continueLabel}

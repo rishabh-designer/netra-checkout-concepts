@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mockQuotesPageContent } from "@netra/mocks/quotesPage";
+import { quotesContentFor } from "@netra/mocks/quotesProducts";
 import type { QuoteCardData } from "@netra/types/quotesPage";
 import { coverageMatch } from "./risk-fit";
 import { answerQuotesQuestion, starterQuestions, type QuotesChatContext } from "./quotes-chat";
@@ -19,7 +20,7 @@ const noQuotes: QuotesChatContext = {
   phone: "+91-90365-54785",
 };
 
-describe("Ask BimaNetra with no quotes", () => {
+describe("Ask NetraBot with no quotes", () => {
   it("has its own starter chips", () => {
     expect(chat.askSuggestionsNoQuotes?.length).toBeGreaterThan(0);
   });
@@ -38,12 +39,27 @@ describe("Ask BimaNetra with no quotes", () => {
     const shared = answerQuotesQuestion(details, noQuotes, replies);
     expect(shared).toContain("Reliance Industries Limited");
     expect(shared).not.toMatch(/these quotes/i); // there are none
-    expect(shared).toContain("company type Public Limited Company");
+    expect(shared).toContain("\n• Company Type: Public Limited Company");
     expect(answerQuotesQuestion(expert, noQuotes, replies)).toContain("+91-90365-54785");
   });
 });
 
 const quote = (insurer: string, extra: Partial<QuoteCardData> = {}): QuoteCardData => ({ id: insurer, insurer, logoSrc: "", sumInsured: "₹5 Cr", ...extra });
+
+describe("product words", () => {
+  it.each(["/professional-indemnity-insurance/", "/general-liability-insurance/"])("%s never talks about D&O", (href) => {
+    const { content } = quotesContentFor(mockQuotesPageContent, href);
+    const [whatIs] = content.chat.askSuggestionsNoQuotes ?? [];
+    expect(answerQuotesQuestion(whatIs, noQuotes, content.chat.replies)).toBe(content.chat.replies.whatIsDo);
+    const { greetingNoQuotes, askSuggestionsNoQuotes, replies: r } = content.chat;
+    const { exchanges } = content.detailsPanel.botIntro;
+    expect(JSON.stringify([greetingNoQuotes, askSuggestionsNoQuotes, r.needs, r.whatIsDo, exchanges])).not.toMatch(/D&O|Directors|directors/);
+  });
+
+  it("leaves D&O's as they are", () => {
+    expect(quotesContentFor(mockQuotesPageContent, "/directors-and-officers-insurance/").content).toBe(mockQuotesPageContent);
+  });
+});
 
 describe("starter questions", () => {
   const base: QuotesChatContext = { ...noQuotes, quotes: [quote("Future Generali"), quote("HDFC ERGO")] };

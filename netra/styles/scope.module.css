@@ -40,18 +40,18 @@
   --color-label-basic: #1c1c1c;
   --color-label-primary: #1c1d1f;
   --color-label-secondary: #6f7378;
-  --color-label-tertiary: #70747c;
-  --color-label-placeholder: #6a7179;
+  --color-label-tertiary: #a9acb1;
+  --color-label-placeholder: #bec2c6;
   --color-label-inverse: #ffffff;
   --color-label-subtle-primary: #7b8bb3;
   --color-label-disabled: rgba(169, 172, 177, 0.48);
   --color-fill-disabled: rgba(169, 172, 177, 0.24);
-  --color-label-warm: #8f6d4f;
+  --color-label-warm: #ba9d83;
   --color-label-muted-primary: #9082b3;
 
   --color-success: #00b200;
-  /* Text needs a darker green to stay readable (4.5:1 on white); icons and fills keep the bright one. */
-  --color-success-text: #008400;
+  /* Green text: the design's bright green. #008400 reads better (4.5:1 on white) if that is ever preferred. */
+  --color-success-text: #00b200;
   --color-success-border: #a9eaa2;
   --color-success-subtle: #ecfbea;
   --color-success-soft: #d4f5cf;
@@ -59,7 +59,7 @@
   --color-success-deep: #007b00;
   --color-error-deep: #cf0000;
   --color-error-tint: #ffecec;
-  --color-caution-label: #8b6f08;
+  --color-caution-label: #b38f0a;
   --color-label-hint: #7e838b;
   --color-caution: #ffcf0e;
   --color-caution-subtle: #fff9e6;

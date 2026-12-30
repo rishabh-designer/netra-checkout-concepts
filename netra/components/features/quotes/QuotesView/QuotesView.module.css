@@ -64,9 +64,9 @@
   }
 }
 
-/* Ask BimaNetra drawer. On phones the repeated class outranks the bottom sheet's height cap. */
+/* Ask NetraBot drawer. On phones the repeated class outranks the bottom sheet's height cap. */
 .chatDrawer {
-  /* The Ask BimaNetra box's fill: white, giving way to a faint purple at the foot (prototype 92fb895). */
+  /* The Ask NetraBot box's fill: white, giving way to a faint purple at the foot (prototype 92fb895). */
   background: linear-gradient(to bottom, var(--color-card) 86.3%, var(--color-brand-primary-subtle));
 }
 

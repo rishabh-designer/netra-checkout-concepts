@@ -43,7 +43,7 @@
 
 /* Same placeholder style as the text input. */
 .trigger[data-empty] {
-  color: var(--color-label-placeholder);
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
   font-weight: 500;
   letter-spacing: var(--track-500);
 }
@@ -193,7 +193,7 @@
 }
 
 .searchInput::placeholder {
-  color: var(--color-label-placeholder);
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
 }
 
 .searchList .empty {

@@ -7,10 +7,15 @@ import { keyLinesOf, withKeyFeatures, NO_KEY_LINES } from "@netra/lib/live/key-f
 import { liveCompareView } from "@netra/lib/live/insurer-covers";
 import type { LiveQuotes } from "@netra/lib/live/useLiveQuotes";
 import { DNO_COPY } from "@netra/lib/dno/copy";
+import { withFirstName } from "@netra/lib/format";
+import { quotesContentFor } from "@netra/mocks/quotesProducts";
 import { productUi } from "@netra/lib/live/product-ui";
 
 /** What the Quotes page shows, built from its content and the live quote data. The view keeps only UI state. */
-export function useQuotesPageModel(content: QuotesPageContent, live: LiveQuotes) {
+export function useQuotesPageModel(base: QuotesPageContent, live: LiveQuotes) {
+  // The product's own words, where it has them (NetraBot's answers).
+  const { content, feedName } = useMemo(() => quotesContentFor(base, live.productHref), [base, live.productHref]);
+  const feedProduct = live.productName && feedName ? feedName : live.productName;
   const scoreValue = live.score ?? undefined;
   // The banner stays at 100% until the predicted score arrives.
   const scoreReady = live.score !== null;
@@ -32,11 +37,14 @@ export function useQuotesPageModel(content: QuotesPageContent, live: LiveQuotes)
         ...content.feed.featuresDrawer,
         ...(coverTabs?.length ? { tabs: coverTabs, defaultTab: coverTabs[0].key } : {}),
         // The quote's own product, its last word ("Insurance") on the second line.
-        ...(live.productName ? { productName: live.productName.replace(/\s+(\S+)$/, "\n$1") } : {}),
+        ...(feedProduct ? { productName: feedProduct.replace(/\s+(\S+)$/, "\n$1") } : {}),
+        // Never another product's mark.
+        productIconSrc: live.productIconSrc ?? "",
       },
-      compareView: liveCompareView(content.feed.compareView, coverTabs ?? []),
-      availableLabel: content.feed.availableLabel.replace("{product}", live.productName),
-      availableNoneLabel: content.feed.availableNoneLabel.replace("{product}", live.productName),
+      compareView: liveCompareView(content.feed.compareView, coverTabs ?? [], live.quotes?.find((q) => q.sumInsuredLabel)?.sumInsuredLabel),
+      titleIconSrc: live.productIconSrc ?? "",
+      availableLabel: content.feed.availableLabel.replace("{product}", feedProduct),
+      availableNoneLabel: content.feed.availableNoneLabel.replace("{product}", feedProduct),
       noResults: live.loadError && live.quotes?.length === 0
           ? { title: "", body: "", resetLabel: "" } // the load error and its retry show above the feed
           : content.feed.noResults,
@@ -49,17 +57,20 @@ export function useQuotesPageModel(content: QuotesPageContent, live: LiveQuotes)
       })),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `live` is a new object each render: its read fields are listed
-    [content.feed, live.quotes, live.productName, live.productHref, coverTabs, !!live.loadError, live.assisted],
+    [content.feed, live.quotes, live.productName, live.productIconSrc, feedProduct, live.productHref, coverTabs, !!live.loadError, live.assisted],
   );
-  // D&O with a known journey: the Score banner offers the company report (Notify Me while it's being prepared).
+  // D&O with a known journey: the banner says where the company report stands and offers it (Notify Me while it's being prepared).
+  const { upgrade, upgraded } = content.detailsPanel;
+  const banner = (live.reportState && upgraded.byReport?.[live.reportState]) || upgraded;
   const panel = {
     ...content.detailsPanel,
     rows: live.rows,
-    ...(live.onNotifyReport && live.notifyLabel
-      ? { upgraded: { ...content.detailsPanel.upgraded, titleCtaLabel: live.notifyLabel } }
-      : live.onViewReport
-        ? { upgraded: { ...content.detailsPanel.upgraded, titleCtaLabel: DNO_COPY.quotes.viewReport } }
-        : {}),
+    upgrade: { ...upgrade, body: withFirstName(upgrade.body, live.customerName) },
+    upgraded: {
+      title: banner.title,
+      body: withFirstName(banner.body, live.customerName),
+      titleCtaLabel: live.onNotifyReport ? live.notifyLabel : live.onViewReport ? DNO_COPY.quotes.viewReport : undefined,
+    },
   };
   const keyLines = hasKeys ? liveKeys : undefined;
   const chatContext = useMemo<QuotesChatContext>(
@@ -86,6 +97,6 @@ export function useQuotesPageModel(content: QuotesPageContent, live: LiveQuotes)
     () => (botQuestions?.length ? botQuestions.slice(0, 5) : starterQuestions(content.chat, chatContext, 5)),
     [botQuestions, content.chat, chatContext],
   );
-  return { scoreValue, scoreReady, quotes, feed, panel, keyLines, chatContext, askSuggestions, drawerSuggestions };
+  return { content, scoreValue, scoreReady, quotes, feed, panel, keyLines, chatContext, askSuggestions, drawerSuggestions };
 }
 

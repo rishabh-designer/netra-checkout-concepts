@@ -13,11 +13,12 @@ import { getInsurerCovers } from "@/services/coverageService";
 import { SessionItem, resolveCompanyUuid, resolveQuoteUuid, saveQuoteSession, saveSessionStorage } from "@/utils";
 import { trackViewQuotePageViewed } from "@/utils/analytics/mixpanel";
 import PendingL1QuestionModal from "@/component/v3/Modal/PendingL1QuestionModal";
-import type { FeatureTab, MailQuotesContent, NotifyReportContent, QuoteCardData, QuoteDetailRow } from "@netra/types/quotesPage";
-import type { LoginContent, PhoneVerifyContent } from "@netra/types/productPage";
+import type { FeatureTab, MailQuotesContent, NotifyReportContent, QuoteCardData, QuoteDetailRow, QuotesPhoneVerifyContent, ReportState } from "@netra/types/quotesPage";
+import type { LoginContent } from "@netra/types/productPage";
 import type { EditDetailsDrawerCopy } from "@netra/components/features/quotes/EditDetailsDrawer";
 import { clearPhoneCheck, needsPhoneCheck } from "./phone-check";
 import { formatPhone } from "@netra/lib/utils";
+import { productDisplayName, withFirstName } from "@netra/lib/format";
 import { PRODUCT_ROUTE_BY_SHORT_NAME } from "@/config/productRoutes";
 import { detailRows, toQuoteCards } from "./quote-cards";
 import { NO_COVERS, coverTabs, type InsurerCovers } from "./insurer-covers";
@@ -42,13 +43,17 @@ import { useMailQuotes } from "./useMailQuotes";
 export interface LiveQuotes {
   /** null while the quotes load. */
   quotes: QuoteCardData[] | null;
+  /** The design's name for the product ("Directors & Officers Insurance"). */
   productName: string;
+  /** The product's own mark, for the page title and the quote popup. */
+  productIconSrc?: string;
   /** The product's own page ("/cyber-insurance/"), for breadcrumbs. */
   productHref: string;
   /** "Your Details" rows: the business's L1 answers. */
   rows: QuoteDetailRow[];
   companyName?: string;
-  /** Predicted Business Health score, e.g. "78.4"; null while it's calculated. */
+  customerName?: string;
+  /** Predicted Report Score, e.g. "78.4"; null while it's calculated. */
   score: string | null;
   /** Quote popup tabs (the insurers' cover groups); empty until loaded. */
   coverTabs: FeatureTab[];
@@ -60,7 +65,9 @@ export interface LiveQuotes {
   mailingQuotes?: boolean;
   /** Opens the D&O company report; absent when no journey is known for the company. */
   onViewReport?: () => void;
-  /** While the company report is still being prepared: Notify Me in place of View Report. */
+  /** The company report being prepared, or ready (only then is the business verified); absent for any other. */
+  reportState?: ReportState;
+  /** While the company report is still being prepared: Notify Me in place of View Risk Report. */
   onNotifyReport?: () => void;
   /** The quote flow this page shows (its quote_uuid): the welcome popup shows once per flow. */
   introKey?: string;
@@ -118,10 +125,10 @@ function contactRows(
 }
 
 /** "Before You Insure": the login popup in the lead flow's words, greeting the customer by first name. */
-function phoneCheckContent(login: LoginContent, copy: PhoneVerifyContent, fullName: string | undefined): LoginContent {
-  const first = (fullName || "").trim().split(/\s+/)[0];
-  const note = first ? copy.body.replace("{name}", first) : copy.body.replace(/^Hey \{name\}\.\s*/, "");
-  const { body: _body, ...words } = copy;
+function phoneCheckContent(login: LoginContent, copy: QuotesPhoneVerifyContent, fullName: string | undefined, online: boolean): LoginContent {
+  const { body, expertBody, ...words } = copy;
+  const text = online ? body : expertBody;
+  const note = fullName?.trim() ? withFirstName(text, fullName) : text.replace(/^Hey \{name\}\.\s*/, "");
   return { ...login, ...words, note };
 }
 
@@ -129,7 +136,7 @@ export interface UseLiveQuotesOptions {
   /** "Welcome Back": verifies the number when the quote API asks for a login. */
   login: LoginContent;
   /** The lead flow's check before the quotes show ("Before You Insure"). */
-  phoneVerify?: PhoneVerifyContent;
+  phoneVerify?: QuotesPhoneVerifyContent;
   /** Your Details' contact rows (Full Name, Phone Number, Email Address). */
   contactLabels?: { name: string; phone: string; email: string };
   /** Edit Details' left drawer. */
@@ -381,7 +388,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
     }
   };
 
-  // The Score tab's Business Health, from the saved answers (again if they change).
+  // The Risk Report tab's score, from the saved answers (again if they change).
   useEffect(() => {
     let current = true;
     predictBusinessScore(l1.L1Answer).then((next) => current && setScore(next));
@@ -390,8 +397,10 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
     };
   }, [l1.L1Answer]);
 
-  // Whether its report is still being prepared (Notify Me, not View Report). Asked once per journey.
+  // Whether its report is still being prepared (Notify Me, not View Risk Report). Asked once per journey.
   const [reportPending, setReportPending] = useState(false);
+  // The full report has come back: the business is verified. (Not the assisted one, which has no findings.)
+  const [reportReady, setReportReady] = useState(false);
   // The signed-in customer's journey (its lead id), once started; the report needs it and the login.
   const [reportJourney, setReportJourney] = useState<string | null>(null);
   const journeyId = journey?.journeyId;
@@ -416,6 +425,8 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
       track(data);
       loaded(data);
       setNetraOutcome(data.netra.outcome);
+      // The engine quotes only once its report is ready.
+      setReportPending(false);
       setNetra("on");
       setLoading(false);
     } catch (e) {
@@ -428,6 +439,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
 
   useEffect(() => {
     setReportPending(false);
+    setReportReady(false);
     setReportJourney(null);
     // After the OTP only: the report and quotes are the logged-in customer's.
     if (!journey || phoneCheck || !reportCompany) return;
@@ -439,12 +451,16 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
         if (!current) return;
         if (id !== journey.journeyId) saveJourney({ ...journey, journeyId: id });
         setReportJourney(id);
-        getReport(id, product).catch((e) => {
-          if (current && e instanceof DnoError && e.code === "report_pending") setReportPending(true);
-        });
+        getReport(id, product)
+          .then((report) => {
+            if (current && !("message" in report)) setReportReady(true);
+          })
+          .catch((e) => {
+            if (current && e instanceof DnoError && e.code === "report_pending") setReportPending(true);
+          });
         void loadNetra(product, id);
       })
-      // No journey for the customer (not signed in, no mobile, no lead, product off): no View Report, classic quotes.
+      // No journey for the customer (not signed in, no mobile, no lead, product off): no View Risk Report, classic quotes.
       .catch(() => current && setNetra("off"));
     return () => {
       current = false;
@@ -485,10 +501,12 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
   const live: LiveQuotes = {
     // Behind the skeleton until the lead flow's number is verified.
     quotes: phoneCheck || (loading && !cards.length) ? null : cards,
-    productName: product?.name || "",
+    productName: productDisplayName(product?.name),
+    productIconSrc: product?.image || undefined,
     productHref: (PRODUCT_ROUTE_BY_SHORT_NAME as Record<string, string>)[product?.shortName] || "/",
     rows: [...contactRows(state.currentClient, contactLabels), ...detailRows(l1.L1Answer)],
     companyName: details?.companyName || state.currentClient?.companyName,
+    customerName: state.currentClient?.name,
     score,
     coverTabs: covers?.tabs ?? [],
     busyId,
@@ -506,6 +524,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
           window.open(`/quotes/risk-report/?journey=${encodeURIComponent(reportJourney)}&back=${encodeURIComponent(back)}`, "_blank");
         }
       : undefined,
+    reportState: !reportJourney ? undefined : reportPending ? "pending" : reportReady ? "ready" : undefined,
     onNotifyReport: reportJourney && reportPending ? mail.requestNotify : undefined,
     notifyLabel: notifyReport?.ctaLabel,
     introKey: quoteUuid || undefined,
@@ -532,6 +551,8 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
       />
       <VerifyPhoneModal
         open={otpOpen || phoneCheck}
+        // Before the quotes show there's nothing to close to: only ‹ back.
+        dismissible={!phoneCheck}
         onClose={() => {
           // ‹ from "Before You Insure": back to the product page to check the details.
           if (phoneCheck) {
@@ -542,7 +563,7 @@ export function useLiveQuotes({ login, phoneVerify, contactLabels, editDrawer, m
           setPendingL1Open(!!l1Flow);
         }}
         onVerified={otpVerified}
-        content={phoneCheck && phoneVerify ? phoneCheckContent(login, phoneVerify, state.currentClient?.name) : login}
+        content={phoneCheck && phoneVerify ? phoneCheckContent(login, phoneVerify, state.currentClient?.name, product?.immediate_purchase !== false) : login}
         quoteUuid={quoteUuid || ""}
       />
       <PendingL1QuestionModal

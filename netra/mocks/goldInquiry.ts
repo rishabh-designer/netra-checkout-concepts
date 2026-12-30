@@ -4,7 +4,7 @@ import { netraImage, EXPERT_AVATARS_SRC } from "@netra/lib/images";
 
 const EXPERT_PHONE = SUPPORT_PHONE_LINK;
 
-/** Mock content for the Gold Inquiry page. */
+/** Content for the Thank You page. */
 export const mockGoldInquiryContent: GoldInquiryContent = {
   headerCtaLabel: "Speak to an Expert",
   expertHref: EXPERT_PHONE,
@@ -14,22 +14,14 @@ export const mockGoldInquiryContent: GoldInquiryContent = {
     { label: "HOME", href: "/" },
     { label: "{product}", href: "{productHref}" },
     { label: "LIVE QUOTES", href: "/quotes/" },
-    { label: "UNLOCK GOLD QUOTE" },
+    { label: "REQUEST QUOTE" },
   ],
-  title: "Gold Quote Unlocked! Sit Back While We Call You.",
-  intro: "Thanks. We have saved your interest. Here is what is next:",
-  steps: [
-    "Your quote will be locked for 45 days",
-    "We will finalise your quote with the insurance company",
-    "Our IRDAI-certified Bima Expert will call you to complete your purchase",
-  ],
+  intro: "Thanks, we've got your request. Here's what happens next:",
   tickSrc: netraImage("media/gold-inquiry/ticker.svg"),
   questions: { text: "Have questions? Reach out to us on {email}", email: "namaste@bimakavach.com" },
   inquiry: {
-    title: "Your Gold Quote Inquiry",
     ctaLabel: "Speak to an Expert",
     policyLabel: "Insurance Policy",
-    policyValue: "Directors & Officers Insurance",
     sumInsuredLabel: "Sum Insured",
   },
   otherQuotes: { title: "{total} Alternative Quotes for This Policy", prevLabel: "Previous quotes", nextLabel: "More quotes" },
@@ -39,13 +31,12 @@ export const mockGoldInquiryContent: GoldInquiryContent = {
     avatarsSrc: EXPERT_AVATARS_SRC,
     avatarsAlt: "BimaKavach insurance experts",
     contacts: [
-      { label: "Mail us", href: "mailto:namaste@bimakavach.com", iconSrc: netraImage("media/gold-inquiry/mail.svg") },
+      { label: "Mail Us", href: "mailto:namaste@bimakavach.com", iconSrc: netraImage("media/gold-inquiry/mail.svg") },
       { label: "WhatsApp Us", href: SUPPORT_WHATSAPP_LINK, iconSrc: netraImage("media/gold-inquiry/whatsapp.svg") },
       { label: "Schedule a Call", href: EXPERT_PHONE, iconSrc: netraImage("media/gold-inquiry/call.svg"), primary: true },
     ],
   },
   quoteRequest: {
-    breadcrumbCurrent: "REQUEST QUOTE",
     title: "Quote Requested! Sit Back While We Call You.",
     steps: [
       "We will ask {insurer} for your price",

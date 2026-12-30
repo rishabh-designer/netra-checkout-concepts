@@ -220,7 +220,7 @@
 }
 
 .textarea::placeholder {
-  color: var(--color-label-placeholder);
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
   opacity: 1;
   font-weight: 500;
   letter-spacing: var(--track-500);
@@ -228,13 +228,13 @@
 
 .value[data-empty],
 .input[data-empty] {
-  color: var(--color-label-placeholder);
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
   font-weight: 500;
   letter-spacing: var(--track-500);
 }
 
 .input::placeholder {
-  color: var(--color-label-placeholder);
+  color: color-mix(in srgb, var(--color-label-tertiary) 48%, transparent);
   opacity: 1; /* Firefox lowers placeholder opacity by default */
   font-weight: 500;
   letter-spacing: var(--track-500);

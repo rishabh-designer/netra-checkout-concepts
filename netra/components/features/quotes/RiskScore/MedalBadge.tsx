@@ -12,7 +12,7 @@ const BACK_Z = EDGE[EDGE.length - 1].z - 0.6;
 export interface MedalBadgeProps {
   /** e.g. "Excellent", or "Excellent*" when provisional. */
   score: string;
-  /** Shown under the score, e.g. "Business Health". */
+  /** Shown under the score, e.g. "Report Score". */
   label: string;
   /** Spin on a loop (used in the popup); otherwise it stays still. */
   loop?: boolean;

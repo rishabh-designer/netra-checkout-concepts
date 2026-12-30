@@ -214,7 +214,7 @@ export function FeaturesModal({ open, onClose, content, quote, tone, labels, onS
 
             <div className={styles.product}>
               <hr className={styles.productRule} />
-              <img src={content.productIconSrc} alt="" aria-hidden className={styles.productIcon} />
+              {content.productIconSrc && <img src={content.productIconSrc} alt="" aria-hidden className={styles.productIcon} />}
               <p className={styles.productName}>
                 {nameTop}
                 {nameBottom && <br />}

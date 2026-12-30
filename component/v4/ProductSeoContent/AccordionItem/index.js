@@ -75,10 +75,10 @@ const AccordionItem = React.forwardRef(
         <Accordion.Body className={style.accrdnCntnt}>
           {showSeeMoreCTA && !seeMoreClicked && firstPBlock ? (
             <>
-              <p
+              <div
                 className="font18-r mb-3 text-black-regular"
                 dangerouslySetInnerHTML={{ __html: firstPBlock.content }}
-              ></p>
+              ></div>
               <span
                 className={`font20-b text-blue`}
                 type="button"
@@ -92,11 +92,11 @@ const AccordionItem = React.forwardRef(
               switch (block?.type) {
                 case "paragraph":
                   return (
-                    <p
+                    <div
                       key={i}
                       className="font18-r mb-3 text-black-regular"
                       dangerouslySetInnerHTML={{ __html: block.content }}
-                    ></p>
+                    ></div>
                   );
                 case "heading":
                   return (
@@ -126,12 +126,12 @@ const AccordionItem = React.forwardRef(
                             ) : null}
                             {item.title}
                           </h3>
-                          <p
-                            className="font18-r text-black-regular"
+                          <div
+                            className="font18-r mb-3 text-black-regular"
                             dangerouslySetInnerHTML={{
                               __html: item.description,
                             }}
-                          ></p>
+                          ></div>
                           {item.unorderList && (
                             <ul className="list-disc pl-5">
                               {item.unorderList.map((li, liIdx) => (
@@ -239,12 +239,12 @@ const AccordionItem = React.forwardRef(
                                   <h6 className="font18-b text-secondary">
                                     {row.title}
                                   </h6>
-                                  <p
-                                    className="font18-r text-black-regular"
+                                  <div
+                                    className="font18-r mb-3 text-black-regular"
                                     dangerouslySetInnerHTML={{
                                       __html: row.description,
                                     }}
-                                  ></p>
+                                  ></div>
                                 </div>
                               ))}
                             </div>

@@ -29,6 +29,7 @@ const COMPARE_VIEW: CompareViewContent = {
   collapseLabel: "Hide Details",
   notIncludedLabel: "Not included",
   onRequestLabel: "On request",
+  purchaseLabels: { immediate: "Buy online right now", expert: "Priced online, confirmed by an expert" },
   tabs: [
     { key: "covered", label: "What's Covered" },
     { key: "excluded", label: "What's Not Covered" },
@@ -40,11 +41,11 @@ const COMPARE_VIEW: CompareViewContent = {
       title: "Key Facts",
       tone: "info",
       rows: [
-        { key: "premium", title: "Price", body: "The yearly price, GST included.", source: "premium" },
-        { key: "sumInsured", title: "Sum Insured", body: "The most the policy pays across all claims in a year, legal costs included.", source: "sumInsured" },
+        { key: "premium", title: "Price", body: "The price, before GST.", source: "premium" },
+        { key: "sumInsured", title: "Sum Insured", body: "\"Sum insured\" represents the absolute financial ceiling that an insurance company will pay out in the event of a valid claim.", source: "sumInsured" },
         { key: "territory", title: "Territory", body: "Where decisions and claims are covered.", source: "territory" },
         { key: "top", title: "Top Coverages", body: "The coverages this quote leads with.", source: "top" },
-        { key: "purchase", title: "How You Buy", body: "Whether the policy is issued online or after a check." },
+        { key: "purchase", title: "How You Buy", body: "Whether the policy is issued online or after a check.", source: "purchase" },
         { key: "claimsBasis", title: "Claims Basis", body: "Claims made: pays for claims first made against you while the policy is active." },
         { key: "reporting", title: "Extra Time to Report", body: "How long you can still report a claim if you don't renew." },
         { key: "pastActs", title: "Past Acts", body: "How far back the decisions you're covered for can go." },
@@ -118,7 +119,7 @@ const FEATURES_DRAWER: FeaturesDrawerContent = {
   defaultTab: "overview",
   unavailable: {
     iconSrc: netraImage("media/badge-question-mark.svg"),
-    note: "We are currently not able to display this information. Please try after some time.",
+    note: "We can't show these details right now. Please try again later.",
   },
   tabs: [
     {
@@ -215,10 +216,10 @@ export const mockQuotesPageContent: QuotesPageContent = {
   notifyReport: {
     ctaLabel: "Notify Me",
     title: "Your Customised Risk Report",
-    body: "{name}, verify your email address and we'll send your quotes there too.",
-    whatsapp: {
-      title: "Quotes sent to your WhatsApp",
-      body: "Please check your WhatsApp for Quotes",
+    body: "{name}, verify your email address and we'll send the quotes on this page to it.",
+    waiting: {
+      title: "We're still preparing your report",
+      body: "Reload this page in a few minutes to check. Meanwhile, we can mail you these quotes.",
     },
     dismissLabel: "Close",
     sendToMailLabel: "Send to Mail",
@@ -233,19 +234,20 @@ export const mockQuotesPageContent: QuotesPageContent = {
     sendLabel: "Send OTP",
     verifyLabel: "Verify OTP",
     body: "Hey {name}. Before you can view your customised quotes, verify your phone number so we know it's you.",
+    expertBody: "Hey {name}. Before we work on your quotes, verify your phone number so we know it's you.",
   },
   header: {
     logoSrc: LOGOTYPE_SRC,
     logoAlt: "BimaKavach",
-    ctaLabel: "Ask BimaNetra",
+    ctaLabel: "Ask NetraBot",
     compareCtaLabel: "Mail Quotes",
   },
   chat: {
     closeLabel: "Close Chat",
-    title: "Ask BimaNetra",
+    title: "Ask NetraBot",
     subtitle: "Ask anything about these quotes",
     placeholder: "Ask about prices, coverages, insurers…",
-    askLabel: "Ask BimaNetra",
+    askLabel: "Ask NetraBot",
     askPrompts: [
       "What coverage do you recommend for my company?",
       "What else should I consider to be better protected?",
@@ -254,7 +256,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     ],
     askSuggestionsNoQuotes: ["What is D&O insurance?", "What details did I share?", "How do I talk to an expert?"],
     sendLabel: "Send",
-    thinkingLabel: "BimaNetra is reading your quotes",
+    thinkingLabel: "NetraBot is reading your quotes",
     greeting:
       "Hi! I've read all {count} quotes for {company}. Ask me about prices, what each policy covers, or how two insurers differ.",
     greetingNoQuotes:
@@ -273,7 +275,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
       "Which of my key coverages does {b} have?",
     ],
     replies: {
-      count: "You have {count} quotes: {list}.",
+      count: "You have {count} quotes:{list}",
       cheapest: "The lowest price is {price} from {insurer}, for {sum} of cover.",
       cheapestTied: "{insurer} share the lowest price, {price} each, for {sum} of cover.",
       price: "{insurer} is {price} a year for {sum} of cover.",
@@ -287,33 +289,34 @@ export const mockQuotesPageContent: QuotesPageContent = {
       offline: "{list} quote offline, so select Request Quote and our team will fetch their price.",
       worldwide: "{list} cover claims brought anywhere in the world.",
       india: "{list} cover claims brought in India only.",
-      coverages: "{insurer}'s top coverages are {list}. Open its coverages to see everything it covers.",
-      exclusions: "{insurer} doesn't cover {list}.",
+      coverages: "{insurer}'s top coverages are:{list}\nOpen its coverages to see everything it covers.",
+      exclusions: "{insurer} doesn't cover:{list}",
       compare: "{a} is {priceA} and {b} is {priceB}. {a} leads with {topA}; {b} leads with {topB}. Tick Add To Compare on both to see them side by side.",
-      keyCoverages: "Your {count} key coverages are {list}. Each quote shows how many of your key lines it meets.",
+      keyCoverages: "Your {count} key coverages are:{list}\nEach quote shows how many of your key features it meets.",
       keyExclusions:
-        "Your {count} key exclusions are {list}. The fewer of these a policy lists, the higher its Coverage Match.",
+        "Your {count} key exclusions are:{list}\nThe fewer of these a policy lists, the higher its Coverage Match.",
       keyCoveragesAll: "Yes, {insurer} has all {count} of your key coverages.",
-      keyCoveragesSome: "{insurer} has {met} of your {count} key coverages: {matched}. It doesn't have {missing}.",
+      keyCoveragesSome: "{insurer} has {met} of your {count} key coverages:{matched}\nIt doesn't have:{missing}",
       keyCoveragesNone: "{insurer} doesn't have any of your {count} key coverages.",
       keyExclusionsAll: "{insurer}'s policy lists all {count} of your key exclusions.",
-      keyExclusionsSome: "{insurer}'s policy lists {met} of your {count} key exclusions: {matched}. It doesn't list {missing}.",
+      keyExclusionsSome: "{insurer}'s policy lists {met} of your {count} key exclusions:{matched}\nIt doesn't list:{missing}",
       keyExclusionsNone: "{insurer}'s policy lists none of your {count} key exclusions.",
-      match: "Coverage Match is the share of your {total} key features a quote meets, to the nearest 5%: {list}.",
+      match: "Coverage Match is the share of your {total} key features a quote meets, to the nearest 5%:{list}",
       attention:
         "Start with your key exclusions: they differ most between these quotes. Then see how many of your {total} key features each one meets; its Coverage Match is on the card.",
       attentionCoverages: "Start with your {total} key coverages: see which ones each quote has. Its Coverage Match is on the card.",
       matchOne: "{insurer} has a Coverage Match of {pct}%: it meets {met} of your {total} key features.",
-      matchNone: "Coverage Match needs your business's key features, and we couldn't map them without public records. Our experts can work them out with you on a call.",
+      matchNone: "Coverage Match needs each quote's features, and these quotes don't list them yet. Our experts can go through them with you on a call.",
       keyNone:
-        "We couldn't verify your business, so there are no key coverages or exclusions to match quotes against yet. Our experts can help you find the right cover.",
+        "These quotes don't list their features yet, so there are no key coverages or exclusions to show. Our experts can help you find the right cover.",
       sumInsured: "Every quote here is for {sum} of cover. You can change it with Edit Details.",
-      details: "These quotes are for {company}: {list}. Use Edit Details to change any of these.",
-      detailsNoQuotes: "You shared these details for {company}: {list}. Use Edit Details to change any of these.",
+      details: "These quotes are for {company}:{list}\nUse Edit Details to change any of these.",
+      detailsNoQuotes: "You shared these details for {company}:{list}\nUse Edit Details to change any of these.",
       noRecommend:
         "I can't pick an insurer for you, but I can show how they differ. Try asking which is the lowest price, which you can buy now, or to compare two of them.",
       whatIsDo:
         "Directors & Officers insurance pays legal costs, settlements and damages when your directors or officers are sued over decisions they made running the company.",
+      whatIsTerms: ["what is d", "what's d", "d&o", "d and o", "directors and officers", "directors & officers"],
       claimsBasis: "All of these are claims made: they pay for claims first made against you while the policy is active.",
       help: "You can call our IRDAI-certified Bima Experts on {phone}, or keep asking me here.",
       thanks: "Happy to help. Ask me anything else about these quotes.",
@@ -321,7 +324,6 @@ export const mockQuotesPageContent: QuotesPageContent = {
       fallback:
         "I'm not sure about that one yet. I can tell you about prices, what each insurer covers or doesn't, which you can buy now, and how two quotes compare.",
       and: " and ",
-      or: " or ",
     },
   },
   detailsPanel: {
@@ -338,14 +340,9 @@ export const mockQuotesPageContent: QuotesPageContent = {
     ],
     upgrade: {
       title: "Ready to Upgrade?",
-      body: "We're scoring {company} from the details you shared.",
+      body: "{name}, we're scoring {company} from the details you shared.",
       percent: 29,
       timeLeft: "Arriving Soon",
-      ctaLabel: "Notify Me",
-      notifyToast: {
-        title: "We'll let you know",
-        description: "You'll get an email and SMS as soon as your Gold Quote is ready.",
-      },
       timeSteps: ["Arriving Soon", "Arriving Soon", "Almost There"],
     },
     noRecords: {
@@ -355,8 +352,18 @@ export const mockQuotesPageContent: QuotesPageContent = {
       ctaHref: SUPPORT_PHONE_LINK,
     },
     upgraded: {
-      title: "Your Business Health",
-      body: "An estimate for {company} from the details you shared. It isn't checked against public records.",
+      title: "Your Report Score",
+      body: "{name}, this score is an estimate for {company} from the details you shared. It isn't checked against public records.",
+      byReport: {
+        pending: {
+          title: "We're Upgrading You!",
+          body: "{name}, we're verifying {company} and preparing your Customised Risk Report. Until then, this score is an estimate from the details you shared.",
+        },
+        ready: {
+          title: "You're Upgraded!",
+          body: "{name}, we've verified {company} and your Customised Risk Report is ready. This score is an estimate from the details you shared.",
+        },
+      },
     },
     // Used for {company} when the name is unknown.
     companyFallback: "your business",
@@ -364,7 +371,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
     contactLabels: { name: "Full Name", phone: "Phone Number", email: "Email Address" },
     editDrawer: { title: "Edit Details", saveLabel: "Save Details", savingLabel: "Saving…", closeLabel: "Close" },
     legalNameVerified: "Confirmed with the MCA's company records",
-    tabs: { score: "Score", profile: "Profile" },
+    tabs: { score: "Risk Report", profile: "Profile" },
     // A business with no score: NetraBot introduces itself instead (the design's Case C welcome).
     botIntro: {
       title: "Introducing NetraBot",
@@ -387,7 +394,7 @@ export const mockQuotesPageContent: QuotesPageContent = {
       closeLabel: "Close",
     },
     score: {
-      label: "Business Health",
+      label: "Report Score",
       bands: [
         { min: 70, label: "Excellent" },
         { min: 60, label: "Great" },

@@ -14,7 +14,7 @@ export const DNO_COPY = {
   },
 
   quotes: {
-    viewReport: "View Report",
+    viewReport: "View Risk Report",
     retry: "Try Again",
   },
 
@@ -25,7 +25,7 @@ export const DNO_COPY = {
 
   report: {
     title: "Your Company Report",
-    healthLabel: "Business Health",
+    healthLabel: "Report Score",
     incorporated: "Incorporated",
     state: "Registered State",
     companyType: "Company Type",
@@ -55,8 +55,8 @@ export const RISK_REPORT_COPY = {
   preparedFor: "Prepared for {name}",
   reportDate: "Report date: {date}",
   healthInfo: "How healthy your business looks to insurers, from what we verified.",
-  summaryTitle: "Summary",
-  summaryHealth: "{company}'s business health is {tier}.",
+  summaryTitle: "Executive Summary",
+  summaryHealth: "{company}'s Report Score is {tier}.",
   summaryInsurers: "{count} can cover it for a {limit} limit. The pages that follow show what each one covers, what it leaves out and its deductibles.",
   summaryInsurersNoLimit: "{count} can cover it. The pages that follow show what each one covers, what it leaves out and its deductibles.",
   insurerCount: "{n} insurers",
@@ -79,7 +79,7 @@ export const RISK_REPORT_COPY = {
   covered: "Covered",
   notCovered: "Not Covered",
   deductibles: "Deductibles",
-  unknownFigure: "—",
+  unknownFigure: "-",
   disclaimer:
     "This report is based on public records available on the report date and on the details you gave us. It describes risk; it is not advice to buy a particular policy. Final terms and price are set by the insurer.",
   actionsLabel: "Report actions",

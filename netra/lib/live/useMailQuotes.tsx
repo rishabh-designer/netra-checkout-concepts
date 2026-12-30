@@ -1,18 +1,15 @@
 "use client";
 
-import { useContext, useEffect, useState, type ReactNode } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import StateContext from "@/StateContext";
 import useReviewConfirmFlow from "@/component/v3/PaymentElements/ReviewConfirmForm/useReviewConfirmFlow";
 import { sendPricingQuoteEmail } from "@/services/quoteService";
 import type { MailQuotesContent, NotifyReportContent } from "@netra/types/quotesPage";
-import { PhoneOtpModal } from "@netra/components/features/login/PhoneOtpModal";
+import { PhoneOtpModal, useResendIn } from "@netra/components/features/login/PhoneOtpModal";
 import { MailQuotesSent } from "@netra/components/features/quotes/MailQuotesSent";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- the site's contexts are untyped JS */
 type Any = any;
-
-/** Matches the classic form: a new code can be requested 5 minutes after the last. */
-const RESEND_AFTER_MS = 5 * 60 * 1000;
 
 type Kind = "mail" | "notify";
 type View = "intro" | "check" | "done";
@@ -20,7 +17,7 @@ type View = "intro" | "check" | "done";
 export interface MailQuotes {
   /** Mail Quotes: emails the quotes, checking the email by OTP first if it isn't verified yet. */
   requestMail?: () => void;
-  /** Notify Me: "sent to your WhatsApp" (UI only, nothing is sent yet), then Send to Mail. */
+  /** Notify Me: where the report stands (there's no API to notify yet), then Send to Mail. */
   requestNotify?: () => void;
   sending: boolean;
   modal: ReactNode;
@@ -69,13 +66,7 @@ export function useMailQuotes({ quoteUuid, content, notify }: { quoteUuid?: stri
     handleSubmit: () => void send(),
   });
 
-  const [canResend, setCanResend] = useState(false);
-  useEffect(() => {
-    setCanResend(false);
-    if (!flow.otpSentAt) return;
-    const id = window.setTimeout(() => setCanResend(true), Math.max(0, flow.otpSentAt + RESEND_AFTER_MS - Date.now()));
-    return () => window.clearTimeout(id);
-  }, [flow.otpSentAt]);
+  const resendIn = useResendIn(flow.otpSentAt);
 
   const requestMail = async () => {
     if (sending) return;
@@ -123,7 +114,8 @@ export function useMailQuotes({ quoteUuid, content, notify }: { quoteUuid?: stri
         otpError: flow.verifyError,
         verifyOtp: flow.verifyCode,
         editNumber: flow.goBack,
-        canResend,
+        canResend: !!flow.otpSentAt && !resendIn,
+        resendIn,
         resendOtp: flow.sendCode,
         loading: flow.loading || sending,
       }}
@@ -131,7 +123,7 @@ export function useMailQuotes({ quoteUuid, content, notify }: { quoteUuid?: stri
       intro={
         view === "intro" && notifying
           ? {
-              node: <MailQuotesSent content={content.sent} copy={notify.whatsapp} />,
+              node: <MailQuotesSent content={content.sent} copy={notify.waiting} />,
               dismissLabel: notify.dismissLabel,
               nextLabel: notify.sendToMailLabel,
               onNext: toMail,
